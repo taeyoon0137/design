@@ -8,11 +8,11 @@
 
 ## 에이전트에서 사용하기
 
-[스킬 폴더](skills/native-monochrome)를 사용하는 에이전트의 스킬 경로에 복사한 뒤 `$native-monochrome`을 호출한다. 스킬이 이 저장소의 DESIGN.md를 직접 읽으므로 디자인 지침을 따로 복사할 필요가 없다. 프로젝트에 지정된 태그가 있으면 그 버전을 우선한다.
+[스킬 폴더](skills/native-monochrome)를 프로젝트 안의 스킬 경로에 복사한다. Codex는 `.agents/skills/`를 읽고 `$native-monochrome`으로 호출한다. Claude Code는 `.claude/skills/`를 읽고 `/native-monochrome`으로 호출한다. 스킬이 이 저장소의 DESIGN.md를 직접 읽으므로 디자인 지침을 따로 복사할 필요가 없다. 프로젝트에 로컬 사본이나 지정된 태그가 있으면 그 버전을 먼저 쓴다.
 
 ## 시작하기
 
-- **에이전트**는 [AGENTS.md](AGENTS.md)를 읽고 디자인 작업에 [DESIGN.md](DESIGN.md)를 적용한다. 다른 저장소에는 [참조 문구](docs/adoption.md)를 추가할 수 있다.
+- **에이전트**는 디자인 작업에 [DESIGN.md](DESIGN.md)를 적용한다. 이 저장소를 고칠 때는 [AGENTS.md](AGENTS.md)를 먼저 읽는다. 다른 저장소에는 [참조 문구](docs/adoption.md)를 추가할 수 있다.
 - **미리보기**는 저장소를 내려받아 [preview/index.html](preview/index.html)을 브라우저에서 연다. 검색과 목록 펼치기를 두 테마에서 비교할 수 있다.
 - **웹 소스**는 [src/style/index.css](src/style/index.css)가 [색상](src/style/color.css)과 [간격 및 반경](src/style/space.css)을 가져온다. 소스를 사용할 때는 세 파일의 상대 경로를 유지한다.
 - **단일 파일**은 [최신 릴리스](https://github.com/taeyoon0137/design/releases/latest)에서 `monochrome.css`를 받거나 `python3 scripts/build.py`로 `dist/monochrome.css`를 생성한다. 기존 루트 CSS를 참조했다면 이 파일로 교체한다.

@@ -6,18 +6,19 @@
 
 ## 처음 연결할 때
 
-1. [릴리스](https://github.com/taeyoon0137/design/releases)에서 적용할 태그를 고른다. 그 태그의 `DESIGN.md`를 읽고 다른 저장소의 디자인 문서에 아래처럼 출처, 적용 범위와 예외를 남긴다. 태그는 실제 적용본으로 바꾼다.
+1. [릴리스](https://github.com/taeyoon0137/design/releases)에서 적용할 태그를 고르고 그 태그의 `DESIGN.md`를 읽는다. 다른 저장소의 디자인 문서에 출처 주소와 태그, 적용 범위, 따르지 않는 규칙과 그 이유를 적는다. `AGENTS.md`에는 아래 문구를 넣는다.
 2. 오프라인 작업이 필요하면 원문을 `docs/upstream/design/DESIGN.md`에 보관한다. 프로젝트의 수정 사항은 자체 `DESIGN.md`에 분리한다.
 3. 웹에서는 같은 릴리스의 `monochrome.css`를 가져오고 별도의 스타일 파일에서 재정의한다. 컴포넌트 라이브러리는 호스트가 선택할 수 있도록 전역 토큰 로딩을 명시적인 진입점으로 제공한다.
 
-소비 저장소의 `AGENTS.md`에 넣을 수 있는 예시
+소비 저장소의 `AGENTS.md`에 넣을 수 있는 예시. `<tag>`는 고른 릴리스 태그로 바꾼다.
 
 ```md
-Before UI work, read the local DESIGN.md and upstream guidance at
-https://github.com/taeyoon0137/design/blob/v0.1.0/DESIGN.md.
-Check the latest published release for relevant changes. If newer, summarize
-the differences and preserve local overrides. Update the pin and snapshots
-together only when the task covers adoption. Keep native selection colors.
+Before UI work, read this project's DESIGN.md. Then read the full text of the
+shared guide, not a summary of it:
+`curl -fsSL https://raw.githubusercontent.com/taeyoon0137/design/<tag>/DESIGN.md`
+This project's DESIGN.md wins where they differ.
+Keep the pinned tag. Update it only when asked, and then change the tag
+and any local copies together.
 ```
 
 ## 새 지침 확인과 수정
@@ -44,7 +45,7 @@ printf '%s %s\n' "$tag" "$tmp"
 
 | 기록할 내용 | 예시 |
 | --- | --- |
-| 기준과 상황 | v0.1.0, 좁은 창에서 글자 확대 |
+| 기준과 상황 | 적용한 태그, 좁은 창에서 글자 확대 |
 | 관찰 | 긴 이름이 행의 동작 버튼을 밀어냄 |
 | 수정 제안 | 이름 줄바꿈을 허용하고 버튼 영역을 확보 |
 | 검증 | 긴 한국어 이름과 키보드 탐색으로 재확인 |
