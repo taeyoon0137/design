@@ -20,6 +20,14 @@ used = set(re.findall(r'var\((--mono-[\w-]+)', css + (root / "preview/preview.cs
 defined = set(re.findall(r'(--mono-[\w-]+):', css))
 if used - defined:
     raise SystemExit(f"Undefined tokens: {sorted(used - defined)}")
+# DESIGN.md repeats the color values so it can be read alone. Every theme block must match it.
+rows = re.findall(r"^\| `([\w-]+)` \| `([^`]+)` \| `([^`]+)` \|", (root / "DESIGN.md").read_text(encoding="utf-8"), re.M)
+light = sorted((name, value) for name, value, _ in rows)
+dark = sorted((name, value) for name, _, value in rows)
+blocks = [sorted(re.findall(r"--mono-([\w-]+):\s*([^;]+);", block))
+          for block in re.findall(r"\{([^{}]*)\}", (styles / "color.css").read_text())]
+if blocks != [light, dark, dark]:
+    raise SystemExit("The color table in DESIGN.md and src/style/color.css differ")
 out = root / "dist/monochrome.css"
 out.parent.mkdir(exist_ok=True)
 notice = (root / "LICENSE").read_text().strip()
