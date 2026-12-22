@@ -1,10 +1,15 @@
 # Native-first monochrome
 
-운영체제의 익숙한 조작 방식을 유지하고, 글자와 간격으로 정보의 순서를 보여 주는 디자인 가이드. Apple 앱과 웹에서 같은 기능을 같은 이름으로 찾을 수 있도록 설계한다.
+개인 프로젝트와 오픈소스 라이브러리를 위한 가벼운 디자인 지침. 운영체제의 익숙한 조작을 유지하고 글자와 간격으로 정보의 순서를 보여 준다. 실제 작업에서 받은 피드백으로 지침과 예시를 계속 다듬는다.
 
-[웹 토큰](./monochrome.css) · [라이트·다크 예시 소스](./preview.html) · [리뷰 체크리스트](#review)
+[디자인 지침](DESIGN.md) · [적용과 업데이트](docs/adoption.md) · [릴리스](https://github.com/taeyoon0137/design/releases) · [운영 절차](docs/workflow.md)
 
-저장소를 내려받고 `preview.html`을 브라우저에서 열면 검색과 목록 펼치기를 두 테마에서 비교할 수 있다.
+## 시작하기
+
+- **에이전트**는 [AGENTS.md](AGENTS.md)를 읽고 디자인 작업에 [DESIGN.md](DESIGN.md)를 적용한다. 다른 저장소에는 [참조 문구](docs/adoption.md)를 추가할 수 있다.
+- **미리보기**는 저장소를 내려받아 [preview/index.html](preview/index.html)을 브라우저에서 연다. 검색과 목록 펼치기를 두 테마에서 비교할 수 있다.
+- **웹 소스**는 [src/style/index.css](src/style/index.css)가 [색상](src/style/color.css)과 [간격 및 반경](src/style/space.css)을 가져온다. 소스를 사용할 때는 세 파일의 상대 경로를 유지한다.
+- **단일 파일**은 [최신 릴리스](https://github.com/taeyoon0137/design/releases/latest)에서 `monochrome.css`를 받거나 `python3 scripts/build.py`로 `dist/monochrome.css`를 생성한다. 기존 루트 CSS를 참조했다면 이 파일로 교체한다.
 
 ## 설계 원칙
 
@@ -31,7 +36,7 @@
 
 기획 문서에는 [공통 원칙](https://github.com/taeyoon0137/design)을 연결한다. 특정 시점의 기준을 유지하려면 GitHub에서 파일을 열고 `y`를 눌러 커밋 고정 링크를 복사한다.
 
-웹에서는 원하는 커밋의 `monochrome.css`를 프로젝트에 복사하고 출처와 커밋을 기록한다. 패키지 설치 없이 한 번만 가져오면 된다. 아래 예시는 두 CSS 파일이 같은 폴더에 있을 때 동작한다.
+웹에서는 원하는 릴리스의 `monochrome.css`를 프로젝트에 복사하고 출처와 태그를 기록한다. 패키지 설치 없이 한 번만 가져오면 된다. 아래 예시는 두 CSS 파일이 같은 폴더에 있을 때 동작한다.
 
 ```css
 @import "./monochrome.css";
