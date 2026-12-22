@@ -22,7 +22,8 @@ if used - defined:
     raise SystemExit(f"Undefined tokens: {sorted(used - defined)}")
 out = root / "dist/monochrome.css"
 out.parent.mkdir(exist_ok=True)
-data = css.encode("utf-8")
+notice = (root / "LICENSE").read_text().strip()
+data = f"/*!\n{notice}\n*/\n{css}".encode("utf-8")
 out.write_bytes(data)
 digest = hashlib.sha256(data).hexdigest()
 out.with_suffix(".css.sha256").write_text(f"{digest}  {out.name}\n")

@@ -4,6 +4,12 @@
 
 [디자인 지침](DESIGN.md) · [적용과 업데이트](docs/adoption.md) · [릴리스](https://github.com/taeyoon0137/design/releases) · [운영 절차](docs/workflow.md)
 
+[미리보기 열기](https://taeyoon0137.github.io/design/) · [에이전트 스킬](skills/native-monochrome/SKILL.md) · [변경 이력](CHANGELOG.md)
+
+## 에이전트에서 사용하기
+
+[스킬 폴더](skills/native-monochrome)를 사용하는 에이전트의 스킬 경로에 복사한 뒤 `$native-monochrome`을 호출한다. 스킬이 이 저장소의 DESIGN.md를 직접 읽으므로 디자인 지침을 따로 복사할 필요가 없다. 프로젝트에 지정된 태그가 있으면 그 버전을 우선한다.
+
 ## 시작하기
 
 - **에이전트**는 [AGENTS.md](AGENTS.md)를 읽고 디자인 작업에 [DESIGN.md](DESIGN.md)를 적용한다. 다른 저장소에는 [참조 문구](docs/adoption.md)를 추가할 수 있다.
@@ -77,3 +83,7 @@ shadcn/ui를 쓴다면 테마가 적용된 요소에서 `--background`에 `var(-
 [Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) · [shadcn/ui Sidebar](https://ui.shadcn.com/blocks/sidebar) · [shadcn/ui Dashboard](https://ui.shadcn.com/examples/dashboard) · [Geist Colors](https://vercel.com/geist/colors) · [Geist Table](https://vercel.com/geist/table) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
 
 색상과 간격은 이 가이드에서 정한 기본값이다. 예시는 자체 작성했으며 별도 글꼴이나 아이콘 패키지를 포함하지 않는다.
+
+## 라이선스
+
+디자인 지침, 예시와 CSS를 [MIT 라이선스](LICENSE)로 제공한다. 사본이나 주요 부분을 배포할 때 저작권과 라이선스 고지를 함께 보관한다.
