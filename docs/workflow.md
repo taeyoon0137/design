@@ -19,7 +19,9 @@ git diff --check
 git diff --cached --check
 ```
 
-Open preview/index.html with the repository structure intact. Check both themes, a matching query, empty results and keyboard operation. Compare the standalone bundle with source styles when changing packaging. Review links for documentation changes. The Check workflow covers builds, JavaScript syntax and the agent link.
+The build also fails when the color table in DESIGN.md and src/style/color.css differ.
+
+For preview or token changes, open preview/index.html with the repository structure intact. Check both themes at a wide width and at 320 CSS px, a matching query, empty results and keyboard operation. Compare the standalone bundle with source styles when changing packaging. Review links for documentation changes. The Check workflow covers builds, JavaScript syntax and the agent link.
 
 ## Release
 
