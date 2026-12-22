@@ -23,6 +23,9 @@ Open preview/index.html with the repository structure intact. Check both themes,
 
 ## Release
 
-Choose a new vMAJOR.MINOR.PATCH tag. Use major for breaking changes, minor for additive features and patch for corrections. Record changes, impact and any migration steps in the release notes. Keep generated files in ignored dist/. The release bundle is unminified UTF-8 CSS without imports, external assets or a runtime.
+1. Add a [changeset](../.changeset/README.md) for each user-visible change. Run `python3 scripts/changeset.py` for a read-only preview. The highest bump wins.
+2. After approval, run `python3 scripts/changeset.py release` on a preparation branch from develop. Review VERSION, CHANGELOG.md and the consumed entries in one PR. Use `python3 scripts/changeset.py notes` to inspect the release body.
+3. Merge into develop and fast-forward main to the verified revision. The Preview workflow publishes only the demo and bundled styles to [GitHub Pages](https://taeyoon0137.github.io/design/).
+4. Run the Release workflow on main without inputs. It checks for pending entries and matching main and develop heads, then uses VERSION and CHANGELOG.md to publish LICENSE, DESIGN.md, monochrome.css and its SHA-256 sidecar. Verify the downloads against that revision. Never repoint a published tag.
 
-After approval and promotion, run the Release workflow on main with the tag and notes. It checks that main and develop point at the selected revision, rebuilds the bundle and publishes DESIGN.md, monochrome.css and its SHA-256 sidecar. Never repoint a published tag. Verify the downloadable files against that revision. Fix a published mistake in a new release.
+Keep dist/ untracked. Release CSS is unminified UTF-8 with no imports, external assets or runtime.

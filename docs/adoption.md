@@ -2,6 +2,8 @@
 
 개인 프로젝트나 오픈소스 라이브러리에서 필요한 부분만 선택한다. 지침만 참조해도 된다. CSS 설치와 별도 도구는 선택 사항이다.
 
+지침이나 CSS를 복사해 배포할 때는 같은 태그의 [MIT 고지](../LICENSE)를 함께 보관한다.
+
 ## 처음 연결할 때
 
 1. [릴리스](https://github.com/taeyoon0137/design/releases)에서 적용할 태그를 고른다. 그 태그의 `DESIGN.md`를 읽고 다른 저장소의 디자인 문서에 아래처럼 출처, 적용 범위와 예외를 남긴다. 태그는 실제 적용본으로 바꾼다.
@@ -26,7 +28,7 @@ GitHub의 Watch → Custom → Releases에서 알림을 받을 수 있다. 아�
 repo=taeyoon0137/design
 tag=$(gh release view -R "$repo" --json tagName --jq .tagName)
 tmp=$(mktemp -d)
-gh release download "$tag" -R "$repo" -D "$tmp" -p DESIGN.md -p monochrome.css -p monochrome.css.sha256
+gh release download "$tag" -R "$repo" -D "$tmp" -p LICENSE -p DESIGN.md -p monochrome.css -p monochrome.css.sha256
 (cd "$tmp" && shasum -a 256 -c monochrome.css.sha256)
 printf '%s %s\n' "$tag" "$tmp"
 ```

@@ -1,15 +1,6 @@
 name: Release
 on:
   workflow_dispatch:
-    inputs:
-      tag:
-        description: New version tag (vMAJOR.MINOR.PATCH)
-        required: true
-        type: string
-      notes:
-        description: Changes, impact and migration guidance
-        required: true
-        type: string
 permissions:
   contents: write
 concurrency:
@@ -32,13 +23,12 @@ jobs:
       - name: Publish the promoted revision
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-          NOTES: ${{ inputs.notes }}
         run: |
           set -euo pipefail
-          [[ "$TAG" =~ ^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]
+          python3 scripts/changeset.py notes > "$RUNNER_TEMP/notes.md"
+          TAG="v$(cat VERSION)"
           for branch in main develop; do
             test "$(gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --jq .commit.sha)" = "$GITHUB_SHA"
           done
-          gh release create "$TAG" DESIGN.md dist/monochrome.css dist/monochrome.css.sha256 \
-            --target "$GITHUB_SHA" --title "Design $TAG" --notes "$NOTES"
+          gh release create "$TAG" LICENSE DESIGN.md dist/monochrome.css dist/monochrome.css.sha256 \
+            --target "$GITHUB_SHA" --title "Design $TAG" --notes-file "$RUNNER_TEMP/notes.md"
