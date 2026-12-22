@@ -1,0 +1,17 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "$description": "The same roles in dark. color.light.tokens.json says what each one is for.",
+    "canvas": { "$value": { "colorSpace": "srgb", "components": [0.039, 0.039, 0.039], "hex": "#0a0a0a" } },
+    "surface": { "$value": { "colorSpace": "srgb", "components": [0.067, 0.067, 0.067], "hex": "#111111" } },
+    "hover": { "$value": { "colorSpace": "srgb", "components": [0.102, 0.102, 0.102], "hex": "#1a1a1a" } },
+    "text": { "$value": { "colorSpace": "srgb", "components": [0.929, 0.929, 0.929], "hex": "#ededed" } },
+    "muted": { "$value": { "colorSpace": "srgb", "components": [0.631, 0.631, 0.631], "hex": "#a1a1a1" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.149, 0.149, 0.149], "hex": "#262626" } },
+    "control": { "$value": { "colorSpace": "srgb", "components": [0.522, 0.522, 0.522], "hex": "#858585" } },
+    "focus": { "$value": { "colorSpace": "srgb", "components": [0.929, 0.929, 0.929], "hex": "#ededed" } },
+    "action": { "$value": { "colorSpace": "srgb", "components": [0.929, 0.929, 0.929], "hex": "#ededed" } },
+    "on-action": { "$value": { "colorSpace": "srgb", "components": [0.039, 0.039, 0.039], "hex": "#0a0a0a" } }
+  }
+}

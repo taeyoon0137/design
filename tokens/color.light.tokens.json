@@ -1,0 +1,57 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "$description": "Choose a role by its purpose, not by its value.",
+    "canvas": {
+      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+      "$description": "Main background",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "System background" } }
+    },
+    "surface": {
+      "$value": { "colorSpace": "srgb", "components": [0.98, 0.98, 0.98], "hex": "#fafafa" },
+      "$description": "Secondary area, field fill",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Secondary background" } }
+    },
+    "hover": {
+      "$value": { "colorSpace": "srgb", "components": [0.961, 0.961, 0.961], "hex": "#f5f5f5" },
+      "$description": "Fill under the pointer",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
+    },
+    "text": {
+      "$value": { "colorSpace": "srgb", "components": [0.09, 0.09, 0.09], "hex": "#171717" },
+      "$description": "Titles, body, values",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "`primary`" } }
+    },
+    "muted": {
+      "$value": { "colorSpace": "srgb", "components": [0.4, 0.4, 0.4], "hex": "#666666" },
+      "$description": "Supporting text people still need to read",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "`secondary`" } }
+    },
+    "line": {
+      "$value": { "colorSpace": "srgb", "components": [0.898, 0.898, 0.898], "hex": "#e5e5e5" },
+      "$description": "Decorative separators only",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Separator" } }
+    },
+    "control": {
+      "$value": { "colorSpace": "srgb", "components": [0.502, 0.502, 0.502], "hex": "#808080" },
+      "$description": "Boundary needed to recognize a field or control",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
+    },
+    "focus": {
+      "$value": { "colorSpace": "srgb", "components": [0.09, 0.09, 0.09], "hex": "#171717" },
+      "$description": "Keyboard focus ring",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "System focus ring" } }
+    },
+    "action": {
+      "$value": { "colorSpace": "srgb", "components": [0.09, 0.09, 0.09], "hex": "#171717" },
+      "$description": "Fill of the strongest action",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Prominent button style" } }
+    },
+    "on-action": {
+      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+      "$description": "Text and icons on the action fill",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Set by the button style" } }
+    }
+  }
+}

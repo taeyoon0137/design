@@ -1,0 +1,114 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "font": {
+    "$description": "The parts of the text roles below. Screens use the roles, not these parts.",
+    "family": {
+      "$type": "fontFamily",
+      "$value": ["system-ui", "sans-serif"],
+      "$description": "The font of the operating system"
+    },
+    "size": {
+      "$type": "dimension",
+      "$description": "The only text sizes. Each one is a step in at least three of these: Apple's iOS text styles, Material 3, Fluent 2 and Radix Themes.",
+      "12": { "$value": { "value": 12, "unit": "px" } },
+      "14": { "$value": { "value": 14, "unit": "px" } },
+      "16": { "$value": { "value": 16, "unit": "px" } },
+      "20": { "$value": { "value": 20, "unit": "px" } },
+      "24": { "$value": { "value": 24, "unit": "px" } },
+      "28": { "$value": { "value": 28, "unit": "px" } }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$description": "The only weights.",
+      "regular": { "$value": 400 },
+      "strong": {
+        "$value": 500,
+        "$description": "Title, heading, and emphasis in any role",
+        "$extensions": { "io.github.taeyoon0137.design": { "apple": ".medium" } }
+      }
+    },
+    "line-height": {
+      "$type": "number",
+      "$description": "Managed as a percentage of the text size, with the range it may move in. $value is the same amount as a multiple.",
+      "tight": {
+        "$value": 1.2,
+        "$description": "Titles, rows and buttons",
+        "$extensions": { "io.github.taeyoon0137.design": { "percent": 120, "range": [104, 120] } }
+      },
+      "caption": {
+        "$value": 1.4,
+        "$description": "Small text",
+        "$extensions": { "io.github.taeyoon0137.design": { "percent": 140, "range": [140, 160] } }
+      },
+      "body": {
+        "$value": 1.5,
+        "$description": "Sentences",
+        "$extensions": { "io.github.taeyoon0137.design": { "percent": 150, "range": [140, 160] } }
+      }
+    },
+    "letter-spacing": {
+      "$type": "dimension",
+      "$value": { "value": 0, "unit": "px" },
+      "$description": "Zero keeps the spacing the font itself sets. Do not change it."
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "$description": "Text roles. Each role has one size on every screen. The sizes are in size.touch.tokens.json and size.cursor.tokens.json.",
+    "title": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "{type-size.title}",
+        "fontWeight": "{font.weight.strong}",
+        "letterSpacing": "{font.letter-spacing}",
+        "lineHeight": "{font.line-height.tight}"
+      },
+      "$description": "The line people read first: the screen title or its main number. One per screen",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Title 1 (`.title`)" } }
+    },
+    "heading": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "{type-size.heading}",
+        "fontWeight": "{font.weight.strong}",
+        "letterSpacing": "{font.letter-spacing}",
+        "lineHeight": "{font.line-height.tight}"
+      },
+      "$description": "Title of a part, in a long text or on a page with several parts",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Title 3 (`.title3`)" } }
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "{type-size.label}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.letter-spacing}",
+        "lineHeight": "{font.line-height.tight}"
+      },
+      "$description": "Rows, buttons, fields, and the titles of sheets, dialogs and top bars",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Body (`.body`)" } }
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "{type-size.body}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.letter-spacing}",
+        "lineHeight": "{font.line-height.body}"
+      },
+      "$description": "Sentences that run over two lines or more",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Body (`.body`)" } }
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "{type-size.caption}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.letter-spacing}",
+        "lineHeight": "{font.line-height.caption}"
+      },
+      "$description": "Supporting text, group titles, hints",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Subheadline (`.subheadline`)" } }
+    }
+  }
+}

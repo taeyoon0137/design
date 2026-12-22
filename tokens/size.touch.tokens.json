@@ -1,0 +1,20 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "size": {
+    "$type": "dimension",
+    "$description": "Heights where people touch the screen.",
+    "control": { "$value": { "value": 44, "unit": "px" }, "$description": "Buttons and fields" },
+    "main": { "$value": { "value": 52, "unit": "px" }, "$description": "The main button" },
+    "row": { "$value": { "value": 48, "unit": "px" }, "$description": "List rows" },
+    "symbol": { "$value": { "value": 24, "unit": "px" }, "$description": "The square a symbol sits in" }
+  },
+  "type-size": {
+    "$type": "dimension",
+    "$description": "The size of each text role where people touch the screen.",
+    "title": { "$value": "{font.size.28}" },
+    "heading": { "$value": "{font.size.20}" },
+    "label": { "$value": "{font.size.16}" },
+    "body": { "$value": "{font.size.16}" },
+    "caption": { "$value": "{font.size.14}" }
+  }
+}

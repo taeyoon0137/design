@@ -1,6 +1,6 @@
 # Working on Design
 
-This repository is a small design guide, a set of CSS tokens and a preview for personal projects and open-source libraries. Keep it small. Keep CLAUDE.md as a relative symlink to AGENTS.md.
+This repository is a small design guide, a set of design tokens and a preview for personal projects and open-source libraries. Keep it small. Keep CLAUDE.md as a relative symlink to AGENTS.md.
 
 ## Before editing
 
@@ -12,16 +12,26 @@ This repository is a small design guide, a set of CSS tokens and a preview for p
 
 | Change | Edit | Keep in step |
 | --- | --- | --- |
-| Design rule | DESIGN.md, the only source of the rules | The short Korean summary and CSS example in README.md, and preview/ where the rule is visible |
-| Token name or value | src/style/, with index.css as a flat list of local imports | Every place that repeats it: the color table, spacing and radius values and shadcn/ui names in DESIGN.md, and the CSS example in README.md. The build checks only the color table. Recalculate contrast. State the migration in the changeset. |
+| Design rule | src/guide.md, the only source of the rules | The short Korean summary in README.md, and preview/ where the rule is visible |
+| Token name or value | tokens/ | preview/ and the CSS examples in README.md and docs/adoption.md when a name changes. State the migration in the changeset. |
+| How tokens become CSS and DESIGN.md | scripts/build.py | The sections below |
 | Demonstration markup, styles or behavior | preview/ | DESIGN.md decides. People and agents copy the preview, so it must match the guide. |
 | How other projects adopt the guide | docs/adoption.md | The [consumer skill](skills/native-monochrome/SKILL.md), which links here instead of copying the rules |
 
-Generate dist/ from source and never commit it. Keep product exceptions in the consuming project. Use public, synthetic examples.
+DESIGN.md and dist/ are generated. Never edit them. After a change to tokens/ or src/guide.md, run `python3 scripts/build.py` and commit DESIGN.md with it, but never dist/. Keep product exceptions in the consuming project. Use public, synthetic examples.
 
-## Writing rules in DESIGN.md
+## Changing a token
 
-It must make sense when read alone, including by a smaller model. State one action per rule, add the reason when it is not obvious, and give a concrete value or example instead of words such as "appropriate". Add a rule only for a problem that has come up more than once. Remove or merge a rule before adding one that overlaps it.
+- The files follow [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/). tokens/design.resolver.json lists them. Two choices change values: `theme` (light, dark) and `pointer` (touch, cursor). Each choice has one file with the same names.
+- A token becomes the CSS variable of the same path: `space.1` is `--mono-space-1`. Colors drop the first word: `color.canvas` is `--mono-canvas`. The `response` and `damping` of a spring become one variable. Text sizes, line heights and letter spacing get none, because screens use the roles in `type`.
+- `$value` holds what every tool can read. What the format has no place for goes under `$extensions`: a line height is managed as `percent` 150 next to the `$value` 1.5. Change both. The build fails when they differ or leave their `range`.
+- `$description` is printed as the "Use for" column in DESIGN.md.
+
+## Writing rules in src/guide.md
+
+Write `{{radius.sm}}` for the value of a token, `{{font.line-height.body.range}}` for a `range` or `apple` under its `$extensions`, `{{space}}` for all values of a group and `{{table color}}` for a table (color, type, size or motion). Do not type a value that a token holds. Keep the section titles and order of the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md).
+
+DESIGN.md must make sense when read alone, including by a smaller model. State one action per rule, add the reason when it is not obvious, and give a concrete value or example instead of words such as "appropriate". Add a rule only for a problem that has come up more than once. Remove or merge a rule before adding one that overlaps it.
 
 ## Before finishing
 

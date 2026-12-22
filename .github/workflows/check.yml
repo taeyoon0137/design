@@ -14,6 +14,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/changeset.py
-      - run: python3 scripts/build.py
+      - run: python3 scripts/build.py --check
       - run: node --check preview/preview.js
       - run: test "$(readlink CLAUDE.md)" = AGENTS.md

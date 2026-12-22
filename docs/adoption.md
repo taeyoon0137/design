@@ -21,6 +21,25 @@ Keep the pinned tag. Update it only when asked, and then change the tag
 and any local copies together.
 ```
 
+## shadcn/ui
+
+아래 연결을 shadcn/ui가 만든 `:root`와 `.dark` 블록 뒤에 넣는다. 선택자 두 개를 모두 남긴다. 하나를 빼면 테마를 따로 지정한 영역이 바깥 색을 그대로 쓴다.
+
+```css
+:root, [data-mono-theme] {
+  --background: var(--mono-canvas); --foreground: var(--mono-text);
+  --card: var(--mono-canvas); --card-foreground: var(--mono-text);
+  --popover: var(--mono-canvas); --popover-foreground: var(--mono-text);
+  --primary: var(--mono-action); --primary-foreground: var(--mono-on-action);
+  --secondary: var(--mono-surface); --secondary-foreground: var(--mono-text);
+  --muted: var(--mono-surface); --muted-foreground: var(--mono-muted);
+  --accent: var(--mono-hover); --accent-foreground: var(--mono-text);
+  --border: var(--mono-line); --input: var(--mono-control); --ring: var(--mono-focus);
+}
+```
+
+`--sidebar-*`도 같은 역할로 연결한다. `outline` 버튼에는 `control` 테두리를, 입력칸에는 `surface` 배경을 준다. `.dark` 클래스로 테마를 바꾼다면 같은 요소의 `data-mono-theme`도 `light`나 `dark`로 함께 바꾼다.
+
 ## 새 지침 확인과 수정
 
 GitHub의 Watch → Custom → Releases에서 알림을 받을 수 있다. 아래 명령은 GitHub CLI가 설치된 환경에서 새 파일을 임시 폴더에 내려받는다. 프로젝트 파일은 변경하지 않는다.

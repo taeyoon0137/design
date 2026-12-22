@@ -1,0 +1,19 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "space": {
+    "$type": "dimension",
+    "$description": "Gaps and padding of custom layout.",
+    "1": { "$value": { "value": 4, "unit": "px" } },
+    "2": { "$value": { "value": 8, "unit": "px" } },
+    "3": { "$value": { "value": 12, "unit": "px" } },
+    "4": { "$value": { "value": 16, "unit": "px" } },
+    "5": { "$value": { "value": 24, "unit": "px" } },
+    "6": { "$value": { "value": 32, "unit": "px" } }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corners on the web. Apple platforms keep the corners of the system.",
+    "sm": { "$value": { "value": 6, "unit": "px" }, "$description": "Controls" },
+    "md": { "$value": { "value": 10, "unit": "px" }, "$description": "Containers" }
+  }
+}

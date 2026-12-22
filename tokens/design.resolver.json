@@ -1,0 +1,39 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
+  "name": "Native-first monochrome",
+  "version": "2025.10",
+  "description": "Neutral surfaces, system type, plenty of space, one thing that stands out, and small movements that answer every touch.",
+  "sets": {
+    "base": {
+      "description": "Values that are the same everywhere.",
+      "sources": [
+        { "$ref": "layout.tokens.json" },
+        { "$ref": "type.tokens.json" },
+        { "$ref": "motion.tokens.json" }
+      ]
+    }
+  },
+  "modifiers": {
+    "pointer": {
+      "description": "How people point. A mouse or trackpad is more precise than a finger, so text and controls can be smaller.",
+      "contexts": {
+        "touch": [{ "$ref": "size.touch.tokens.json" }],
+        "cursor": [{ "$ref": "size.cursor.tokens.json" }]
+      },
+      "default": "touch"
+    },
+    "theme": {
+      "description": "Color roles. The theme follows the system appearance unless a project fixes it.",
+      "contexts": {
+        "light": [{ "$ref": "color.light.tokens.json" }],
+        "dark": [{ "$ref": "color.dark.tokens.json" }]
+      },
+      "default": "light"
+    }
+  },
+  "resolutionOrder": [
+    { "$ref": "#/sets/base" },
+    { "$ref": "#/modifiers/pointer" },
+    { "$ref": "#/modifiers/theme" }
+  ]
+}

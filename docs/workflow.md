@@ -19,9 +19,9 @@ git diff --check
 git diff --cached --check
 ```
 
-The build also fails when the color table in DESIGN.md and src/style/color.css differ.
+The build stops when a token breaks the format, light and dark or touch and cursor have different names, a color role misses its contrast, a line height leaves its range, or a document names a variable or section that does not exist. `python3 scripts/build.py --check` writes nothing and also fails when DESIGN.md is not what tokens/ and src/guide.md produce. The Check workflow runs it, so commit DESIGN.md with the change.
 
-For preview or token changes, open preview/index.html with the repository structure intact. Check both themes at a wide width and at 320 CSS px, a matching query, empty results and keyboard operation. Compare the standalone bundle with source styles when changing packaging. Review links for documentation changes. The Check workflow covers builds, JavaScript syntax and the agent link.
+For preview or token changes, build and then open preview/index.html with the repository structure intact. Check both themes at a wide width and at 320 CSS px, with touch and with a mouse, a matching query, empty results and keyboard operation. Review links for documentation changes. The Check workflow covers the tokens, DESIGN.md, JavaScript syntax and the agent link.
 
 ## Release
 

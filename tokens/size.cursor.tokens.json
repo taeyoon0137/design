@@ -1,0 +1,20 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "size": {
+    "$type": "dimension",
+    "$description": "Heights with a mouse or trackpad. size.touch.tokens.json says what each one is for.",
+    "control": { "$value": { "value": 36, "unit": "px" } },
+    "main": { "$value": { "value": 40, "unit": "px" } },
+    "row": { "$value": { "value": 40, "unit": "px" } },
+    "symbol": { "$value": { "value": 20, "unit": "px" } }
+  },
+  "type-size": {
+    "$type": "dimension",
+    "$description": "Each text role is one step smaller than on a touch screen. Weight and line height stay the same.",
+    "title": { "$value": "{font.size.24}" },
+    "heading": { "$value": "{font.size.16}" },
+    "label": { "$value": "{font.size.14}" },
+    "body": { "$value": "{font.size.14}" },
+    "caption": { "$value": "{font.size.12}" }
+  }
+}

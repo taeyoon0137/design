@@ -26,7 +26,7 @@ jobs:
           python3 scripts/build.py
           mkdir public
           cp preview/preview.css preview/preview.js dist/monochrome.css public/
-          sed 's|../src/style/index.css|monochrome.css|' preview/index.html > public/index.html
+          sed 's|../dist/monochrome.css|monochrome.css|' preview/index.html > public/index.html
           grep -Fq 'href="monochrome.css"' public/index.html
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:

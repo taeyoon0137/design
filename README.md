@@ -13,9 +13,9 @@
 ## 시작하기
 
 - **에이전트**는 디자인 작업에 [DESIGN.md](DESIGN.md)를 적용한다. 이 저장소를 고칠 때는 [AGENTS.md](AGENTS.md)를 먼저 읽는다. 다른 저장소에는 [참조 문구](docs/adoption.md)를 추가할 수 있다.
-- **미리보기**는 저장소를 내려받아 [preview/index.html](preview/index.html)을 브라우저에서 연다. 검색과 목록 펼치기를 두 테마에서 비교할 수 있다.
-- **웹 소스**는 [src/style/index.css](src/style/index.css)가 [색상](src/style/color.css)과 [간격 및 반경](src/style/space.css)을 가져온다. 소스를 사용할 때는 세 파일의 상대 경로를 유지한다.
-- **단일 파일**은 [최신 릴리스](https://github.com/taeyoon0137/design/releases/latest)에서 `monochrome.css`를 받거나 `python3 scripts/build.py`로 `dist/monochrome.css`를 생성한다. 기존 루트 CSS를 참조했다면 이 파일로 교체한다.
+- **미리보기**는 저장소를 내려받아 `python3 scripts/build.py`를 실행한 뒤 [preview/index.html](preview/index.html)을 브라우저에서 연다. 검색과 목록 펼치기를 두 테마에서 비교할 수 있다.
+- **값의 원본**은 [tokens/](tokens)에 [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/) 형식으로 있다. [design.resolver.json](tokens/design.resolver.json)이 파일을 묶고, 두 테마의 색과 터치·마우스에 따라 달라지는 크기를 나눈다. DESIGN.md의 표와 CSS는 여기에서 만든다.
+- **단일 파일**은 [최신 릴리스](https://github.com/taeyoon0137/design/releases/latest)에서 `monochrome.css`를 받거나 `python3 scripts/build.py`로 `dist/monochrome.css`를 생성한다. 기존 루트 CSS나 `src/style/`을 참조했다면 이 파일로 교체한다.
 
 ## 디자인 기조
 
@@ -23,6 +23,7 @@
 - 요청받은 것만 바꾼다. 나머지는 따로 제안한다.
 - 색은 값이 아니라 쓰임으로 고른다. 기본 화면은 무채색이고, 색은 뜻이 있을 때만 쓴다.
 - 글자와 간격으로 정보의 순서를 보여 준다. 선과 면은 그다음이다.
+- 글자 역할은 다섯 개이고 역할마다 크기가 하나다. 강조는 굵기로만 하고, 행간은 글자 크기의 %로 정하며, 자간은 글꼴이 정한 그대로 둔다.
 - 창 크기나 화면이 바뀌어도 선택, 스크롤 위치, 작성 중인 내용을 지킨다.
 - 움직임은 무엇이 어디에서 와서 어디로 가는지 보여 준다.
 
@@ -55,11 +56,13 @@
 
 기본 테마는 운영체제 설정을 따른다. 앱에서 직접 전환할 때는 루트 또는 하위 영역에 `data-mono-theme="light"` 또는 `data-mono-theme="dark"`를 지정한다. 하위 영역에 지정할 때는 그 요소에 `background`와 `color`도 함께 선언한다. 글자색은 계산된 값이 상속되므로 변수만 바꾸면 이전 테마의 색이 남는다.
 
-토큰 파일은 기존 스타일에 영향을 주지 않도록 변수만 선언한다. 그래서 스크롤 막대와 기본 입력 컨트롤의 테마를 정하는 `color-scheme`은 위 예시처럼 직접 넣는다. 변수의 쓰임은 DESIGN.md의 [색상 표](DESIGN.md#color)와 [간격과 반경](DESIGN.md#layout)에, shadcn/ui 연결은 [플랫폼별 안내](DESIGN.md#platform-notes)에 있다.
+토큰 파일은 기존 스타일에 영향을 주지 않도록 변수만 선언한다. 그래서 스크롤 막대와 기본 입력 컨트롤의 테마를 정하는 `color-scheme`은 위 예시처럼 직접 넣는다. 변수의 쓰임은 DESIGN.md의 [색](DESIGN.md#colors), [글자](DESIGN.md#typography), [간격과 크기](DESIGN.md#layout), [움직임](DESIGN.md#motion--micro-interaction)에, shadcn/ui 연결은 [적용과 업데이트](docs/adoption.md#shadcnui)에 있다.
+
+마우스나 트랙패드를 쓰는 기기에서는 글자와 부품 크기 변수가 한 단계 작은 값으로, 움직임 줄이기를 켠 기기에서는 이동이 바로 끝나는 값으로 바뀐다. 별도의 미디어 쿼리는 필요 없다.
 
 ## 참고
 
-[Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) · [shadcn/ui Sidebar](https://ui.shadcn.com/blocks/sidebar) · [shadcn/ui Dashboard](https://ui.shadcn.com/examples/dashboard) · [Geist Colors](https://vercel.com/geist/colors) · [Geist Table](https://vercel.com/geist/table) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/)
+[Apple Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/) · [shadcn/ui Sidebar](https://ui.shadcn.com/blocks/sidebar) · [shadcn/ui Dashboard](https://ui.shadcn.com/examples/dashboard) · [Geist Colors](https://vercel.com/geist/colors) · [Geist Table](https://vercel.com/geist/table) · [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Material 3](https://m3.material.io/styles/typography/type-scale-tokens) · [Fluent 2](https://fluent2.microsoft.design/typography) · [Radix Themes](https://www.radix-ui.com/themes/docs/theme/typography) · [DTCG](https://www.designtokens.org/) · [DESIGN.md 규격](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md)
 
 색상과 간격은 이 가이드에서 정한 기본값이다. 예시는 자체 작성했으며 별도 글꼴이나 아이콘 패키지를 포함하지 않는다.
 

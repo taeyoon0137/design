@@ -16,6 +16,7 @@ jobs:
           persist-credentials: false
       - name: Build and verify
         run: |
+          python3 scripts/build.py --check
           python3 scripts/build.py
           (cd dist && sha256sum -c monochrome.css.sha256)
           node --check preview/preview.js
