@@ -26,9 +26,11 @@ For changes to tokens/, src/ or preview/, build and then open preview/index.html
 
 ## Release
 
-1. Add a [changeset](../.changeset/README.md) for each user-visible change. Run `python3 scripts/changeset.py` for a read-only preview. The highest bump wins.
-2. After approval, run `python3 scripts/changeset.py release` on a preparation branch from develop. Review VERSION, CHANGELOG.md and the consumed entries in one PR. Use `python3 scripts/changeset.py notes` to inspect the release body.
-3. Merge into develop and fast-forward main to the verified revision. Vercel is connected to this repository and publishes site/ to [design.taeyoon.xyz](https://design.taeyoon.xyz) whenever main changes. If that build fails, the site stays as it was. Other branches are not published. The Preview workflow publishes only preview/ and the web files to [GitHub Pages](https://taeyoon0137.github.io/design/).
-4. Run the Release workflow on main without inputs. It checks for pending entries and matching main and develop heads, then uses VERSION and CHANGELOG.md to publish LICENSE and what is in dist/: guide.zip, which holds DESIGN.md, guide/ and LICENSE, tokens.json with the final values of all tokens, and the web files, each with a SHA-256 sidecar. DESIGN.md is not published on its own, because its links need the chapters beside it. Verify the downloads against that revision. Never repoint a published tag.
+1. Add a [changeset](../.changeset/README.md) for each user-visible change, in the pull request that makes it. Run `python3 scripts/changeset.py` for a read-only preview. The highest bump wins.
+2. After approval, fast-forward main to the verified head of develop: `git push origin origin/develop:refs/heads/main`. This publishes, so do it only when a release is wanted.
+3. The Release workflow does the rest. It takes the version from the changesets, moves their text to CHANGELOG.md, verifies the build and commits this to main and develop together. Then it publishes the GitHub release with LICENSE and what is in dist/: guide.zip, which holds DESIGN.md, guide/ and LICENSE, tokens.json with the final values of all tokens, and the web files, each with a SHA-256 sidecar. DESIGN.md is not published on its own, because its links need the chapters beside it. Without a changeset, nothing is released. If it stops because develop has moved on, fast-forward main again. If it stops after the commit, run it again on main.
+4. Pull develop, because it has the release commit now. Verify the downloads against that revision. Never repoint a published tag.
+
+Vercel is connected to this repository and publishes site/ to [design.taeyoon.xyz](https://design.taeyoon.xyz) whenever main changes. If that build fails, the site stays as it was. Other branches are not published. The Preview workflow publishes only preview/ and the web files to [GitHub Pages](https://taeyoon0137.github.io/design/).
 
 Keep dist/ untracked. guide.zip has the same bytes after every build of the same revision with the same Python. The web files are unminified UTF-8 without imports, external assets or dependencies.
