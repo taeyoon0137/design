@@ -1,0 +1,55 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": { "deploymentEnabled": { "**": false, "main": true } },
+  "framework": null,
+  "installCommand": "npm ci --ignore-scripts",
+  "buildCommand": "node build.mjs --strict",
+  "outputDirectory": "out",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/agents", "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }], "destination": "/docs/agents.md", "permanent": false },
+    { "source": "/start-here", "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }], "destination": "/DESIGN.md", "permanent": false },
+    { "source": "/tokens", "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }], "destination": "/dist/tokens.json", "permanent": false },
+    { "source": "/", "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }], "destination": "/llms.txt", "permanent": false },
+    { "source": "/:page((?!preview)[a-z-]+)", "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }], "destination": "/guide/:page.md", "permanent": false },
+    { "source": "/cases/:page([a-z-]+)", "has": [{ "type": "header", "key": "accept", "value": ".*text/markdown.*" }], "destination": "/guide/cases/:page.md", "permanent": false },
+    { "source": "/agents.md", "destination": "/docs/agents.md", "permanent": false },
+    { "source": "/start-here.md", "destination": "/DESIGN.md", "permanent": false },
+    { "source": "/tokens.md", "destination": "/dist/tokens.json", "permanent": false },
+    { "source": "/:page([a-z-]+).md", "destination": "/guide/:page.md", "permanent": false },
+    { "source": "/cases/:page([a-z-]+).md", "destination": "/guide/cases/:page.md", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/((?!preview).*)",
+      "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'" }]
+    },
+    {
+      "source": "/preview(.*)",
+      "headers": [{ "key": "Content-Security-Policy", "value": "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'" }]
+    },
+    {
+      "source": "/(.*)",
+      "has": [{ "type": "query", "key": "v" }],
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+    },
+    {
+      "source": "/guide/figures/(.*)",
+      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600, stale-while-revalidate=86400" }]
+    },
+    {
+      "source": "/(.*).md",
+      "headers": [{ "key": "Content-Type", "value": "text/markdown; charset=utf-8" }]
+    }
+  ]
+}

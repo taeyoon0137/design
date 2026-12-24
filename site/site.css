@@ -1,0 +1,326 @@
+/* What dist/controls.css has no part for: the page with its chapters, tables of words, code, pairs of pictures and samples of tokens. Only the variables of dist/tokens.css. */
+
+html:not(.scripting) .scripted { display: none !important }
+.unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: clip; clip-path: inset(50%); white-space: nowrap }
+.skip { position: absolute; z-index: 9; inset-block-start: var(--design-space-2); inset-inline-start: var(--design-space-2); padding: var(--design-space-3) var(--design-space-4); border-radius: var(--design-radius-sm); background: var(--design-action); color: var(--design-on-action); font: var(--design-type-label); translate: 0 -200% }
+.skip:focus { translate: none }
+#reading { outline: 0 }
+#reading a:not(.list a, .panel a, .icon, .here, .main) { text-decoration-color: var(--design-gray-9); border-radius: calc(var(--design-radius-xs) / 2); transition: text-decoration-color var(--design-motion-fade), background-color var(--design-motion-fade), color var(--design-motion-fade) }
+#reading a:not(.list a, .panel a, .icon, .here, .main, .grow):active { background-color: var(--design-chosen); box-shadow: 0 0 0 3px var(--design-chosen); color: var(--design-text); transition-duration: 0s }
+@media (hover: hover) { #reading a:not(.list a, .panel a, .icon, .here, .main):hover { text-decoration-color: currentColor } }
+@media (prefers-contrast: more) { #reading a:not(.list a, .panel a, .icon, .here, .main) { text-decoration-color: currentColor } }
+code a, a code { font-family: ui-monospace, monospace }
+
+/* ---------- The first page ---------- */
+
+/* The name, About and GitHub are one line of text in one size. */
+.site { display: flex; flex-direction: row; justify-content: space-between; width: 100%; max-width: calc(68rem + 2 * var(--edge)); margin-inline: auto; padding: max(var(--design-space-3), env(safe-area-inset-top)) var(--edge) 0; font: var(--design-type-label) }
+.site nav { display: flex; gap: var(--design-gap-item) }
+.site a, .head > .name { position: relative; display: inline-flex; align-items: center; min-height: var(--design-size-control); color: var(--design-muted); text-decoration: none; scale: var(--s); transition: --s var(--design-motion-press), color var(--design-motion-fade) }
+.site nav a { padding-inline: var(--design-space-2) }
+.site nav a:last-child { margin-inline-end: calc(-1 * var(--design-space-2)) }
+.site a:active, .head > .name:active { --s: var(--sized, var(--press)) }
+.site .name, .head > .name, .site a[aria-expanded="true"] { color: var(--design-text); font-weight: var(--design-font-weight-strong) }
+.site .name { font-weight: var(--design-font-weight-strong) }
+.site a[aria-expanded="true"] { font-weight: inherit }
+/* The slash of the font hangs below the line of the figures. `case` is the font's own form for capitals and figures. */
+.name i { color: light-dark(var(--design-gray-9), var(--design-gray-13)); font-style: normal; font-feature-settings: "case" }
+@media (hover: hover) { .site a:hover, .head > .name:hover { color: var(--design-text) } }
+.site .swap > :last-child { justify-self: end } .site .swap > :first-child { justify-self: end }
+
+/* Everything stands on one grid of four columns. The field belongs to the sentence above it. */
+body:has(> .home) { --page: 68rem }
+.home { --ends: var(--design-space-8) }
+.home > .layers > .layer:first-child, .home:not(:has(> .layers)) { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; row-gap: var(--design-gap-part) }
+.home > *, .home .layer > * { margin-block: 0 !important }
+.home header { align-self: start }
+.home header > .find { margin-block-start: var(--design-gap-item) }
+.home > .layers > .layer:first-child > :not(header), .home:not(:has(> .layers)) > :is(.names, .results) { margin-block-start: var(--design-space-6) !important }
+.whole { white-space: nowrap }
+.home h1 { max-width: 21em; text-wrap: balance }
+.home .names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, (100% - 3 * var(--design-gap-column)) / 4 - .5px)), 1fr)); gap: max(var(--design-gap-part), var(--design-space-8)) var(--design-gap-column) }
+.home .names[hidden] { display: none }
+.home .names section { --between: var(--design-space-5) }
+.home .names .list > * { min-block-size: 2rem; padding-block: .6875rem } /* a name of two lines keeps the same distance */
+@media (pointer: coarse) { /* rows as high as a finger needs, so the first row and the next group move away with them */
+  .home .names { row-gap: calc(var(--design-space-8) + var(--design-space-2)) }
+  .home .names section { --between: var(--design-space-6) }
+  .home .names .list > * { min-block-size: 2.75rem; padding-block: 1rem }
+}
+@media (width >= 56rem) {
+  .home .results, .home .find { width: calc(50% - var(--design-gap-column) / 2) }
+}
+.home .results { max-width: 40rem }
+/* The results take the place of the names. On a phone the field goes to the top, so there has to be a page below it. */
+@media (width < 56rem) { .home .results:not([hidden]) { min-height: calc(100dvh - 8rem); align-content: start } .home .find { scroll-margin-block-start: var(--design-space-4) } }
+
+
+.out { width: .75em; height: .75em; margin-inline-start: .25em; color: var(--design-control); vertical-align: 0 }
+
+/* The samples, as they run */
+.shelf { display: grid; gap: var(--design-gap-part) var(--design-gap-column); grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)) }
+.shelf h2 a { text-decoration: none }
+.shelf iframe { width: 100%; aspect-ratio: 390 / 844; border: 0; border-radius: var(--design-radius-lg); box-shadow: 0 0 0 1px var(--design-line) }
+@media (width < 40rem) { .shelf iframe { display: none } .shelf { row-gap: var(--design-gap-group) } }
+
+/* About stands in the place of everything below the bar, a little above the middle. */
+.told p { color: var(--design-muted); font: var(--design-type-read) }
+.told b { color: var(--design-text); font-weight: var(--design-font-weight-strong) }
+/* If it does not fit, it scrolls and gets paler toward both ends. The way to its beginning stays free. */
+.layer.told { --fade: var(--design-space-7); display: grid; align-content: safe center; justify-content: center; justify-items: start; gap: max(var(--design-space-8), 3.5rem); height: calc(100dvh - var(--design-space-8) - var(--design-size-control) - 2 * var(--design-space-3)); padding-block: var(--fade) calc(var(--fade) + 4dvh + var(--design-size-control) + 2 * var(--design-space-3)); outline: 0; margin: 0; overflow-y: auto; scrollbar-width: none; mask: linear-gradient(transparent, #000 var(--fade), #000 calc(100% - 1.5 * var(--fade)), transparent) }
+.layer.told p { width: min(100%, 34em) }
+.telling .home { height: calc(100dvh - var(--design-size-control) - var(--design-space-3)); overflow: clip; padding-block-end: 0 }
+
+/* ---------- The chapters beside the text ---------- */
+
+.book { --page: none; max-width: calc(17rem + 860px + var(--design-space-8) + 2 * var(--design-space-5)) }
+.split.book > .chapters { display: none }
+.book > .read { min-width: 0 }
+@media (width >= 56rem) {
+  .split.book { grid-template-columns: 15.5rem minmax(0, 860px); column-gap: var(--design-space-8); padding-inline: var(--design-space-5) }
+  .split.book > .chapters { display: flex; row-gap: 0; padding-block: 0 var(--design-gap-part); height: 100dvh; scrollbar-width: none; overscroll-behavior: contain }
+  .jump { display: none }
+  .book > .read > .top { display: none } /* the list beside it says where people are */
+  .book > .read > .top + header { --above: 0px }
+}
+.chapters .head { position: sticky; z-index: 2; top: 0; display: grid; gap: var(--design-space-1); margin-inline: calc(-1 * var(--over)); padding: var(--design-space-4) var(--over) var(--design-space-4) }
+.chapters .head > .name { justify-self: start }
+/* What scrolls under the field goes out of focus, as under .top. */
+.chapters .head::before, .chapters .head::after { content: ""; position: absolute; z-index: -1; pointer-events: none }
+.chapters .head::before { inset: 0 0 -20px; -webkit-backdrop-filter: blur(calc(var(--design-blur-under) / 4)); backdrop-filter: blur(calc(var(--design-blur-under) / 4)); mask: linear-gradient(var(--design-text) 75%, transparent) }
+.chapters .head::after { inset: 0 0 -20px; background: var(--under); mask: linear-gradient(var(--design-text) 78%, transparent) }
+:is(.chapters, #finder) .names { display: grid; gap: var(--design-gap-group) }
+:is(.chapters, #finder) .names[hidden] { display: none }
+:is(.chapters, #finder) .names > .list { margin-block: 0 }
+.chapters .list { --line: var(--design-size-small) }
+.chapters .names { padding-block-start: var(--design-space-3) }
+/* The sections of the open chapter are one block: closer to each other than the chapters are, and further from the next one. */
+.chapters .list > .part { --line: calc(var(--design-size-small) - var(--design-space-1)); color: var(--design-muted); --side: calc(var(--over) + var(--design-space-4)) }
+.chapters .list > .part[aria-current] { color: var(--design-text) }
+.chapters .list > .part[aria-current]::before { background: none }
+.chapters .list > .part:hover:not(:active)::before { background: var(--design-hover) }
+.chapters .list > .part:not(:has(+ .part), :last-child) { margin-block-end: var(--design-space-4) }
+
+/* ---------- Search ---------- */
+
+.find { position: relative }
+.find input:not(:placeholder-shown)::-webkit-search-cancel-button { opacity: 1; pointer-events: auto }
+.results { display: grid; gap: var(--design-gap-group) }
+.results > .list { margin-block: 0 }
+.results .list > a > span { color: var(--design-text) }
+.results .named > span { color: var(--design-muted) }
+.results mark { background: none; color: var(--design-text) }
+@media (prefers-contrast: more) { .results mark { font-weight: var(--design-font-weight-strong) } }
+.results small { text-wrap: pretty }
+.results > .list + .list { margin-block-start: calc(-1 * var(--design-gap-group)) }
+.chapters .results { padding-block-start: var(--design-space-3) }
+@media (hover: hover) { .find:focus-within ~ .results a:first-child::before, .head:has(:focus) ~ .results .list:first-child > a:first-child::before, header:has(:focus) ~ .results .list:first-child > a:first-child::before { background-color: var(--design-chosen) } }
+.results > p { color: var(--design-muted); font: var(--design-type-body) }
+.results > button { justify-self: start }
+#finder { height: calc(100dvh - var(--design-space-8)); max-height: none }
+#finder .names { row-gap: var(--design-gap-group) }
+
+/* ---------- The text ---------- */
+
+/* Two right edges: --column for what people read line by line, and 860px for pictures, code and tables of three columns and more. */
+@property --column { syntax: "<length>"; inherits: true; initial-value: 612px }
+.book > .read { --column: var(--design-measure) }
+/* The distances of the text grow with its letters. */
+.book > .read { --part: var(--design-gap-part); --title: var(--design-gap-title); --group: var(--design-gap-group); --item: var(--design-gap-item) }
+.book > .read > * { --design-gap-part: max(var(--part), 3.5rem); --design-gap-title: max(var(--title), 1.5rem); --design-gap-group: max(var(--group), 2rem); --design-gap-item: max(var(--item), 1.25rem) }
+
+.read > header { max-width: var(--column) }
+.read > header > p { color: var(--design-muted) !important }
+.read > :is(p, ul, ol):not(.list) { max-width: var(--column) }
+.read li > :is(ul, ol) { margin-block-start: var(--design-space-4) !important }
+.read li > p { margin-block: 0 }
+.read li > p + *, .read li > * + p { margin-block-start: var(--design-gap-group) !important }
+.read h4 { margin: 0; font: var(--design-type-read); font-weight: var(--design-font-weight-strong); text-box: trim-both cap alphabetic }
+.read > h4 + * { --above: var(--design-gap-title) }
+.read > * + h4 { --above: var(--design-gap-part) }
+:is(h2, h3, h4, .rule) { scroll-margin-block-start: 0 }
+html { scroll-padding-block-start: 4.5rem }
+.read > .panel { max-width: var(--column) }
+.read > footer { display: grid; gap: var(--design-gap-group); max-width: var(--column); --above: var(--design-space-8) !important }
+/* Whose it is, at the end of every page. On a page shorter than the window it still stands at its end. */
+.rights { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--design-space-3); color: var(--quiet, var(--design-muted)); font: var(--design-type-caption) }
+.rights > * { margin: 0 }
+.rights a { color: inherit; text-decoration: none }
+@media (hover: hover) { .rights a:hover { color: var(--design-text) } }
+body:has(> .home) { display: flex; flex-direction: column; min-height: 100dvh }
+body > .home { width: 100%; flex: 1 0 auto }
+.foot { width: 100%; max-width: calc(68rem + 2 * var(--edge)); margin-inline: auto; padding: 0 var(--edge) max(var(--design-space-5), env(safe-area-inset-bottom)) }
+/* About is as high as the window, and may reach over the end while it is not shown. */
+.home > .layers > .told { margin-block-end: -5.5rem }
+.telling .foot { display: none }
+@media (width < 40rem) { .site .wide { display: none } .site nav { margin-inline-end: calc(-1 * var(--design-space-2)) } }
+
+.read > footer > p { color: var(--quiet); font: var(--design-type-caption) }
+.read .top b { overflow: visible }
+.read .top b > button { display: flex; align-items: center; gap: calc(var(--design-space-3) / 2); max-width: 100%; min-height: var(--design-size-control); padding: 0 var(--design-space-3); background: none; font: inherit }
+.read .top b > button > span:first-child { overflow: hidden; text-overflow: ellipsis; text-box: normal }
+.read .top b:focus-within { opacity: 1; animation: none }
+.read > header > h1 { margin-block-end: var(--design-space-1) } /* the text below brings half a line of its own */
+
+/* The address of a rule, a # after it, where a pointer is. */
+/* It takes no room, or it would wrap alone and leave an empty line. */
+.here { position: relative; display: inline-block; scale: var(--s);  margin-inline: .2em -3em; padding-inline: .3em; color: var(--design-control); font-weight: var(--design-font-weight-regular); text-decoration: none; opacity: 0; transition: opacity var(--design-motion-fade), --s var(--design-motion-press) }
+.here:active { --s: var(--design-scale-press); color: var(--design-text) }
+.here::before { content: ""; position: absolute; inset: -.4em -.2em }
+.here:focus-visible, .here.done { opacity: 1 }
+@media (hover: hover) { :is(h2, h3, h4, .rule):hover > .here { opacity: 1 } .here:hover { color: var(--design-text) } }
+@media (hover: none) { .here { display: none } }
+@media (56rem <= width < 60rem) { .read { overflow-x: clip; overflow-clip-margin: var(--design-space-5) } }
+li.rule::after, li > .rule::after { inset-inline-start: calc(-1 * var(--design-space-6)) }
+.read { isolation: isolate }
+
+/* ---------- Pictures ---------- */
+
+.shots { max-width: 860px }
+.shots > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: var(--design-space-5) var(--design-space-4) }
+.shots:not(.wide) > div:has(> :only-child) { grid-template-columns: minmax(0, 420px) }
+.shots.wide > div { grid-template-columns: minmax(0, 1fr) }
+@media (width >= 56rem) { .shots.tall:not(.on) > div { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
+.grow { display: block; cursor: zoom-in } .on .grow { cursor: zoom-out }
+.grow img { transition: scale var(--design-motion-press) } .grow:active img { scale: var(--design-scale-press-wide) }
+.shots picture, .shots img { display: block }
+.shots img { width: 100%; height: auto; border-radius: var(--design-radius-md); background: var(--design-gray-3); color: var(--design-muted); font: var(--design-type-caption) }
+.shots:not(.wide) img { max-width: 420px }
+@media (width < 600px) { .shots.wide img { width: 100% } }
+
+/* ---------- Tables of words ---------- */
+
+.cells { container-type: inline-size; max-width: 860px }
+.words { width: 100%; border-collapse: collapse; font: var(--design-type-body); font-variant-numeric: tabular-nums; text-align: start; overflow-wrap: break-word }
+.words :is(th, td) { padding: var(--design-space-3) var(--design-gap-group) var(--design-space-3) 0; font-weight: inherit; text-align: start; vertical-align: top; text-wrap: pretty }
+.words :is(th, td):last-child { padding-inline-end: 0 }
+.words thead th { padding-block-start: 0; color: var(--quiet); font: var(--design-type-caption) }
+.words tbody tr { border-block-start: 1px solid var(--hair) }
+.words tbody td { color: var(--design-muted) }
+.words tbody td > b, .words tbody td > strong { color: var(--design-text) }
+.words :is(strong, b) { font-weight: var(--design-font-weight-strong) }
+.c2 th:first-child { width: 36% } .c3 th:first-child { width: 26% } .c4 th:first-child { width: 22% }
+.c2 { max-width: var(--column) }
+code.one { display: inline-block; max-width: 100%; overflow-wrap: anywhere } /* a name moves to the next line as a whole */
+a > code.one { display: inline }
+.words tbody > tr > th > :is(code, a) { overflow-wrap: normal }
+
+/* Too narrow for its columns, each row becomes a block that begins with its name. */
+@container (width < 34rem) {
+  :is(.c2, .c3) > .words, :is(.c2, .c3) > .words :is(tbody, tr, th, td) { display: block; width: auto }
+  :is(.c2, .c3) > .words > thead { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%) }
+  :is(.c2, .c3) > .words > tbody > tr { padding-block: var(--design-space-4) }
+  :is(.c2, .c3) > .words > tbody > tr > * { padding: 0 }
+  :is(.c2, .c3) > .words > tbody > tr > * + * { margin-block-start: var(--design-space-2) }
+  :is(.c2, .c3) > .words > tbody > tr > th { font-weight: var(--design-font-weight-strong) }
+}
+@container (width < 44rem) {
+  :is(.c4) > .words, :is(.c4) > .words :is(tbody, tr, th, td) { display: block; width: auto }
+  :is(.c4) > .words > thead { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%) }
+  :is(.c4) > .words > tbody > tr { padding-block: var(--design-space-4) }
+  :is(.c4) > .words > tbody > tr > * { padding: 0 }
+  :is(.c4) > .words > tbody > tr > * + * { margin-block-start: var(--design-space-2) }
+  :is(.c4) > .words > tbody > tr > th { font-weight: var(--design-font-weight-strong) }
+}
+@container (width < 52rem) {
+  :is(.c5) > .words, :is(.c5) > .words :is(tbody, tr, th, td) { display: block; width: auto }
+  :is(.c5) > .words > thead { position: absolute; width: 1px; height: 1px; overflow: clip; clip-path: inset(50%) }
+  :is(.c5) > .words > tbody > tr { padding-block: var(--design-space-4) }
+  :is(.c5) > .words > tbody > tr > * { padding: 0 }
+  :is(.c5) > .words > tbody > tr > * + * { margin-block-start: var(--design-space-2) }
+  :is(.c5) > .words > tbody > tr > th { font-weight: var(--design-font-weight-strong) }
+}
+@container (width < 34rem) { .c3 > .words td::before { content: attr(data-head); display: block; color: var(--quiet); font: var(--design-type-caption) } }
+@container (width < 44rem) { .c4 > .words td::before { content: attr(data-head); display: block; color: var(--quiet); font: var(--design-type-caption) } }
+@container (width < 52rem) { .c5 > .words td::before { content: attr(data-head); display: block; color: var(--quiet); font: var(--design-type-caption) } }
+/* A short value stands on one line with its label. */
+.words .short { --label: 8rem }
+@container (width < 52rem) { .c5 > .words .short { display: grid !important; grid-template-columns: var(--label) minmax(0, 1fr); align-items: baseline } }
+@container (width < 44rem) { .c4 > .words .short { display: grid !important; grid-template-columns: var(--label) minmax(0, 1fr); align-items: baseline } }
+@container (width < 34rem) { .c3 > .words .short { display: grid !important; grid-template-columns: var(--label) minmax(0, 1fr); align-items: baseline } }
+.hue { white-space: nowrap }
+.hue > i { display: inline-block; width: .875em; height: .875em; margin-inline-end: .4em; border-radius: calc(var(--design-radius-xs) / 2); background: linear-gradient(var(--hue) 0 0) var(--design-canvas); box-shadow: inset 0 0 0 1px var(--design-chosen); vertical-align: -.08em }
+.steps { font: var(--design-type-body) !important }
+.compare.steps > thead > tr > th { color: var(--quiet) !important; font: var(--design-type-caption) !important }
+.compare.steps > tbody > tr > * { padding-block: var(--design-space-2) !important; font-weight: var(--design-font-weight-regular) !important }
+.read > .scroll:has(> .steps) { margin-block-start: calc(var(--above) + var(--design-space-4)) } /* as far from the text above as a table of words */
+.scroll:has(> .steps) { max-width: calc(860px + 2 * var(--edge)) }
+.scroll > .steps > thead > tr > :first-child { --design-w: 4rem }
+
+/* ---------- Code ---------- */
+
+.code { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; max-width: 860px; padding: 0 var(--design-space-4) 0 var(--edge); border-radius: var(--design-radius-md); background: var(--design-surface); font: var(--design-type-body) }
+.read > p + .code { --above: var(--design-space-4) }
+/* The letters, not their lines, stand space-4 from the top and the bottom, and the button in the middle of the first line. */
+.code pre { margin: 0; text-box: trim-both cap alphabetic; padding-block: var(--design-space-4); padding-inline-end: var(--design-space-6); overflow-x: auto; scrollbar-width: none; font: inherit; font-family: ui-monospace, monospace; tab-size: 2; mask: linear-gradient(to right, var(--design-text) calc(100% - var(--design-space-6)), transparent) }
+.code.words { width: auto }
+.code.words pre { white-space: pre-wrap; mask: none; overflow-wrap: anywhere }
+.code.words pre span { display: block }
+@media (width >= 40rem) { .code.words pre span[style] { padding-inline-start: var(--name); text-indent: calc(-1 * var(--name)) } }
+.code i { color: var(--quiet); font-style: normal }
+.code > button { --tall: var(--small); margin-block: calc(var(--design-space-4) + .5cap - var(--tall) / 2) 0; margin-inline-end: calc(-1 * var(--design-space-2)); color: var(--design-control) }
+@media (hover: hover) { .code > button:hover { color: var(--design-text) } }
+@media (width < 40rem) { .code.words pre { white-space: pre-line } }
+.code pre:focus-visible { outline-offset: 4px }
+
+/* ---------- Examples to try ---------- */
+
+/* It looks like the pictures of the guide: their ground, and a screen on it. */
+.stage { max-width: var(--column); padding: var(--design-space-7); border-radius: var(--design-radius-md); background: var(--design-gray-3); font: var(--design-type-label) }
+.stage > p { margin: 0 0 var(--design-space-4); color: var(--quiet); font: var(--design-type-caption); font-weight: var(--design-font-weight-strong) }
+.stage > div { display: grid; gap: var(--design-gap-group); padding: var(--design-space-6); border-radius: var(--design-radius-md); background: var(--design-canvas) }
+.stage .list { margin: calc(-1 * var(--design-space-3)) calc(-1 * var(--over)) }
+@media (width < 600px) { .stage { padding: var(--design-space-5) } .stage > div { padding: var(--design-space-5) } }
+.press { display: flex; flex-wrap: wrap; align-items: center; gap: var(--design-gap-column) }
+.press > .main { flex: 1 1 100% }
+.press > .icon { background: var(--design-fill) }
+.pick { display: grid; gap: var(--design-gap-group) }
+.focus { display: grid; gap: var(--design-gap-group); justify-items: start }
+.focus .layers { min-height: 17rem; align-items: center }
+.focus section { display: grid !important; gap: var(--design-gap-group) }
+.focus .line p { font: var(--design-type-title) }
+.focus p { margin: 0 !important }
+.calm { display: none } @media (prefers-reduced-motion: reduce) { .calm { display: block } }
+.list > .player { grid-template-columns: minmax(0, 1fr); row-gap: var(--design-space-3) }
+.list > .player:has(> .icon) { grid-template-columns: minmax(0, 1fr) auto auto }
+.player small { text-wrap: pretty }
+.way { grid-column: 1 / -1; grid-row: 2; display: block; height: 12px; container-type: inline-size }
+.way > i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--design-text); transition: translate var(--play), opacity var(--play) }
+.way.on > i { translate: calc(100cqi - 12px) }
+.way > .fades { margin-inline: 0 } .way.on > .fades { translate: none; opacity: .1 }
+
+/* ---------- Tokens ---------- */
+
+.set-neutral { display: none }
+[data-design-gray="neutral"] .set-neutral { display: inline } [data-design-gray="neutral"] .set-blue { display: none }
+.segmented#grays { width: fit-content; margin: 0; border: 0 }
+.read > .list { max-width: calc(var(--column) + 2 * var(--over)); container-type: inline-size }
+.read .list > .token { grid-template-columns: 5.5rem minmax(0, 1fr); column-gap: var(--design-gap-group); scroll-margin-block: 4rem }
+.read .list > .token:not(:has(> .look)) { grid-template-columns: minmax(0, 1fr) auto }
+.token > :not(.look, .icon) { justify-self: start; color: var(--design-text); text-align: start }
+.token small { color: var(--quiet); text-wrap: pretty }
+.token .value { margin-top: var(--design-space-1); color: var(--design-muted); font-variant-numeric: tabular-nums }
+/* Sixty copy buttons would be seen before the names, so each is pale until its row is meant. */
+.read .list > .token > .icon:last-child:not(:active) > .swap, .read .list > .player > .icon:not(:active) > .swap { color: var(--design-control) }
+.read .list > :is(.token, .player) > .icon:is(:focus-visible, :has(> .swap.on)) > .swap { color: var(--design-text) }
+@media (hover: hover) { .read .list > :is(.token, .player):hover > .icon > .swap { color: var(--design-text) } }
+.look { display: flex; align-items: center }
+.token:target::before, .player:target::before { background-color: var(--design-fill) !important }
+.cell { flex: 1; height: 2.75rem; background: linear-gradient(var(--hue) 0 0) var(--design-canvas); box-shadow: inset 0 0 0 1px var(--design-chosen) }
+.cell:first-child { border-radius: var(--design-radius-xs) 0 0 var(--design-radius-xs) } .cell:last-child { border-radius: 0 var(--design-radius-xs) var(--design-radius-xs) 0 }
+.bar-of { display: block; height: 16px; border-radius: calc(var(--design-radius-xs) / 2); background: var(--design-control) }
+.corner { display: block; width: 5.5rem; height: 2.75rem; border: solid var(--design-control); border-width: 1.5px 0 0 1.5px }
+.look > b { font: var(--design-type-heading) }
+.lines { display: grid; gap: 5px; width: 2.75rem } .lines > i { height: 2px; border-radius: 1px; background: var(--design-control) } .lines > :last-child { width: 60% }
+.lifted { display: block; width: 4.5rem; height: 2.75rem; margin-block: var(--design-space-3); border-radius: var(--design-radius-sm); background: var(--design-floating) }
+.lifted.grip { width: 3rem; height: 2rem; border-radius: var(--design-radius-xs); background: var(--design-grip) }
+.grays { max-width: var(--column) }
+.ramp { display: flex; height: 3.5rem; background: none }
+.ramp > i { flex: 1; background: var(--hue) }
+.grays > .ramp:first-child { border-radius: var(--design-radius-sm) var(--design-radius-sm) 0 0; overflow: clip } .grays > .ramp:nth-child(2) { border-radius: 0 0 var(--design-radius-sm) var(--design-radius-sm); overflow: clip }
+.grays > input { margin-block-start: var(--design-space-3) }
+
+@container (width < 26rem) { .read .list > .token:has(> .look) { grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--design-space-4) } .corner, .lifted { width: 4rem } }
+/* With large text the look stands above its name. */
+@container (width < 18rem) { .read .list > .token:has(> .look) { grid-template-columns: minmax(0, 1fr) auto; row-gap: 1rem } .token > .look { grid-column: 1 / -1; width: 5.5rem } .token > :not(.look) { grid-row: 2 } }
+@media print { .chapters, .top, .jump, .stage, .read > footer, .code button { display: none !important } }
