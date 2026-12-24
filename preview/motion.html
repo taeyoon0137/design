@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>모션</title>
+<link rel="stylesheet" href="../dist/tokens.css">
+<link rel="stylesheet" href="../dist/controls.css">
+<style>
+/* Two samples that people compare stand side by side, and the three lanes below each other. */
+[data-pair] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--design-gap-group) }
+[data-pair="lanes"] { grid-template-columns: minmax(0, 1fr) }
+[data-pair] button { align-self: start }
+/* What stands for a screen in a sample. What leaves it is cut off at its edge, which people can see. */
+[data-stage] { position: relative; display: grid; place-items: center; height: 200px; overflow: clip; border-radius: var(--design-radius-md); background: var(--design-fill) }
+[data-stage="low"] { height: 120px }
+[data-card] { position: absolute; --strip: calc(var(--design-radius-md) - var(--design-radius-sm)); inset: auto var(--strip) var(--strip); height: 64px; border-radius: var(--design-radius-sm); background: var(--design-floating); box-shadow: var(--design-shadow-floating) }
+[data-hand] { cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none }
+[data-hand]:active { cursor: grabbing }
+[data-hand] [data-card] { height: 160px }
+[data-dot] { width: 44px; height: 44px; border-radius: 50%; background: var(--design-text) }
+[data-word] { font: var(--design-type-label) } /* no larger than the title above it */
+[data-pair] .panel { align-content: start; min-height: calc(4 * var(--design-size-main)) } /* what stands below keeps its place */
+/* A script says how far the mark of the third lane still is from its place. */
+[data-lane="real"] .segmented::after { transition: none; translate: var(--left, 0) }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-design-motion="reduce"]) {
+  /* The same controls with curves of about the same length in place of the springs. */
+  [data-curve] { --design-motion-press: .22s ease-in-out; --design-motion-move: .35s ease-in-out }
+  [data-curve] .segmented::after, [data-lane="tape"] .segmented::after { transition: inset var(--design-motion-move) }
+  [data-spring] .refocus, [data-spring] .refocus.away { transition: opacity var(--design-motion-move), filter var(--design-motion-move) }
+  [data-leave] [data-card] { transition: translate var(--design-motion-enter) }
+  [data-leave] [data-curve] [data-card] { transition: translate var(--design-motion-leave) }
+  [data-color] [data-spring] { --paint: var(--bounce) }
+} }
+[data-leave][data-gone] [data-card] { translate: 0 80px }
+[data-color] [data-stage] { grid-auto-flow: column; justify-content: center; gap: var(--design-gap-title) }
+[data-tile] { width: 44px; height: 44px; border-radius: var(--design-radius-sm); background: var(--design-control) }
+[data-color] :is([data-dot], [data-tile]) { transition: opacity var(--paint, var(--design-motion-fade)), background-color var(--paint, var(--design-motion-fade)) }
+[data-color][data-gone] [data-tile] { background: var(--design-text) }
+[data-color][data-gone] [data-dot] { opacity: 0 }
+</style>
+<script src="theme.js"></script>
+<script src="../dist/moves.js" defer></script>
+<script src="motion.js" defer></script>
+
+<body ontouchstart>
+<svg hidden>
+  <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14.8 5-7 7 7 7"/></symbol>
+</svg>
+
+<main>
+  <div class="top"><a class="icon" href="index.html" aria-label="뒤로" title="뒤로"><svg class="symbol" fill="none" aria-hidden="true"><use href="#back"/></svg></a><b aria-hidden="true">모션</b></div>
+  <header>
+    <h1>모션</h1>
+    <p>모션은 버튼이 눌렸는지, 무엇이 바뀌었는지, 어디로 이동했는지 보여 줍니다. 늦거나 끊기면 화면이 제대로 반응했는지 알기 어렵습니다.</p>
+  </header>
+  <section>
+    <h2>선택 기준</h2>
+    <div class="list">
+      <div class="row"><span>스프링 <small>위치나 크기가 바뀔 때 사용합니다. 도중에 목표가 바뀌거나 손을 떼도 속도가 이어집니다.</small></span></div>
+      <div class="row"><span>곡선 <small>색상, 투명도, 흐림이 바뀌거나 요소가 화면 밖으로 나갈 때 사용합니다. 이어받을 속도가 없고 끝나는 시점이 분명합니다.</small></span></div>
+      <div class="row"><span>모션 없음 <small>손가락으로 드래그하는 동안 사용합니다. 요소가 손가락을 그대로 따라갑니다.</small></span></div>
+    </div>
+  </section>
+  <div class="panel"><label><span>5배 느리게 보기</span><input type="checkbox" role="switch" id="slow"></label></div>
+  <section id="press">
+    <h2>버튼 누르기</h2>
+    <div class="group">
+      <p>스프링이 적합합니다. 누르는 즉시 줄어들어 바로 반응합니다. 천천히 시작하는 곡선은 한 박자 늦습니다.</p>
+      <div data-pair>
+        <section data-curve>
+          <h3>곡선</h3>
+          <button type="button">담기</button>
+        </section>
+        <section data-spring>
+          <h3>스프링(권장)</h3>
+          <button type="button">담기</button>
+        </section>
+      </div>
+    </div>
+  </section>
+  <section id="mark">
+    <h2>선택 표시</h2>
+    <div class="group">
+      <p>속도를 이어받는 스프링이 적합합니다. 이동 중에 다른 항목을 선택하면 곡선은 갑자기 방향을 바꾸고, 스프링은 속도를 줄인 뒤 돌아옵니다.</p>
+      <div data-pair="lanes">
+        <section data-curve>
+          <h3>곡선</h3>
+          <div class="segmented" role="group" aria-label="곡선"><label><input type="radio" name="curve" value="0" checked>일</label><label><input type="radio" name="curve" value="1">주</label><label><input type="radio" name="curve" value="2">월</label><label><input type="radio" name="curve" value="3">년</label></div>
+        </section>
+        <section data-lane="tape">
+          <h3>CSS 스프링</h3>
+          <div class="segmented" role="group" aria-label="CSS 스프링"><label><input type="radio" name="tape" value="0" checked>일</label><label><input type="radio" name="tape" value="1">주</label><label><input type="radio" name="tape" value="2">월</label><label><input type="radio" name="tape" value="3">년</label></div>
+        </section>
+        <section data-lane="real">
+          <h3>속도를 잇는 스프링(권장)</h3>
+          <div class="segmented" role="group" aria-label="속도를 잇는 스프링"><label><input type="radio" name="real" value="0" checked>일</label><label><input type="radio" name="real" value="1">주</label><label><input type="radio" name="real" value="2">월</label><label><input type="radio" name="real" value="3">년</label></div>
+        </section>
+      </div>
+      <button type="button" id="again">이동 중 다시 선택</button>
+    </div>
+  </section>
+  <section id="sheet">
+    <h2>시트 끌어서 닫기</h2>
+    <div class="group">
+      <p>스프링이 적합합니다. 손을 떼는 순간의 속도를 그대로 이어받습니다. 곡선에는 이 속도가 반영되지 않습니다.</p>
+      <div data-pair id="hands">
+        <section data-curve>
+          <h3>곡선</h3>
+          <div data-stage data-hand><div data-card></div></div>
+        </section>
+        <section data-spring>
+          <h3>스프링(권장)</h3>
+          <div data-stage data-hand><div data-card></div></div>
+        </section>
+      </div>
+      <p>한쪽을 끌면 양쪽이 함께 움직입니다. 천천히 놓거나 빠르게 밀어 보고, 움직이는 중에 다시 잡아 보세요.</p>
+      <button type="button" aria-haspopup="dialog" commandfor="real" command="show-modal">실제 시트 열기</button>
+    </div>
+  </section>
+  <section id="color">
+    <h2>색상과 투명도</h2>
+    <div class="group">
+      <p>곡선이 적합합니다. 위치가 바뀌지 않아 이어받을 속도가 없습니다. 튀는 스프링을 쓰면 사라진 요소가 다시 깜박입니다.</p>
+      <div data-pair data-color>
+        <section data-curve>
+          <h3>곡선(권장)</h3>
+          <div data-stage="low"><i data-dot></i><i data-tile></i></div>
+        </section>
+        <section data-spring>
+          <h3>튀는 스프링</h3>
+          <div data-stage="low"><i data-dot></i><i data-tile></i></div>
+        </section>
+      </div>
+      <button type="button" data-turn>모션 재생</button>
+    </div>
+  </section>
+  <section id="leave">
+    <h2>화면 밖으로 이동</h2>
+    <div class="group">
+      <p>곡선이 적합합니다. 점점 빨라지며 화면 밖으로 나갑니다. 스프링은 끝에서 느려져 마지막 움직임이 눈에 띕니다.</p>
+      <div data-pair data-leave>
+        <section data-curve>
+          <h3>곡선(권장)</h3>
+          <div data-stage="low"><div data-card></div></div>
+        </section>
+        <section data-spring>
+          <h3>스프링</h3>
+          <div data-stage="low"><div data-card></div></div>
+        </section>
+      </div>
+      <button type="button" data-turn>모션 재생</button>
+    </div>
+  </section>
+  <section id="rows">
+    <h2>항목 삭제와 되돌리기</h2>
+    <div class="group">
+      <p>스프링이 적합합니다. 아래 항목이 바로 올라와 부드럽게 멈춥니다. 도중에 되돌려도 그 위치에서 자연스럽게 이어집니다.</p>
+      <div data-pair>
+        <section data-curve>
+          <h3>곡선</h3>
+          <div class="panel"><div class="row"><span>우유</span></div><div class="row"><span>달걀</span></div><div class="row"><span>식빵</span></div><div class="row"><span>사과</span></div></div>
+        </section>
+        <section data-spring>
+          <h3>스프링(권장)</h3>
+          <div class="panel"><div class="row"><span>우유</span></div><div class="row"><span>달걀</span></div><div class="row"><span>식빵</span></div><div class="row"><span>사과</span></div></div>
+        </section>
+      </div>
+      <button type="button" id="erase">달걀 삭제</button>
+    </div>
+  </section>
+  <section id="word">
+    <h2>텍스트 변경</h2>
+    <div class="group">
+      <p>곡선이 적합합니다. 흐림 효과는 위치를 바꾸지 않습니다. 스프링은 끝이 길어 새 텍스트가 늦게 읽힙니다.</p>
+      <div data-pair>
+        <section data-curve>
+          <h3>곡선(권장)</h3>
+          <div data-stage="low"><span data-word>3일 남음</span></div>
+        </section>
+        <section data-spring>
+          <h3>스프링</h3>
+          <div data-stage="low"><span data-word>3일 남음</span></div>
+        </section>
+      </div>
+      <button type="button" id="reword">텍스트 변경</button>
+    </div>
+  </section>
+</main>
+
+<dialog class="sheet" id="real" closedby="any" aria-labelledby="real-title">
+  <div class="top"><button class="icon" type="button" commandfor="real" command="close" aria-label="닫기" title="닫기"><svg class="symbol" fill="none" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <h2 id="real-title" tabindex="-1" autofocus>보기 방식</h2>
+  <div class="list" role="group" aria-label="보기 방식">
+    <button type="button" aria-pressed="true" onclick="choose(this)"><span>목록</span></button>
+    <button type="button" aria-pressed="false" onclick="choose(this)"><span>달력</span></button>
+    <button type="button" aria-pressed="false" onclick="choose(this)"><span>그래프</span></button>
+  </div>
+</dialog>

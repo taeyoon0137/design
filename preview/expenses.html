@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>지출</title>
+<link rel="stylesheet" href="../dist/tokens.css">
+<link rel="stylesheet" href="../dist/controls.css">
+<script src="theme.js"></script>
+<script src="../dist/moves.js" defer></script>
+<script src="expenses.js" defer></script>
+
+<body ontouchstart>
+<svg hidden>
+  <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 4h1.7a1.5 1.5 0 0 1 1.5 1.2l1.9 9.3a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6l1.3-6A1.2 1.2 0 0 0 19.3 7H6.1"/><circle cx="9.8" cy="19.7" r="1.1"/><circle cx="17" cy="19.7" r="1.1"/></symbol>
+  <symbol id="cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h.8a2.7 2.7 0 0 1 0 5.4H17M4.5 21.5h12"/></symbol>
+  <symbol id="meal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 3v5.5a3 3 0 0 0 6 0V3M7.5 3v18M17 14v7M17 14V3c2.2 1.2 3.2 4 3.2 7.5 0 2-.7 3.2-1.7 3.5z"/></symbol>
+  <symbol id="gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12v6.5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V12M12 8v12.5M12 8c-.8-3-2.2-4.7-4-4.7a2.3 2.3 0 0 0 0 4.7zM12 8c.8-3 2.2-4.7 4-4.7a2.3 2.3 0 0 1 0 4.7z"/><rect x="3.5" y="8" width="17" height="4" rx="1.2"/></symbol>
+  <symbol id="home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3.2 11.2 7.5-6.5a2 2 0 0 1 2.6 0l7.5 6.5M5.5 9.5V18a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2V9.5M9.8 20v-4.5a1.2 1.2 0 0 1 1.2-1.2h2a1.2 1.2 0 0 1 1.2 1.2V20"/></symbol>
+  <symbol id="tram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3.5" width="14" height="13.5" rx="3.5"/><path d="M5 10.8h14M8.6 17l-1.9 3.5M15.4 17l1.9 3.5M8.8 14h.01M15.2 14h.01"/></symbol>
+</svg>
+
+<main class="minor">
+  <div class="figure">
+    <h1><button type="button" popovertarget="months"><span id="month">12월 지출</span><i class="more" aria-hidden="true"></i></button></h1>
+    <b id="total">486,300원</b>
+    <p id="note">지난달 같은 기간 대비 82,000원 감소</p>
+  </div>
+
+  <div id="lists">
+  <div class="group" data-month="12">
+    <section data-day="2026-12-22">
+      <h2>오늘</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="식비"><svg class="symbol" fill="none" role="img" aria-label="식비"><use href="#meal"/></svg><span>분식집</span><span><b>8,500원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="식비"><svg class="symbol" fill="none" role="img" aria-label="식비"><use href="#cup"/></svg><span>커피</span><span><b>5,400원</b></span></button>
+      </div>
+    </section>
+    <section data-day="2026-12-21">
+      <h2>어제</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="생활"><svg class="symbol" fill="none" role="img" aria-label="생활"><use href="#cart"/></svg><span>마트 장보기</span><span><b>48,900원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="교통"><svg class="symbol" fill="none" role="img" aria-label="교통"><use href="#tram"/></svg><span>지하철</span><span><b>2,950원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="선물"><svg class="symbol" fill="none" role="img" aria-label="선물"><use href="#gift"/></svg><span>생일 선물 포장</span><span><b>10,500원</b></span></button>
+      </div>
+    </section>
+    <section data-day="2026-12-20">
+      <h2>12월 20일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="식비"><svg class="symbol" fill="none" role="img" aria-label="식비"><use href="#meal"/></svg><span>점심</span><span><b>17,000원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>12월 18일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="식비"><svg class="symbol" fill="none" role="img" aria-label="식비"><use href="#meal"/></svg><span>저녁 모임</span><span><b>54,000원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="교통"><svg class="symbol" fill="none" role="img" aria-label="교통"><use href="#tram"/></svg><span>택시</span><span><b>14,300원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>12월 15일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="생활"><svg class="symbol" fill="none" role="img" aria-label="생활"><use href="#cart"/></svg><span>마트 장보기</span><span><b>57,000원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="주거"><svg class="symbol" fill="none" role="img" aria-label="주거"><use href="#home"/></svg><span>전기 요금</span><span><b>42,750원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>12월 10일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="생활"><svg class="symbol" fill="none" role="img" aria-label="생활"><use href="#cart"/></svg><span>겨울 이불</span><span><b>89,000원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="주거"><svg class="symbol" fill="none" role="img" aria-label="주거"><use href="#home"/></svg><span>관리비</span><span><b>62,000원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>12월 5일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="선물"><svg class="symbol" fill="none" role="img" aria-label="선물"><use href="#gift"/></svg><span>부모님 선물</span><span><b>74,000원</b></span></button>
+      </div>
+    </section>
+  </div>
+  <div class="group" data-month="11" hidden>
+    <section>
+      <h2>11월 30일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="주거"><svg class="symbol" fill="none" role="img" aria-label="주거"><use href="#home"/></svg><span>관리비</span><span><b>62,000원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>11월 28일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="식비"><svg class="symbol" fill="none" role="img" aria-label="식비"><use href="#meal"/></svg><span>저녁</span><span><b>18,000원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="생활"><svg class="symbol" fill="none" role="img" aria-label="생활"><use href="#cart"/></svg><span>세제, 휴지</span><span><b>23,500원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>11월 24일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="선물"><svg class="symbol" fill="none" role="img" aria-label="선물"><use href="#gift"/></svg><span>결혼 선물</span><span><b>50,000원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="생활"><svg class="symbol" fill="none" role="img" aria-label="생활"><use href="#cart"/></svg><span>코트 세탁</span><span><b>21,100원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>11월 20일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="생활"><svg class="symbol" fill="none" role="img" aria-label="생활"><use href="#cart"/></svg><span>마트 장보기</span><span><b>64,300원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="식비"><svg class="symbol" fill="none" role="img" aria-label="식비"><use href="#meal"/></svg><span>저녁 모임</span><span><b>38,000원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>11월 14일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="교통"><svg class="symbol" fill="none" role="img" aria-label="교통"><use href="#tram"/></svg><span>기차표</span><span><b>119,600원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="주거"><svg class="symbol" fill="none" role="img" aria-label="주거"><use href="#home"/></svg><span>전기 요금</span><span><b>39,500원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>11월 8일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="생활"><svg class="symbol" fill="none" role="img" aria-label="생활"><use href="#cart"/></svg><span>청소기</span><span><b>248,900원</b></span></button>
+      </div>
+    </section>
+    <section>
+      <h2>11월 3일</h2>
+      <div class="list">
+        <button type="button" aria-haspopup="dialog" data-kind="교통"><svg class="symbol" fill="none" role="img" aria-label="교통"><use href="#tram"/></svg><span>교통 카드 충전</span><span><b>45,000원</b></span></button>
+        <button type="button" aria-haspopup="dialog" data-kind="식비"><svg class="symbol" fill="none" role="img" aria-label="식비"><use href="#meal"/></svg><span>점심</span><span><b>13,000원</b></span></button>
+      </div>
+    </section>
+  </div>
+  <div data-month="10" hidden>
+    <p class="empty">지출을 추가하면 날짜별로 표시돼요.</p>
+  </div>
+  </div>
+</main>
+
+<div class="bar">
+  <button class="main new" type="button" id="add">지출 추가</button>
+  <div class="notice" id="undo" role="status" inert><span></span><button type="button">되돌리기</button><button class="icon" type="button" aria-label="닫기" title="닫기"><svg class="symbol" fill="none" aria-hidden="true"><use href="#close"/></svg></button></div>
+</div>
+
+<div popover id="months" aria-label="월 선택">
+  <button type="button" value="12" aria-pressed="true" popovertarget="months" popovertargetaction="hide">12월</button>
+  <button type="button" value="11" aria-pressed="false" popovertarget="months" popovertargetaction="hide">11월</button>
+  <button type="button" value="10" aria-pressed="false" popovertarget="months" popovertargetaction="hide">10월</button>
+</div>
+
+<!-- On a low screen, or above the keyboard, the fields scroll under the button and fade there. -->
+<dialog class="sheet" id="write" closedby="any" aria-labelledby="write-title">
+  <div class="top"><button class="icon" type="button" commandfor="write" command="close" aria-label="닫기" title="닫기"><svg class="symbol" fill="none" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <h2 id="write-title">지출 추가</h2>
+  <div class="fields">
+    <label class="amount"><input id="amount" inputmode="numeric" autocomplete="off" placeholder="0" aria-label="금액" autofocus><span>원</span></label>
+    <div class="detail">
+      <span id="kinds-name">분류</span>
+      <div class="choices" id="kinds" role="group" aria-labelledby="kinds-name">
+        <button type="button" aria-pressed="true"><svg class="symbol" fill="none" aria-hidden="true"><use href="#meal"/></svg><span>식비</span></button>
+        <button type="button" aria-pressed="false"><svg class="symbol" fill="none" aria-hidden="true"><use href="#cart"/></svg><span>생활</span></button>
+        <button type="button" aria-pressed="false"><svg class="symbol" fill="none" aria-hidden="true"><use href="#tram"/></svg><span>교통</span></button>
+        <button type="button" aria-pressed="false"><svg class="symbol" fill="none" aria-hidden="true"><use href="#home"/></svg><span>주거</span></button>
+        <button type="button" aria-pressed="false"><svg class="symbol" fill="none" aria-hidden="true"><use href="#gift"/></svg><span>선물</span></button>
+      </div>
+    </div>
+    <label><span>메모</span><input id="memo" placeholder="선택 사항" autocomplete="off"></label>
+    <label><span>날짜</span><input id="day" type="date" value="2026-12-22" min="2026-12-20" max="2026-12-22" required></label>
+  </div>
+  <div class="bar">
+    <button class="main" type="button" id="save" disabled><span id="save-name">금액 입력</span></button>
+  </div>
+</dialog>
+
+<dialog class="sheet" id="open" closedby="any" aria-labelledby="open-title">
+  <div class="top"><button class="icon" type="button" commandfor="open" command="close" aria-label="닫기" title="닫기"><svg class="symbol" fill="none" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <h2 id="open-title" tabindex="-1" autofocus></h2>
+  <div class="amount" id="open-amount"></div>
+  <div class="list">
+    <div class="row"><span>날짜</span><span id="open-day"></span></div>
+    <div class="row"><span>분류</span><span id="open-kind"></span></div>
+  </div>
+  <button class="delete" type="button" id="delete">삭제</button>
+</dialog>
+
+<template id="row"><button type="button" aria-haspopup="dialog"><svg class="symbol" fill="none" role="img"><use/></svg><span></span><span><b></b></span></button></template>

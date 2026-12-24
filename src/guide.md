@@ -1,163 +1,205 @@
-# Native-first monochrome
+# Design
 
-A self-contained design guide for personal projects and open-source libraries.
+A design guide for the screens of personal projects and open-source libraries. Start here, for an app or a web page: this file says what to read, which sample to copy, in which order to work and when a screen is done.
 
-## Overview
+Its screens answer people's question first, behave like their operating system and look as quiet as possible.
 
-The result feels like part of the operating system: neutral surfaces, system type, plenty of space, one thing that stands out, and small movements that answer every touch. Restraint carries the look, so type, alignment and spacing have to be exact.
+<!-- about:
+This guide says how the screens of personal projects and open-source libraries are planned, arranged, written and moved. Every rule names its source, or says that it is a decision of this guide.
 
-### How to use this guide
+It begins with what people want to know and ends with a screen that is checked in a picture. It explains why a value is what it is, so the next screen can find its own.
 
-When sources disagree, the first one that answers the question wins:
+It is written for people and for coding agents. Both read the same text, use the same tokens and check with the same steps.
+-->
+
+## Level and choice
+
+A **choice** gives a product its character, and more than one answer is right. The **level** is what every screen reaches, whatever was chosen. There is [no one right way to apply principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), but every detail [shows how much you care](https://developer.apple.com/design/human-interface-guidelines/design-principles#Craft). Where the line runs is a decision of this guide.
+
+**Choices.** Take the project's, or the default, decide once and write it down. From then on, every screen keeps to it.
+
+| Choice | Default | Whatever you choose |
+| --- | --- | --- |
+| Corners of buttons | [Rounded square](guide/shape-and-depth.md#rounded-square-or-fully-round) | One job has one shape, and corners inside each other [fit](guide/shape-and-depth.md#corners) |
+| Set of grays | [Faintly blue](guide/color.md#two-palettes-of-gray), or neutral | One set for the whole product, with [enough contrast](guide/color.md#contrast) |
+| Endings of Korean sentences | [Two, by what the sentence does](guide/writing.md#choose-the-ending-once), or one | The hardest message still sounds true |
+| Character of the weights | [Bold title, few strong words](guide/typography.md#weight) | Blurred, the title and the names still come first |
+
+**Level.** Each line has to be true of every screen:
+
+| | You can see that | More |
+| --- | --- | --- |
+| Reading order | The eye meets the answer first, then what explains it, then the next step | [Hierarchy](guide/hierarchy.md#decide-the-ranks) |
+| Space and rhythm | Groups stand apart without counting, and equal things have equal gaps | [Layout](guide/layout.md#group-with-space), [Aesthetics](guide/aesthetics.md#rhythm) |
+| Alignment | Everything starts on few lines, and nothing almost meets one | [Layout](guide/layout.md#align) |
+| Amount of text | No sentence can go without a loss, and none is missing | [Writing](guide/writing.md#say-it-once) |
+| Continuity | What stays keeps its place or travels. Nothing jumps, blinks or is cut off abruptly | [Motion](guide/motion.md#from-one-screen-to-the-next), [Layout](guide/layout.md#scroll) |
+| Answer to a press | Everything that can be pressed goes down at once and stays down while it is held | [Motion](guide/motion.md#answer-the-press) |
+| States | Empty, loading, failed and very long content look as finished as the first picture | [Planning](guide/planning.md#plan-the-states) |
+| Nothing left over | Each line, box, symbol and color has a job | [Aesthetics](guide/aesthetics.md#restraint) |
+| Finish | It holds in dark, with enlarged text, in a narrow and in a wide window | [Aesthetics](guide/aesthetics.md#finish), [Accessibility](guide/accessibility.md#check) |
+
+So never report another choice as a flaw, and never excuse a missing level as a choice.
+
+## Which source wins
 
 1. The request for this task.
-2. The host project's own design document, shared components and recorded exceptions.
-3. The platform's standard controls and behavior. On Apple platforms, these follow the [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines).
-4. This guide.
+2. The project's own design document, shared components and recorded exceptions.
+3. For behavior and what the system draws itself: the platform, as in Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines).
+4. For everything else, above all looks: this guide.
 
-Accessibility settings always apply.
+The [accessibility settings](guide/accessibility.md) of a person always apply. If a rule makes a screen harder to use, [use comes first](https://developer.apple.com/design/human-interface-guidelines/design-principles#Delight), and your report says so.
 
-Work in this order:
+**Where a rule comes from.** It links to a document, or it is marked as *a decision of this guide*, made by its owner. Other sentences explain or give an example. *Required* marks WCAG or a platform, *Consider* what a document only suggests. Keep a rule even where you would choose otherwise.
 
-1. List the host project's shared controls you can reuse and find a finished neighboring screen. Capture the screen you are about to change.
-2. Name the main action, what people scan first and the narrowest supported width. List the states the screen needs, such as empty, no match, loading and failure, and a way back from deletions.
-3. Build with the reused parts first, then the platform's standard controls, then this guide.
-4. After the last edit, open the result, use it like a person would and go through [the checks](#check-before-finishing). Fix what fails in your change and report older problems.
+**If no rule fits,** look in the platform's guidelines and name the page you followed. Do not make up a rule. What you still have to decide without a source is an assumption of your plan, so [mark it as one](guide/planning.md#best-practices).
 
-If a rule here makes a screen harder to recognize, read or press, keep the better screen and say why.
+## Work in this order
 
-### Names and values
+1. **Plan** in words, before any code. Give every sentence of the request and every needed value a place, and every failure a message. [Planning](guide/planning.md), with [Devices](guide/devices.md#answer-these-before-the-layout) and [Structure](guide/structure.md)
+2. **Copy.** Open the [sample](#samples) nearest to the job before you draw anything.
+3. **Arrange:** take the arrangement and the groups from your plan, then name what every two neighbors are to each other. [Layout](guide/layout.md)
+4. **Rank:** what leads, what is content, what steps back. [Hierarchy](guide/hierarchy.md)
+5. **Style** with [tokens](#tokens) only: [type](guide/typography.md), [color](guide/color.md), [corners and layers](guide/shape-and-depth.md), [icons](guide/icons.md).
+6. **Build the controls** with all their states and words. Take the project's, then the platform's, then those of this guide. [Controls](guide/controls.md), [Writing](guide/writing.md)
+7. **Move:** answer each press, and give each movement a purpose. Where the system has a movement, such as for tabs, screens and sheets, [use that one](guide/motion.md#let-the-system-move-it) and build none. [Motion](guide/motion.md)
+8. **[Check](#check-and-report)** and compare with the sample.
 
-On the web, every name in the tables below is a CSS variable from `monochrome.css` in the same [release](https://github.com/taeyoon0137/design/releases) as this guide. A color is `--mono-` and its role, such as `--mono-canvas`. Text, sizes and movements add their kind, such as `--mono-type-body`, `--mono-size-control` and `--mono-motion-move`. Without that file, use the project's own variables or define these first. A name that is not defined silently drops a fill, a font or a focus ring, so do not invent one.
+## Samples
 
-On Apple platforms, use the system color, text style or control for the same role, so appearance and accessibility settings keep working.
+Finished web pages that run, with real text and all their states, in [`preview/`](https://github.com/taeyoon0137/design/tree/main/preview):
 
-## Colors
+| You build | Start from |
+| --- | --- |
+| A conversation, a field that grows, a request for access | `conversation.html` |
+| A list, details, editing | `expenses.html` |
+| Settings | `settings.html` |
+| Choosing a day, a time or an amount | `booking.html` |
 
-{{table color}}
+- **On the web,** copy the page together with its own script, such as `booking.html` with `booking.js`. Take the [web files](#web-files) and change the links from `../dist/` to where you put them. Leave out the line with `theme.js`, which only serves the preview.
+- **In an app,** take from it the order, the space, the amount of text and the states. Bars, sheets and transitions come from the system.
+- **Keep** how a part is built, spaced, pressed and moved. **Replace** the words, the facts and the groups by those of your plan. If nothing fits, take the nearest sample only to compare the level.
 
-- Choose a color by its role, even when two roles share a value. Do not sample a screenshot or match a nearby value.
-- `text`, `muted` and `control` meet the contrast minimums on `canvas`, `surface` and `hover`. `line` does not, so never make it the only edge of a field or button.
-- Keep the default screen neutral. Accent and status colors carry meaning only, always with text, a symbol or a change in shape. Take them from the platform or the host project. If neither has one, use `text`.
-- Words in a status color must reach the contrast minimum. Where they miss it, as Apple's red and green do on white, keep them in `text` and color only the symbol.
-- The theme follows the system appearance. On the web, set `color-scheme: light dark` on `:root` so scrollbars and form controls follow too. To fix the theme of a region, set `data-mono-theme="light"` or `"dark"` on its element, together with `background`, `color` and the matching `color-scheme`.
+## Which chapter to read
 
-## Typography
+Take every row that fits. For a new screen, read the first row before you write any markup. The chapters lie in the folder `guide/` beside this file. If you have only this file, replace its name in its address with the path of the chapter, such as `guide/layout.md`, in the same version. If you cannot, follow [the rules below](#if-you-read-nothing-else).
 
-Five roles cover every text. On the web, a role is one `font` value in `rem`, such as `font: var(--mono-type-body)`. In a native app, use the system text style in the last column. Both follow the text size people set.
+| You are about to | Read |
+| --- | --- |
+| Design a new screen or flow | [Planning](guide/planning.md) with [the questions for each device](guide/devices.md#answer-these-before-the-layout) and [how the structures differ](guide/structure.md#how-the-structures-differ), [Layout](guide/layout.md), [Hierarchy](guide/hierarchy.md), then the rows below as you reach them |
+| Plan how people open the app, leave it and come back, or bring it to another device | [Devices](guide/devices.md), [Tokens on each platform](#on-each-platform) |
+| Choose between the same page, a tab, a window or a sheet, or decide what Back and Close do | [Structure](guide/structure.md#how-the-structures-differ), [Planning](guide/planning.md#connect-the-steps) |
+| Design a first launch, or ask for an account or access | [Onboarding](guide/onboarding.md), then [the scan case](guide/cases/scan.md) |
+| Design a home page, or open a short text such as About | [Motion](guide/motion.md#let-a-text-come-into-focus), then [the case of an About text](guide/cases/about.md) |
+| Design a chat or an assistant, or work that people ask for and that runs for long | [Conversation](guide/conversation.md) |
+| Design a search | [Search](guide/search.md) |
+| Design a window on a Mac | [Desktop](guide/desktop.md) |
+| Show that nothing is there or connected, or ask people to sign in again | [Planning](guide/planning.md#plan-the-states), [Onboarding](guide/onboarding.md#keep-it-apart-from-the-working-screen), [Writing](guide/writing.md#empty-screens) |
+| Offer several designs to choose from | [Planning](guide/planning.md#offer-alternatives) |
+| Rework a screen that looks weak or is hard to use | [Aesthetics](guide/aesthetics.md#critique-your-own-work) to find the cause, [Planning](guide/planning.md#test-the-plan) to test the way through |
+| Show times, amounts, a comparison or a long list | [Layout](guide/layout.md#choose-an-arrangement), [Arrangements](guide/arrangements.md) |
+| Decide groups, a distance or another width | [Layout](guide/layout.md#decide-the-groups) |
+| Show an article or long answers | [Layout](guide/layout.md#working-or-reading), [Typography](guide/typography.md#choose-the-role), for answers also [Conversation](guide/conversation.md#give-it-a-rhythm) |
+| Set titles, dates or numbers | [Hierarchy](guide/hierarchy.md), [Typography](guide/typography.md#numbers) |
+| Add a button, choice, field, sheet or menu | [Controls](guide/controls.md), [Shape and depth](guide/shape-and-depth.md#rounded-square-or-fully-round) |
+| Add an icon or a company's logo | [Icons](guide/icons.md) |
+| Add or remove a color, add a chart or dark mode | [Color](guide/color.md) |
+| Animate, drag or open something | [Motion](guide/motion.md) |
+| Write a label, an error or a translation | [Writing](guide/writing.md) |
+| Finish any screen | [Accessibility](guide/accessibility.md#check) and the Check at the end of each chapter you used |
 
-{{table type}}
+## If you read nothing else
 
-- **One role, one size.** A role has the same size on every screen. Do not add a size in between, or numbered variants such as title 1 and title 2.
-- **One size per line.** A number and its unit, currency sign, decimals or AM/PM are one text with one size, weight and color: `486,300원`. Never write a large number with a small unit. Texts of the same rank share one size too.
-- **Emphasis is weight, never size.** Keep the role and set its weight to {{font.weight.strong}}, never bolder: `font-weight: var(--mono-font-weight-strong)` on the web, also for `<strong>`, which browsers draw at 700, and `.fontWeight({{font.weight.strong.apple}})` in SwiftUI. For a quieter part, use the color `muted`.
-- **Line height is a percentage of the text size.** Sentences stay within {{font.line-height.body.range}}. Titles, rows and buttons stay within {{font.line-height.tight.range}}.
-- **Leave letter spacing alone.** The system font [adjusts it at every size](https://developer.apple.com/design/human-interface-guidelines/typography). Do not set `letter-spacing`, `tracking` or `kerning`.
-- **System font.** A web project that wants another one, such as Geist, sets `--mono-font-family` on `:root` and keeps the rest.
-- Digits that change or are compared have equal width: `tabular-nums` on the web, `.monospacedDigit()` in SwiftUI. Use monospace for code.
-- Let names, explanations and errors wrap. Korean wraps between words (`word-break: keep-all`). Truncate only in dense one-line rows, and show the full text in a tooltip or the detail.
+Short forms, beside the [level](#level-and-choice). Sources and exceptions are in the chapters.
 
-The sizes behind the roles are {{font.size}}. Each one is a step in at least three of [Apple's iOS text styles](https://developer.apple.com/design/human-interface-guidelines/typography), [Material 3](https://m3.material.io/styles/typography/type-scale-tokens), [Fluent 2](https://fluent2.microsoft.design/typography) and [Radix Themes](https://www.radix-ui.com/themes/docs/theme/typography).
+**Arrange and rank**
 
-## Layout
+- Before you begin, complete *When …, someone wants to …, so that ….* without naming a control. What people choose from or compare is in sight. If that is too much for one look, show every answer to the question that rules out the most, and the next level only for the one they chose. [Weigh each press](guide/planning.md#weigh-presses-against-information) against what it saves people from reading.
+- Before any distance, write down which things people use together, and in which order the groups come. Neither a box nor its absence proves a group: blur the picture and count.
+- A name is nearest to its own value. In the single column of a phone, name and value stand at the leading side and the button of that row at its trailing end.
+- Never type a distance. Ask what two neighbors are to each other and take the first that fits: they are in different groups, titled or not, `gap-part`. A title of a part and what follows, `gap-title`, or above rows without a fill about the distance between two rows. One explains the other, or both are one tool, `gap-detail`. Items of one list, `gap-item`. In one group, and each says enough alone, `gap-group`.
+- The distance outside a thing is wider than any inside it. If not, take `gap-group` instead of a smaller one. A few places have a [fixed answer](guide/layout.md#fixed-answers). Below the title of the screen, a remark follows after `gap-title`. The content follows after `gap-group`, which is about as wide as the margin at the side, and a list without a fill after {{space.6}}.
+- Only the parent sets a distance, once. A part has no space around itself.
+- Text starts `inset-edge` from the side, except what stands alone in the middle of a screen.
+- Titles are strong or bold, except [the quiet title of a group](guide/hierarchy.md#choose-the-title-of-a-group), and say something people came for: `Wednesday, December 23`, not `Date`. A title alone makes no group, and the only group has none.
+- Text on one line has one size. What matters less is paler or lighter.
+- The end of a row is empty unless this row differs. Then it has one mark, such as `45 min late`.
+- The role `title` is made for one thing on a screen. After the title comes at most one remark, then the content: no second title, no count, no summary.
 
-- Start with one clear title, then rows that can be scanned straight down. Keep each row to its name, supporting information and the actions it needs.
-- Give each region at most one strongest action. Put less frequent actions in a menu that touch and keyboard can also reach. When space runs out, use that menu instead of bare icons.
-- Use the spacing scale {{space}} for custom layout, `--mono-space-1` to `--mono-space-6` on the web.
-- Align labels, values and symbols to shared edges. Then correct by eye: center a symbol on the letters beside it, and compare gaps as they look, not as they are written.
-- On a wide screen, show navigation, list and detail side by side when people move between them. On a narrow screen only, the opened item replaces the list and has a back button at its top. Going back restores the list as it was.
-- Keep unaffected edges still while something opens or resizes.
+**Style**
 
-Heights depend on how people point. On the web, use them as `min-height`, so a control grows with its text. On Apple platforms, keep the sizes of the system controls.
+- Color that tells a kind, a state or what can be pressed stays, in a small area or a soft tone.
+- A state that helps people, such as overdue or failed, can be a tag with a fill. It is an adjective, never a button.
+- One dark button, for the most likely next step. Red is for errors, deletions and what has already gone wrong.
+- Unless the project chose otherwise, fully round are only floating buttons, filters, Send, photos of people, counts and the chosen day in a calendar.
+- A shadow is for what lies over other content, and it is wide and faint. Put no box into a sheet.
+- An icon is several color steps lighter than its word, filled where it can be, never smaller to be quieter. No sparkles.
+- Never redraw a company's icon. Without its file, write the name.
 
-{{table size}}
+**Behave**
 
-- What can be pressed may be larger than what is drawn. On the web, extend it with a transparent `::before` and stop halfway to the next control. A row responds across its whole height.
-- The smallest pressable area is [24 × 24 CSS px](https://www.w3.org/TR/WCAG22/#target-size-minimum) on the web, except for links inside a sentence. For custom and borderless Apple controls it is [44 × 44 pt](https://developer.apple.com/design/human-interface-guidelines/accessibility) on iOS and iPadOS and 28 × 28 pt on macOS.
+- What can be pressed looks different from what can only be read. A field has a fill of its own and a name above it.
+- After each action, undo included, [the whole screen is true again](guide/controls.md#feedback): values that came from the old state, counts, errors and offers to undo. What is not known yet says so.
+- Never say **No results** before every source has answered.
+- Deleting can be undone, or asks first and says what goes.
+- Names are phrases, explanations are sentences.
 
-## Elevation & Depth
+## Tokens
 
-Position, weight and spacing show the order first, then a thin `line`, then a separate surface.
+Every token is in this file, for every platform: most at its start, the rest in the table below. Choose by what a thing does, never by the value. For colors, the comments at the start say it. For the others, the chapters do: [text](guide/typography.md#specifications), [distances and sizes](guide/layout.md#specifications), [corners](guide/shape-and-depth.md#specifications).
 
-- Do not draw a card around every group, or inside another card just to separate paragraphs.
-- Shadows are for what floats above the page, such as menus, popovers and dialogs.
-- Surfaces are opaque on the web. On Apple platforms, leave system [materials](https://developer.apple.com/design/human-interface-guidelines/materials) to navigation, controls, menus and sheets, even when content shows through them, and do not imitate them with a translucent fill.
+- **Units.** 1 px is 1 CSS px, 1 pt on Apple platforms and 1 dp on Android. A line height is a multiple of the text size. The text sizes are for the web and for what has no system styles, see [below](#on-each-platform).
+- **Groups.** `light` and `dark` are faintly blue, `light-neutral` and `dark-neutral` neutral. [Take one pair for the whole product](guide/color.md#two-palettes-of-gray). `cursor` is for a mouse or trackpad, `reading` for [a screen people read](guide/layout.md#working-or-reading), `-more` for people who ask for more contrast. What a group leaves out stays as it is.
+- **See-through colors.** `rgb(8 30 53 / 4.5%)` is red 8, green 30, blue 53 of 255 in sRGB and an opacity of 0.045. On `surface`, on a fill and on `floating` in dark, take the one in `on-surface` if there is one. So a part you build has to be told what it lies on.
+- **`gray`** has the steps of the palette. Take one only where no role fits, such as [step 15](guide/color.md#choose-a-gray) for a third gray people read. With more contrast, that becomes `text`.
 
-## Shapes
+{{table rest}}
 
-Web corners start at {{radius.sm}} for controls (`--mono-radius-sm`) and {{radius.md}} for containers (`--mono-radius-md`). An inner corner is the outer corner minus the gap between them. On Apple platforms, keep the corners of the system controls.
+The stiffness is for a mass of 1. If you can read the size of a control, its scale follows [from that](guide/motion.md#how-far-it-goes-in), and a [dimmer](guide/motion.md#choose-the-sign) lies over it: start with 10% black, or 20% white on what is dark now, and [judge it by eye](guide/motion.md#where-to-get-it). In CSS, the blur of a `blur-` token is [the standard deviation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur) itself, but that of a shadow is [twice as large](https://www.w3.org/TR/css-backgrounds-3/#shadow-blur). So 56 px is a deviation of 28.
 
-## Motion & Micro-interaction
+### On each platform
 
-Every press gets an answer, and every change shows where something came from and where it went. Prefer the movement of the platform or the host project, including its time and curve. Give controls you draw this one:
+Text styles, controls and transitions come from the system first, and what it draws keeps its look: a system list its lines, heights and titles, a system button its shape and its answer to a press. Tokens are for what you draw yourself, and for the colors a system lets you set.
 
-{{table motion}}
+- **Web.** The [web files](#web-files) have each token as a variable, such as `--design-text` and `--design-gap-item`, which follows the theme, the pointer and the person's settings.
+- **SwiftUI.** Text takes [the system's styles](guide/typography.md#specifications). Make each gray a [color set](https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface) for light, dark and high contrast. [Some colors](guide/color.md#specifications) come from the system. A spring is [`.spring(response:dampingFraction:)`](https://developer.apple.com/documentation/swiftui/animation/spring(response:dampingfraction:blendduration:)), a press [one `ButtonStyle`](guide/motion.md#where-to-get-it).
+- **Compose.** Text takes the styles of [`MaterialTheme`](https://developer.android.com/develop/ui/compose/designsystems/material3), the nearest in size: `headlineMedium` for `title`, `titleLarge` for `heading`, `bodyLarge` for `label`, `body` and `read`, `bodyMedium` for `caption`. The weights come from this guide. Its components count as the system's. Give them your colors by what [each name is for](https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme): `background` and `surface` are `canvas`, the `surfaceContainer` ones `floating`, `onSurface` is `text`, `onSurfaceVariant` `muted`, `primary` `action`, `onPrimary` `on-action`, `outline` `control`, `outlineVariant` `line`, `error` `alert`. What you leave out keeps a color of Material. Put what it has no name for into [a `CompositionLocal`](https://developer.android.com/develop/ui/compose/designsystems/custom). Its dynamic colors come from the wallpaper, not from a palette of this guide. A spring is [`spring(dampingRatio, stiffness)`](https://developer.android.com/develop/ui/compose/animation/customize), a shadow [`Modifier.dropShadow`](https://developer.android.com/develop/ui/compose/graphics/draw/shadows). What people touch is [at least 48 dp](https://developer.android.com/develop/ui/compose/accessibility/api-defaults) there. Draw it at its `size-` and enlarge only the area around it.
+- **Anything else.** Read the values here, or from `tokens.json` in a [release](https://github.com/taeyoon0137/design/releases), with the same groups in [the DTCG format](https://www.designtokens.org/tr/2025.10/) for tools that write code.
 
-On the web, each variable holds a time and a curve: `transition: translate var(--mono-motion-move)`. In SwiftUI, a spring is `.spring(response:dampingFraction:)` with the two numbers.
+## Web files
 
-- **Press.** A control shrinks toward its center to {{scale.press}} (`--mono-scale-press`), a row, a card or a full-width button to {{scale.press-wide}} (`--mono-scale-press-wide`), and returns with `move`. Its neighbors do not move.
-- **Move, do not swap.** When an element changes size, shape or position, carry it from the old state to the new one. Do not cover the change by cross-fading two versions in place.
-- **Leave through an edge.** Something that goes away passes behind what covers it or past an edge people can see. Do not cut it off at an invisible line such as inner padding.
-- **Never block.** Input works during a movement.
-- **Reduced motion.** Reach the same result with `fade` or no movement, and without shrinking. The web variables switch by themselves.
+One way to use the tokens, for the web only. A [release](https://github.com/taeyoon0137/design/releases) has `tokens.css` (the [tokens](#tokens) as variables), `controls.css` (plain HTML becomes finished controls), `moves.js` (what needs a script), `film.mjs` ([shows a movement frame by frame](guide/motion.md#watch-it-move)) and `check.mjs` (measures the result).
 
-## Voice & Content Strategy
+[Web files in full](guide/web-files.md) has examples of a screen, a sheet, a conversation and the kinds of rows, and the class for every part.
 
-- Use the words the product already uses, in the languages it supports. One thing has one name everywhere.
-- Name a button by its result, such as **Delete 3 files**, not **OK**.
-- A list with no items yet says what belongs here and how to start. A search with no match says what to change. An error says what happened and what to do next, and keeps what the person typed. A loading state says what is happening and how to stop it, if possible.
-- Translate whole sentences, including tooltips and accessibility labels. Keep product names, terms the project leaves untranslated and people's own text as they are.
+- **Begin with [the page](guide/web-files.md#a-screen),** then [find the class](guide/web-files.md#find-the-class) for each part of your plan, and read the comment above it in `controls.css` before you use it.
+- **Link the files.** Paste them in whole only if one HTML file has to work alone.
+- **Write no CSS for what these classes cover,** and no `margin`, `padding` or `gap` in px at all. What you build yourself takes the variables, such as `--design-gap-item` and `--design-canvas`. An invented name silently drops a distance, a fill or a font.
+- A project with its own components takes only `tokens.css`. The [adoption guide](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md) shows how.
 
-## Components
+## Check and report
 
-Every control you show must work. Leave out one whose feature does not exist yet, and disable one that cannot act in the current state, also in menus. Standard Apple controls bring the states below. On the web, each state must be recognizable by itself, without moving neighbors:
+1. **Hold it against the request.** Write `Request`, `Data` and `Failures` of [the plan](guide/planning.md#specifications) again, now only from the pictures and from what you pressed, on a phone and in a wide window.
+2. **Measure.** A web page is not done before `node check.mjs page.html` ran (Node.js 22 and Chrome, Edge or Chromium). Fix each finding or say why it is right. If you take pictures of a phone yourself, emulate its touch too, not only its width: with a mouse, the web files are in the smaller sizes. In a native app, take the pictures in the simulator or on a device, and calculate from the view tree. Record each press and transition and [look at its frames](guide/motion.md#watch-it-move): `node film.mjs recording.mov` (Node.js 22 and `ffmpeg`).
+3. **Look** at each picture with one question at a time, as in [Aesthetics](guide/aesthetics.md#critique-your-own-work). Always ask these:
+   - Blurred, are there as many groups as in the plan, in its order?
+   - Do you read each word before its symbol?
+   - Is there a second title, a count or a summary between the title and the content?
+   - Can you see how to do the most frequent action without touching anything?
+4. **Use it.** Do each job by keyboard and by touch, with long names and enlarged text. Open every state. Press twice quickly, undo, and cause each failure.
+5. **[Hold it beside a finished sample](#beside-a-finished-sample).**
+6. **Report.** Hand over the plan, the lines from step 1, the comparison, your choices, what you assumed, which rule or document each main decision came from, and what you could not check. Show each change before and after.
 
-- **Hover:** `hover` fill, but not on a selected item or an `action` fill, where the text can disappear. For example, `:hover:not([aria-pressed="true"])`.
-- **Focus:** On an existing screen, keep its ring, even the browser default. On a new one, 2 px `focus` outline, offset 3 px. Where a neighbor is closer than 5 px, draw it inside with offset -2 px, or -4 px in `on-action` on an `action` fill.
-- **Selected:** A fill that stays when the pointer leaves, plus a second cue such as strong text or a checkmark. Set `aria-selected` on tabs, options, grid rows and tree items, and `aria-current` elsewhere.
-- **Pressed:** The answer to a press in [Motion](#motion--micro-interaction).
-- **Disabled:** `muted` text and no `action` fill. Use the `disabled` attribute.
+**Done** means: no sentence or value in step 1 without a place and no failure without a message, no finding in step 2 without an answer, no line in step 5 in which the sample is better.
 
-Use SF Symbols on Apple platforms and one line icon set on the web. A symbol matches the text beside it in size and weight. Every button with only a symbol has an accessible name, and a tooltip where the platform has one.
+### Beside a finished sample
 
-Closing a menu, sheet or dialog returns focus to where it was opened. Ask before a deletion or offer undo. Run every other action at once.
+Models [agree with experts more often](https://arxiv.org/abs/2510.18560) when they choose between two pages than when they score one. So compare, however good the measurements are. The steps are a decision of this guide.
 
-| Job | Apple platforms | Web |
-| --- | --- | --- |
-| Navigation | `NavigationSplitView`, which collapses by itself when narrow, or `NavigationStack` for one column. Title with `.navigationTitle`. | Sidebar, list and detail, one at a time when narrow |
-| Lists and forms | `List(selection:)` with `.contextMenu`, `Form`, `.searchable`, `.toolbar` | Semantic list or table, labeled fields |
-| Commands | `Menu`, sheets, standard shortcuts | Dropdown menu, dialog and command menu, such as those of shadcn/ui |
+1. **Make them alike.** Take the nearest sample, or a finished screen of the same product. Same device, theme and scale, both with real content, side by side in one picture.
+2. **Go through the nine lines of the [level](#level-and-choice).** For each, write which of the two is better and what shows it: *The sample: its rows start on one line, mine on three.* If they are even, say what shows that.
+3. **Skip the choices.** Another corner, gray, ending or weight is no finding.
+4. **Do the same with the states** people meet most, and with enlarged text. For a press and a transition, lay [the frames](guide/motion.md#watch-it-move) of both side by side.
+5. **Where the sample is better, find [the cause](guide/aesthetics.md#critique-your-own-work),** correct it, and compare new pictures. If you cannot, report that line as not done.
 
-If a project already uses shadcn/ui, map its variables to these roles as the [adoption guide](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md#shadcnui) shows.
-
-A component library inherits the font, text color and theme of the app that uses it, and ships no global reset. That app can override a color role on the component's outermost element.
-
-## Do's and Don'ts
-
-- **Do** use what the platform provides. Prefer system titles, search, lists, menus, sheets and shortcuts. A hand-made copy loses focus return, text scaling and accessibility settings. In a native app, use a web view only for content that is already HTML.
-- **Do** reuse before you draw. Take buttons, fields, rows and panels from the host project's shared components. If a variant is missing, add it there, not on one screen.
-- **Do** keep people's place. Redrawing a list, searching, resizing, going back, a failure, a theme change or new content must not lose the selection, keyboard focus, scroll position, search text or draft. On the web, change the elements already there after a click or key press instead of rebuilding a list with `innerHTML` or `replaceChildren`. Follow new content only while the reader is already at its end.
-- **Don't** change what was not asked for. Extra badges, indicators, icons, rows, helper text and repeated labels or values cost attention on every visit. Suggest such changes separately.
-- **Don't** draw or generate a missing logo, illustration or app icon. Leave a labeled placeholder.
-
-## Check before finishing
-
-Compare the whole screen before and after, not only the part that changed. Skip a check only when your change cannot affect it.
-
-1. The main task works in light and dark, at the narrowest and a wide width. Web pages reflow at 320 CSS px without sideways scrolling.
-2. Every action works and can be found by keyboard alone and by touch. Every deletion asks first or can be undone.
-3. Focus is always visible and never falls back to the page. When a list redraws, it stays where it was. When an item opens, it moves to the title or back button.
-4. No items, no match, loading and failure each show their own message, at every width.
-5. Nothing is cut off, overlapping, misaligned or unevenly spaced. Long Korean and English names and enlarged text still fit.
-6. Every text has one of the five roles, and no line mixes text sizes.
-7. Text reaches [4.5:1](https://www.w3.org/TR/WCAG22/#contrast-minimum), or 3:1 from 24 px. Required control boundaries and focus rings reach [3:1](https://www.w3.org/TR/WCAG22/#non-text-contrast). Skip pairs the platform supplies, except words in a status color.
-8. Selection, errors and status are clear without color.
-9. In the middle of a movement, nothing flashes, doubles, jumps or is cut off.
-10. Increased contrast, reduced transparency and reduced motion are respected.
-11. Every visible difference was requested or is needed for the request. Undo the rest.
-
-Report what you checked, what you could not check and any rule you set aside. Show each visible change before and after, or as a recording if it moves. For an open design choice, show the options side by side in both themes, say what each one makes worse, and let the project owner decide.
-
-## Keeping this guide useful
-
-When feedback changes a decision, record the problem and the smallest fix. Keep an exception for one product in its own design document, as the [adoption guide](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md) describes. [Propose a change](https://github.com/taeyoon0137/design/issues/new) only when it helps several projects, with a made-up example. Never publish private project material.
+Exceptions and choices of one product belong in [its own design document](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md).

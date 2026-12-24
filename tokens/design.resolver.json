@@ -1,6 +1,6 @@
 {
   "$schema": "https://www.designtokens.org/schemas/2025.10/resolver.json",
-  "name": "Native-first monochrome",
+  "name": "Design",
   "version": "2025.10",
   "description": "Neutral surfaces, system type, plenty of space, one thing that stands out, and small movements that answer every touch.",
   "sets": {
@@ -9,13 +9,22 @@
       "sources": [
         { "$ref": "layout.tokens.json" },
         { "$ref": "type.tokens.json" },
+        { "$ref": "depth.tokens.json" },
         { "$ref": "motion.tokens.json" }
       ]
     }
   },
   "modifiers": {
+    "screen": {
+      "description": "What people do on a screen. Where they read several paragraphs in a row, most distances are wider.",
+      "contexts": {
+        "working": [],
+        "reading": [{ "$ref": "layout.reading.tokens.json" }]
+      },
+      "default": "working"
+    },
     "pointer": {
-      "description": "How people point. A mouse or trackpad is more precise than a finger, so text and controls can be smaller.",
+      "description": "How people point. A mouse or trackpad is more precise than a finger, so text, controls and their corners can be smaller.",
       "contexts": {
         "touch": [{ "$ref": "size.touch.tokens.json" }],
         "cursor": [{ "$ref": "size.cursor.tokens.json" }]
@@ -23,17 +32,36 @@
       "default": "touch"
     },
     "theme": {
-      "description": "Color roles. The theme follows the system appearance unless a project fixes it.",
+      "description": "Color roles and shadows. The theme follows the system appearance unless a project fixes it.",
       "contexts": {
         "light": [{ "$ref": "color.light.tokens.json" }],
-        "dark": [{ "$ref": "color.dark.tokens.json" }]
+        "dark": [{ "$ref": "color.dark.tokens.json" }, { "$ref": "depth.dark.tokens.json" }]
       },
       "default": "light"
+    },
+    "gray": {
+      "description": "The palette of all grays between white and black. Choose one of the two for the whole page. White and black have no hue in either.",
+      "contexts": {
+        "blue": [{ "$ref": "gray.blue.tokens.json" }],
+        "neutral": [{ "$ref": "gray.neutral.tokens.json" }]
+      },
+      "default": "blue"
+    },
+    "contrast": {
+      "description": "When people ask for more contrast, supporting text and the edges of controls take the text color, and the lines between rows get darker.",
+      "contexts": {
+        "normal": [],
+        "more": [{ "$ref": "color.contrast.tokens.json" }]
+      },
+      "default": "normal"
     }
   },
   "resolutionOrder": [
     { "$ref": "#/sets/base" },
+    { "$ref": "#/modifiers/screen" },
     { "$ref": "#/modifiers/pointer" },
-    { "$ref": "#/modifiers/theme" }
+    { "$ref": "#/modifiers/theme" },
+    { "$ref": "#/modifiers/gray" },
+    { "$ref": "#/modifiers/contrast" }
   ]
 }

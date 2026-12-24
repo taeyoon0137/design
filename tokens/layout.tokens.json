@@ -2,18 +2,34 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "space": {
     "$type": "dimension",
-    "$description": "Gaps and padding of custom layout.",
+    "$description": "The steps of every distance. Between two things take a gap, which says what they are to each other.",
     "1": { "$value": { "value": 4, "unit": "px" } },
     "2": { "$value": { "value": 8, "unit": "px" } },
     "3": { "$value": { "value": 12, "unit": "px" } },
     "4": { "$value": { "value": 16, "unit": "px" } },
     "5": { "$value": { "value": 24, "unit": "px" } },
-    "6": { "$value": { "value": 32, "unit": "px" } }
+    "6": { "$value": { "value": 32, "unit": "px" } },
+    "7": { "$value": { "value": 40, "unit": "px" } },
+    "8": { "$value": { "value": 56, "unit": "px" } }
   },
-  "radius": {
+  "gap": {
     "$type": "dimension",
-    "$description": "Corners on the web. Apple platforms keep the corners of the system.",
-    "sm": { "$value": { "value": 6, "unit": "px" }, "$description": "Controls" },
-    "md": { "$value": { "value": 10, "unit": "px" }, "$description": "Containers" }
+    "$description": "The distance between two neighbors, named after what they are to each other. The parent of both sets it, once.",
+    "part": { "$value": "{space.7}", "$description": "Two different groups, with or without a title, and the ends of the screen" },
+    "title": { "$value": "{space.4}", "$description": "The title of a group and what follows" },
+    "detail": { "$value": "{space.3}", "$description": "Two things of which one says too little without the other, or that are one tool: a field, its name and its error, a picture and its caption" },
+    "item": { "$value": "{space.2}", "$description": "Items of one list that could change places or be left out: filters, bullets" },
+    "group": { "$value": "{space.5}", "$description": "Two things in one group that each say enough alone: two fields, two paragraphs, a picture and the text around it" },
+    "column": { "$value": "{space.3}", "$description": "Two of the four columns of the grid. Everything that shares the width uses it, so the edges of different groups meet" }
+  },
+  "inset": {
+    "$type": "dimension",
+    "$description": "How far something stands inside an edge. The one that differs between touch and a mouse is in size.touch.tokens.json and size.cursor.tokens.json.",
+    "field": { "$value": "{space.4}", "$description": "The text in a field, and the indent of bullets and quotations" }
+  },
+  "measure": {
+    "$type": "number",
+    "$value": 36,
+    "$description": "How wide sentences get at most, in em, so it grows with the size of the text. About 50 Korean letters."
   }
 }

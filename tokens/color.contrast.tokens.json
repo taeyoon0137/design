@@ -1,0 +1,11 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "$description": "What changes in both themes when people ask for more contrast.",
+    "muted": { "$value": "{color.text}" },
+    "control": { "$value": "{color.text}" },
+    "track": { "$value": { "colorSpace": "srgb", "components": [0.502, 0.502, 0.502], "hex": "#808080" } },
+    "line": { "$value": { "colorSpace": "srgb", "components": [0.502, 0.502, 0.502], "hex": "#808080" } }
+  }
+}

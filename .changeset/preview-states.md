@@ -1,4 +1,4 @@
 ---
 bump: patch
 ---
-Copy states from the preview as they are. Text and controls now use the shared roles and sizes, a press shrinks a button or row a little, an unavailable button looks unavailable, a row responds across its full height, the focus ring no longer covers text and native controls follow the theme of their panel.
+Try the guide on three working screens. The preview now shows expenses, a booking and settings in both themes instead of a list of documents, with sheets, menus, errors, deletions and undo.

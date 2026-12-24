@@ -1,4 +1,6 @@
-"""Build DESIGN.md and the CSS bundle from tokens/ and src/guide.md (Python 3.9+).
+"""Build DESIGN.md, the chapters in guide/ and the release files in dist/ from tokens/ and src/ (Python 3.9+).
+
+src/guide.md becomes DESIGN.md, and src/guide/ becomes guide/ with the same names.
 
 tokens/ follows the Design Tokens Community Group format, 2025.10: https://www.designtokens.org/tr/2025.10/
 DESIGN.md follows version alpha of https://github.com/google-labs-code/design.md
@@ -8,12 +10,14 @@ import argparse
 import hashlib
 import json
 import math
+import posixpath
 import re
+import zipfile
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-parser.add_argument("--check", action="store_true", help="write nothing, and fail when DESIGN.md is out of date")
+parser.add_argument("--check", action="store_true", help="write nothing, and fail when DESIGN.md or guide/ is out of date")
 check = parser.parse_args().check
 ours = "io.github.taeyoon0137.design"  # holds what the token format has no place for, under $extensions
 
@@ -33,11 +37,16 @@ def rgb(color):
     return list(bytes.fromhex(color["hex"][1:]))
 
 
+def group(tokens, name):
+    return {path[len(name) + 1:]: token for path, token in tokens.items() if path.startswith(f"{name}.")}
+
+
 # How each type is written in this project, and the test for it. The format allows more, such as rem and other color spaces.
 kinds = {
-    "color": ('{"colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff"}, the same color in components and hex',
-              lambda v: v.keys() == {"colorSpace", "components", "hex"} and v["colorSpace"] == "srgb"
-              and re.fullmatch("#[0-9a-f]{6}", v["hex"]) and all(number(part, 0, 1) for part in v["components"])
+    "color": ('{"colorSpace": "srgb", "components": [1, 1, 1], "alpha": 0.5, "hex": "#ffffff"}, the same color in components and hex, with an alpha '
+              "from 0 to 1 only when it is see-through",
+              lambda v: v.keys() - {"alpha"} == {"colorSpace", "components", "hex"} and v["colorSpace"] == "srgb"
+              and number(v.get("alpha", 1), 0, 1) and re.fullmatch("#[0-9a-f]{6}", v["hex"]) and all(number(part, 0, 1) for part in v["components"])
               and [round(part * 255) for part in v["components"]] == rgb(v)),
     "dimension": ('{"value": 16, "unit": "px"}',
                   lambda v: v.keys() == {"value", "unit"} and v["unit"] == "px" and number(v["value"], 0)),
@@ -53,6 +62,7 @@ parts = {
     "typography": {"fontFamily": "fontFamily", "fontSize": "dimension", "fontWeight": "fontWeight",
                    "letterSpacing": "dimension", "lineHeight": "number"},
     "transition": {"duration": "duration", "delay": "duration", "timingFunction": "cubicBezier"},
+    "shadow": {"color": "color", "offsetX": "dimension", "offsetY": "dimension", "blur": "dimension", "spread": "dimension"},
 }
 about = {}  # the first $description of every token and group
 files = set()
@@ -104,15 +114,86 @@ if resolver.get("version") != "2025.10":
     stop("tokens/design.resolver.json: version must be 2025.10")
 
 
+# ---------- Two palettes of gray ----------
+
+# tokens/gray.*.tokens.json hold the steps of both palettes for each theme. A solid gray in the other files points to a step. A see-through gray is written
+# without a hue. In the blue palette it gets the hue that the palette has at the lightness people see, on every ground.
+colorless = {"canvas", "on-action"}  # white and black
+veils = ("shade", "shade-sharp")  # one cover for everything on the screen, so it cannot differ by what lies under it
+
+
+def painted(parts, alpha):
+    return {"colorSpace": "srgb", "components": [round(part / 255, 3) for part in parts], **({"alpha": alpha} if alpha < 1 else {}),
+            "hex": "#" + bytes(parts).hex()}
+
+
+def lean(color):
+    """How far red, green and blue of a color stand from its green."""
+    return [part - rgb(color)[1] for part in rgb(color)]
+
+
+def hue(steps, level):
+    """What the palette adds to a gray of this lightness, between two steps in proportion. White and black get nothing."""
+    known = [(0, [0] * 3), *sorted((rgb(step)[1], lean(step)) for step in steps), (255, [0] * 3)]
+    for (low, one), (high, two) in zip(known, known[1:]):
+        if level <= high:
+            return [a + (b - a) * (level - low) / (high - low) for a, b in zip(one, two)]
+
+
+def tinted(name, value, steps, ground=None, laid=None):
+    """A gray with the hue of its palette. A see-through one needs its ground, because it has to add what the ground does not have yet: laid, its hue."""
+    gray, alpha = rgb(value)[0], value.get("alpha", 1)
+    if gray in (0, 255):
+        return value  # white and black
+    if alpha == 1:
+        found = [gray + part for part in hue(steps, gray)]
+    else:
+        below = rgb(ground)[1]
+        lack = [part - (1 - alpha) * there for part, there in zip(hue(steps, below + (gray - below) * alpha), laid)]
+        # Where red or blue would pass 0 or 255, a little more of a gray that is a little nearer to the ground looks the same.
+        for more in range(round(alpha * 1000), 1000):
+            middle = below + (gray - below) * alpha * 1000 / more
+            found = [middle + part * 1000 / more for part in lack]
+            if min(found) >= 0 and max(found) <= 255:
+                alpha = more / 1000
+                break
+        else:
+            stop(f"{name}: the hue in tokens/gray.blue.tokens.json is too strong for this gray")
+    return painted([round(part) for part in found], alpha)
+
+
+def tune(tokens, first, steps):
+    """Give every gray its hue, and every see-through gray a form for each ground. first says which token holds the value of another one."""
+    free = {name for name in tokens if first[name].startswith("gray.") or name == "color.alert"}
+    for name, token in tokens.items():
+        value = token["value"]["color"] if token["type"] == "shadow" else token["value"]
+        if token["type"] in ("color", "shadow") and name not in free and len(set(rgb(value))) > 1:
+            stop(f"{name}: write a gray without a hue, or point to a step of the palette. scripts/build.py adds the hue")
+    canvas, surface, floating = (tokens[f"color.{ground}"]["value"] for ground in ("canvas", "surface", "floating"))
+    half = [part / 2 for part in lean(surface)]  # a cover on white and on gray is as far from exact on both
+    for name, token in tokens.items():
+        value = token["value"]
+        if token["type"] == "shadow":
+            token["value"] = {**value, "color": tinted(name, value["color"], steps, canvas, half)}
+        elif token["type"] != "color" or name in free:
+            continue
+        elif "alpha" not in value:
+            token["value"] = tinted(name, value, steps)
+        elif name[6:] in veils:
+            token["value"] = tinted(name, value, steps, canvas, half)
+        else:
+            token["value"] = tinted(name, value, steps, canvas, lean(canvas))
+            token["on"] = {"surface": tinted(name, value, steps, surface, lean(surface)), "floating": tinted(name, value, steps, floating, lean(floating))}
+
+
 def resolve(**choice):
-    """Merge the files for one context of each modifier, then replace every alias with its value."""
+    """Merge the files for one context of each modifier, replace every alias with its value and give the grays their hue."""
     tokens = {}
     for step in resolver["resolutionOrder"]:
-        _, group, name = step["$ref"].split("/")
-        part = resolver[group][name]
-        for source in part["sources"] if group == "sets" else part["contexts"][choice.get(name, part["default"])]:
+        _, kind, name = step["$ref"].split("/")
+        part = resolver[kind][name]
+        for source in part["sources"] if kind == "sets" else part["contexts"][choice.get(name, part["default"])]:
             tokens.update(load(source["$ref"]))
-
     def follow(value, kind, trail):
         alias = re.fullmatch(r"\{(.+)\}", value) if type(value) is str else None
         if alias:
@@ -144,13 +225,35 @@ def resolve(**choice):
     for name, token in tokens.items():
         kind, value = follow(token["value"], token["type"], [name])
         done[name] = {**token, "type": kind, "value": value}
-    return done
+    first = {}
+    for name in tokens:
+        first[name] = name
+        while type(tokens[first[name]]["value"]) is str:
+            first[name] = tokens[first[name]]["value"][1:-1]
+    theme = choice.get("theme", resolver["modifiers"]["theme"]["default"])
+    steps = group(done, f"gray.{theme}")
+    if list(steps) != [str(step) for step in range(1, 21)] or any("alpha" in step["value"] for step in steps.values()):
+        stop(f"gray.{theme}: write the steps 1 to 20 as solid colors")
+    tune(done, first, [step["value"] for step in steps.values()])
+    # A page sees the steps of its own theme, so --design-gray-2 is always near the ground and --design-gray-20 far from it.
+    return {name: token for name, token in done.items() if not name.startswith("gray.")} | {f"gray.{step}": token for step, token in steps.items()}
 
 
 base, dark, cursor = resolve(), resolve(theme="dark"), resolve(pointer="cursor")
-for context, tokens in (("dark", dark), ("cursor", cursor)):
+more, more_dark = resolve(contrast="more"), resolve(contrast="more", theme="dark")
+neutral, neutral_dark = resolve(gray="neutral"), resolve(gray="neutral", theme="dark")
+neutral_more, neutral_more_dark = resolve(gray="neutral", contrast="more"), resolve(gray="neutral", contrast="more", theme="dark")
+sets = {"light": (base, neutral), "dark": (dark, neutral_dark), "light with more contrast": (more, neutral_more), "dark with more contrast": (more_dark, neutral_more_dark)}
+reading = resolve(screen="reading")  # the distances of a screen that people read, the same as base without this modifier
+for context, tokens in (("dark", dark), ("cursor", cursor), ("more contrast", more), ("reading", reading)):
     if {name: token["type"] for name, token in tokens.items()} != {name: token["type"] for name, token in base.items()}:
         stop(f"{context} must have the same tokens as the default: {sorted(tokens.keys() ^ base.keys()) or 'a type differs'}")
+# A color that is see-through by default has a form for each ground. Where it is solid, such as with more contrast, every form is that one color. Otherwise the
+# areas that ask for their own form would keep the see-through one.
+for tokens in (base, dark, cursor, reading, *(tokens for families in sets.values() for tokens in families)):
+    for name, token in base.items():
+        if "on" in token:
+            tokens[name].setdefault("on", {ground: tokens[name]["value"] for ground in token["on"]})
 unlisted = {path.name for path in (root / "tokens").glob("*.tokens.json")} - files
 if unlisted:
     stop(f"tokens/design.resolver.json does not list {sorted(unlisted)}")
@@ -160,6 +263,10 @@ if unlisted:
 
 for name, token in base.items():
     value = token["value"]
+    if name.startswith("gray."):
+        for one, other in ((base, neutral), (dark, neutral_dark)):
+            if any(lean(other[name]["value"])) or rgb(one[name]["value"])[1] != rgb(other[name]["value"])[1]:
+                stop(f"{name}: the neutral palette has no hue, and the green of a step is the same in both palettes")
     if name.startswith("font.size.") and name != f"font.size.{value['value']:g}":
         stop(f"{name}: a size is named after its value, {value['value']:g}")
     if name.startswith("font.line-height.") and not {"percent", "range"} <= token.keys():
@@ -177,31 +284,94 @@ for name, token in base.items():
 pairs = [{name.rpartition(".")[0] for name in base if name.endswith(part)} for part in (".response", ".damping")]
 if pairs[0] != pairs[1]:
     stop(f"A spring has both a response and a damping: {sorted(pairs[0] ^ pairs[1])}")
+# Two corners fit each other if they have one center: the outer one is the inner one plus the space between them.
+for pointer, tokens in (("touch", base), ("cursor", cursor)):
+    edge = "inset.edge" if "inset.edge" in tokens else "size.inset"
+    inset, sm, md, lg = (tokens[name]["value"]["value"] for name in (edge, "radius.sm", "radius.md", "radius.lg"))
+    if md != inset:
+        stop(f"{pointer}: radius.md is as large as {edge}, so the curve of a group is over where its text starts. It must be {inset:g} px, not {md:g}")
+    if lg != sm + inset:
+        stop(f"{pointer}: radius.lg is the corner of a button in a sheet plus the space around it, radius.sm + {edge}. It must be {sm + inset:g} px, not {lg:g}")
+    small, xs, full = (tokens[name]["value"]["value"] for name in ("size.small", "radius.xs", "radius.full"))
+    if not xs < sm or xs > small * 0.3:
+        stop(f"{pointer}: radius.xs keeps a small button apart from a filter of the same height, which is fully round. It must be below radius.sm and at most 30% of size.small, {small * 0.3:g} px, not {xs:g}")
+    if full < 500:
+        stop(f"{pointer}: radius.full must be at least half as large as anything that is fully round, so give it 500 px or more, not {full:g}")
+
+
+def lying(tokens, role, ground):
+    """The form of a color for what it lies on. Between it and the ground can be a fill, which is gray like a surface."""
+    token = tokens[f"color.{role}"]
+    return token.get("on", {}).get(ground, token["value"])
+
+
+def over(color, below):
+    """What people see when a color lies on another one, as red, green and blue from 0 to 255."""
+    alpha = color.get("alpha", 1)
+    return [front * alpha + back * (1 - alpha) for front, back in zip(rgb(color), below)]
 
 
 def contrast(one, two):
-    def luminance(color):
+    def luminance(seen):
         red, green, blue = (part / 12.92 if part <= 0.04045 else ((part + 0.055) / 1.055) ** 2.4
-                            for part in (byte / 255 for byte in rgb(color)))
+                            for part in (byte / 255 for byte in seen))
         return 0.2126 * red + 0.7152 * green + 0.0722 * blue
     low, high = sorted((luminance(one), luminance(two)))
     return (high + 0.05) / (low + 0.05)
 
 
-needs = [(role, ground, least) for role, least in (("text", 4.5), ("muted", 4.5), ("control", 3), ("focus", 3))
-         for ground in ("canvas", "surface", "hover")] + [("on-action", "action", 4.5)]
-for theme, tokens in (("light", base), ("dark", dark)):
-    for role, ground, least in needs:
-        ratio = contrast(tokens[f"color.{role}"]["value"], tokens[f"color.{ground}"]["value"])
-        if ratio < least:
-            stop(f"{theme}: {role} on {ground} has a contrast of {ratio:.2f}:1 and needs {least}:1")
+# What has to be readable or visible on each surface, also with one of these fills between them.
+# disabled is missing on purpose, because WCAG exempts what cannot be used.
+needs = [(role, least, ground, fill)
+         for role, least, fills in (("text", 4.5, ["fill", "chosen"]), ("muted", 4.5, ["fill", "chosen"]), ("alert", 4.5, ["fill"]),
+                                    ("control", 3, ["fill", "chosen"]), ("focus", 3, ["fill"]))
+         for ground in ("canvas", "surface", "floating") for fill in [None, *fills]] + [("on-action", 4.5, "action", None), ("text", 4.5, "grip", None)]
+covers = []  # how far a cover is from the hue of its palette
+for theme, families in sets.items():
+    lines = [("line", 3, ground, None) for ground in ("canvas", "surface", "floating")] if "more" in theme else []
+    for kind, tokens in zip(("blue", "neutral"), families):
+        color = {role: token["value"] for role, token in group(tokens, "color").items()}
+        for role, least, ground, fill in needs + lines:
+            below = over(lying(tokens, fill, ground), rgb(color[ground])) if fill else rgb(color[ground])
+            ratio = contrast(over(lying(tokens, role, "surface" if fill else ground), below), below)
+            if ratio < least:
+                stop(f"{theme}, {kind}: {role} on {f'{fill} on ' if fill else ''}{ground} has a contrast of {ratio:.2f}:1 and needs {least}:1")
+        # Every gray has the hue of its palette, as people see it on every ground, up to one step from rounding.
+        steps = [token["value"] for token in group(tokens, "gray").values()]
+        shadows = {name: token["value"]["color"] for name, token in group(tokens, "shadow").items()}
+        for role in [*color, *shadows]:
+            value = color.get(role) or shadows[role]
+            if role in colorless and rgb(value) not in ([0] * 3, [255] * 3):
+                stop(f"{theme}, {kind}: {role} is white or black")
+            if role == "alert" or rgb(value) in ([0] * 3, [255] * 3):
+                continue
+            for ground in ("canvas", "surface", "floating"):
+                seen = [round(part) for part in over(lying(tokens, role, ground) if role in color else value, rgb(color[ground]))]
+                off = max(abs(part - seen[1] - step) for part, step in zip(seen, hue(steps, seen[1])))
+                if role in veils or role in shadows:
+                    covers.append(off)
+                elif off > 1.5:
+                    stop(f"{theme}, {kind}: {role} on {ground} looks like {seen}, {off:.1f} steps from the hue of its palette")
+if max(covers) > 1.5:
+    print(f"The shade and the shadows are up to {max(covers):.1f} steps from the other grays, because one cover lies on white and on gray at once")
 
 
 # ---------- Write the CSS ----------
 
 
 def variable(name):
-    return "--mono-" + re.sub(r"^color\.", "", name).replace(".", "-")
+    return name if name.startswith("--") else "--design-" + re.sub(r"^color\.", "", name).replace(".", "-")
+
+
+def paint(color):
+    alpha = color.get("alpha", 1)
+    return color["hex"] if alpha == 1 else "rgb({} {} {} / {:g}%)".format(*rgb(color), alpha * 100)
+
+
+def cast(shadow):
+    # The spread is left out when it is 0, because drop-shadow() has no place for it.
+    lengths = [f"{shadow[part]['value']:g}px" for part in ("offsetX", "offsetY", "blur", "spread") if part != "spread" or shadow[part]["value"]]
+    return " ".join([*lengths, paint(shadow["color"])])
 
 
 def fonts(names):
@@ -242,13 +412,20 @@ def declare(tokens):
             name = name[:-len(".response")]
             found[name] = spring(value["value"], tokens[f"{name}.damping"]["value"])
         elif kind == "color":
-            found[name] = value["hex"]
+            found[name] = paint(value)
+            found.update({f"{name}-on-{ground}": paint(form) for ground, form in token.get("on", {}).items()})
+        elif kind == "shadow":
+            found[name] = cast(value)
+        elif name == "measure":
+            found[name] = f"{value:g}em"
+        elif name == "size.symbol":
+            found[name] = f"{value['value'] / 16:g}rem"  # a symbol stands beside words and grows with them
         elif kind == "dimension":
             found[name] = f"{value['value']:g}px"
         elif kind == "fontFamily":
             found[name] = fonts(value)
         elif kind == "typography":
-            found[name] = f"{value['fontWeight']:g} {value['fontSize']['value'] / 16:g}rem/{value['lineHeight']:g} var(--mono-font-family)"
+            found[name] = f"{value['fontWeight']:g} {value['fontSize']['value'] / 16:g}rem/{value['lineHeight']:g} var(--design-font-family)"
         elif kind == "transition":
             wait = f" {value['delay']['value']:g}ms" if value["delay"]["value"] else ""
             found[name] = f"{value['duration']['value']:g}ms {curve(value['timingFunction'])}{wait}"
@@ -262,64 +439,135 @@ def block(selector, values, query=""):
     return "\n".join([f"@media {query} {{", *(f"  {line}" for line in lines), "}"] if query else lines)
 
 
-plain = declare(base)
-night = {name: value for name, value in declare(dark).items() if name.startswith("color.")}
-smaller = {name: value for name, value in declare(cursor).items() if value != plain[name]}
+def colors(light, dark, query="", gray=""):
+    """The theme of the system on the page, and a fixed theme on any element. Another gray is chosen once, on the root, for all of them."""
+    if gray:
+        root = f':root[data-design-gray="{gray}"]'
+        return [
+            block(f'{root}, {root} [data-design-theme="light"]', light, query),
+            block(f'{root}:not([data-design-theme="light"])', dark, "(prefers-color-scheme: dark)" + (f" and {query}" if query else "")),
+            block(f'{root}[data-design-theme="dark"], {root} [data-design-theme="dark"]', dark, query),
+        ]
+    return [
+        block(':root, [data-design-theme="light"]', light, query),
+        block(':root:not([data-design-theme="light"])', dark, "(prefers-color-scheme: dark)" + (f" and {query}" if query else "")),
+        block('[data-design-theme="dark"]', dark, query),
+    ]
+
+
+def themed(values):
+    """What differs between the themes: colors and shadows."""
+    return {name: value for name, value in values.items() if name.startswith(("color.", "gray.", "shadow."))}
+
+
+def changed(tokens, before):
+    values = declare(tokens)
+    if values.keys() != before.keys():
+        stop(f"Every theme, palette and contrast needs the same variables, or some places keep the color of another one: {sorted(values.keys() ^ before.keys())}")
+    return {name: value for name, value in values.items() if value != before[name]}
+
+
+plain, night = declare(base), declare(dark)
+gray_plain, gray_night = declare(neutral), declare(neutral_dark)
+unlike = {name for name in plain if plain[name] != gray_plain[name] or night[name] != gray_night[name]}
+grounds = {ground: {name: f"var({variable(name)}-on-{ground})" for name, token in base.items() if ground in token.get("on", {})} for ground in ("surface", "floating")}
 # Not 0, which would never send the transitionend event that scripts wait for.
 still = {name: "1" if name.startswith("scale.") else "1ms" for name in plain
          if name.startswith(("motion.", "scale.")) and name != "motion.fade"}
+still["blur.change"] = "0px"
+clear = {"blur.behind": "0px", "blur.top": "0px", "blur.under": "0px"}
 defined = {variable(name) for name in plain}
-css = "\n\n".join([
-    f"/*!\n{(root / 'LICENSE').read_text(encoding='utf-8').strip()}\n*/",
+license = f"/*!\n{(root / 'LICENSE').read_text(encoding='utf-8').strip()}\n*/\n\n"
+css = license + "\n\n".join([
     "/* Generated from the tokens in https://github.com/taeyoon0137/design. Override a variable in your own file. */",
-    block(':root, [data-mono-theme="light"]', {name: value for name, value in plain.items() if name.startswith("color.")}),
-    block(':root:not([data-mono-theme="light"])', night, "(prefers-color-scheme: dark)"),
-    block('[data-mono-theme="dark"]', night),
-    block(":root", {name: value for name, value in plain.items() if not name.startswith("color.")}),
-    block(":root", smaller, "(hover: hover) and (pointer: fine)"),
+    *colors(themed(plain), themed(night)),
+    block(":root", {name: value for name, value in plain.items() if not name.startswith(("color.", "gray.", "shadow."))}),
+    block(":root", changed(cursor, plain), "(hover: hover) and (pointer: fine)"),
+    *([block(".read", changed(reading, plain))] if changed(reading, plain) else []),
+    *colors(changed(more, plain), changed(more_dark, night), "(prefers-contrast: more)"),
+    "/* The neutral grays, for the whole page: <html data-design-gray=\"neutral\">. */",
+    *colors({name: gray_plain[name] for name in gray_plain if name in unlike}, {name: gray_night[name] for name in gray_night if name in unlike}, gray="neutral"),
+    *colors(changed(neutral_more, gray_plain), changed(neutral_more_dark, gray_night), "(prefers-contrast: more)", "neutral"),
+    "/* What is see-through adds to its ground, so it has a form for each. An area of your own in the color surface or floating says so, and so does what lies on a fill, with surface. */",
+    *(block(f'[data-design-on="{ground}"]', values) for ground, values in grounds.items()),
     block(":root", still, "(prefers-reduced-motion: reduce)"),
+    block(':root[data-design-motion="reduce"]', still),
+    block(":root", clear, "(prefers-reduced-transparency: reduce)"),
 ]) + "\n"
 
 
-# ---------- Write DESIGN.md ----------
+# ---------- Write DESIGN.md and the chapters ----------
 
 
 def quoted(text):
     return json.dumps(text, ensure_ascii=False)
 
 
-def group(tokens, name):
-    return {path[len(name) + 1:]: token for path, token in tokens.items() if path.startswith(f"{name}.")}
+def flow(values):
+    return "{" + ", ".join(f"{name}: {value}" for name, value in values.items()) + "}"
 
 
+def pixels(tokens, name):
+    return {key: f"{token['value']['value']:g}px" for key, token in group(tokens, name).items()}
+
+
+def differing(tokens, before):
+    """What a context changes, as another set of the same names."""
+    return {name: token for name, token in tokens.items() if token["value"] != before[name]["value"]}
+
+
+def on_surface(tokens, usual):
+    """The see-through colors that need another form on gray. Where more contrast makes one solid, that form is solid too."""
+    return {name: token["on"]["surface"] for name, token in tokens.items() if "on" in token and usual[name]["on"]["surface"] != usual[name]["value"]}
+
+
+themes = {"light": base, "dark": dark, "light-neutral": neutral, "dark-neutral": neutral_dark}
+contrasts = {"light-more": differing(more, base), "dark-more": differing(more_dark, dark),
+             "light-neutral-more": differing(neutral_more, neutral), "dark-neutral-more": differing(neutral_more_dark, neutral_dark)}
+for theme, tokens in themes.items():
+    like = "canvas" if theme.startswith("light") else "surface"
+    for name, token in tokens.items():
+        if "on" in token and token["on"]["floating"] != (token["value"] if like == "canvas" else token["on"]["surface"]):
+            stop(f"{theme}: {name} on floating is not the one on {like}, as the section Tokens in src/guide.md says")
 head = [
     "---",
-    "# Generated by scripts/build.py from tokens/ and src/guide.md in https://github.com/taeyoon0137/design.",
-    "# Edit those files, not this one. This format has no place for springs, control sizes and the pressed scale. The text below lists them.",
+    "# Generated by scripts/build.py from tokens/ and src/guide.md in https://github.com/taeyoon0137/design. Edit those files, not this one.",
+    "# The section Tokens explains the groups and has the tokens this format has no place for.",
     "version: alpha",
     f"name: {quoted(resolver['name'])}",
     f"description: {quoted(resolver['description'])}",
     "colors:",
 ]
-for theme, tokens in (("light", base), ("dark", dark)):
+for theme, tokens in themes.items():
     head.append(f"  {theme}:")
-    head += [f"    {role}: {quoted(token['value']['hex'])}" for role, token in group(tokens, "color").items()]
-    head.append(f"    primary: {quoted(f'{{colors.{theme}.action}}')} # the name other tools look for, the same as action")
+    head += [f"    {role}: {quoted(paint(token['value']))}" + (f" # {about[f'color.{role}']}" if theme == "light" else "") for role, token in group(tokens, "color").items()]
+    head.append(f"    primary: {quoted(f'{{colors.{theme}.action}}')}" + (" # the name other tools look for, the same as action" if theme == "light" else ""))
+    other = {name[6:]: quoted(paint(form)) for name, form in on_surface(tokens, tokens).items()}
+    if other:
+        head.append(f"    on-surface: {flow(other)}")
+    head.append(f"    gray: {flow({quoted(step): quoted(paint(token['value'])) for step, token in group(tokens, 'gray').items()})}")
+for theme, tokens in contrasts.items():
+    other = {name[6:]: quoted(paint(form)) for name, form in on_surface(tokens, themes[theme[:-5]]).items()}
+    head.append(f"  {theme}: " + flow({**{role: quoted(paint(token["value"])) for role, token in group(tokens, "color").items()}, **({"on-surface": flow(other)} if other else {})}))
 head.append("typography:")
 for context, tokens in (("touch", base), ("cursor", cursor)):
     head.append(f"  {context}:")
     for role, token in group(tokens, "type").items():
         value = token["value"]
-        head += [f"    {role}:", f"      fontFamily: {quoted(fonts(value['fontFamily']))}", f"      fontSize: {value['fontSize']['value']:g}px",
-                 f"      fontWeight: {value['fontWeight']:g}", f"      lineHeight: {value['lineHeight']:g} # {value['lineHeight'] * 100:g}%"]
-head += ["rounded:", *(f"  {name}: {token['value']['value']:g}px" for name, token in group(base, "radius").items())]
-head += ["spacing:", *(f"  {quoted(name)}: {token['value']['value']:g}px" for name, token in group(base, "space").items())]
+        head.append(f"    {role}: " + flow({"fontSize": f"{value['fontSize']['value']:g}px", "fontWeight": f"{value['fontWeight']:g}", "lineHeight": f"{value['lineHeight']:g}"}))
+head.append("rounded:")
+for context, tokens in (("touch", base), ("cursor", cursor)):
+    head.append(f"  {context}: {flow(pixels(tokens, 'radius'))}")
+head += ["spacing:", *(f"  {quoted(name)}: {size}" for name, size in pixels(base, "space").items())]
+head += [f"  {kind}-{name}: {size}" for kind in ("gap", "inset", "size") for name, size in pixels(base, kind).items()]
+for context, tokens in (("reading", differing(reading, base)), ("cursor", differing(cursor, base))):
+    head.append(f"  {context}: {flow({f'{kind}-{name}': size for kind in ('gap', 'inset', 'size') for name, size in pixels(tokens, kind).items()})}")
 head.append("motion:")
 for name, token in group(base, "motion").items():
     if token["type"] == "transition":
         value = token["value"]
-        head += [f"  {name}:", f"    duration: {value['duration']['value']:g}ms", f"    delay: {value['delay']['value']:g}ms",
-                 f"    timingFunction: {curve(value['timingFunction'])}"]
+        head.append(f"  {name}: " + flow({"duration": f"{value['duration']['value']:g}ms", "delay": f"{value['delay']['value']:g}ms",
+                                          "timingFunction": curve(value["timingFunction"])}) + f" # {about[f'motion.{name}']}. The curve is {', '.join(f'{point:g}' for point in value['timingFunction'])}")
 head.append("---")
 
 
@@ -329,7 +577,9 @@ def shown(token):
     if "percent" in token:
         return f"{token['percent']:g}%"
     if kind == "color":
-        return f"`{value['hex']}`"
+        return f"`{value['hex']}`" + (f" {value['alpha'] * 100:g}%" if "alpha" in value else "")
+    if kind == "shadow":
+        return f"`{cast(value)}`"
     if kind == "dimension":
         return f"{value['value']:g} px"
     if kind == "duration":
@@ -354,90 +604,311 @@ def apple(name):
 
 
 regular, strong = (shown(base[f"font.weight.{name}"]) for name in ("regular", "strong"))
-rows = {"color": [], "type": [], "size": [], "motion": []}
+rows = {"gray": [], "color": [], "type": [], "size": [], "radius": [], "motion": [], "blur": [], "gap": [], "inset": []}
+everyday = [re.findall(r"\d+", text(f"gray.{theme}")) for theme in ("light", "dark")]
+for step, token in group(base, "gray").items():
+    rows["gray"].append([step, *(shown(tokens[f"gray.{step}"]) for tokens in (base, dark, neutral, neutral_dark)), " and ".join(theme for theme, steps in zip(("light", "dark"), everyday) if step in steps)])
 for role, token in group(base, "color").items():
-    rows["color"].append([f"`{role}`", shown(token), shown(dark[f"color.{role}"]), text(f"color.{role}"), apple(f"color.{role}")])
+    rows["color"].append([f"`{role}`", shown(token), shown(dark[f"color.{role}"]), shown(neutral[f"color.{role}"]), shown(neutral_dark[f"color.{role}"]), text(f"color.{role}"), apple(f"color.{role}")])
 for role, token in group(base, "type").items():
     value, smaller_size = token["value"], cursor[f"type.{role}"]["value"]["fontSize"]
     weight = f"{value['fontWeight']:g}"
     rows["type"].append([f"`{role}`", f"{value['fontSize']['value']:g} px", f"{smaller_size['value']:g} px", f"{value['lineHeight'] * 100:g}%",
                          f"{regular}, strong {strong}" if weight == regular else weight, text(f"type.{role}"), apple(f"type.{role}")])
-for name, token in group(base, "size").items():
-    rows["size"].append([f"`{name}`", shown(token), shown(cursor[f"size.{name}"]), text(f"size.{name}")])
+for kind in ("size", "radius"):
+    for name, token in group(base, kind).items():
+        rows[kind].append([f"`{name}`", shown(token), shown(cursor[f"{kind}.{name}"]), text(f"{kind}.{name}")])
 for name in dict.fromkeys(path.split(".")[1] for path in base if path.startswith("motion.")):
     token = base.get(f"motion.{name}")
     timing = shown(token) if token else "Spring, response {}, damping {}".format(
         *(shown(base[f"motion.{name}.{part}"]) for part in ("response", "damping")))
     rows["motion"].append([f"`{name}`", timing, text(f"motion.{name}")])
+for name, token in group(base, "blur").items():
+    rows["blur"].append([f"`{name}`", shown(token), text(f"blur.{name}")])
+for name, token in group(base, "gap").items():
+    rows["gap"].append([f"`gap-{name}`", shown(token), shown(reading[f"gap.{name}"]), text(f"gap.{name}")])
+for name, token in group(base, "inset").items():
+    rows["inset"].append([f"`inset-{name}`", shown(token), shown(cursor[f"inset.{name}"]), text(f"inset.{name}")])
+rest = []  # what the start of DESIGN.md has no place for
+for name in dict.fromkeys(path.split(".")[1] for path in base if path.startswith("motion.") and path.endswith(".response")):
+    response, damping = (base[f"motion.{name}.{part}"] for part in ("response", "damping"))
+    rest.append([f"`motion-{name}`", f"Spring, response {shown(response)}, damping {shown(damping)}, stiffness {(2 * math.pi / response['value']['value'] * 1000) ** 2:.0f}", text(f"motion.{name}")])
+rest += [[f"`scale-{name}`", shown(token), text(f"scale.{name}")] for name, token in group(base, "scale").items()]
+rest += [[f"`blur-{name}`", shown(token), text(f"blur.{name}")] for name, token in group(base, "blur").items()]
+for name, token in group(base, "shadow").items():
+    size = "{} px down, blur {} px".format(*(f"{token['value'][part]['value']:g}" for part in ("offsetY", "blur")))
+    if token["value"]["offsetX"]["value"] or token["value"]["spread"]["value"] or any({**tokens[f"shadow.{name}"]["value"], "color": 0} != {**token["value"], "color": 0} for tokens in themes.values()):
+        stop(f"shadow.{name}: the table of the rest in DESIGN.md has no place for an offset to the side, a spread or a size that differs by theme")
+    paints = {theme: f"`{paint(tokens[f'shadow.{name}']['value']['color'])}`" for theme, tokens in themes.items()}
+    if paints["dark"] != paints["dark-neutral"]:
+        stop(f"shadow.{name}: the table of the rest in DESIGN.md names one color for dark")
+    rest.append([f"`shadow-{name}`", f"{size}, {paints['light']}, neutral {paints['light-neutral']}, dark {paints['dark']}", text(f"shadow.{name}")])
+rest.append(["`measure`", f"{shown(base['measure'])} em", text("measure")])
+rest.append(["`font-family`", f"`{fonts(base['font.family']['value'])}`", f"{text('font.family')}. In an app for Apple platforms, name no font"])
+rest.append(["`font-weight-strong`", strong, text("font.weight.strong")])
 tables = {
-    "color": table(["Role", "Light", "Dark", "Use for", "Apple platforms"], rows["color"]),
+    "rest": table(["Token", "Value", "Use for"], rest),
+    "gray": table(["Step", "Light", "Dark", "Neutral, light", "Neutral, dark", "Everyday"], rows["gray"]),
+    "color": table(["Role", "Light", "Dark", "Neutral, light", "Neutral, dark", "Use for", "On Apple platforms"], rows["color"]),
     "type": table(["Role", "Touch", "Mouse, trackpad", "Line height", "Weight", "Use for", "Apple platforms"], rows["type"]),
     "size": table(["Size", "Touch", "Mouse, trackpad", "Use for"], rows["size"]),
+    "radius": table(["Corner", "Touch", "Mouse, trackpad", "Use for"], rows["radius"]),
     "motion": table(["Movement", "Timing", "Use for"], rows["motion"]),
+    "blur": table(["Blur", "Radius", "Use for"], rows["blur"]),
+    "gap": rows["gap"] and table(["Distance", "Working", "Reading", "Use for"], rows["gap"]),
+    "inset": rows["inset"] and table(["Inset", "Touch", "Mouse, trackpad", "Use for"], rows["inset"]),
 }
 
 
-def fill(match):
-    """{{radius.sm}} is a value, {{space}} all values of a group, {{table color}} a table."""
-    name = match[1]
+def said(tokens, name):
+    """A token or all tokens of a group, as people read them in a sentence."""
+    if name in tokens:
+        return shown(tokens[name]) + ("em" if name == "measure" else "")
+    values = [shown(token).rpartition(" ") for token in group(tokens, name).values()]
+    if values and len({unit for _, _, unit in values}) == 1:
+        return f"{', '.join(value for value, _, _ in values)} {values[0][2]}"
+
+
+def filled(name):
+    """The text for {{radius.sm}}, a value, {{space}}, all values of a group, or {{table color}}, a table. None if there is none."""
     path, _, key = name.rpartition(".")
-    if name.startswith("table ") and name[6:] in tables:
-        return tables[name[6:]]
-    if name in base:
-        return shown(base[name])
+    if name.startswith("table "):
+        return tables.get(name[6:]) or None
     if key == "range" and key in base.get(path, {}):
         return "{} to {}%".format(*base[path][key])
     if key == "apple" and path in base:
         return apple(path)
-    values = [shown(token).rpartition(" ") for token in group(base, name).values()]
-    if values and len({unit for _, _, unit in values}) == 1:
-        return f"{', '.join(value for value, _, _ in values)} {values[0][2]}"
-    return stop(f"src/guide.md: {match[0]} is neither a token, a group with one unit nor a table")
+    value = said(base, name)
+    for tokens, when in ((cursor, "with a mouse"), (dark, "in dark")):
+        if value and said(tokens, name) != value:
+            return f"{value} ({said(tokens, name)} {when})"
+    return value
 
 
-body = re.sub(r"\{\{(.*?)\}\}", fill, (root / "src/guide.md").read_text(encoding="utf-8"))
-design = "\n".join(head) + "\n\n" + body
+figures = root / "guide/figures"
+problems = []  # collected, so that one run shows everything that is wrong with the documents
+
+
+def picture(match, page):
+    """<!-- figure: name | what it shows --> becomes the text in src/figures/name.md, guide/figures/name.png or .svg, or a link to name.mp4. Without a file it is left out."""
+    name, _, words = match[2].partition("|")
+    drawn = root / "src/figures" / f"{name.strip()}.md"  # both sides, both themes and the words for each, written when the pictures were taken
+    if match[1] == "figure" and drawn.is_file():
+        return drawn.read_text(encoding="utf-8").strip().replace("../figures/", posixpath.relpath("guide/figures", posixpath.dirname(page) or ".") + "/") + "\n\n"
+    words = re.sub(r"\s*\|\s*", "; ", words.strip()).replace("[", "(").replace("]", ")")
+    for end in ("mp4",) if match[1] == "video" else ("png", "svg"):
+        if (figures / f"{name.strip()}.{end}").is_file():
+            place = posixpath.relpath(f"guide/figures/{name.strip()}.{end}", posixpath.dirname(page) or ".")
+            return f"[Film: {words}]({place})\n\n" if match[1] == "video" else f"![{words}]({place})\n\n"
+    return ""
+
+
+def finish(page, source):
+    """Fill in the tokens and pictures of one page. Notes for the people who write the guide stay in src/."""
+    text = (root / source).read_text(encoding="utf-8")
+
+    def fill(match):
+        value = filled(match[1])
+        if value is None:
+            problems.append(f"{source}: {match[0]} is neither a token, a group with one unit nor a table")
+        return value or match[0]
+
+    # Code keeps its comments, because they tell people what to write there.
+    pieces = re.split(r"(^```.*?^```$)", text, flags=re.M | re.S)
+    for index in range(0, len(pieces), 2):
+        piece = re.sub(r"^<!-- (figure|video): (.*?) -->\n", lambda match: picture(match, page), pieces[index], flags=re.M)
+        piece = re.sub(r"^<!--.*?-->\n|[ \t]*<!--.*?-->", "", piece, flags=re.M | re.S)
+        piece = re.sub(r"\n{3,}", "\n\n", piece)
+        pieces[index] = re.sub(r"\{\{(.*?)\}\}", fill, piece)
+        if re.search(r"\{\{|\}\}", re.sub(r"\{\{.*?\}\}", "", pieces[index])):
+            problems.append(f"{source}: a {{{{ or }}}} has no partner")
+    return "".join(pieces)
+
+
+sources = {"DESIGN.md": "src/guide.md"}
+sources.update({f"guide/{path.relative_to(root / 'src/guide').as_posix()}": path.relative_to(root).as_posix()
+                for path in sorted((root / "src/guide").rglob("*.md"))})
+bodies = {page: finish(page, source) for page, source in sources.items()}
+pages = {page: ("\n".join(head) + "\n\n" if page == "DESIGN.md" else f"<!-- Generated by scripts/build.py. Edit {sources[page]} instead. -->\n\n") + body
+         for page, body in bodies.items()}
 
 
 # ---------- Check the documents ----------
 
-prose = re.sub(r"^```.*?^```$", "", body, flags=re.M | re.S)
-titles = re.findall(r"^## (.+)$", prose, re.M)
-official = ["Overview", "Colors", "Typography", "Layout", "Elevation & Depth", "Shapes", "Motion & Micro-interaction",
-            "Voice & Content Strategy", "Components", "Do's and Don'ts"]
-if len(set(titles)) < len(titles):
-    stop(f"src/guide.md repeats a section title: {titles}")
-if [title for title in titles if title in official] != [title for title in official if title in titles]:
-    stop(f"src/guide.md: keep these sections in this order: {', '.join(official)}")
-if re.search(r"^```ya?ml", body, re.M):
-    stop("src/guide.md: a YAML block would be read as more tokens")
-if re.search(r"`@[\w./-]+\.\w+(#[\w-]+)?`", body):
-    stop("src/guide.md: a file reference breaks when DESIGN.md is read alone")
-anchors = {re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-") for title in re.findall(r"^#+ (.+)$", prose, re.M)}
-for name in ("src/guide.md", "README.md", "AGENTS.md", "docs/adoption.md", "docs/workflow.md", "preview/preview.css"):
+
+def prose(text):
+    return re.sub(r"^```.*?^```$", "", text, flags=re.M | re.S)
+
+
+def anchors(text):
+    """The names GitHub gives to the titles. The second title with the same words gets -1."""
+    found = set()
+    for title in re.findall(r"^#+ (.+)$", prose(text), re.M):
+        title = re.sub(r"\[(.*?)\]\(.*?\)", r"\1", title)
+        name = first = re.sub(r"[^\w -]", "", title.strip().lower()).replace(" ", "-")
+        count = 0
+        while name in found:
+            count += 1
+            name = f"{first}-{count}"
+        found.add(name)
+    return found
+
+
+def links(text):
+    """The links of a text that lead to a file or section beside it, as (path, section)."""
+    text = re.sub(r"`[^`\n]*`", "", re.sub(r"<!--.*?-->", "", prose(text), flags=re.S))
+    return [goal.partition("#")[::2] for goal in re.findall(r"\]\(([^)\s]+)", text) if not re.match(r"[a-z][a-z+.-]*:|//", goal)]
+
+
+for page, body in bodies.items():
+    if re.search(r"^```ya?ml", body, re.M):
+        problems.append(f"{sources[page]}: a YAML block would be read as more tokens")
+    if re.search(r"`@[\w./-]+\.\w+(#[\w-]+)?`", body):
+        problems.append(f"{sources[page]}: a file reference breaks when the page is read alone")
+
+# Links. The guide is also handed out without the rest of the repository, so its links stay inside it.
+sections = {page: anchors(body) for page, body in bodies.items()}
+reached, waiting = {"DESIGN.md"}, ["DESIGN.md"]
+while waiting:
+    page = waiting.pop()
+    for path, section in links(bodies[page]):
+        goal = posixpath.normpath(posixpath.join(posixpath.dirname(page), path)) if path else page
+        if goal not in pages and not (goal.startswith("guide/") and (root / goal).is_file()):
+            problems.append(f"{sources[page]} links to {path}, which is not part of the guide. Link to files outside of it by their address on GitHub")
+        elif section and section not in sections.get(goal, ()):
+            problems.append(f"{sources[page]} links to {goal}#{section}, a section that does not exist")
+        if goal in pages and goal not in reached:
+            reached.add(goal)
+            waiting.append(goal)
+for page in sorted(pages.keys() - reached):
+    problems.append(f"{sources[page]}: no page of the guide leads here from DESIGN.md")
+
+documents = ["README.md", "AGENTS.md", *(path.relative_to(root).as_posix() for folder in ("docs", "skills", ".changeset") for path in sorted((root / folder).rglob("*.md")))]
+for name in documents:
+    for path, section in links((root / name).read_text(encoding="utf-8")):
+        goal = posixpath.normpath(posixpath.join(posixpath.dirname(name), path)) if path else name
+        if goal not in pages and not (root / goal).exists():
+            problems.append(f"{name} links to {path}, which does not exist")
+        elif section and goal.endswith(".md"):
+            if section not in (sections[goal] if goal in sections else anchors((root / goal).read_text(encoding="utf-8"))):
+                problems.append(f"{name} links to {goal}#{section}, a section that does not exist")
+# Links by address lead to a published version, so only the file and the section have to exist here.
+address = re.compile(r"https://(?:github\.com/taeyoon0137/design/(?:blob|tree)|raw\.githubusercontent\.com/taeyoon0137/design)/[^/\s]+/([\w./-]*[\w-])(?:#([\w-]+))?")
+for name, text in [*((sources[page], body) for page, body in bodies.items()), *((name, (root / name).read_text(encoding="utf-8")) for name in documents)]:
+    for goal, section in address.findall(text):
+        if goal not in pages and not (root / goal).exists():
+            problems.append(f"{name} links to {goal} on GitHub, which does not exist here")
+        elif section and goal.endswith(".md") and section not in (sections[goal] if goal in sections else anchors((root / goal).read_text(encoding="utf-8"))):
+            problems.append(f"{name} links to {goal}#{section} on GitHub, a section that does not exist here")
+
+web = {name: (root / "src" / name).read_text(encoding="utf-8") for name in ("controls.css", "moves.js", "check.mjs", "film.mjs")}
+if [base[f"motion.enter.{part}"]["value"] for part in ("response", "damping")] != [{"value": int(re.search(r"const response = (\d+)", web["moves.js"])[1]), "unit": "ms"}, 1]:
+    stop("src/moves.js: the spring of drag() is motion.enter, so change its response with the token. It is written for a damping of 1")
+if [float(part) for part in re.search(r"spring\(at - goal, speed, (\d+), ([\d.]+)\)", web["moves.js"]).groups()] != [base["motion.move.response"]["value"]["value"], base["motion.move.damping"]["value"]]:
+    stop("src/moves.js: the spring of room() is motion.move, so change its numbers with the token")
+if [float(part) for part in re.search(r"const time = (\d+), way .* x1 = Math\.min\(([\d.]+),.* x2 = ([\d.]+), y2 = ([\d.]+)", web["moves.js"]).groups()] != [base["motion.travel"]["value"]["duration"]["value"], *(base["motion.travel"]["value"]["timingFunction"][n] for n in (0, 2, 3))]:
+    stop("src/moves.js: travel() is motion.travel, so change its numbers with the token")
+# A switch of the page asks for less motion as well as the setting of the system does. Both get the same rules.
+calm = re.findall(r"^@media \(prefers-reduced-motion: reduce\) \{\n(.*?)^\}\n", web["controls.css"], re.M | re.S)
+if len(calm) != 1 or web["controls.css"].count("(prefers-reduced-motion") != 1:
+    stop("src/controls.css: keep everything for reduced motion in one block, which starts and ends at the start of a line")
+web["controls.css"] = web["controls.css"].replace(calm[0] + "}\n", calm[0] + '}\n:where([data-design-motion="reduce"]) {\n' + calm[0] + "}\n")
+# A picture in CSS cannot read a variable, so a gray in one is written as {control} and filled in here for every theme, palette and contrast.
+drawn = dict(re.findall(r"^  (--[a-z-]+): (url\(.*\{[a-z-]+\}.*\));\n", web["controls.css"], re.M))
+def draw(tokens):
+    return {name: re.sub(r"\{([a-z-]+)\}", lambda match: "%23" + tokens[f"color.{match[1]}"]["value"]["hex"][1:], picture) for name, picture in drawn.items()}
+here = "/* build.py: pictures with a gray */"
+if not drawn or web["controls.css"].count(here) != 1:
+    stop(f"src/controls.css: keep the pictures with a gray and one line {here}")
+for name, picture in drawn.items():
+    web["controls.css"] = web["controls.css"].replace(f"  {name}: {picture};\n", "")
+web["controls.css"] = web["controls.css"].replace(here, "\n".join([
+    *colors(draw(base), draw(dark)), *colors(draw(more), draw(more_dark), "(prefers-contrast: more)"),
+    *colors(draw(neutral), draw(neutral_dark), gray="neutral"), *colors(draw(neutral_more), draw(neutral_more_dark), "(prefers-contrast: more)", "neutral")]))
+typed = re.findall(r"(?:#|%23)(?!0{3}\b|f{3}\b)[0-9a-f]{3,8}\b|\brgba?\([^)]*\)", re.sub(r"/\*.*?\*/", "", (root / "src/controls.css").read_text(encoding="utf-8"), flags=re.S))
+if typed:
+    problems.append(f"src/controls.css types a color instead of a token: {sorted(set(typed))}")
+names = [*documents, *sources.values(), *(f"{folder}/{path.name}" for folder in ("src", "preview") for path in sorted((root / folder).glob("*.*[a-z]")) if path.suffix != ".md")]
+for name in names:
     source = (root / name).read_text(encoding="utf-8")
-    lost = set(re.findall(r"DESIGN\.md#([\w-]+)", source)) | set(re.findall(r"\]\(#([\w-]+)\)", source) if name == "src/guide.md" else [])
-    if lost - anchors:
-        stop(f"{name} links to sections DESIGN.md does not have: {sorted(lost - anchors)}")
-    unknown = set(re.findall(r"--mono-[a-z0-9-]*[a-z0-9]", source)) - defined
+    # A script may put a name together, as in `--design-type-${name}`.
+    unknown = set(re.findall(r"--design-[a-z0-9-]*[a-z0-9](?![a-z0-9-]*\$\{)", source)) - defined
     if unknown:
-        stop(f"{name} uses variables that no token defines: {sorted(unknown)}")
+        problems.append(f"{name} uses variables that no token defines: {sorted(unknown)}")
     if re.search(r"letter-spacing\s*:", source):
-        stop(f"{name} sets letter spacing, which the guide leaves to the font")
+        problems.append(f"{name} sets letter spacing, which the guide leaves to the font")
+    unknown = {word for words in re.findall(r'class="([^"]+)"', source) for word in words.split()} - set(re.findall(r"\.([a-z]+)", web["controls.css"]))
+    if unknown:
+        problems.append(f"{name} uses classes that src/controls.css does not have: {sorted(unknown)}")
+    ids = re.findall(r'\sid="([^"]+)"', source) if name.endswith(".html") else []
+    if len(set(ids)) < len(ids):
+        problems.append(f"{name} gives several elements one id: {sorted({name for name in ids if ids.count(name) > 1})}")
+if problems:
+    stop("\n".join(dict.fromkeys(problems)))
+
+
+# ---------- Write the tokens for other tools ----------
+
+
+colored = ("color.", "gray.", "shadow.")
+parts_only = ("font.size.", "font.line-height.", "font.letter-spacing", "type-size.")  # already inside the text roles
+
+
+def plainly(tokens, usual=None):
+    """Tokens with their final values as groups of the token format. The sources need this script for the hue of a see-through gray."""
+    tree = {}
+    for name, token in tokens.items():
+        path = re.sub(r"^color\.", "", name)
+        *groups, last = path.split(".")
+        node = tree
+        for part in groups:
+            node = node.setdefault(part, {})
+        node[last] = {"$type": token["type"], "$value": token["value"], **({"$description": about[name]} if name in about else {})}
+    for name, form in on_surface(tokens, usual or tokens).items():
+        tree.setdefault("on-surface", {})[name[6:]] = {"$type": "color", "$value": form}
+    return tree
+
+
+def only(tokens, themed):
+    return {name: token for name, token in tokens.items() if name.startswith(colored) == themed and not name.startswith(parts_only)}
+
+
+exported = json.dumps({
+    "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+    "$description": "Generated from the tokens in https://github.com/taeyoon0137/design, with every value final. base is for touch. A group with fewer names holds only what changes. DESIGN.md explains the groups.",
+    "base": plainly(only(base, False)), "cursor": plainly(only(differing(cursor, base), False)), "reading": plainly(only(differing(reading, base), False)),
+    **{theme: plainly(only(tokens, True), themes[theme.removesuffix("-more")]) for theme, tokens in {**themes, **contrasts}.items()},
+}, ensure_ascii=False, indent=1) + "\n"
 
 
 # ---------- Finish ----------
 
-target = root / "DESIGN.md"
+stray = sorted({path.relative_to(root).as_posix() for path in (root / "guide").rglob("*.md")} - pages.keys())
 if check:
-    if not target.exists() or target.read_bytes() != design.encode("utf-8"):
-        stop("DESIGN.md is out of date. Edit tokens/ or src/guide.md, run python3 scripts/build.py and commit the result.")
-    print("DESIGN.md matches tokens/ and src/guide.md")
+    late = [page for page, text in pages.items() if not (root / page).exists() or (root / page).read_bytes() != text.encode("utf-8")]
+    if late or stray:
+        stop(f"Out of date: {', '.join(late + stray)}. Edit tokens/ or src/, run python3 scripts/build.py and commit the result.")
+    print("DESIGN.md and guide/ match tokens/ and src/")
 else:
-    target.write_bytes(design.encode("utf-8"))
-    out = root / "dist/monochrome.css"
-    out.parent.mkdir(exist_ok=True)
-    out.write_bytes(css.encode("utf-8"))
-    digest = hashlib.sha256(css.encode("utf-8")).hexdigest()
-    out.with_suffix(".css.sha256").write_bytes(f"{digest}  {out.name}\n".encode("utf-8"))
-    print(f"DESIGN.md\n{out.name}  {digest}")
+    for page, text in pages.items():
+        (root / page).parent.mkdir(parents=True, exist_ok=True)
+        (root / page).write_bytes(text.encode("utf-8"))
+    for page in stray:
+        (root / page).unlink()
+    print(f"DESIGN.md and {len(pages) - 1} chapters in guide/")
+    out = root / "dist"
+    out.mkdir(exist_ok=True)
+    # The guide with all its chapters. Its links work because the files keep their places. The fixed date gives the same bytes every time.
+    with zipfile.ZipFile(out / "guide.zip", "w", zipfile.ZIP_DEFLATED) as bundle:
+        pictures = [path.relative_to(root).as_posix() for path in sorted(figures.glob("*")) if path.suffix in (".png", ".svg", ".mp4")]
+        for name in ["LICENSE", *sorted(pages), *pictures]:
+            entry = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+            entry.compress_type = zipfile.ZIP_DEFLATED
+            entry.external_attr = 0o644 << 16
+            bundle.writestr(entry, (root / name).read_bytes())
+    for name, source in {"tokens.css": css, "tokens.json": exported, **{name: license + source for name, source in web.items()}}.items():
+        (out / name).write_bytes(source.encode("utf-8"))
+    for name in ["guide.zip", "tokens.css", "tokens.json", *web]:
+        digest = hashlib.sha256((out / name).read_bytes()).hexdigest()
+        (out / f"{name}.sha256").write_bytes(f"{digest}  {name}\n".encode("utf-8"))
+        print(f"{digest}  dist/{name}")

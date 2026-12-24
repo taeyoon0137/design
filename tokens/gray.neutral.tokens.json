@@ -1,0 +1,53 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "gray": {
+    "$type": "color",
+    "$description": "The neutral grays. The steps have numbers and no names. For everyday use take white, black and the steps that the group names.",
+    "light": {
+      "$description": "Everyday steps: 2, 4, 6, 13, 17, 20",
+      "1": { "$value": { "colorSpace": "srgb", "components": [0.984, 0.984, 0.984], "hex": "#fbfbfb" } },
+      "2": { "$value": { "colorSpace": "srgb", "components": [0.961, 0.961, 0.961], "hex": "#f5f5f5" } },
+      "3": { "$value": { "colorSpace": "srgb", "components": [0.937, 0.937, 0.937], "hex": "#efefef" } },
+      "4": { "$value": { "colorSpace": "srgb", "components": [0.91, 0.91, 0.91], "hex": "#e8e8e8" } },
+      "5": { "$value": { "colorSpace": "srgb", "components": [0.878, 0.878, 0.878], "hex": "#e0e0e0" } },
+      "6": { "$value": { "colorSpace": "srgb", "components": [0.839, 0.839, 0.839], "hex": "#d6d6d6" } },
+      "7": { "$value": { "colorSpace": "srgb", "components": [0.8, 0.8, 0.8], "hex": "#cccccc" } },
+      "8": { "$value": { "colorSpace": "srgb", "components": [0.757, 0.757, 0.757], "hex": "#c1c1c1" } },
+      "9": { "$value": { "colorSpace": "srgb", "components": [0.71, 0.71, 0.71], "hex": "#b5b5b5" } },
+      "10": { "$value": { "colorSpace": "srgb", "components": [0.663, 0.663, 0.663], "hex": "#a9a9a9" } },
+      "11": { "$value": { "colorSpace": "srgb", "components": [0.612, 0.612, 0.612], "hex": "#9c9c9c" } },
+      "12": { "$value": { "colorSpace": "srgb", "components": [0.561, 0.561, 0.561], "hex": "#8f8f8f" } },
+      "13": { "$value": { "colorSpace": "srgb", "components": [0.51, 0.51, 0.51], "hex": "#828282" } },
+      "14": { "$value": { "colorSpace": "srgb", "components": [0.455, 0.455, 0.455], "hex": "#747474" } },
+      "15": { "$value": { "colorSpace": "srgb", "components": [0.404, 0.404, 0.404], "hex": "#676767" } },
+      "16": { "$value": { "colorSpace": "srgb", "components": [0.353, 0.353, 0.353], "hex": "#5a5a5a" } },
+      "17": { "$value": { "colorSpace": "srgb", "components": [0.302, 0.302, 0.302], "hex": "#4d4d4d" } },
+      "18": { "$value": { "colorSpace": "srgb", "components": [0.247, 0.247, 0.247], "hex": "#3f3f3f" } },
+      "19": { "$value": { "colorSpace": "srgb", "components": [0.188, 0.188, 0.188], "hex": "#303030" } },
+      "20": { "$value": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "hex": "#1e1e1e" } }
+    },
+    "dark": {
+      "$description": "Everyday steps: 3, 6, 8, 14, 17, 20",
+      "1": { "$value": { "colorSpace": "srgb", "components": [0.063, 0.063, 0.063], "hex": "#101010" } },
+      "2": { "$value": { "colorSpace": "srgb", "components": [0.086, 0.086, 0.086], "hex": "#161616" } },
+      "3": { "$value": { "colorSpace": "srgb", "components": [0.11, 0.11, 0.11], "hex": "#1c1c1c" } },
+      "4": { "$value": { "colorSpace": "srgb", "components": [0.133, 0.133, 0.133], "hex": "#222222" } },
+      "5": { "$value": { "colorSpace": "srgb", "components": [0.157, 0.157, 0.157], "hex": "#282828" } },
+      "6": { "$value": { "colorSpace": "srgb", "components": [0.184, 0.184, 0.184], "hex": "#2f2f2f" } },
+      "7": { "$value": { "colorSpace": "srgb", "components": [0.212, 0.212, 0.212], "hex": "#363636" } },
+      "8": { "$value": { "colorSpace": "srgb", "components": [0.243, 0.243, 0.243], "hex": "#3e3e3e" } },
+      "9": { "$value": { "colorSpace": "srgb", "components": [0.275, 0.275, 0.275], "hex": "#464646" } },
+      "10": { "$value": { "colorSpace": "srgb", "components": [0.31, 0.31, 0.31], "hex": "#4f4f4f" } },
+      "11": { "$value": { "colorSpace": "srgb", "components": [0.349, 0.349, 0.349], "hex": "#595959" } },
+      "12": { "$value": { "colorSpace": "srgb", "components": [0.392, 0.392, 0.392], "hex": "#646464" } },
+      "13": { "$value": { "colorSpace": "srgb", "components": [0.435, 0.435, 0.435], "hex": "#6f6f6f" } },
+      "14": { "$value": { "colorSpace": "srgb", "components": [0.486, 0.486, 0.486], "hex": "#7c7c7c" } },
+      "15": { "$value": { "colorSpace": "srgb", "components": [0.541, 0.541, 0.541], "hex": "#8a8a8a" } },
+      "16": { "$value": { "colorSpace": "srgb", "components": [0.6, 0.6, 0.6], "hex": "#999999" } },
+      "17": { "$value": { "colorSpace": "srgb", "components": [0.667, 0.667, 0.667], "hex": "#aaaaaa" } },
+      "18": { "$value": { "colorSpace": "srgb", "components": [0.737, 0.737, 0.737], "hex": "#bcbcbc" } },
+      "19": { "$value": { "colorSpace": "srgb", "components": [0.82, 0.82, 0.82], "hex": "#d1d1d1" } },
+      "20": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "hex": "#e7e7e7" } }
+    }
+  }
+}

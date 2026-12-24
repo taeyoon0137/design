@@ -4,15 +4,16 @@
     "$description": "The parts of the text roles below. Screens use the roles, not these parts.",
     "family": {
       "$type": "fontFamily",
-      "$value": ["system-ui", "sans-serif"],
-      "$description": "The font of the operating system"
+      "$value": ["-apple-system", "BlinkMacSystemFont", "Apple SD Gothic Neo", "Pretendard JP", "Pretendard", "sans-serif"],
+      "$description": "The system font of Apple platforms. Pretendard only stands in for it where Apple's fonts are missing"
     },
     "size": {
       "$type": "dimension",
-      "$description": "The only text sizes. Each one is a step in at least three of these: Apple's iOS text styles, Material 3, Fluent 2 and Radix Themes.",
+      "$description": "The only text sizes. Each one is a step in at least three published scales, which docs/measuring.md names. 17 is the exception: it is the body text of iOS, and only what people read for long has it.",
       "12": { "$value": { "value": 12, "unit": "px" } },
       "14": { "$value": { "value": 14, "unit": "px" } },
       "16": { "$value": { "value": 16, "unit": "px" } },
+      "17": { "$value": { "value": 17, "unit": "px" } },
       "20": { "$value": { "value": 20, "unit": "px" } },
       "24": { "$value": { "value": 24, "unit": "px" } },
       "28": { "$value": { "value": 28, "unit": "px" } }
@@ -22,9 +23,14 @@
       "$description": "The only weights.",
       "regular": { "$value": 400 },
       "strong": {
-        "$value": 500,
-        "$description": "Title, heading, and emphasis in any role",
-        "$extensions": { "io.github.taeyoon0137.design": { "apple": ".medium" } }
+        "$value": 600,
+        "$description": "Every title below the title of a screen, the current choice and the next action",
+        "$extensions": { "io.github.taeyoon0137.design": { "apple": ".semibold" } }
+      },
+      "bold": {
+        "$value": 700,
+        "$description": "The title of a screen",
+        "$extensions": { "io.github.taeyoon0137.design": { "apple": ".bold" } }
       }
     },
     "line-height": {
@@ -44,6 +50,11 @@
         "$value": 1.5,
         "$description": "Sentences",
         "$extensions": { "io.github.taeyoon0137.design": { "percent": 150, "range": [140, 160] } }
+      },
+      "read": {
+        "$value": 1.6,
+        "$description": "Paragraphs that people read in a row",
+        "$extensions": { "io.github.taeyoon0137.design": { "percent": 160, "range": [140, 160] } }
       }
     },
     "letter-spacing": {
@@ -59,12 +70,12 @@
       "$value": {
         "fontFamily": "{font.family}",
         "fontSize": "{type-size.title}",
-        "fontWeight": "{font.weight.strong}",
+        "fontWeight": "{font.weight.bold}",
         "letterSpacing": "{font.letter-spacing}",
         "lineHeight": "{font.line-height.tight}"
       },
-      "$description": "The line people read first: the screen title or its main number. One per screen",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Title 1 (`.title`)" } }
+      "$description": "The most important thing on the screen: the number that answers first, otherwise the title of the screen. At most one, or one on each side of a split screen",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Title 1, bold (`.title.bold()`)" } }
     },
     "heading": {
       "$value": {
@@ -74,8 +85,8 @@
         "letterSpacing": "{font.letter-spacing}",
         "lineHeight": "{font.line-height.tight}"
       },
-      "$description": "Title of a part, in a long text or on a page with several parts",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Title 3 (`.title3`)" } }
+      "$description": "The title of a sheet, and of a group on a screen or in an article. In a sheet, the title of a group only if it has other titles below it",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Title 3, semibold (`.title3.weight(.semibold)`)" } }
     },
     "label": {
       "$value": {
@@ -85,7 +96,7 @@
         "letterSpacing": "{font.letter-spacing}",
         "lineHeight": "{font.line-height.tight}"
       },
-      "$description": "Rows, buttons, fields, and the titles of sheets, dialogs and top bars",
+      "$description": "Rows, buttons and fields. With strong weight, a title inside a group, any other title of a group in a sheet, and the title of a dialog or a top bar",
       "$extensions": { "io.github.taeyoon0137.design": { "apple": "Body (`.body`)" } }
     },
     "body": {
@@ -96,7 +107,18 @@
         "letterSpacing": "{font.letter-spacing}",
         "lineHeight": "{font.line-height.body}"
       },
-      "$description": "Sentences that run over two lines or more",
+      "$description": "Sentences, and text that can run over more than two lines",
+      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Body (`.body`)" } }
+    },
+    "read": {
+      "$value": {
+        "fontFamily": "{font.family}",
+        "fontSize": "{type-size.read}",
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": "{font.letter-spacing}",
+        "lineHeight": "{font.line-height.read}"
+      },
+      "$description": "Several paragraphs that people read in a row, on a reading screen",
       "$extensions": { "io.github.taeyoon0137.design": { "apple": "Body (`.body`)" } }
     },
     "caption": {
@@ -107,7 +129,7 @@
         "letterSpacing": "{font.letter-spacing}",
         "lineHeight": "{font.line-height.caption}"
       },
-      "$description": "Supporting text, group titles, hints",
+      "$description": "Supporting text, hints, what stands on a time axis and the name of a field or a single value. In medium (500), the quiet title of a group",
       "$extensions": { "io.github.taeyoon0137.design": { "apple": "Subheadline (`.subheadline`)" } }
     }
   }
