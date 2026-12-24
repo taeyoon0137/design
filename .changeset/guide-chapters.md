@@ -1,4 +1,0 @@
----
-bump: minor
----
-Read only the part of the guide a task needs. DESIGN.md is now the entry, with the order of work, short rules and a table that names the chapter for each task. The chapters lie beside it in `guide/`: planning, devices, structure, layout, arrangements, hierarchy, typography, color, shape and depth, icons, controls, writing, motion, onboarding, aesthetics, accessibility and one worked case. Every rule links to the document it follows or says that it is a decision of this guide. Other sentences explain, give an example or describe the web files. A release has all of it in `guide.zip` with working links, and no longer has DESIGN.md on its own. If you keep a local copy, replace the single file with the content of `guide.zip`. If you link to a section of DESIGN.md, link to its chapter instead. The [adoption guide](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md) has a new text for your AGENTS.md.

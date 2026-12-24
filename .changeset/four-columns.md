@@ -1,4 +1,0 @@
----
-bump: minor
----
-Put what shares the width on one grid of four columns. Each pane of a window has its own grid: four columns up to 40rem, eight above it and twelve from 60rem. The chapter says what happens when a sidebar opens or closes and how platforms differ, and `.columns` follows the width of its pane. The layout chapter says how to divide them, what does not follow them and how to check a picture. The distance between columns is the new token `gap-column`. In the web files, choices, two buttons in a sheet and a comparison of four stand on the grid by themselves, and `.grid` does the same for your own parts. Two buttons in a sheet share the width evenly, a tag in a row keeps its frame around the words, the hours of an axis end on one line, and a table of up to four things fits on a phone without scrolling.
