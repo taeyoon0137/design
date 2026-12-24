@@ -14,6 +14,8 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 scripts/changeset.py
-      - run: python3 scripts/build.py
-      - run: node --check preview/preview.js
+      - run: python3 scripts/build.py --check
+      - run: for file in src/*.js src/*.mjs preview/*.js; do node --check "$file"; done
+      - run: npm ci --ignore-scripts && npm run check
+        working-directory: site
       - run: test "$(readlink CLAUDE.md)" = AGENTS.md

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "color": {
+    "$type": "color",
+    "$description": "The same roles in dark. color.light.tokens.json says what each one is for.",
+    "canvas": { "$value": { "colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000" } },
+    "surface": { "$value": "{gray.dark.3}" },
+    "floating": { "$value": "{gray.dark.3}" },
+    "fill": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.11, "hex": "#e7e7e7" } },
+    "hover": { "$value": "{color.fill}" },
+    "chosen": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.17, "hex": "#e7e7e7" } },
+    "shade": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4, "hex": "#000000" } },
+    "shade-sharp": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.6, "hex": "#000000" } },
+    "text": { "$value": "{gray.dark.20}" },
+    "muted": { "$value": "{gray.dark.17}" },
+    "disabled": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.38, "hex": "#e7e7e7" } },
+    "line": { "$value": "{gray.dark.8}" },
+    "control": { "$value": "{gray.dark.15}" },
+    "track": { "$value": { "colorSpace": "srgb", "components": [0.486, 0.486, 0.486], "alpha": 0.55, "hex": "#7c7c7c" } },
+    "grip": { "$value": "{gray.dark.12}" },
+    "focus": { "$value": "{gray.dark.20}" },
+    "action": { "$value": "{gray.dark.20}" },
+    "on-action": { "$value": { "colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000" } },
+    "alert": { "$value": { "colorSpace": "srgb", "components": [1, 0.412, 0.38], "hex": "#ff6961" } }
+  }
+}

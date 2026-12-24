@@ -16,9 +16,10 @@ jobs:
           persist-credentials: false
       - name: Build and verify
         run: |
+          python3 scripts/build.py --check
           python3 scripts/build.py
-          (cd dist && sha256sum -c monochrome.css.sha256)
-          node --check preview/preview.js
+          (cd dist && sha256sum -c *.sha256)
+          for file in src/*.js src/*.mjs preview/*.js; do node --check "$file"; done
           test "$(readlink CLAUDE.md)" = AGENTS.md
       - name: Publish the promoted revision
         env:
@@ -30,5 +31,5 @@ jobs:
           for branch in main develop; do
             test "$(gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --jq .commit.sha)" = "$GITHUB_SHA"
           done
-          gh release create "$TAG" LICENSE DESIGN.md dist/monochrome.css dist/monochrome.css.sha256 \
+          gh release create "$TAG" LICENSE dist/* \
             --target "$GITHUB_SHA" --title "Design $TAG" --notes-file "$RUNNER_TEMP/notes.md"

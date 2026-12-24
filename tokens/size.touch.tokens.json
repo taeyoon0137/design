@@ -1,0 +1,35 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "size": {
+    "$type": "dimension",
+    "$description": "Heights where people touch the screen.",
+    "control": { "$value": { "value": 44, "unit": "px" }, "$description": "Buttons and fields" },
+    "small": { "$value": { "value": 36, "unit": "px" }, "$description": "A button at the end of a row or in a notice, filters, the circle of a chosen day and the photo of a person. What can be pressed stays as high as `control`" },
+    "main": { "$value": { "value": 52, "unit": "px" }, "$description": "The main button" },
+    "row": { "$value": { "value": 52, "unit": "px" }, "$description": "List rows" },
+    "symbol": { "$value": { "value": 20, "unit": "px" }, "$description": "The square a symbol sits in. A start: change it once for a set that draws larger or smaller" }
+  },
+  "inset": {
+    "$type": "dimension",
+    "edge": { "$value": { "value": 20, "unit": "px" }, "$description": "What stands inside the side of the screen, inside a group with a fill, and inside all four sides of a sheet or a dialog" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "$description": "Corners on the web. A rounded square is the default, and only a few things are fully round. Apple platforms keep the corners of the system.",
+    "xs": { "$value": { "value": 10, "unit": "px" }, "$description": "Buttons and `.segmented` less than 40 px high where people touch, or less than 36 px with a mouse. With `sm` they would look fully round. Also entries on a time axis, because a short one is as low" },
+    "sm": { "$value": { "value": 14, "unit": "px" }, "$description": "Everything people press or type into: buttons, fields, search, choices, `.segmented` and rows of a menu. Also a group with only one row" },
+    "md": { "$value": { "value": 20, "unit": "px" }, "$description": "Groups with a fill and two rows or more. As large as `inset-edge`, so the curve is over where the text starts" },
+    "lg": { "$value": { "value": 34, "unit": "px" }, "$description": "Sheets and dialogs. The corner of the buttons inside plus `inset-edge`, so the strip between them is as wide in the corner as beside it" },
+    "full": { "$value": { "value": 999, "unit": "px" }, "$description": "Fully round, at any height. Only for filters, floating buttons, sending what was written, the chosen day, counts and photos of people" }
+  },
+  "type-size": {
+    "$type": "dimension",
+    "$description": "The size of each text role where people touch the screen.",
+    "title": { "$value": "{font.size.28}" },
+    "heading": { "$value": "{font.size.20}" },
+    "label": { "$value": "{font.size.16}" },
+    "body": { "$value": "{font.size.16}" },
+    "read": { "$value": "{font.size.17}" },
+    "caption": { "$value": "{font.size.14}" }
+  }
+}

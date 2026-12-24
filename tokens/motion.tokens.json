@@ -1,0 +1,62 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "motion": {
+    "$description": "A spring is a group of two tokens, response and damping, because the format has no type for it.",
+    "press": {
+      "$description": "Pressing a control and letting it go",
+      "response": { "$type": "duration", "$value": { "value": 220, "unit": "ms" } },
+      "damping": { "$type": "number", "$value": 0.7 }
+    },
+    "move": {
+      "$description": "What answers a press by changing place or size, such as the mark of a choice or rows that make room",
+      "response": { "$type": "duration", "$value": { "value": 350, "unit": "ms" } },
+      "damping": { "$type": "number", "$value": 0.88 }
+    },
+    "travel": {
+      "$type": "transition",
+      "$value": {
+        "duration": { "value": 450, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0.6, 0, 0.4, 1]
+      },
+      "$description": "What goes from one place of the screen to another, from rest to rest, such as a name that becomes a title"
+    },
+    "enter": {
+      "$description": "The place and size of what appears, such as a sheet or a menu",
+      "response": { "$type": "duration", "$value": { "value": 300, "unit": "ms" } },
+      "damping": { "$type": "number", "$value": 1 }
+    },
+    "leave": {
+      "$type": "transition",
+      "$value": {
+        "duration": { "value": 200, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0.6, 0, 1, 0.4]
+      },
+      "$description": "What goes away past an edge"
+    },
+    "fade": {
+      "$type": "transition",
+      "$value": {
+        "duration": { "value": 150, "unit": "ms" },
+        "delay": { "value": 0, "unit": "ms" },
+        "timingFunction": [0, 0, 0.58, 1]
+      },
+      "$description": "Color, opacity and blur, what disappears where it is, and every change when reduced motion is on"
+    }
+  },
+  "scale": {
+    "$type": "number",
+    "$description": "The size of a control while it is pressed, toward its center.",
+    "press": {
+      "$value": 0.94,
+      "$description": "Controls",
+      "$extensions": { "io.github.taeyoon0137.design": { "percent": 94 } }
+    },
+    "press-wide": {
+      "$value": 0.98,
+      "$description": "Rows, cards and buttons as wide as the screen",
+      "$extensions": { "io.github.taeyoon0137.design": { "percent": 98 } }
+    }
+  }
+}

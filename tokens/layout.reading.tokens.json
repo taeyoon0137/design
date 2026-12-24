@@ -1,0 +1,12 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "gap": {
+    "$type": "dimension",
+    "$description": "The distances on a screen where people read several paragraphs in a row. Most are wider, because paragraphs have air between their lines. layout.tokens.json says what each one is for.",
+    "part": { "$value": "{space.8}" },
+    "title": { "$value": "{space.5}" },
+    "detail": { "$value": "{space.3}" },
+    "item": { "$value": "{space.5}" },
+    "group": { "$value": "{space.6}" }
+  }
+}

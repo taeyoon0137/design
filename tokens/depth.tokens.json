@@ -1,0 +1,35 @@
+{
+  "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+  "blur": {
+    "$type": "dimension",
+    "$description": "Blur radii.",
+    "change": { "$value": { "value": 6, "unit": "px" }, "$description": "What turns into something else in the same place" },
+    "behind": { "$value": { "value": 6, "unit": "px" }, "$description": "The screen behind a sheet or dialog" },
+    "top": { "$value": { "value": 5, "unit": "px" }, "$description": "What goes on behind the bar at the top. Letters still look like letters" },
+    "under": { "$value": { "value": 12, "unit": "px" }, "$description": "What disappears under a bar at the bottom or behind a column that stays" }
+  },
+  "shadow": {
+    "$type": "shadow",
+    "$description": "Only what floats over content has the floating shadow.",
+    "floating": {
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.12, "hex": "#1e1e1e" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 12, "unit": "px" },
+        "blur": { "value": 56, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$description": "Sheets, dialogs, menus and offers to undo"
+    },
+    "grip": {
+      "$value": {
+        "color": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.1, "hex": "#1e1e1e" },
+        "offsetX": { "value": 0, "unit": "px" },
+        "offsetY": { "value": 1, "unit": "px" },
+        "blur": { "value": 3, "unit": "px" },
+        "spread": { "value": 0, "unit": "px" }
+      },
+      "$description": "The grip of a switch, a slider or .segmented"
+    }
+  }
+}

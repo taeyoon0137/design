@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>설정</title>
+<link rel="stylesheet" href="../dist/tokens.css">
+<link rel="stylesheet" href="../dist/controls.css">
+<script src="theme.js"></script>
+<script src="../dist/moves.js" defer></script>
+<script src="settings.js" defer></script>
+
+<body ontouchstart>
+<svg hidden>
+  <symbol id="close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.6 4.6 4.6L19 7.3"/></symbol>
+  <symbol id="back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m14.8 5-7 7 7 7"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8.5" y="8.5" width="11.5" height="12" rx="3"/><path d="M15.5 8.5v-2a3 3 0 0 0-3-3H7a3 3 0 0 0-3 3v6a3 3 0 0 0 3 3h1.5"/></symbol>
+</svg>
+
+<main>
+  <div class="top"><a class="icon" href="index.html" aria-label="뒤로" title="뒤로"><svg class="symbol" fill="none" aria-hidden="true"><use href="#back"/></svg></a><b aria-hidden="true">설정</b></div>
+  <header>
+    <h1>설정</h1>
+    <div class="fields">
+      <label><span>월 예산(원)</span><input id="budget" inputmode="numeric" autocomplete="off" value="600,000" aria-errormessage="budget-error"></label>
+      <p class="error" id="budget-error" role="alert">이번 달 지출 486,300원보다 큰 금액을 입력하세요.</p>
+    </div>
+  </header>
+
+  <div class="panel">
+    <label><span>월 시작일</span><select><option>매월 1일<option>매월 10일<option>매월 25일<option>매월 말일</select></label>
+    <div class="row"><span id="first">기본 보기</span>
+      <div class="segmented" role="radiogroup" aria-labelledby="first">
+        <label><input type="radio" name="first">일간</label>
+        <label><input type="radio" name="first" checked>주간</label>
+        <label><input type="radio" name="first">월간</label>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>알림</h2>
+    <div class="panel">
+      <label><span>지출 입력 알림 <small>매일 오후 9시에 알림을 보냅니다.</small></span><input type="checkbox" role="switch" id="remind" checked></label>
+      <label><span>소리</span><input type="checkbox" role="switch" id="sound"></label>
+      <label><span>예산 알림 <small>예산의 80%를 쓰면 알림을 보냅니다.</small></span><input type="checkbox" role="switch" checked></label>
+    </div>
+  </section>
+
+  <section>
+    <h2>분류 관리</h2>
+    <div class="panel" id="mine">
+      <button type="button" aria-haspopup="dialog" data-new><span>분류 추가</span></button>
+    </div>
+  </section>
+
+  <section>
+    <h2>가계부</h2>
+    <div class="group">
+      <div class="panel">
+        <button type="button" id="invite"><span>초대 링크 복사 <small>링크를 받은 사람과 가계부를 함께 쓸 수 있습니다.</small></span><span class="swap" id="copied"><svg class="symbol" fill="none" aria-hidden="true"><use href="#copy"/></svg><svg class="symbol" fill="none" aria-hidden="true"><use href="#check"/></svg></span></button>
+      </div>
+      <div class="panel">
+        <button class="delete" type="button" id="erase" commandfor="ask" command="show-modal"><span>전체 내역 삭제</span><span id="left">128건</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="notice" id="undo" role="status" inert><span></span><button type="button">되돌리기</button><button class="icon" type="button" aria-label="닫기" title="닫기"><svg class="symbol" fill="none" aria-hidden="true"><use href="#close"/></svg></button></div>
+
+<dialog class="sheet" id="kind" closedby="any" aria-labelledby="kind-title">
+  <div class="top"><button class="icon" type="button" commandfor="kind" command="close" aria-label="닫기" title="닫기"><svg class="symbol" fill="none" aria-hidden="true"><use href="#close"/></svg></button></div>
+  <h2 id="kind-title"></h2>
+  <div class="fields">
+    <label><span>이름</span><input id="name" maxlength="12" autocomplete="off" placeholder="예: 반려동물" aria-errormessage="name-error" autofocus></label>
+    <p class="error" id="name-error" role="alert">이미 사용 중인 이름입니다. 다른&nbsp;이름을 입력하세요.</p>
+  </div>
+  <button class="main" type="button" id="save"><span id="save-name"></span></button>
+  <button class="delete" type="button" id="delete">삭제</button>
+</dialog>
+
+<dialog id="ask" role="alertdialog" aria-labelledby="ask-title" aria-describedby="ask-text">
+  <h2 id="ask-title">전체 내역 삭제</h2>
+  <p id="ask-text">지출 내역 128건이 삭제됩니다. 되돌릴&nbsp;수&nbsp;없습니다.</p>
+  <form method="dialog"><button value="">취소</button><button class="delete" value="erase">삭제</button></form>
+</dialog>
+
+<template id="row"><button type="button" aria-haspopup="dialog"><span></span></button></template>

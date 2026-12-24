@@ -1,17 +1,40 @@
 <!doctype html>
 <html lang="ko">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>문서 목록 · Native-first monochrome</title>
-<link rel="stylesheet" href="../src/style/index.css">
-<link rel="stylesheet" href="preview.css">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Design</title>
+<link rel="stylesheet" href="../dist/tokens.css">
+<link rel="stylesheet" href="../dist/controls.css">
+<style>
+section { display: none; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--design-gap-group) }
+iframe { width: 100%; aspect-ratio: 390 / 844; border: 1px solid var(--design-line); border-radius: var(--design-radius-lg) }
+@media (width >= 64rem) {
+  main { max-width: 84rem }
+  .list { display: none }
+  section { display: grid }
+}
+</style>
+
 <main>
-<h1>문서 목록</h1>
-<p>두 테마에서 문서를 검색하거나 항목을 펼쳐 보세요.</p>
-<div>
-<section data-mono-theme="light" aria-label="라이트"></section>
-<section data-mono-theme="dark" aria-label="다크"></section>
-</div>
+  <header>
+    <h1>Design</h1>
+    <div class="list">
+      <a href="expenses.html"><span>지출 <small>추가, 상세 보기, 삭제, 되돌리기</small></span></a>
+      <a href="booking.html"><span>예약 <small>날짜와 시간 선택, 예약</small></span></a>
+      <a href="conversation.html"><span>대화 <small>보내기, 멈추기, 허용, 끊긴 답 이어 쓰기</small></span></a>
+      <a href="settings.html"><span>설정 <small>입력, 선택, 스위치, 이름 변경</small></span></a>
+      <a href="motion.html"><span>모션 <small>곡선과 스프링 비교</small></span></a>
+    </div>
+  </header>
+  <section aria-label="라이트">
+    <iframe src="expenses.html?theme=light" title="지출, 라이트" loading="lazy"></iframe>
+    <iframe src="booking.html?theme=light" title="예약, 라이트" loading="lazy"></iframe>
+    <iframe src="settings.html?theme=light" title="설정, 라이트" loading="lazy"></iframe>
+  </section>
+  <section aria-label="다크">
+    <iframe src="expenses.html?theme=dark" title="지출, 다크" loading="lazy"></iframe>
+    <iframe src="booking.html?theme=dark" title="예약, 다크" loading="lazy"></iframe>
+    <iframe src="settings.html?theme=dark" title="설정, 다크" loading="lazy"></iframe>
+  </section>
 </main>
-<script src="preview.js"></script>
 </html>
