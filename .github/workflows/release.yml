@@ -1,5 +1,7 @@
 name: Release
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -10,26 +12,54 @@ jobs:
   release:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           persist-credentials: false
+      - name: Set the version from the changesets
+        id: version
+        run: |
+          set -euo pipefail
+          BASE="$(git rev-parse HEAD)"
+          if [ -n "$(find .changeset -name '*.md' ! -name README.md)" ]; then
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/branches/develop" --jq .commit.sha)" != "$BASE" ]; then
+              echo "::error::develop and main differ. Move main to the head of develop, and this runs again."
+              exit 1
+            fi
+            python3 scripts/changeset.py release
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add VERSION CHANGELOG.md .changeset
+            git commit -m "Release Design v$(cat VERSION)"
+          fi
+          TAG="v$(cat VERSION)"
+          PUBLISHED="$(gh release list --limit 1000 --json tagName --jq '.[].tagName')"
+          if grep -Fqx "$TAG" <<< "$PUBLISHED"; then
+            echo "$TAG is published and no changeset waits, so there is nothing to release."
+          else
+            echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          fi
       - name: Build and verify
+        if: steps.version.outputs.tag
         run: |
           python3 scripts/build.py --check
           python3 scripts/build.py
           (cd dist && sha256sum -c *.sha256)
           for file in src/*.js src/*.mjs preview/*.js; do node --check "$file"; done
           test "$(readlink CLAUDE.md)" = AGENTS.md
-      - name: Publish the promoted revision
+      - name: Publish
+        if: steps.version.outputs.tag
         env:
-          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
         run: |
           set -euo pipefail
           python3 scripts/changeset.py notes > "$RUNNER_TEMP/notes.md"
-          TAG="v$(cat VERSION)"
-          for branch in main develop; do
-            test "$(gh api "repos/$GITHUB_REPOSITORY/branches/$branch" --jq .commit.sha)" = "$GITHUB_SHA"
-          done
+          if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+            gh auth setup-git
+            git push --atomic origin HEAD:refs/heads/main HEAD:refs/heads/develop
+          fi
           gh release create "$TAG" LICENSE dist/* \
-            --target "$GITHUB_SHA" --title "Design $TAG" --notes-file "$RUNNER_TEMP/notes.md"
+            --target "$(git rev-parse HEAD)" --title "Design $TAG" --notes-file "$RUNNER_TEMP/notes.md"
