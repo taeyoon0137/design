@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.0.1
+
+- The first link of a `.top` now returns to the page people came from, at the place where they left it. Until now it opened its `href` as a new page. The `href` is still used by people who came from elsewhere. Load `moves.js` on the page to get this.
+- The title in a `.top` now plays its movement when the large title has gone under the bar, however fast people scroll. The effect behind the bar still follows the scroll. The [motion chapter](https://github.com/taeyoon0137/design/blob/main/guide/motion.md#follow-the-scroll-or-play) says when to choose which. Load `moves.js` on the page to get this.
+- A `popover` menu can now hold links. An `a` in it looks and reacts like the `button` beside it.
+
 ## v1.0.0
 
 - Let everything that can be pressed go down under the finger, stay down while it is held and come back on release. The motion chapter explains why, finds the scale from the size of the control and has a style for SwiftUI. The web files do the same, and now also answer a touch in Safari on the iPhone.
