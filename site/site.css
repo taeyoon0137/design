@@ -278,15 +278,15 @@ a > code.one { display: inline }
 .code.words pre > code { width: auto }
 .code.words pre span { display: block }
 @media (width >= 40rem) { .code.words pre span[style] { padding-inline-start: var(--name); text-indent: calc(-1 * var(--name)) } }
-/* The hues of the default themes of Xcode, light and dark. All have one lightness and at most one strength, so no word stands out from the grays around it, and all have 5.5:1 or more on the block. */
+/* The colors of two themes of Xcode: Spartan in light, Classic (Dark) in dark. Plain words and the numbers of Spartan, black there, keep the color of the text. All have 4.5:1 or more on the block. */
 .code code i { font-style: normal }
-.code .is-note { color: var(--quiet) }
-.code .is-word { color: light-dark(#883a81, #ee9bb9) }
-.code .is-text { color: light-dark(#9d352c, #f39d92) }
-.code .is-num { color: light-dark(#3c56ac, #c9b866) }
-.code .is-attr { color: light-dark(#785801, #e9a771) }
-.code .is-call { color: light-dark(#006a74, #63cdb6) }
-.code .is-type { color: light-dark(#564ea9, #c7a6ee) }
+.code .is-note { color: light-dark(#b20000, #73a74e) }
+.code .is-word { color: light-dark(#d31679, #fc5fa3) }
+.code .is-text { color: light-dark(#666666, #fc6a5d) }
+.code .is-num { color: light-dark(var(--design-text), #d0bf69) }
+.code .is-attr { color: light-dark(#264f66, #bf8555) }
+.code .is-call { color: light-dark(#476a97, #67b7a4) }
+.code .is-type { color: light-dark(#476a97, #d0a8ff) }
 @media (forced-colors: active) { .code code i { color: inherit } }
 .code button { --tall: var(--small); color: var(--design-control) }
 @media (hover: hover) { .code button:hover { color: var(--design-text) } }
