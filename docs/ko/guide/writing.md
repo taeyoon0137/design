@@ -115,7 +115,7 @@
 - **본문:** [무엇이 얼마나 사라지는지](https://www.nngroup.com/articles/confirmation-dialog/) 쓰고, 되돌릴 수 없으면 그렇다고 알립니다. `지출 내역 128건이 삭제됩니다. 되돌릴 수 없습니다.` 예약처럼 간단히 다시 할 수 있는 일에는 이런 주의가 필요 없습니다. [버튼이 하는 일](https://developer.apple.com/design/human-interface-guidelines/alerts#Content)은 설명하지 않습니다.
 - **버튼:** 그만두는 버튼과 [제목에 쓴 동사](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons)를 둡니다. `취소`, `삭제`
 
-*아쉬운 예:* [`Are you sure?`](https://www.nngroup.com/articles/confirmation-dialog/)라고 묻고 버튼으로 **Yes**와 **No**를 둡니다.
+*아쉬운 예:* [`정말 진행할까요?`](https://www.nngroup.com/articles/confirmation-dialog/)라고 묻고 버튼으로 **예**와 **아니요**를 둡니다.
 
 <!-- figure: delete-question -->
 

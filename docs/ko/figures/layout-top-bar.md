@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-top-bar-avoid-dark.png">
-  <img src="../figures/layout-top-bar-avoid.png" width="420" alt="피할 예. 중간까지 스크롤한 메모 Interviews입니다. 뒤로 버튼, 제목, 검색 버튼이 화면 전체 너비의 회색 띠 위에 있습니다. 본문은 띠가 시작하는 곳에서 끊깁니다.">
+  <img src="../figures/layout-top-bar-avoid.png" width="420" alt="피할 예. 중간까지 스크롤한 메모 ‘인터뷰’입니다. 뒤로 버튼, 제목, 검색 버튼이 화면 전체 너비의 회색 띠 위에 있습니다. 본문은 띠가 시작하는 곳에서 끊깁니다.">
 </picture>
 
 상단 바에 화면 전체 너비의 회색 바탕이 깔려 있어 본문이 그 앞에서 끊깁니다.

@@ -728,7 +728,9 @@ def picture(match, page):
     name, _, words = match[2].partition("|")
     drawn = root / ("docs/ko/figures" if ".ko." in page or "/ko/" in page else "docs/figures") / f"{name.strip()}.md"  # both sides, both themes and the words for each, written when the pictures were taken
     if match[1] == "figure" and drawn.is_file():
-        shown = drawn.read_text(encoding="utf-8").strip().replace("../figures/", posixpath.relpath("guide/figures", posixpath.dirname(page) or ".") + "/") + "\n\n"
+        # The Korean pictures have the same names in guide/ko/figures/. One without Korean words in it is there only once.
+        place = lambda file: posixpath.relpath("guide/ko/figures/" + file[1] if "docs/ko/" in drawn.as_posix() and (root / "guide/ko/figures" / file[1]).is_file() else "guide/figures/" + file[1], posixpath.dirname(page) or ".")
+        shown = re.sub(r"\.\./figures/([\w-]+\.\w+)", place, drawn.read_text(encoding="utf-8").strip()) + "\n\n"
         return "<!-- a row -->\n\n" + shown + "<!-- end of the row -->\n\n" if re.search(r"</picture>\n\n(?!<picture>)[^\n]+\n\n<picture>", shown) else shown  # each picture with its own words: the website shows them in one row
     words = re.sub(r"\s*\|\s*", "; ", words.strip()).replace("[", "(").replace("]", ")")
     for end in ("mp4",) if match[1] == "video" else ("png", "svg"):
@@ -1041,7 +1043,7 @@ else:
     out.mkdir(exist_ok=True)
     # The guide with all its chapters. Its links work because the files keep their places. The fixed date gives the same bytes every time.
     with zipfile.ZipFile(out / "guide.zip", "w", zipfile.ZIP_DEFLATED) as bundle:
-        pictures = [path.relative_to(root).as_posix() for path in sorted(figures.glob("*")) if path.suffix in (".png", ".svg", ".mp4")]
+        pictures = [path.relative_to(root).as_posix() for path in [*sorted(figures.glob("*")), *sorted((root / "guide/ko/figures").glob("*"))] if path.suffix in (".png", ".svg", ".mp4")]
         for name in ["LICENSE", *sorted(pages), *pictures]:
             entry = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
             entry.compress_type = zipfile.ZIP_DEFLATED

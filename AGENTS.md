@@ -14,7 +14,7 @@ This repository is a small design guide, its design tokens, finished controls fo
 | --- | --- | --- |
 | Design rule | The chapter in docs/guide/ that owns the subject. The chapters are the only source of the rules | Its Korean in docs/ko/, its short form in docs/design.md, the summary in README.md and README.ko.md, and preview/ where the rule is visible |
 | Order of work, which chapter to read, short forms | docs/design.md, the entry | The chapters it links to |
-| Picture or film in the guide | guide/figures/, named like the comment that asks for it. Two sides or themes also have docs/figures/name.md | The words for people who cannot see it, in that file or in the comment |
+| Picture or film in the guide | guide/figures/, named like the comment that asks for it. The same picture with Korean words has the same name in guide/ko/figures/. Two sides or themes also have docs/figures/name.md | The words for people who cannot see it, in that file or in the comment |
 | Korean text | The same file under docs/ko/, or README.ko.md. The English one decides | [The section below](#two-languages), and the terms in docs/ko/terms.md |
 | Token name or value | tokens/ | preview/ and the CSS examples in README.md and docs/adoption.md, in both languages, when a name changes. The Korean of a new `$description` in docs/ko/words.json. State the migration in the changeset. |
 | How tokens become CSS, DESIGN.md and guide/ | scripts/build.py | The sections below |
@@ -25,7 +25,7 @@ This repository is a small design guide, its design tokens, finished controls fo
 | How people use the guide with an agent | docs/agents.md, also a page of the website | The [consumer skill](skills/design/SKILL.md) |
 | How other projects adopt the guide | docs/adoption.md | The [consumer skill](skills/design/SKILL.md), which links here instead of copying the rules |
 
-DESIGN.md, DESIGN.ko.md, the chapters in guide/ and dist/ are generated. Never edit them. Only guide/figures/ is made by hand. After a change to tokens/, docs/ or src/, run `python3 scripts/build.py` and commit DESIGN.md, DESIGN.ko.md and guide/ with it, but never dist/. Keep product exceptions in the consuming project. Use public, synthetic examples.
+DESIGN.md, DESIGN.ko.md, the chapters in guide/ and dist/ are generated. Never edit them. Only guide/figures/ and guide/ko/figures/ are made by hand. After a change to tokens/, docs/ or src/, run `python3 scripts/build.py` and commit DESIGN.md, DESIGN.ko.md and guide/ with it, but never dist/. Keep product exceptions in the consuming project. Use public, synthetic examples.
 
 ## Changing a token
 

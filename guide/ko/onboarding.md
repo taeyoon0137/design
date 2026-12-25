@@ -100,55 +100,55 @@
 - **멈춘 곳으로 돌려보내세요.** 스크롤 위치와 창까지 [그만둔 때의 상태](https://developer.apple.com/design/human-interface-guidelines/launching) 그대로 되살립니다. 실행 화면은 첫날과 같지만, 앱이 가장 먼저 보여 주는 것은 지난번에 보던 내용입니다. 환영 인사는 [처음 쓰는 사람](https://m1.material.io/growth-communications/onboarding.html)에게만 합니다.
 - **누른 것을 여세요.** [위젯](https://developer.apple.com/design/human-interface-guidelines/widgets)이나 [알림](https://developer.apple.com/design/human-interface-guidelines/notifications)은 시작 페이지가 아니라 그 내용으로 이어집니다.
 
-> **독서 앱의 예입니다.** 위의 규칙을 적용했습니다. *피할 예:* 아이콘 → 흰 화면 → 로고 → “Welcome” → **Next**. *iPhone과 iPad:* 아이콘 → 같은 색 위의 같은 심벌 → 심벌이 제목 위로 옮겨 가고 첫 선택지와 버튼이 나타남. *Mac(그림에는 없음):* Dock의 아이콘 → 그 선택지가 있는 창. *다음 날부터:* 아이콘 → 실행 화면이 있다면 같은 실행 화면 → 읽다가 멈춘 페이지.
+> **독서 앱의 예입니다.** 위의 규칙을 적용했습니다. *피할 예:* 아이콘 → 흰 화면 → 로고 → “환영합니다” → **다음**. *iPhone과 iPad:* 아이콘 → 같은 색 위의 같은 심벌 → 심벌이 제목 위로 옮겨 가고 첫 선택지와 버튼이 나타남. *Mac(그림에는 없음):* Dock의 아이콘 → 그 선택지가 있는 창. *다음 날부터:* 아이콘 → 실행 화면이 있다면 같은 실행 화면 → 읽다가 멈춘 페이지.
 
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-press-dark.png">
-  <img src="../figures/onboarding-from-icon-press.png" width="420" alt="iPhone의 독서 앱입니다. 책이 그려진 아이콘이 눌려 있고, 아래에 Reading이라는 이름이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-press-dark.png">
+  <img src="figures/onboarding-from-icon-press.png" width="420" alt="iPhone의 독서 앱입니다. 책이 그려진 아이콘이 눌려 있고, 아래에 독서라는 이름이 있습니다.">
 </picture>
 
 **누르는 순간.** 방금 책 아이콘을 눌렀습니다. 이어지는 화면에서 이 책이 계속 보이는지 살펴보세요.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-white-dark.png">
-  <img src="../figures/onboarding-from-icon-white.png" width="420" alt="피할 예. 앱을 열자 상태 막대 말고는 아무것도 없는 흰 화면이 나옵니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-white-dark.png">
+  <img src="figures/onboarding-from-icon-white.png" width="420" alt="피할 예. 앱을 열자 상태 막대 말고는 아무것도 없는 흰 화면이 나옵니다.">
 </picture>
 
 **흰 화면.** 방금 누른 책은 사라지고 그 자리에 아무것도 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-launch-dark.png">
-  <img src="../figures/onboarding-from-icon-launch.png" width="420" alt="권장. 실행 화면이 아이콘과 같은 색이고, 가운데에 같은 책만 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-launch-dark.png">
+  <img src="figures/onboarding-from-icon-launch.png" width="420" alt="권장. 실행 화면이 아이콘과 같은 색이고, 가운데에 같은 책만 있습니다.">
 </picture>
 
 **실행 화면.** 앱이 열리는 동안 같은 책이 아이콘과 같은 색 바탕의 가운데에서 기다립니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-logo-dark.png">
-  <img src="../figures/onboarding-from-icon-logo.png" width="420" alt="피할 예. 흰 화면 다음에 책이 로고로 가운데에 나옵니다. 바탕은 여전히 흰색입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-logo-dark.png">
+  <img src="figures/onboarding-from-icon-logo.png" width="420" alt="피할 예. 흰 화면 다음에 책이 로고로 가운데에 나옵니다. 바탕은 여전히 흰색입니다.">
 </picture>
 
 **로고.** 책은 이제야 흰 바탕에 로고로 다시 나옵니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-coming-dark.png">
-  <img src="../figures/onboarding-from-icon-coming.png" width="420" alt="권장. 책이 작아지며 왼쪽 위로 가는 중입니다. 바탕색은 그대로입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-coming-dark.png">
+  <img src="figures/onboarding-from-icon-coming.png" width="420" alt="권장. 책이 작아지며 왼쪽 위로 가는 중입니다. 바탕색은 그대로입니다.">
 </picture>
 
 **옮겨 가는 중.** 책이 작아지며 왼쪽 위로 움직입니다. 그동안에도 눈앞에서 사라지지 않습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-welcome-dark.png">
-  <img src="../figures/onboarding-from-icon-welcome.png" width="420" alt="피할 예. 흰 화면에 Welcome과 All your books in one place라는 글이 있고 Next 버튼이 있습니다. 책은 없습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-welcome-dark.png">
+  <img src="figures/onboarding-from-icon-welcome.png" width="420" alt="피할 예. 흰 화면에 ‘환영합니다’와 ‘내 책을 모두 한곳에’라는 글이 있고 다음 버튼이 있습니다. 책은 없습니다.">
 </picture>
 
-**환영 화면.** 책은 다시 사라졌고, 버튼은 Next 하나뿐입니다.
+**환영 화면.** 책은 다시 사라졌고, 버튼은 ‘다음’ 하나뿐입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-choice-dark.png">
-  <img src="../figures/onboarding-from-icon-choice.png" width="420" alt="권장. 제목 위에 작은 책이 있는 첫 선택 화면입니다. Which book are you reading이라고 묻고 책 네 권을 보여 줍니다. Middlemarch가 선택돼 있고 버튼은 Start with Middlemarch입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-choice-dark.png">
+  <img src="figures/onboarding-from-icon-choice.png" width="420" alt="권장. 제목 위에 작은 책이 있는 첫 선택 화면입니다. ‘지금 어떤 책을 읽고 있나요?’라고 묻고 책 네 권을 보여 줍니다. 미들마치가 선택돼 있고 버튼은 ‘미들마치부터 시작하기’입니다.">
 </picture>
 
 **첫 선택.** 책이 제목 위에 자리 잡고, 지금 읽는 책을 바로 고를 수 있습니다.
@@ -177,31 +177,31 @@
 <!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/onboarding-apart-avoid-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/onboarding-apart-avoid-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-apart-avoid-dark.png">
-  <img src="../figures/onboarding-apart-avoid.png" width="860" alt="피할 예. All files부터 Deleted files까지 있는 사이드바, 검색, 추가 버튼을 갖춘 창입니다. 이 도구들 한가운데에 환영 화면이 있습니다. Connect this Mac, 휴대폰용 코드, 서버 files.example, Use another server 버튼이 보입니다.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-apart-avoid-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/onboarding-apart-avoid-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-apart-avoid-dark.png">
+  <img src="figures/onboarding-apart-avoid.png" width="860" alt="피할 예. 모든 파일부터 삭제한 파일까지 있는 사이드바, 검색, 추가 버튼을 갖춘 창입니다. 이 도구들 한가운데에 환영 화면이 있습니다. 이 Mac 연결하기, 휴대폰용 코드, 서버 files.example, 다른 서버 사용 버튼이 보입니다.">
 </picture>
 
 연결부터 해야 하는 환영 화면을 사이드바, 검색, 추가 버튼이 둘러싸고 있습니다. 한 화면이 두 가지 일을 합니다.
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/onboarding-apart-prefer-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/onboarding-apart-prefer-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-apart-prefer-dark.png">
-  <img src="../figures/onboarding-apart-prefer.png" width="860" alt="권장, 처음 열 때. 같은 창에 환영 화면만 있습니다. Connect this Mac, 코드, 서버, 버튼이 있고 사이드바, 검색, 추가 버튼은 없습니다.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-apart-prefer-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/onboarding-apart-prefer-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-apart-prefer-dark.png">
+  <img src="figures/onboarding-apart-prefer.png" width="860" alt="권장, 처음 열 때. 같은 창에 환영 화면만 있습니다. 이 Mac 연결하기, 코드, 서버, 버튼이 있고 사이드바, 검색, 추가 버튼은 없습니다.">
 </picture>
 
 **처음 열 때**는 창에 환영 화면만 있습니다. 이 화면이 할 일은 연결 하나뿐입니다.
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/onboarding-apart-later-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/onboarding-apart-later-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-apart-later-dark.png">
-  <img src="../figures/onboarding-apart-later.png" width="860" alt="권장, 그다음부터. 사이드바와 도구가 있는 작업 창입니다. 콘텐츠 영역에는 Not connected와 한 문장, Connect 버튼만 있습니다. 환영 화면과 코드는 없습니다.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-apart-later-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/onboarding-apart-later-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-apart-later-dark.png">
+  <img src="figures/onboarding-apart-later.png" width="860" alt="권장, 그다음부터. 사이드바와 도구가 있는 작업 창입니다. 콘텐츠 영역에는 연결되지 않음이라는 제목과 한 문장, 연결 버튼만 있습니다. 환영 화면과 코드는 없습니다.">
 </picture>
 
-**그다음부터**는 작업 창이 열립니다. 무엇이 빠졌는지 한 문장으로 알려 주고, **Connect** 버튼으로 연결하게 합니다.
+**그다음부터**는 작업 창이 열립니다. 무엇이 빠졌는지 한 문장으로 알려 주고, **연결** 버튼으로 연결하게 합니다.
 
 <!-- end of the row -->
 
@@ -274,18 +274,18 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-scene-avoid-dark.png">
-  <img src="../figures/onboarding-scene-avoid.png" width="420" alt="피할 예. 제목이 The page you stopped at인 휴대폰 화면입니다. 그 아래에 회색 바탕의 커다란 펼친 책 아이콘, 412가 든 입력란, Start at page 412 버튼이 있습니다. 그림은 그 쪽이 어떤 내용인지 알려 주지 않습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-scene-avoid-dark.png">
+  <img src="figures/onboarding-scene-avoid.png" width="420" alt="피할 예. 제목이 읽다가 멈춘 페이지인 휴대폰 화면입니다. 그 아래에 회색 바탕의 커다란 펼친 책 아이콘, 412가 든 입력란, 412페이지부터 읽기 버튼이 있습니다. 그림은 그 페이지가 어떤 내용인지 알려 주지 않습니다.">
 </picture>
 
-펼친 책은 아이콘일 뿐입니다. 읽다 멈춘 쪽이 어떤 내용이었는지는 알려 주지 않습니다.
+펼친 책은 아이콘일 뿐입니다. 읽다가 멈춘 페이지가 어떤 내용이었는지는 알려 주지 않습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-scene-prefer-dark.png">
-  <img src="../figures/onboarding-scene-prefer.png" width="420" alt="권장. 제목, 입력란, 버튼은 같습니다. 아이콘이 있던 자리에 Middlemarch 412쪽이 인쇄된 모습 그대로 있고, 42장의 제목과 첫 몇 줄이 보입니다. 앞뒤 쪽은 화면 가장자리 너머로 이어집니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-scene-prefer-dark.png">
+  <img src="figures/onboarding-scene-prefer.png" width="420" alt="권장. 제목, 입력란, 버튼은 같습니다. 아이콘이 있던 자리에 미들마치 412페이지가 인쇄된 모습 그대로 있고, 42장의 제목과 첫 몇 줄이 보입니다. 앞뒤 페이지는 화면 가장자리 너머로 이어집니다.">
 </picture>
 
-책의 쪽 자체가 그림입니다. 마지막으로 읽은 줄을 알아볼 수 있고, 쓸어 넘기면 다음 쪽으로 갑니다.
+책의 페이지 자체가 그림입니다. 마지막으로 읽은 줄을 알아볼 수 있고, 쓸어 넘기면 다음 페이지로 갑니다.
 
 <!-- end of the row -->
 
@@ -312,10 +312,10 @@
 [한 화면에 질문 하나로 시작하세요](https://design-system.service.gov.uk/patterns/question-pages/). 서로 관련된 입력란은 여러 개를 함께 둘 수 있습니다. 위에서부터 차례로 둡니다.
 
 1. **뒤로 가기.** 모든 단계에 [돌아가는 방법](https://design-system.service.gov.uk/patterns/question-pages/)이 있어야 합니다.
-2. **제목.** 질문이나, 무엇에 관한 단계인지 말하는 [짧은 문구](https://design-system.service.gov.uk/patterns/question-pages/)입니다. 이 지침은 “Name of the shared space”처럼 명사구로 쓰도록 정했습니다.
-3. **이유.** 답하는 데 도움이 되거나 답을 어디에 쓰는지 알려 주는 [짧은 한 문장](https://design-system.service.gov.uk/patterns/question-pages/)입니다. “Everyone you invite sees this name.”은 이유입니다. “더 나은 경험을 위해서입니다.”는 [이유가 아닙니다](https://www.nngroup.com/articles/permission-requests/). 마침표를 찍은 완전한 문장으로 쓰세요. 이 지침에서 정한 규칙입니다.
+2. **제목.** 질문이나, 무엇에 관한 단계인지 말하는 [짧은 문구](https://design-system.service.gov.uk/patterns/question-pages/)입니다. 이 지침은 “공유 공간 이름”처럼 명사구로 쓰도록 정했습니다.
+3. **이유.** 답하는 데 도움이 되거나 답을 어디에 쓰는지 알려 주는 [짧은 한 문장](https://design-system.service.gov.uk/patterns/question-pages/)입니다. “초대한 사람 모두에게 이 이름이 보입니다.”는 이유입니다. “더 나은 경험을 위해서입니다.”는 [이유가 아닙니다](https://www.nngroup.com/articles/permission-requests/). 마침표를 찍은 완전한 문장으로 쓰세요. 이 지침에서 정한 규칙입니다.
 4. **답.** 되도록 [입력하는 대신](https://developer.apple.com/design/human-interface-guidelines/entering-data) 고르게 하세요. [적당한 값](https://developer.apple.com/design/human-interface-guidelines/entering-data)을 미리 채우되, 비밀번호는 절대 채우지 않습니다. 슬라이더가 주된 방법이라면 [입력란을 더하세요](https://design-system.service.gov.uk/patterns/question-pages/). 슬라이더를 쓰기 어려운 사람도 있기 때문입니다.
-5. **주요 버튼.** 다음 단계로 넘어가기만 하는 단계에서는 **계속**처럼 [진행을 뜻하는 말 하나](https://developer.apple.com/design/human-interface-guidelines/writing)를 매번 똑같이 씁니다. 무언가를 실행하는 단계에서는 **Create space**처럼 무엇을 하는지 말하는 [동사](https://developer.apple.com/design/human-interface-guidelines/buttons)를 씁니다. 답이 비어 있는 동안 버튼이 어떻게 동작하는지는 [컨트롤](controls.md#아직-쓸-수-없는-버튼)에서 설명합니다.
+5. **주요 버튼.** 다음 단계로 넘어가기만 하는 단계에서는 **계속**처럼 [진행을 뜻하는 말 하나](https://developer.apple.com/design/human-interface-guidelines/writing)를 매번 똑같이 씁니다. 무언가를 실행하는 단계에서는 **공간 만들기**처럼 무엇을 하는지 말하는 [동사](https://developer.apple.com/design/human-interface-guidelines/buttons)를 씁니다. 답이 비어 있는 동안 버튼이 어떻게 동작하는지는 [컨트롤](controls.md#아직-쓸-수-없는-버튼)에서 설명합니다.
 
 - **골랐다고 해서 저절로 넘어가지 않게 하세요.** 무언가를 골랐을 때 예고 없이 [다음으로 넘기면 안 됩니다](https://www.w3.org/WAI/WCAG22/Understanding/on-input.html). 버튼을 눌러야 넘어갑니다.
 - **같은 것을 두 번 묻지 마세요.** 같은 과정에서 앞서 입력한 내용은 [미리 채우거나 고를 수 있게 합니다](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html).
@@ -324,15 +324,15 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-question-avoid-dark.png">
-  <img src="../figures/onboarding-question-avoid.png" width="420" alt="피할 예. 제목이 Let’s get to know each other인 휴대폰 화면이며 This helps us improve your experience라고 쓰여 있습니다. 이름과 역할을 묻고, How did you hear about us?라고도 묻습니다. 버튼은 Create space인데, 세 답 모두 공간을 만드는 데 필요하지 않습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-question-avoid-dark.png">
+  <img src="figures/onboarding-question-avoid.png" width="420" alt="피할 예. 제목이 우리 서로 조금 더 알아 가 볼까요?인 휴대폰 화면이며 더 나은 경험을 위해서입니다라고 쓰여 있습니다. 이름과 역할을 묻고, 어떻게 알게 되셨나요?라고도 묻습니다. 버튼은 공간 만들기인데, 세 답 모두 공간을 만드는 데 필요하지 않습니다.">
 </picture>
 
 이름과 역할, 어떻게 알게 됐는지를 묻습니다. 세 답 모두 공간을 만드는 데는 필요하지 않습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-question-prefer-dark.png">
-  <img src="../figures/onboarding-question-prefer.png" width="420" alt="권장. 같은 스타일에 Name of the shared space라는 질문 하나만 있습니다. 그 아래에 Everyone you invite sees this name, Quarterly report가 미리 채워진 입력란, Create space 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-question-prefer-dark.png">
+  <img src="figures/onboarding-question-prefer.png" width="420" alt="권장. 같은 스타일에 공유 공간 이름이라는 질문 하나만 있습니다. 그 아래에 초대한 사람 모두에게 이 이름이 보입니다라는 문장, 분기 보고서가 미리 채워진 입력란, 공간 만들기 버튼이 있습니다.">
 </picture>
 
 질문은 하나이고, 답을 누가 보게 되는지도 알려 줍니다. 그래서 바로 답할 수 있습니다.
@@ -401,19 +401,19 @@
 <!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/onboarding-frame-avoid-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/onboarding-frame-avoid-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-frame-avoid-dark.png">
-  <img src="../figures/onboarding-frame-avoid.png" width="860" alt="피할 예. 세 단계가 나란히 있습니다. Your book에는 책 세 권, Your page에는 쪽수 입력란, Your library에는 분관 세 곳이 있습니다. 단계마다 따로 가운데에 맞춰서 제목과 버튼의 높이가 매번 다릅니다.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-frame-avoid-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/onboarding-frame-avoid-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-frame-avoid-dark.png">
+  <img src="figures/onboarding-frame-avoid.png" width="860" alt="피할 예. 세 단계가 나란히 있습니다. 읽는 책에는 책 세 권, 읽던 페이지에는 페이지 번호 입력란, 가까운 도서관에는 도서관 세 곳이 있습니다. 단계마다 따로 가운데에 맞춰서 제목과 버튼의 높이가 매번 다릅니다.">
 </picture>
 
 제목과 버튼의 높이가 단계마다 달라서, 넘어갈 때마다 눈과 엄지손가락이 자리를 다시 찾아야 합니다.
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/onboarding-frame-prefer-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/onboarding-frame-prefer-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-frame-prefer-dark.png">
-  <img src="../figures/onboarding-frame-prefer.png" width="860" alt="권장. 같은 세 단계입니다. 제목은 같은 선에 있고, 답도 같은 선에서 시작하며, 버튼은 아래쪽에 그대로 있습니다. 글과 답만 바뀝니다.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-frame-prefer-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/onboarding-frame-prefer-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-frame-prefer-dark.png">
+  <img src="figures/onboarding-frame-prefer.png" width="860" alt="권장. 같은 세 단계입니다. 제목은 같은 선에 있고, 답도 같은 선에서 시작하며, 버튼은 아래쪽에 그대로 있습니다. 글과 답만 바뀝니다.">
 </picture>
 
 제목, 답, 버튼의 자리가 그대로여서 단계마다 눈과 엄지손가락이 같은 자리로 갑니다.
@@ -440,20 +440,20 @@
 
 [표준 컨트롤이나 기기 사용법](https://developer.apple.com/design/human-interface-guidelines/onboarding)은 설명하지 마세요. [동작이 세 번을 넘으면](https://developer.apple.com/design/human-interface-guidelines/offering-help) 팁으로 알려 주기에는 많습니다. 어디에서나 쓰는 제스처는 [한 번 설명하면](https://developer.apple.com/videos/play/wwdc2018/803/) 쓰면서 익히게 됩니다. 드물게 쓰는 제스처는 잊어버립니다.
 
-*아쉬운 예:* 페이지 다섯 장에 저마다 다른 그림, 기능 하나, **Next** 버튼. *나은 예:* 바로 쓸 수 있는 목록에 “Swipe this to finish it.”이라고 적힌 행 하나.
+*아쉬운 예:* 페이지 다섯 장에 저마다 다른 그림, 기능 하나, **다음** 버튼. *나은 예:* 바로 쓸 수 있는 목록에 “쓸어 넘겨 완료하세요”라고 적힌 행 하나.
 
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-doing-avoid-dark.png">
-  <img src="../figures/onboarding-doing-avoid.png" width="420" alt="피할 예. 쓸 수 없는 목록 그림, 제목 Stay on top of your tasks, 쓸어 넘기는 방법을 설명하는 문장, Next 버튼이 있는 화면입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-doing-avoid-dark.png">
+  <img src="figures/onboarding-doing-avoid.png" width="420" alt="피할 예. 쓸 수 없는 목록 그림, 제목 할 일을 놓치지 마세요, 쓸어 넘기는 방법을 설명하는 문장, 다음 버튼이 있는 화면입니다.">
 </picture>
 
-목록은 그림일 뿐입니다. 쓸어 넘기는 방법을 글로만 읽고, 한 번도 해 보지 않은 채 **Next**를 누릅니다.
+목록은 그림일 뿐입니다. 쓸어 넘기는 방법을 글로만 읽고, 한 번도 해 보지 않은 채 **다음**을 누릅니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-doing-prefer-dark.png">
-  <img src="../figures/onboarding-doing-prefer.png" width="420" alt="권장. 제목이 Today인 실제 목록에 Swipe this to finish it이라는 행 하나가 있습니다. 손가락으로 행을 오른쪽으로 조금 끌자 그 뒤에서 체크 표시가 있는 진한 영역이 나옵니다. Or press the box는 다른 방법을 알려 줍니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-doing-prefer-dark.png">
+  <img src="figures/onboarding-doing-prefer.png" width="420" alt="권장. 제목이 오늘인 실제 목록에 쓸어 넘겨 완료하세요라는 행 하나가 있습니다. 손가락으로 행을 오른쪽으로 조금 끌자 그 뒤에서 체크 표시가 있는 진한 영역이 나옵니다. 네모를 눌러도 됩니다는 다른 방법을 알려 줍니다.">
 </picture>
 
 실제 목록에서 직접 쓸어 넘기며 방법을 익힙니다. 배우는 순간 할 일도 끝납니다.

@@ -44,18 +44,18 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-need-avoid-dark.png">
-  <img src="../figures/icons-need-avoid.png" width="420" alt="피할 예. 메시지 여섯 개의 목록입니다. 이름마다 앞에 속이 찬 똑같은 봉투 아이콘이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-need-avoid-dark.png">
+  <img src="figures/icons-need-avoid.png" width="420" alt="피할 예. 메시지 여섯 개의 목록입니다. 이름마다 앞에 속이 찬 똑같은 봉투 아이콘이 있습니다.">
 </picture>
 
 봉투 여섯 개를 가려도 잃는 정보가 없습니다. 어느 행에서나 똑같은 아이콘입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-need-prefer-dark.png">
-  <img src="../figures/icons-need-prefer.png" width="420" alt="권장. 봉투 아이콘을 없앤 같은 메시지 여섯 개입니다. 모든 이름이 제목 Messages와 같은 선에 맞춰 가장자리에서 시작합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-need-prefer-dark.png">
+  <img src="figures/icons-need-prefer.png" width="420" alt="권장. 봉투 아이콘을 없앤 같은 메시지 여섯 개입니다. 모든 이름이 제목 ‘메시지’와 같은 선에 맞춰 가장자리에서 시작합니다.">
 </picture>
 
-봉투를 없앤 만큼 이름과 메시지 제목이 들어갈 자리가 넓어지고, Messages와 시작하는 선도 맞습니다.
+봉투를 없앤 만큼 이름과 메시지 제목이 들어갈 자리가 넓어지고, 화면 제목 ‘메시지’와 시작하는 선도 맞습니다.
 
 <!-- end of the row -->
 
@@ -116,43 +116,43 @@ Apple 플랫폼에서는 아이콘에 옆 글자와 같은 텍스트 스타일�
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-text-light-dark.png">
-  <img src="../figures/icons-color-text-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 Notifications 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-light-dark.png">
+  <img src="figures/icons-color-text-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 ‘알림’ 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
 </picture>
 
 text 색의 종은 글자만큼 강해서 글자가 먼저 읽히지 않습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-muted-light-dark.png">
-  <img src="../figures/icons-color-muted-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 Notifications 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-light-dark.png">
+  <img src="figures/icons-color-muted-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 ‘알림’ 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
 </picture>
 
 muted 색의 종은 글자보다 조금 약할 뿐입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-control-light-dark.png">
-  <img src="../figures/icons-color-control-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 Notifications 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-light-dark.png">
+  <img src="figures/icons-color-control-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 ‘알림’ 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
 </picture>
 
 control 색의 종은 몇 단계 더 약해서 글자가 먼저 읽힙니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-text-dark-theme-dark.png">
-  <img src="../figures/icons-color-text-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 Notifications 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-dark-theme-dark.png">
+  <img src="figures/icons-color-text-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 ‘알림’ 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
 </picture>
 
 다크에서도 text 색의 종은 글자만큼 강합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-muted-dark-theme-dark.png">
-  <img src="../figures/icons-color-muted-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 Notifications 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-dark-theme-dark.png">
+  <img src="figures/icons-color-muted-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 ‘알림’ 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
 </picture>
 
 다크에서도 muted 색의 종은 조금만 물러납니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-control-dark-theme-dark.png">
-  <img src="../figures/icons-color-control-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 Notifications 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-dark-theme-dark.png">
+  <img src="figures/icons-color-control-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 ‘알림’ 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
 </picture>
 
 다크에서도 종에 control 색을 쓰면 글자가 먼저 읽힙니다.
@@ -179,15 +179,15 @@ control 색의 종은 몇 단계 더 약해서 글자가 먼저 읽힙니다.
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-line-avoid-dark.png">
-  <img src="../figures/icons-line-avoid.png" width="420" alt="피할 예. 파일 앱의 네 항목 Saved, Documents, Team folders, Offline files입니다. 아이콘이 차지하는 너비가 그림마다 달라서 이름이 시작하는 위치도 네 가지입니다. 점선은 첫 번째 이름이 시작하는 위치를 나타냅니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-line-avoid-dark.png">
+  <img src="figures/icons-line-avoid.png" width="420" alt="피할 예. 파일 앱의 네 항목 ‘저장한 항목’, ‘문서’, ‘팀 폴더’, ‘오프라인 파일’입니다. 아이콘이 차지하는 너비가 그림마다 달라서 이름이 시작하는 위치도 네 가지입니다. 점선은 첫 번째 이름이 시작하는 위치를 나타냅니다.">
 </picture>
 
-아이콘의 너비가 제각각이라 이름의 줄이 어긋납니다. 점선에서 시작하는 것은 Saved뿐입니다.
+아이콘의 너비가 제각각이라 이름의 줄이 어긋납니다. 점선에서 시작하는 것은 ‘저장한 항목’뿐입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-line-prefer-dark.png">
-  <img src="../figures/icons-line-prefer.png" width="420" alt="권장. 같은 네 행입니다. 아이콘이 너비가 일정한 열에 있어서 이름 네 개가 모두 점선에서 시작합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-line-prefer-dark.png">
+  <img src="figures/icons-line-prefer.png" width="420" alt="권장. 같은 네 행입니다. 아이콘이 너비가 일정한 열에 있어서 이름 네 개가 모두 점선에서 시작합니다.">
 </picture>
 
 아이콘을 너비가 일정한 열에 두니 이름 네 개가 모두 한 선에서 시작합니다.

@@ -2,7 +2,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/onboarding-frame-avoid-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/onboarding-frame-avoid-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-frame-avoid-dark.png">
-  <img src="../figures/onboarding-frame-avoid.png" width="860" alt="피할 예. 세 단계가 나란히 있습니다. Your book에는 책 세 권, Your page에는 쪽수 입력란, Your library에는 분관 세 곳이 있습니다. 단계마다 따로 가운데에 맞춰서 제목과 버튼의 높이가 매번 다릅니다.">
+  <img src="../figures/onboarding-frame-avoid.png" width="860" alt="피할 예. 세 단계가 나란히 있습니다. 읽는 책에는 책 세 권, 읽던 페이지에는 페이지 번호 입력란, 가까운 도서관에는 도서관 세 곳이 있습니다. 단계마다 따로 가운데에 맞춰서 제목과 버튼의 높이가 매번 다릅니다.">
 </picture>
 
 제목과 버튼의 높이가 단계마다 달라서, 넘어갈 때마다 눈과 엄지손가락이 자리를 다시 찾아야 합니다.

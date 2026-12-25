@@ -49,7 +49,7 @@
 | 결과를 열었다가 돌아옴 | 검색어와 결과가 같고, [목록에서 보던 위치](devices.md#모범-사례)도 같습니다 |
 | 검색어를 지우거나 검색을 끝냄 | 검색하기 전에 보던 위치의 목록을 보여 줍니다 |
 
-- **글자를 더 입력하는 사이에는 여전히 맞는 것을 남겨 두세요.** `lem` 다음에 `lemo`가 되면 더는 맞지 않는 행만 빼고, 새 응답이 올 때까지 나머지는 제자리에 둡니다. 그러면 목록이 깜박이지 않고 짧아집니다. 응답이 느린 곳에서 같은 검색어의 결과가 나중에 오면 이미 보이는 결과 아래나 별도의 묶음에 넣습니다. 전체 순서는 검색어가 바뀔 때만 다시 정하세요. 이 지침에서 정한 규칙입니다.
+- **글자를 더 입력하는 사이에는 여전히 맞는 것을 남겨 두세요.** `레` 다음에 `레몬`이 되면 더는 맞지 않는 행만 빼고, 새 응답이 올 때까지 나머지는 제자리에 둡니다. 그러면 목록이 깜박이지 않고 짧아집니다. 응답이 느린 곳에서 같은 검색어의 결과가 나중에 오면 이미 보이는 결과 아래나 별도의 묶음에 넣습니다. 전체 순서는 검색어가 바뀔 때만 다시 정하세요. 이 지침에서 정한 규칙입니다.
 - **예전 응답이 새 응답을 덮어쓰면 안 됩니다.** 응답은 요청한 순서와 다르게 올 수 있습니다. 검색어가 바뀌면 이전 검색을 멈추고, 응답을 보여 주기 전에 지금 입력란에 있는 검색어로 찾은 것인지 확인하세요. 이 지침에서 정한 규칙입니다.
 - **검색에 비용이 많이 들면 덜 자주 요청하세요.** [결과를 갱신하는 횟수를 줄이거나 Return을 기다립니다](https://developer.apple.com/documentation/swiftui/performing-a-search-operation#Conduct-the-search). 입력한 글자는 어떤 경우에도 곧바로 나타나야 합니다.
 - **결과는 이동하지 않습니다.** 행은 제자리에서 바뀌며, 따로 움직임을 넣지 않습니다. 글자는 빠르게 입력하므로 한 글자마다 움직임을 넣으면 [자주 하는 일](https://developer.apple.com/design/human-interface-guidelines/motion)에 모션이 끼어듭니다.
@@ -58,32 +58,32 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-before-dark.png">
-  <img src="../figures/search-moments-before.png" width="420" alt="입력하기 전. 휴대폰 화면이며 입력란이 키보드 바로 위에 있습니다. 위쪽에는 Recently opened와 레시피 네 개가 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-before-dark.png">
+  <img src="figures/search-moments-before.png" width="420" alt="입력하기 전. 휴대폰 화면이며 입력란이 키보드 바로 위에 있습니다. 위쪽에는 최근에 연 항목이라는 제목과 레시피 네 개가 있습니다.">
 </picture>
 
 **입력하기 전.** 화면을 비워 두지 않고 최근에 연 레시피를 보여 줍니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-lem-dark.png">
-  <img src="../figures/search-moments-lem.png" width="420" alt="lem을 입력한 뒤. Lemon cake, Lemon curd, Clementine jam이 있고 글자 l, e, m은 진하고 나머지는 회색입니다. 입력란은 키보드 위에 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-lem-dark.png">
+  <img src="figures/search-moments-lem.png" width="420" alt="레를 입력한 뒤. 레몬 케이크, 레몬 크림, 크레이프가 있고 레라는 글자는 진하고 나머지는 회색입니다. 입력란은 키보드 위에 있습니다.">
 </picture>
 
-**‘lem’을 입력한 뒤.** 레시피 세 개가 맞습니다. 찾은 글자만 진하고 나머지는 회색이라 왜 나온 결과인지 알 수 있습니다.
+**‘레’를 입력한 뒤.** 레시피 세 개가 맞습니다. 찾은 글자만 진하고 나머지는 회색이라 왜 나온 결과인지 알 수 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-lemo-dark.png">
-  <img src="../figures/search-moments-lemo.png" width="420" alt="lemo를 입력한 뒤. Lemon cake와 Lemon curd가 같은 자리에 있고 그 아래에 고리 모양 표시와 Searching이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-lemo-dark.png">
+  <img src="figures/search-moments-lemo.png" width="420" alt="레몬을 입력한 뒤. 레몬 케이크와 레몬 크림이 같은 자리에 있고 그 아래에 고리 모양 표시와 검색 중이라는 글이 있습니다.">
 </picture>
 
-**‘lemo’를 입력하고 아직 검색 중일 때.** 여전히 맞는 레시피 두 개는 제자리에 있습니다. 그 아래의 고리 모양 표시는 결과가 더 나올 수 있음을 알립니다.
+**‘레몬’을 입력하고 아직 검색 중일 때.** 여전히 맞는 레시피 두 개는 제자리에 있습니다. 그 아래의 고리 모양 표시는 결과가 더 나올 수 있음을 알립니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-nothing-dark.png">
-  <img src="../figures/search-moments-nothing.png" width="420" alt="검색하는 곳이 모두 응답한 뒤. 입력란에 lemongrass가 있습니다. 위쪽에는 No recipe with lemongrass와 Add lemongrass 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-nothing-dark.png">
+  <img src="figures/search-moments-nothing.png" width="420" alt="검색하는 곳이 모두 응답한 뒤. 입력란에 레몬그래스가 있습니다. 위쪽에는 레몬그래스 레시피가 없습니다라는 글과 레몬그래스 추가 버튼이 있습니다.">
 </picture>
 
-**검색하는 곳이 모두 응답한 뒤.** 이제야 ‘No recipe’라고 알리고, 없는 것을 추가할 수 있는 버튼을 함께 보여 줍니다.
+**검색하는 곳이 모두 응답한 뒤.** 이제야 레시피가 없다고 알리고, 없는 것을 추가할 수 있는 버튼을 함께 보여 줍니다.
 
 <!-- end of the row -->
 
@@ -117,8 +117,8 @@
 ## 맞는 결과가 없을 때
 
 1. **결과가 있었을 자리에서 알려 주세요.** 사람들이 보고 있는 곳의 한가운데입니다. 입력란 옆의 작은 글은 [눈에 띄지 않습니다](https://www.nngroup.com/articles/search-no-results-serp/).
-2. **검색어를 다시 보여 주세요.** `"래몬그래스" 레시피가 없습니다`처럼 쓰면 오타가 드러납니다. 검색어는 [입력란에도 남겨 둡니다](https://www.nngroup.com/articles/search-no-results-serp/).
-3. **원인에 맞는 방법 하나를 제안하세요.** 제한이 걸려 있나요? **모든 레시피에서 검색**을 둡니다. 아주 비슷한 것이 있나요? 별도의 제목을 붙여 아래에 보여 줍니다. 없는 것을 직접 추가할 수 있나요? **"레몬그래스" 추가** 버튼을 둡니다. 맞는 것이 없으면 **검색어 지우기**를 둡니다. 검색어가 입력란에 남아 있으므로 그 자리에서 고칠 수도 있습니다. 무엇을 제안할지는 이 지침에서 정한 규칙입니다.
+2. **검색어를 다시 보여 주세요.** `“래몬그래스” 레시피가 없습니다`처럼 쓰면 오타가 드러납니다. 검색어는 [입력란에도 남겨 둡니다](https://www.nngroup.com/articles/search-no-results-serp/).
+3. **원인에 맞는 방법 하나를 제안하세요.** 제한이 걸려 있나요? **모든 레시피에서 검색**을 둡니다. 아주 비슷한 것이 있나요? 별도의 제목을 붙여 아래에 보여 줍니다. 없는 것을 직접 추가할 수 있나요? **“레몬그래스” 추가** 버튼을 둡니다. 맞는 것이 없으면 **검색어 지우기**를 둡니다. 검색어가 입력란에 남아 있으므로 그 자리에서 고칠 수도 있습니다. 무엇을 제안할지는 이 지침에서 정한 규칙입니다.
 4. **이 상황을 농담거리로 삼지 마세요.** 유머가 있는 브랜드도 여기에서는 조심해야 합니다. [자기를 놀린다고 느낄 수 있기](https://www.nngroup.com/articles/search-no-results-serp/) 때문입니다.
 
 화면이 비어 있는 다른 이유에 쓸 문구는 [글쓰기](writing.md#빈-화면)에 있습니다.
@@ -143,19 +143,19 @@
 <!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/search-phone-mac-phone-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/search-phone-mac-phone-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-phone-mac-phone-dark.png">
-  <img src="../figures/search-phone-mac-phone.png" width="860" alt="휴대폰. 키보드 위의 입력란에 lem이 있습니다. 화면 위쪽부터 두 줄짜리 결과 세 개가 있습니다. Lemon cake, 1 h 10 min. Lemon curd, 25 min. Clementine jam, 50 min.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/search-phone-mac-phone-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/search-phone-mac-phone-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-phone-mac-phone-dark.png">
+  <img src="figures/search-phone-mac-phone.png" width="860" alt="휴대폰. 키보드 위의 입력란에 레가 있습니다. 화면 위쪽부터 두 줄짜리 결과 세 개가 있습니다. 레몬 케이크 1시간 10분, 레몬 크림 25분, 크레이프 50분입니다.">
 </picture>
 
 결과마다 이름 아래에 시간이 있어 두 줄입니다. 입력란은 키보드 바로 위에 있습니다.
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/search-phone-mac-mac-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/search-phone-mac-mac-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-phone-mac-mac-dark.png">
-  <img src="../figures/search-phone-mac-mac.png" width="860" alt="Mac. 툴바 오른쪽 끝의 입력란에 lem이 있습니다. 사이드바 옆 목록에 같은 결과 세 개가 한 줄씩 있고 시간은 줄 끝에 있습니다. Lemon cake가 선택돼 있고 그 레시피가 목록 옆에 열려 있습니다.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/search-phone-mac-mac-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/search-phone-mac-mac-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-phone-mac-mac-dark.png">
+  <img src="figures/search-phone-mac-mac.png" width="860" alt="Mac. 툴바 오른쪽 끝의 입력란에 레가 있습니다. 사이드바 옆 목록에 같은 결과 세 개가 한 줄씩 있고 시간은 줄 끝에 있습니다. 레몬 케이크가 선택돼 있고 그 레시피가 목록 옆에 열려 있습니다.">
 </picture>
 
 내용과 순서, 진하게 표시한 글자는 휴대폰과 같고 배치만 다릅니다. 결과는 한 줄씩 있고, 선택한 레시피가 목록 옆에 열려 있습니다.

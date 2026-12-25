@@ -140,7 +140,7 @@ const edition = (ko, first) => {
     const page = chapters.find(chapter => chapter.file === path.replace(/\/$/, ''))
     if (page) { const id = decodeURIComponent(hash.slice(1)); return (href.startsWith('#') ? '' : page.url) + (hash && page.english ? `#${page.english.get(id) ?? id}` : hash) }
     if (/^preview\/?$/.test(path)) return `${base_}/preview/`
-    if (/^(preview|guide\/figures|skills)\//.test(path) && existsSync(join(root, path))) return `/${path}${hash}`
+    if (/^(preview|guide\/(?:ko\/)?figures|skills)\//.test(path) && existsSync(join(root, path))) return `/${path}${hash}`
     return `${repo}/blob/main/${path}${hash}`
   }
 

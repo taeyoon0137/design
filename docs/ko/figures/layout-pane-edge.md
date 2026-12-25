@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-pane-edge-avoid-dark.png">
-  <img src="../figures/layout-pane-edge-avoid.png" width="420" alt="피할 예. 옆으로 스크롤한 저장된 아파트 표입니다. 항목 이름은 왼쪽에 고정돼 있고 월세, 면적, 층은 그 뒤로 들어갑니다. 값이 옅어지기만 해서, 경계도 없이 이름 옆에 반쪽짜리 글자가 남습니다.">
+  <img src="../figures/layout-pane-edge-avoid.png" width="420" alt="피할 예. 저장한 아파트를 비교하는 표를 옆으로 스크롤한 화면입니다. 항목 이름은 왼쪽에 고정돼 있고 월세, 면적, 층은 그 뒤로 들어갑니다. 값이 옅어지기만 해서, 경계도 없이 이름 옆에 반쪽짜리 글자가 남습니다.">
 </picture>
 
 값이 이름 뒤로 들어가며 옅어지기만 합니다. 이름이 끝나는 경계가 없어 그 옆에 반쪽짜리 글자가 남습니다.
