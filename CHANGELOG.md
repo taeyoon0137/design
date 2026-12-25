@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.5.0
+
+- Decide with five questions whether something should move at all. On the website, the text of a new page now comes into focus in its place, without flying titles, late headings or a flash.
+
 ## v1.4.1
 
 - Show Korean screens in the pictures and examples of the Korean guide.
