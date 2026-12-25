@@ -201,13 +201,6 @@
     const field = () => { if (first) return $('input', first); if (side && wide()) return $('.find input', side); if (finder && !finder.open) finder.showModal(); return finder && $('input', finder) }
     addEventListener('keydown', event => { if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey) { const input = field(); if (input) { event.preventDefault(); if (location.hash === '#about') history.back(); input.focus(); input.select() } } })
 
-    // All chapters: back to the first page where people left it, or to its beginning if they did not come from there.
-    $('.read > .top > a')?.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || !window.navigation) return
-      const been = navigation.entries().slice(0, navigation.currentEntry.index), last = been.findLast(entry => new URL(entry.url).pathname !== location.pathname)
-      if (last && new URL(last.url).pathname === '/') { event.preventDefault(); navigation.traverseTo(last.key) }
-    })
-
     /* ---------- About ---------- */
 
     const button = $('a[href="#about"][aria-expanded]')

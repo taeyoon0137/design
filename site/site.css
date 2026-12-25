@@ -18,7 +18,7 @@ code a, a code { font-family: ui-monospace, monospace }
 .site nav { display: flex; gap: var(--design-gap-item) }
 .site a, .head > .name { position: relative; display: inline-flex; align-items: center; min-height: var(--design-size-control); color: var(--design-muted); text-decoration: none; scale: var(--s); transition: --s var(--design-motion-press), color var(--design-motion-fade) }
 .site nav a { padding-inline: var(--design-space-2) }
-.site nav a:last-child { margin-inline-end: calc(-1 * var(--design-space-2)) }
+.site nav a:nth-last-child(2) { margin-inline-end: calc(-1 * var(--design-space-2)) }
 .site a:active, .head > .name:active { --s: var(--sized, var(--press)) }
 .site .name, .head > .name, .site a[aria-expanded="true"] { color: var(--design-text); font-weight: var(--design-font-weight-strong) }
 .site .name { font-weight: var(--design-font-weight-strong) }
@@ -153,13 +153,18 @@ body > .home { width: 100%; flex: 1 0 auto }
 /* About is as high as the window, and may reach over the end while it is not shown. */
 .home > .layers > .told { margin-block-end: -5.5rem }
 .telling .foot { display: none }
-@media (width < 40rem) { .site .wide { display: none } .site nav { margin-inline-end: calc(-1 * var(--design-space-2)) } }
+/* On a phone the bar keeps the two that people need most, and the button at its end has the others. */
+@media (width >= 40rem) { .site .others { display: none } }
+@media (width < 40rem) { .site .wide { display: none } .site nav { align-items: center; gap: 0; margin-inline-end: -14px } } /* the dots end where the text below ends */
+@media (width < 23rem) { .site nav > [href="/start-here"] { display: none } }
+@media (width >= 23rem) { .site > [popover] > [href="/start-here"] { display: none } }
+.site > [popover] { width: 12rem; inset-inline: auto max(8px, anchor(end)); transform-origin: 100% 0 }
+.site > [popover] > a { justify-content: space-between; color: var(--design-text); scale: none }
 
 .read > footer > p { color: var(--quiet); font: var(--design-type-caption) }
 .read .top b { overflow: visible }
 .read .top b > button { display: flex; align-items: center; gap: calc(var(--design-space-3) / 2); max-width: 100%; min-height: var(--design-size-control); padding: 0 var(--design-space-3); background: none; font: inherit }
 .read .top b > button > span:first-child { overflow: hidden; text-overflow: ellipsis; text-box: normal }
-.read .top b:focus-within { opacity: 1; animation: none }
 .read > header > h1 { margin-block-end: var(--design-space-1) } /* the text below brings half a line of its own */
 
 /* The address of a rule, a # after it, where a pointer is. */

@@ -62,6 +62,7 @@ Back and Close act on different things: a line of pages in one tab, one window, 
 - **Save when the page is hidden.** That is often [the last moment you can count on](https://developer.chrome.com/docs/web-platform/page-lifecycle-api).
 - **Check a page that comes back.** What was restored [may be out of date](https://web.dev/articles/bfcache), such as a cart or whether someone is signed in.
 - **An installed web app** gets [its own window and icon, without the address bar](https://www.w3.org/TR/appmanifest/). A back button of your own, shown [only in that mode](https://web.dev/learn/pwa/app-design), is one answer.
+- **A Back button on the page does what the Back of the browser does.** It returns to the page people came from and to the place where they left it, not to a page above it that opens again at its top. That page is only for people who came by a link from elsewhere and have nothing to go back to. This is a decision of this guide. In the web files, the first link of a `.top` works like this, and its `href` is the page for those people.
 
 ### In a desktop app
 

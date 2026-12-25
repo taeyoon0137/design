@@ -74,6 +74,7 @@ const symbol = name => `<svg class="symbol" fill="none" stroke="currentColor" st
 const sprite = `<svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="s-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/></symbol>
 <symbol id="s-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="s-more" viewBox="0 0 24 24"><path d="M5.5 12h.01M12 12h.01M18.5 12h.01" stroke-width="2.5"/></symbol>
 <symbol id="s-back" viewBox="0 0 24 24"><path d="m14.8 5-7 7 7 7"/></symbol>
 <symbol id="s-check" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7.3"/></symbol>
 <symbol id="s-out" viewBox="0 0 12 12"><path d="M3.2 8.8 8.8 3.2M4.2 3.2h4.6v4.6"/></symbol>
@@ -345,7 +346,7 @@ const chapterPage = page => {
 <main class="split book">
 <nav class="chapters" aria-label="Chapters"><div class="head"><a class="name" href="/"><span>taeyoon0137<i>/</i>design</span></a>${field}</div>${results}<div class="names">${names(page)}</div>${scripts}</nav>
 <article class="read" id="reading" tabindex="-1">
-<div class="top"><a class="icon" href="/" aria-label="All chapters">${symbol('s-back')}</a><b><button type="button" commandfor="sections" command="show-modal" aria-label="${escape(page.title)}, sections"><span>${escape(page.title)}</span><span class="more"></span></button></b><button class="icon scripted" type="button" aria-label="Search the guide" data-search>${symbol('s-search')}</button></div>
+<div class="top"><a class="icon" href="/" aria-label="Back">${symbol('s-back')}</a><b><button type="button" commandfor="sections" command="show-modal" aria-label="${escape(page.title)}, sections"><span>${escape(page.title)}</span><span class="more"></span></button></b><button class="icon scripted" type="button" aria-label="Search the guide" data-search>${symbol('s-search')}</button></div>
 <header id="beginning"><h1><span class="titled">${escape(page.title)}</span></h1>${page.lead}${page.head ?? ''}${parts.length ? '<div class="panel jump"><button type="button" commandfor="sections" command="show-modal"><span>Sections</span></button></div>' : ''}</header>
 ${page.body}
 <footer>${next ? `<nav class="panel" aria-label="Next chapter"><a href="${next.url}" rel="next"><span><small class="beside">Next</small> <span class="titled">${escape(next.title)}</span></span></a></nav>` : ''}${page.file ? `<p><a href="/${page.file}">This page as Markdown</a></p>` : '<p><a href="/dist/tokens.json">All tokens as JSON</a></p>'}${rights}</footer>
@@ -389,7 +390,7 @@ const handed = ['tokens.css', 'controls.css', 'moves.js', 'tokens.json', 'check.
     page.body = `<h2 id="download">Download</h2><div class="list">${handed.map(name => `<a href="/dist/${name}" download><span>${name}${uses[name] ? `<small>${escape(uses[name])}</small>` : ''}</span><span>${weight(name)}</span></a>`).join('')}</div>${changes.length ? `<p class="remark">Newer than <a href="${repo}/releases">version ${version}</a> on GitHub.</p>` : ''}${page.body}`
   }
 }
-const bar = (right = '') => `<header class="site"><a class="name" href="/"><span>taeyoon0137<i>/</i>design</span></a><nav aria-label="Site">${right}<a href="/start-here">Guides</a><a class="wide" href="/preview/">Samples</a><a class="wide" href="/agents">Agents</a><a class="wide" href="${repo}">GitHub<svg class="symbol out" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#s-out"/></svg></a></nav></header>`
+const bar = (right = '') => `<header class="site"><a class="name" href="/"><span>taeyoon0137<i>/</i>design</span></a><nav aria-label="Site">${right}<a href="/start-here">Guides</a><a class="wide" href="/preview/">Samples</a><a class="wide" href="/agents">Agents</a><a class="wide" href="${repo}">GitHub<svg class="symbol out" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#s-out"/></svg></a><button class="icon others" type="button" aria-label="More" popovertarget="others">${symbol('s-more')}</button></nav><div popover id="others"><a href="/start-here">Guides</a><a href="/preview/">Samples</a><a href="/agents">Agents</a><a href="${repo}">GitHub<svg class="symbol out" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#s-out"/></svg></a></div></header>`
 const chooser = `<div class="results" hidden></div><div class="names minor" id="names">${names(null, true)}</div>`
 
 mkdirSync(out, { recursive: true })

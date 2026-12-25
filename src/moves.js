@@ -13,6 +13,51 @@ const digits = text => text.replace(/\D/g, ''), written = (n, places = 0) => (+n
 // Whether people want less motion. The setting of the system says so, or data-design-motion="reduce" on the root for a switch of your own.
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.designMotion === 'reduce'
 
+// The first link of a .top leads back to the page people came from, at the place where they left it. Its address is only for those who came from elsewhere. Places on the same page are passed over. It counts the steps itself, because the list in window.navigation can be out of date in Safari.
+{
+  const page = url => new URL(url, location.href).pathname, stamp = steps => { try { history.replaceState({ ...history.state, steps }, '') } catch {} }
+  let steps = history.state?.steps
+  if (steps === undefined) {
+    const from = document.referrer && new URL(document.referrer)
+    stamp(steps = from && from.origin === location.origin && from.pathname !== location.pathname && history.length > 1 ? 0 : -1)
+  }
+  addEventListener('hashchange', () => { if (history.state?.steps === undefined) stamp(steps < 0 ? -1 : steps + 1); steps = history.state?.steps ?? -1 })
+  addEventListener('click', event => {
+    const link = event.target.closest?.('.top > a:first-child')
+    if (!link || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || page(link.href) === location.pathname) return
+    if (!(history.state?.steps >= 0)) return
+    event.preventDefault()
+    // A browser can fail to go back without saying so. Then the page people came from opens by its address, so a press always leads there.
+    const late = setTimeout(() => location.assign(document.referrer || link.href), 700)
+    addEventListener('pagehide', () => clearTimeout(late), { once: true })
+    history.go(-1 - history.state.steps)
+  })
+}
+
+// The title of a .top comes when the large title below it has gone past the middle of the bar, and leaves when that one returns. It plays by itself, however fast people scroll. A page that opens further down has it from the start.
+const barTitle = bar => {
+  const large = bar.nextElementSibling?.matches('h1') ? bar.nextElementSibling : bar.nextElementSibling?.querySelector('h1'), small = bar.querySelector(':scope > b')
+  if (!large || !small) return
+  let watch
+  const look = () => {
+    watch?.disconnect()
+    watch = new IntersectionObserver(entries => {
+      const { isIntersecting, boundingClientRect } = entries.at(-1)
+      if (!boundingClientRect.height) return // it is on a screen that is not open
+      const first = bar.dataset.passed === undefined
+      if (first) small.style.transition = 'none'
+      bar.dataset.passed = !isIntersecting
+      if (first) { small.offsetWidth; small.style.removeProperty('transition') }
+    }, { rootMargin: `${-Math.round(bar.offsetHeight / 2)}px 0px 9999999px` })
+    watch.observe(large)
+  }
+  new ResizeObserver(look).observe(bar) // the bar grows with the text
+}
+{
+  const start = () => { for (const bar of document.querySelectorAll('.top:has(+ :is(h1, header))')) barTitle(bar) }
+  document.readyState === 'loading' ? addEventListener('DOMContentLoaded', start) : start()
+}
+
 // One of several buttons becomes the chosen one. The mark travels by itself.
 const choose = button => { for (const b of button.parentElement.children) if (b.matches('button')) b.setAttribute('aria-pressed', b === button) }
 
@@ -122,7 +167,7 @@ const follow = (main, fill) => {
     dress(main, { 'overflow-x': 'clip' })
     if (bar) dress(bar, { translate: `0 ${pinned - bar.getBoundingClientRect().top}px`, background: 'none' })
     const cell = row.querySelector(':scope > span:not(.person, .tag, .count)') ?? row, title = under ? small : item.querySelector('h1, h2'), name = stand(cell), head = title && stand(title)
-    if (small && !goal && !under) dress(small, { animation: 'none', opacity: 0 }) // it would lose sight of the title that hides it
+    if (small && !goal && !under) dress(small, { animation: 'none', transition: 'none', opacity: 0 }) // it would lose sight of the title that hides it
     const rest = []
     if (name && head) for (let part = title; part !== item; part = part.parentElement) rest.push(...[...part.parentElement.children].filter(other => other !== part))
     else rest.push(item)

@@ -158,7 +158,7 @@ In a `ul.list`, put each of these in an `li`, or write `li` in place of `div cla
 | Groups side by side | `.columns` with a `section` for each |
 | Short choices | `.choices`, `.days` for a week, `.segmented` for two to five views. A `small` holds a needed fact that differs. What has a length stands on an `.axis` |
 | The number people came for | `.figure`, with the `h1` in it, as the head of the screen. Not a count or a summary of the rows |
-| The way back, the main button | `.top` with `a.icon` and the title in `b`, `.bar` with `button.main` |
+| The way back, the main button | `.top` with `a.icon` and the title in `b`, `.bar` with `button.main`. The link goes back in the history of the tab, and its `href` is for people who came from elsewhere. Above an `h1`, the title in `b` comes when the large one has gone under the bar. For a `.top` that a script adds later, call `barTitle(bar)` |
 | A button that floats | `button.float` beside `main`. With `.main.icon` it is a dark circle, where people add to the list they are filling. To start something, `button.main.new` in `.bar` |
 | A text to send | `form.write` with a `textarea rows="1"` and `button.send`, in `.bar` if it stays in sight |
 | The field of a conversation | `form.write.chat` in `.bar`: `button.icon` to add, `textarea rows="1"`, `button.send.stop` and `button.send`, `hidden` on the one that is off. What is added stands first in a `.added` |
