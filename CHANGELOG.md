@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.1
+
+- Code on the site takes its colors from two Xcode themes: Spartan in light and Classic (Dark) in dark.
+
 ## v1.1.0
 
 - The site colors code by language, names the language above it and keeps the copy button in view. The Korean home page has a new title.
