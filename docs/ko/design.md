@@ -62,7 +62,7 @@
 4. **위계를 정하세요.** 무엇이 중심이고, 무엇이 내용이고, 무엇이 뒤로 물러나는지 정하세요. [위계](guide/hierarchy.md)
 5. **모양을 입히세요.** [토큰](#tokens)만 써서 [글자](guide/typography.md), [색](guide/color.md), [모서리와 레이어](guide/shape-and-depth.md), [아이콘](guide/icons.md)을 정하세요.
 6. **컨트롤을 만드세요.** 모든 상태와 문구를 갖추세요. 프로젝트의 것을 먼저 쓰고, 없으면 플랫폼의 것, 그다음에 이 지침의 것을 쓰세요. [컨트롤](guide/controls.md), [글쓰기](guide/writing.md)
-7. **움직임을 넣으세요.** 누를 때마다 반응하게 하고, 움직임마다 목적을 두세요. 바, 화면, 시트처럼 시스템에 정해진 움직임이 있으면 직접 만들지 말고 [시스템의 것을 쓰세요](guide/motion.md#let-the-system-move-it). 탭을 바꿀 때의 전환은 어느 앱이나 [똑같습니다](guide/motion.md#from-one-tab-to-another). [모션](guide/motion.md)
+7. **움직임을 넣으세요.** 누를 때마다 반응하게 하고, 움직임은 없으면 [놓치는 것이 있을](guide/motion.md#decide-whether-to-move-it) 때만 넣으세요. 바, 화면, 시트처럼 시스템에 정해진 움직임이 있으면 직접 만들지 말고 [시스템의 것을 쓰세요](guide/motion.md#let-the-system-move-it). 탭을 바꿀 때의 전환은 어느 앱이나 [똑같습니다](guide/motion.md#from-one-tab-to-another). [모션](guide/motion.md)
 8. **[확인하고](#check-and-report)** 예제와 비교하세요.
 
 ## 예제

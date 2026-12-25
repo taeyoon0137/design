@@ -148,9 +148,6 @@
         if (from !== null) side.scrollTop = row.offsetTop - from; else if (place) side.scrollTop = place.top
         const box = row.getBoundingClientRect(), high = $('.head', side).offsetHeight
         if (box.top < high + 8 || box.bottom > innerHeight - 40) side.scrollTop = row.offsetTop - innerHeight / 3
-        // Near the top the list cannot scroll far enough to keep the row under the pointer, so the list travels from there to its place.
-        const way = from === null ? 0 : from - (row.offsetTop - side.scrollTop)
-        if (Math.abs(way) > 2 && !calm && wide()) { const [time, ...curve] = getComputedStyle(root).getPropertyValue('--design-motion-move').trim().split(/\s(?=linear|cubic|ease)/); finder.names.animate({ translate: [`0 ${way}px`, '0 0'] }, { duration: parseFloat(time) * (/^[\d.]+s/.test(time) ? 1000 : 1), easing: curve.join(' ') || 'ease-out' }) }
       }
     }
     finder.results.addEventListener('click', event => { const to = event.target.closest('a')?.getAttribute('href'); if (to) store.set('search', { text: finder.input.value.trim(), html: finder.results.innerHTML, to, top: side.scrollTop }) })
