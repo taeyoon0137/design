@@ -2,6 +2,12 @@
 {
   const root = document.documentElement, $ = (one, within = document) => within.querySelector(one), $$ = (all, within = document) => [...within.querySelectorAll(all)]
   root.classList.add('scripting')
+  // The words of this file. Those of the pages are in ko.json.
+  const korean = root.lang === 'ko', base = korean ? '/ko' : '', t = (text, ...parts) => (korean && {
+    'Search inside the chapters is not available.': '지금은 장의 본문을 검색할 수 없습니다.', 'Try again': '다시 시도', 'There is more. Add a word to narrow it down.': '결과가 더 있습니다. 낱말을 더해 좁혀 보세요.',
+    'Nothing with “{0}”.': '‘{0}’ 검색 결과가 없습니다.', 'Similar names': '비슷한 이름', 'Clear search': '검색어 지우기', '{0} results': '결과 {0}개', 'No results': '결과 없음', 'About': '소개', 'Close': '닫기',
+    'Copied': '복사됨', 'Could not copy': '복사하지 못함', 'Could not copy.': '복사하지 못했습니다.', '{0} in light, {1} in dark': '라이트 {0}, 다크 {1}', 'Step {0}': '{0}단계',
+  }[text] || text).replace(/\{(\d)\}/g, (_, n) => parts[n])
   const store = { get: key => { try { return JSON.parse(sessionStorage.getItem(key)) } catch { return null } }, set: (key, value) => { try { value === null ? sessionStorage.removeItem(key) : sessionStorage.setItem(key, JSON.stringify(value)) } catch {} } }
   const wide = () => matchMedia('(width >= 56rem)').matches
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, came = performance.getEntriesByType('navigation')[0]?.type
@@ -26,7 +32,15 @@
     for (const [from, to] of marks) { if (to <= end) continue; const start = Math.max(from, end); html += safe(text.slice(end, start)) + `<mark>${safe(text.slice(start, to))}</mark>`; end = to }
     return html + safe(text.slice(end))
   }
+  const close = text => text.replace(/\s/g, ''), hangul = /[\uac00-\ud7a3]/
   const rank = (entry, words, whole) => {
+    const how = place(entry, words, whole)
+    if (how >= 0 || !hangul.test(whole)) return how
+    // In Korean, spaces make no difference.
+    const one = close(whole)
+    return one.length < 2 ? -1 : (entry.low_ ??= close(entry.low)).includes(one) ? 3 : close(entry.all).includes(one) ? 5 : -1
+  }
+  const place = (entry, words, whole) => {
     if (words.every(word => entry.low.includes(word))) {
       if (entry.low.startsWith(whole)) return 0
       if (words.every(word => (` ${entry.low}`).includes(` ${word}`))) return entry.low.includes(whole) ? 1 : 2
@@ -42,12 +56,12 @@
     return row[b.length]
   }
   const link = ({ kind, name, page, hash, text }, words, how) => {
-    const [id, title] = guide.pages[page], to = `/${id}${hash ? `#${hash}` : ''}`, open = to === location.pathname + location.hash ? ' aria-current="true"' : ''
+    const [id, title] = guide.pages[page], to = `${base}/${id}${hash ? `#${hash}` : ''}`, open = to === location.pathname + location.hash ? ' aria-current="true"' : ''
     const inside = how >= 4 && words.some(word => even(text).includes(word)) ? (() => { const low = even(text), at = Math.min(...words.map(word => low.indexOf(word)).filter(place => place >= 0)), from = at < 36 ? 0 : text.lastIndexOf(' ', at - 24) + 1; return `${from ? '… ' : ''}${lit(text.slice(from, from + 130).replace(/\s\S*$/, end => from + 130 < text.length ? ' …' : end), words)}` })() : ''
     return `<a href="${to}"${open}${how < 4 ? ' class="named"' : ''}><span>${how < 4 ? lit(name, words) : safe(name)}${kind || inside ? `<small>${kind && name !== title ? safe(title) : ''}${kind && name !== title && inside ? ': ' : ''}${inside}</small>` : ''}</span></a>`
   }
   // What people type, and what the guide calls it
-  const same = [[/\b(minimum |min )?(touch|tap|click|hit) (target|area)s?( size)?\b/, '44 × 44'], [/\bdrop ?downs?\b/, 'menu'], [/\b(toast|snackbar)s?\b/, 'notice'], [/\ba11y\b/, 'accessibility'], [/\bnpm\b|\binstall\b/, 'web files'], [/\bgrey\b/, 'gray'], [/\bcolour(s?)\b/, 'color$1'], [/\bfont sizes?\b/, 'type '], [/\bpaddings?\b/, 'inset'], [/\bmargins?\b/, 'gap'], [/\b(modal|popup)s?\b/, 'sheet'], [/\banimations?\b/, 'motion'], [/\bborder radius\b/, 'radius'], [/\bdark mode\b/, 'dark']]
+  const same = [[/(터치|탭|누르는|클릭) ?(영역|크기)/, '44 × 44'], [/드롭 ?다운/, '메뉴'], [/토스트|스낵 ?바/, '알림'], [/네비게이션/, '내비게이션'], [/(폰트|글씨|글꼴) ?크기/, '글자 크기'], [/폰트|글꼴/, '서체'], [/패딩/, '안쪽 여백'], [/마진/, '간격'], [/모달|팝업/, '시트'], [/애니메이션/, '모션'], [/컬러|색상/, '색'], [/다크 ?모드/, '다크'], [/그레이/, '회색'], [/라운딩|라디우스/, '모서리'], [/탭 ?막대/, '탭 바'], [/\b(minimum |min )?(touch|tap|click|hit) (target|area)s?( size)?\b/, '44 × 44'], [/\bdrop ?downs?\b/, 'menu'], [/\b(toast|snackbar)s?\b/, 'notice'], [/\ba11y\b/, 'accessibility'], [/\bnpm\b|\binstall\b/, 'web files'], [/\bgrey\b/, 'gray'], [/\bcolour(s?)\b/, 'color$1'], [/\bfont sizes?\b/, 'type '], [/\bpaddings?\b/, 'inset'], [/\bmargins?\b/, 'gap'], [/\b(modal|popup)s?\b/, 'sheet'], [/\banimations?\b/, 'motion'], [/\bborder radius\b/, 'radius'], [/\bdark mode\b/, 'dark']]
   const small = new Set(['a', 'an', 'the', 'of', 'in', 'on', 'to', 'for', 'and', 'or', 'under', 'with', 'is'])
   // The name of a token as it stands in code: var(--design-canvas), --design-canvas or design-canvas
   const asked = text => even(text.trim().toLowerCase().replace(/var\(\s*|\s*\)/g, '').replace(/(^|\s)-{0,2}design-(?=[a-z])/g, '$1').replace(/(^|\s)--(?=[a-z])/g, '$1')).replace(/\s+/g, ' ').trim()
@@ -88,18 +102,18 @@
       }
       if (guide && !guide.whole && failed !== 'text') askText().then(() => { if (input.value.trim() === text) show() }, () => { if (input.value.trim() === text) show('text') })
       const all = guide ? search(words, whole) : [], list = rows => `<div class="list">${rows.join('')}</div>`, some = all.slice(0, 40)
-      if (!guide) results.insertAdjacentHTML('beforeend', '<p>Search inside the chapters is not available.</p><button type="button" class="again">Try again</button>')
-      else if (all.length) results.innerHTML = list(some.map(([how, entry, words]) => link(entry, words, how))) + (all.length > 40 ? '<p>There is more. Add a word to narrow it down.</p>' : '')
+      if (!guide) results.insertAdjacentHTML('beforeend', '<p>' + t('Search inside the chapters is not available.') + '</p><button type="button" class="again">' + t('Try again') + '</button>')
+      else if (all.length) results.innerHTML = list(some.map(([how, entry, words]) => link(entry, words, how))) + (all.length > 40 ? `<p>${t('There is more. Add a word to narrow it down.')}</p>` : '')
       else if (!guide.whole && !failed) results.innerHTML = '' // nothing is said before the text has been searched
       else {
         const like = near(whole)
-        results.innerHTML = `<p>Nothing with “${safe(text)}”.</p>${like.length ? `<section class="minor"><h3>Similar names</h3>${list(like.map(entry => link(entry, [], 0).replace(' class="named"', '')))}</section>` : '<button type="button" class="clear">Clear search</button>'}`
+        results.innerHTML = `<p>${t('Nothing with “{0}”.', safe(text))}</p>${like.length ? `<section class="minor"><h3>${t('Similar names')}</h3>${list(like.map(entry => link(entry, [], 0).replace(' class="named"', '')))}</section>` : `<button type="button" class="clear">${t('Clear search')}</button>`}`
       }
-      if (failed === 'text') results.insertAdjacentHTML('beforeend', '<p>Search inside the chapters is not available.</p><button type="button" class="again">Try again</button>')
+      if (failed === 'text') results.insertAdjacentHTML('beforeend', '<p>' + t('Search inside the chapters is not available.') + '</p><button type="button" class="again">' + t('Try again') + '</button>')
       $('.again', results)?.addEventListener('click', () => { input.focus(); show() })
       $('.clear', results)?.addEventListener('click', clear)
       history.replaceState({ ...history.state, search: text }, '')
-      if (guide?.whole) pause = setTimeout(() => { status.textContent = all.length ? `${all.length} results` : 'No results' }, 700)
+      if (guide?.whole) pause = setTimeout(() => { status.textContent = all.length ? t('{0} results', all.length) : t('No results') }, 700)
     }
     input.addEventListener('focus', () => askText().catch(() => {}), { once: true })
     input.addEventListener('input', () => { show(); if (home.matches('.chapters')) home.scrollTop = 0; if (home.matches('dialog')) home.scrollTop = 0 })
@@ -209,7 +223,7 @@
       const turn = (open, still) => {
         if (open === (button.getAttribute('aria-expanded') === 'true')) return
         button.setAttribute('aria-expanded', open)
-        button.setAttribute('aria-label', open ? 'Close' : 'About')
+        button.setAttribute('aria-label', t(open ? 'Close' : 'About'))
         if (open) { scrollTo(0, 0); root.classList.add('telling') } else root.classList.remove('telling')
         if (still) { names.inert = open; told.inert = !open } else {
           open ? giveWay(names, told) : giveWay(told, names, true)
@@ -222,7 +236,7 @@
         }
         if (open && !still) told.focus({ preventScroll: true })
       }
-      const close = () => { if (history.state?.about) history.back(); else { history.replaceState(null, '', '/'); turn(false) } }
+      const close = () => { if (history.state?.about) history.back(); else { history.replaceState(null, '', base || '/'); turn(false) } }
       button.addEventListener('click', event => {
         event.preventDefault()
         if (location.hash === '#about') close(); else { history.pushState({ about: true }, '', '#about'); turn(true) }
@@ -233,12 +247,17 @@
       if (location.hash === '#about') turn(true, true)
     }
 
+    /* ---------- The other language ---------- */
+
+    // The same section of the page in the other language, with nothing left over from the search in this one
+    for (const link of $$('[data-language]')) link.addEventListener('click', () => { store.set('search', null); link.hash = location.hash })
+
     /* ---------- Copying ---------- */
 
     const say = document.body.appendChild(Object.assign(document.createElement('p'), { className: 'unseen' }))
     say.setAttribute('role', 'status')
     const copy = async (words, done) => {
-      try { await navigator.clipboard.writeText(words); say.textContent = ''; requestAnimationFrame(() => { say.textContent = 'Copied' }); done(true) } catch { say.textContent = 'Could not copy.'; done(false) }
+      try { await navigator.clipboard.writeText(words); say.textContent = ''; requestAnimationFrame(() => { say.textContent = t('Copied') }); done(true) } catch { say.textContent = t('Could not copy.'); done(false) }
     }
     addEventListener('click', event => {
       const here = event.target.closest('.here'), from = event.target.closest('[data-copy]')
@@ -247,15 +266,15 @@
         if (!event.metaKey && !event.ctrlKey && !event.shiftKey) { event.preventDefault(); history.replaceState(history.state, '', here.href) } // the address is there to be shared, and the text stays under the pointer
         copy(here.href, ok => {
           const place = here.parentElement // what the address leads to lights up
-          refocus(sign, () => { sign.textContent = ok ? 'Copied' : 'Could not copy' })
+          refocus(sign, () => { sign.textContent = t(ok ? 'Copied' : 'Could not copy') })
           here.classList.add('done'); place.classList.toggle('lit', ok)
           clearTimeout(here.back); here.back = setTimeout(() => { refocus(sign, () => { sign.textContent = '#' }); here.classList.remove('done'); place.classList.remove('lit') }, 1600)
         })
       } else if (from) {
         const swap = $('.swap', from)
-        copy(from.dataset.copy || $('code', from.parentElement).textContent, ok => {
+        copy(from.dataset.copy || $('code', from.closest('.code') ?? from.parentElement).textContent, ok => {
           const last = swap.lastElementChild
-          if (last.localName === 'span') last.textContent = ok ? 'Copied' : 'Could not copy.'
+          if (last.localName === 'span') last.textContent = t(ok ? 'Copied' : 'Could not copy.')
           if (ok || last.localName === 'span') swap.classList.add('on')
           clearTimeout(swap.back); swap.back = setTimeout(() => swap.classList.remove('on'), 1600)
         })
@@ -292,10 +311,10 @@
         const n = +slider.value, [light, dark] = all[set() === 'neutral' ? '-neutral' : 'blue'][n - 1]
         $('output', row).textContent = `gray-${n}`
         for (const ramp of $$('.grays .ramp')) [...ramp.children].forEach((one, at) => one.classList.toggle('on', at === n - 1))
-        $('small', row).textContent = `${light} in light, ${dark} in dark`
+        $('small', row).textContent = t('{0} in light, {1} in dark', light, dark)
         for (const cell of $$('.cell', row)) cell.style.setProperty('--hue', `var(--design-gray-${n})`)
         const button = $('[data-copy]', row); button.dataset.copy = `--design-gray-${n}`
-        slider.setAttribute('aria-valuetext', `Step ${n}`)
+        slider.setAttribute('aria-valuetext', t('Step {0}', n))
       }
       slider.addEventListener('input', step)
       for (const ramp of $$('.grays .ramp')) ramp.addEventListener('click', event => { slider.value = [...ramp.children].indexOf(event.target.closest('.ramp > i')) + 1; step() })

@@ -74,7 +74,9 @@ body:has(> main :is(.columns, .axis, .compare > thead > tr > :nth-child(6))) { -
 main { flex: 1; width: 100%; max-width: calc(var(--page, 40rem) + 2 * var(--edge)); margin-inline: auto; padding-inline: var(--edge) }
 p { margin: 0; text-wrap: pretty }
 :where(p, blockquote, figcaption, .read li) { max-width: var(--design-measure) } /* sentences. Rows, fields and buttons are as wide as the column */
-:where(code, kbd, samp, pre) { font-family: ui-monospace, monospace; font-size: 1em }
+/* At the same size a monospaced font looks larger, so it gets a little less. Inside another one it has that already. */
+:where(code, kbd, samp, pre) { font-family: ui-monospace, monospace; font-size: .9em }
+:where(code, kbd, samp, pre) :where(code, kbd, samp) { font-size: 1em }
 /* Three grays rank the text. text: what people look for or decide by. muted: what they read once, or read next. --quiet, step 15: what only adds to the line above it. */
 :root { --quiet: var(--design-gray-15) }
 @media (prefers-contrast: more) { :root { --quiet: var(--design-text) } }
@@ -250,6 +252,10 @@ svg.symbol:not([fill="none"]) { fill: currentColor }
 /* refocus() in moves.js changes a text or a group while it is blurred away. A trace stays, too blurred to read, because an empty place looks like a blink. */
 .refocus { transition: opacity .25s ease-out, filter .3s ease-out }
 .refocus.away { opacity: .15; filter: blur(var(--design-blur-change)); transition: opacity .12s ease-out, filter .12s ease-out }
+/* refocus.place(), between two tabs: the whole page, so it blurs more, is gone in between and takes less time. */
+.refocus.place { --step: 20px; transition: opacity .12s ease-out, filter .12s ease-out, translate .12s ease-out }
+.refocus.place.away { opacity: 0; filter: blur(10px); translate: calc(var(--to-x) * -1 * var(--step)) calc(var(--to-y) * -1 * var(--step)); transition: opacity .08s ease-out, filter .08s ease-out, translate .08s ease-out }
+.refocus.place.comes { translate: calc(var(--to-x) * var(--step)) calc(var(--to-y) * var(--step)); transition: none }
 /* Two contents with one place: <div class="layers"><section>…</section><section inert>…</section></div>. giveWay() in moves.js lets one leave and the other come into focus. */
 .layers { display: grid }
 .layers > * { grid-area: 1 / 1; min-width: 0 }
@@ -1293,6 +1299,8 @@ main:has(> .start:not([hidden])) { display: flex; flex-direction: column }
   .notice[inert] { opacity: 0 }
   .side, body:has(> .side) { transition: none }
   .refocus.away { opacity: 0 } /* without the blur the trace could be read */
+  .refocus.place { --step: 0px }
+  .refocus.place.away { filter: none }
   .arrive { animation: appear var(--design-motion-fade) }
   .top[data-passed] > b, .top[data-passed="false"] > b:not(:focus-within) { translate: 0; filter: none; transition: opacity var(--design-motion-fade) }
   .swap > :first-child, .swap > :last-child { scale: 1; transition: opacity var(--design-motion-fade) }

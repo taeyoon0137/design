@@ -9,23 +9,23 @@ html:not(.scripting) .scripted { display: none !important }
 #reading a:not(.list a, .panel a, .icon, .here, .main, .grow):active { background-color: var(--design-chosen); box-shadow: 0 0 0 3px var(--design-chosen); color: var(--design-text); transition-duration: 0s }
 @media (hover: hover) { #reading a:not(.list a, .panel a, .icon, .here, .main):hover { text-decoration-color: currentColor } }
 @media (prefers-contrast: more) { #reading a:not(.list a, .panel a, .icon, .here, .main) { text-decoration-color: currentColor } }
-code a, a code { font-family: ui-monospace, monospace }
+
 
 /* ---------- The first page ---------- */
 
 /* The name, About and GitHub are one line of text in one size. */
 .site { display: flex; flex-direction: row; justify-content: space-between; width: 100%; max-width: calc(68rem + 2 * var(--edge)); margin-inline: auto; padding: max(var(--design-space-3), env(safe-area-inset-top)) var(--edge) 0; font: var(--design-type-label) }
 .site nav { display: flex; gap: var(--design-gap-item) }
-.site a, .head > .name { position: relative; display: inline-flex; align-items: center; min-height: var(--design-size-control); color: var(--design-muted); text-decoration: none; scale: var(--s); transition: --s var(--design-motion-press), color var(--design-motion-fade) }
+.site a, .head > a { position: relative; display: inline-flex; align-items: center; min-height: var(--design-size-control); color: var(--design-muted); text-decoration: none; scale: var(--s); transition: --s var(--design-motion-press), color var(--design-motion-fade) }
 .site nav a { padding-inline: var(--design-space-2) }
 .site nav a:nth-last-child(2) { margin-inline-end: calc(-1 * var(--design-space-2)) }
-.site a:active, .head > .name:active { --s: var(--sized, var(--press)) }
+.site a:active, .head > a:active { --s: var(--sized, var(--press)) }
 .site .name, .head > .name, .site a[aria-expanded="true"] { color: var(--design-text); font-weight: var(--design-font-weight-strong) }
 .site .name { font-weight: var(--design-font-weight-strong) }
 .site a[aria-expanded="true"] { font-weight: inherit }
 /* The slash of the font hangs below the line of the figures. `case` is the font's own form for capitals and figures. */
 .name i { color: light-dark(var(--design-gray-9), var(--design-gray-13)); font-style: normal; font-feature-settings: "case" }
-@media (hover: hover) { .site a:hover, .head > .name:hover { color: var(--design-text) } }
+@media (hover: hover) { .site a:hover, .head > a:hover { color: var(--design-text) } }
 .site .swap > :last-child { justify-self: end } .site .swap > :first-child { justify-self: end }
 
 /* Everything stands on one grid of four columns. The field belongs to the sentence above it. */
@@ -38,6 +38,8 @@ body:has(> .home) { --page: 68rem }
 .home > .layers > .layer:first-child > :not(header), .home:not(:has(> .layers)) > :is(.names, .results) { margin-block-start: var(--design-space-6) !important }
 .whole { white-space: nowrap }
 .home h1 { max-width: 21em; text-wrap: balance }
+.home .motto { font-size: 2.5rem; /* twice a heading */ letter-spacing: -.02em }
+.home .motto + p { padding-block-start: var(--design-space-2); color: var(--design-muted); font: var(--design-type-read) }
 .home .names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, (100% - 3 * var(--design-gap-column)) / 4 - .5px)), 1fr)); gap: max(var(--design-gap-part), var(--design-space-8)) var(--design-gap-column) }
 .home .names[hidden] { display: none }
 .home .names section { --between: var(--design-space-5) }
@@ -80,11 +82,13 @@ body:has(> .home) { --page: 68rem }
   .split.book { grid-template-columns: 15.5rem minmax(0, 860px); column-gap: var(--design-space-8); padding-inline: var(--design-space-5) }
   .split.book > .chapters { display: flex; row-gap: 0; padding-block: 0 var(--design-gap-part); height: 100dvh; scrollbar-width: none; overscroll-behavior: contain }
   .jump { display: none }
+  .read { --pinned: 0px } /* no bar at the top */
   .book > .read > .top { display: none } /* the list beside it says where people are */
   .book > .read > .top + header { --above: 0px }
 }
-.chapters .head { position: sticky; z-index: 2; top: 0; display: grid; gap: var(--design-space-1); margin-inline: calc(-1 * var(--over)); padding: var(--design-space-4) var(--over) var(--design-space-4) }
+.chapters .head { position: sticky; z-index: 2; top: 0; display: grid; grid-template-columns: 1fr auto; gap: var(--design-space-1); margin-inline: calc(-1 * var(--over)); padding: var(--design-space-4) var(--over) var(--design-space-4) }
 .chapters .head > .name { justify-self: start }
+.chapters .head > .find { grid-column: 1 / -1 }
 /* What scrolls under the field goes out of focus, as under .top. */
 .chapters .head::before, .chapters .head::after { content: ""; position: absolute; z-index: -1; pointer-events: none }
 .chapters .head::before { inset: 0 0 -20px; -webkit-backdrop-filter: blur(calc(var(--design-blur-under) / 4)); backdrop-filter: blur(calc(var(--design-blur-under) / 4)); mask: linear-gradient(var(--design-text) 75%, transparent) }
@@ -145,6 +149,7 @@ html { scroll-padding-block-start: 4.5rem }
 /* Whose it is, at the end of every page. On a page shorter than the window it still stands at its end. */
 .rights { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--design-space-3); color: var(--quiet, var(--design-muted)); font: var(--design-type-caption) }
 .rights > * { margin: 0 }
+.rights > span { display: flex; gap: var(--design-space-3) }
 .rights a { color: inherit; text-decoration: none }
 @media (hover: hover) { .rights a:hover { color: var(--design-text) } }
 body:has(> .home) { display: flex; flex-direction: column; min-height: 100dvh }
@@ -156,8 +161,8 @@ body > .home { width: 100%; flex: 1 0 auto }
 /* On a phone the bar keeps the two that people need most, and the button at its end has the others. */
 @media (width >= 40rem) { .site .others { display: none } }
 @media (width < 40rem) { .site .wide { display: none } .site nav { align-items: center; gap: 0; margin-inline-end: -14px } } /* the dots end where the text below ends */
-@media (width < 23rem) { .site nav > [href="/start-here"] { display: none } }
-@media (width >= 23rem) { .site > [popover] > [href="/start-here"] { display: none } }
+@media (width < 23rem) { .site nav > [data-guides] { display: none } }
+@media (width >= 23rem) { .site > [popover] > [data-guides] { display: none } }
 .site > [popover] { width: 12rem; inset-inline: auto max(8px, anchor(end)); transform-origin: 100% 0 }
 .site > [popover] > a { justify-content: space-between; color: var(--design-text); scale: none }
 
@@ -208,6 +213,8 @@ li.rule::after, li > .rule::after { inset-inline-start: calc(-1 * var(--design-s
 .c2 { max-width: var(--column) }
 code.one { display: inline-block; max-width: 100%; overflow-wrap: anywhere } /* a name moves to the next line as a whole */
 a > code.one { display: inline }
+.held { white-space: nowrap }
+.held > code { white-space: normal }
 .words tbody > tr > th > :is(code, a) { overflow-wrap: normal }
 
 /* Too narrow for its columns, each row becomes a block that begins with its name. */
@@ -254,19 +261,37 @@ a > code.one { display: inline }
 
 /* ---------- Code ---------- */
 
-.code { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; max-width: 860px; padding: 0 var(--design-space-4) 0 var(--edge); border-radius: var(--design-radius-md); background: var(--design-surface); font: var(--design-type-body) }
+.code { --side: var(--edge); position: relative; display: grid; grid-template: auto auto / minmax(0, 1fr); max-width: 860px; clip-path: inset(0 round var(--design-radius-md)); /* cut after the blur, so no color of the page gets into its corners */ background: var(--design-surface); font: var(--design-type-body); view-timeline: --block; view-timeline-inset: var(--pinned, 56px) 0px }
 .read > p + .code { --above: var(--design-space-4) }
-/* The letters, not their lines, stand space-4 from the top and the bottom, and the button in the middle of the first line. */
-.code pre { margin: 0; text-box: trim-both cap alphabetic; padding-block: var(--design-space-4); padding-inline-end: var(--design-space-6); overflow-x: auto; scrollbar-width: none; font: inherit; font-family: ui-monospace, monospace; tab-size: 2; mask: linear-gradient(to right, var(--design-text) calc(100% - var(--design-space-6)), transparent) }
+/* The name of the language and the button stay in sight while a long block passes. The lines go on behind them as behind the bar at the top of a phone. */
+.lang { --cover: light-dark(color-mix(in srgb, var(--design-surface) 72%, transparent), color-mix(in srgb, var(--design-surface) 60%, transparent)); position: sticky; z-index: 2; top: var(--pinned, 56px); display: flex; align-items: center; justify-content: space-between; min-height: calc(var(--small) + var(--design-space-3)); padding-inline: var(--side) calc(var(--side) - var(--design-space-2)); color: var(--quiet); font: var(--design-type-caption) }
+.lang::before, .lang::after { content: ""; position: absolute; z-index: -1; inset: calc(-1 * min(var(--pinned, 56px), var(--design-space-5))) 0 0; /* on a phone, up to the words of the bar */ pointer-events: none }
+.lang::before { -webkit-backdrop-filter: blur(calc(var(--design-blur-top) / 2.5)); backdrop-filter: blur(calc(var(--design-blur-top) / 2.5)); background: var(--cover); mask: linear-gradient(#000 75%, color-mix(in srgb, #000 50%, transparent) 90%, transparent) }
+.lang::after { -webkit-backdrop-filter: blur(var(--design-blur-top)); backdrop-filter: blur(var(--design-blur-top)); mask: linear-gradient(#000 70%, color-mix(in srgb, #000 50%, transparent) 88%, transparent) }
+.code pre { grid-area: 2 / 1; margin: 0; text-box: trim-both cap alphabetic; padding: var(--design-space-1) var(--side) var(--design-space-4); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; font-family: ui-monospace, monospace; line-height: inherit; tab-size: 2 }
+.code pre > code { display: block; width: max-content; min-width: 100% }
+@supports (animation-timeline: --block) { .lang::before, .lang::after { opacity: 0; animation: appear-under linear both; animation-timeline: --block; animation-range: exit-crossing 0px exit-crossing 16px } } /* at rest nothing lies behind them */
+.read:has(.code) > .top::before { inset-block-end: -12px } /* .lang stands right below */
+@media (prefers-reduced-transparency: reduce) { .lang { --cover: var(--design-surface) } .lang::before, .lang::after { -webkit-backdrop-filter: none; backdrop-filter: none } }
 .code.words { width: auto }
-.code.words pre { white-space: pre-wrap; mask: none; overflow-wrap: anywhere }
+.code.words pre { white-space: pre-wrap; overflow-wrap: anywhere }
+.code.words pre > code { width: auto }
 .code.words pre span { display: block }
 @media (width >= 40rem) { .code.words pre span[style] { padding-inline-start: var(--name); text-indent: calc(-1 * var(--name)) } }
-.code i { color: var(--quiet); font-style: normal }
-.code > button { --tall: var(--small); margin-block: calc(var(--design-space-4) + .5cap - var(--tall) / 2) 0; margin-inline-end: calc(-1 * var(--design-space-2)); color: var(--design-control) }
-@media (hover: hover) { .code > button:hover { color: var(--design-text) } }
+/* The hues of the default themes of Xcode, light and dark. All have one lightness and at most one strength, so no word stands out from the grays around it, and all have 5.5:1 or more on the block. */
+.code code i { font-style: normal }
+.code .is-note { color: var(--quiet) }
+.code .is-word { color: light-dark(#883a81, #ee9bb9) }
+.code .is-text { color: light-dark(#9d352c, #f39d92) }
+.code .is-num { color: light-dark(#3c56ac, #c9b866) }
+.code .is-attr { color: light-dark(#785801, #e9a771) }
+.code .is-call { color: light-dark(#006a74, #63cdb6) }
+.code .is-type { color: light-dark(#564ea9, #c7a6ee) }
+@media (forced-colors: active) { .code code i { color: inherit } }
+.code button { --tall: var(--small); color: var(--design-control) }
+@media (hover: hover) { .code button:hover { color: var(--design-text) } }
 @media (width < 40rem) { .code.words pre { white-space: pre-line } }
-.code pre:focus-visible { outline-offset: 4px }
+.code pre:focus-visible { outline-offset: -4px; border-radius: var(--design-radius-md) }
 
 /* ---------- Examples to try ---------- */
 
