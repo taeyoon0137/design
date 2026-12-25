@@ -188,7 +188,8 @@ One way to use the tokens, for the web only. A [release](https://github.com/taey
    - Can you see how to do the most frequent action without touching anything?
 4. **Use it.** Do each job by keyboard and by touch, with long names and enlarged text. Open every state. Press twice quickly, undo, and cause each failure.
 5. **[Hold it beside a finished sample](#beside-a-finished-sample).**
-6. **Report.** Hand over the plan, the lines from step 1, the comparison, your choices, what you assumed, which rule or document each main decision came from, and what you could not check. Show each change before and after.
+6. **If you corrected something, look at what it did before.** Remove the fault, not [the job](guide/motion.md#decide-whether-to-move-it). Read the whole section of the rule you follow, because the next line may name your case. Then check the moments nobody complained about, too: the first visit, going on, coming back.
+7. **Report.** Hand over the plan, the lines from step 1, the comparison, your choices, what you assumed, which rule or document each main decision came from, and what you could not check. Show each change before and after.
 
 **Done** means: no sentence or value in step 1 without a place and no failure without a message, no finding in step 2 without an answer, no line in step 5 in which the sample is better.
 

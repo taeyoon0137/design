@@ -5,6 +5,25 @@
   // A movement of the tokens, for element.animate()
   const pace = name => { const [time, ...curve] = getComputedStyle(root).getPropertyValue(`--design-motion-${name}`).trim().split(/\s(?=linear|cubic|ease)/); return { duration: parseFloat(time) * (/^[\d.]+s/.test(time) ? 1000 : 1), easing: curve.join(' ') || 'ease-out' } }
 
+  // Who comes from outside or loads the page anew. Between two pages of the site, scenes.css changes the text.
+  // Everything has its place from the start and gets sharp there: the title first, then one group after the other in the order of reading, each with its heading. In a tab nobody sees yet, it waits.
+  const from = document.referrer.startsWith(`${location.origin}/`), came = performance.getEntriesByType('navigation')[0]?.type
+  const arrives = !reduced() && (came === 'reload' || came === 'navigate' && !from) && location.hash !== '#about'
+  if (arrives) {
+    root.classList.add('arriving')
+    const begin = () => {
+      const title = $('main.home:not(.samples) h1')
+      root.classList.add('arrives')
+      if (title) read(title, 0, 40)
+      // What is in sight, in its order. The bar and the list beside the text are there with the first of it.
+      const groups = $$(title ? '.home .find, .home .names section, .home .names > .list, .foot' : '.home h1, .home header p, .shelf > section, .read > header > *, .read > :not(header), .foot').filter(group => { const box = group.getBoundingClientRect(); return box.height && box.top < innerHeight && box.bottom > 0 })
+      const pause = Math.min(45, 360 / groups.length)
+      groups.forEach((group, n) => { group.classList.add('comes'); group.style.setProperty('--turn', `${(title ? 160 : 0) + n * pause}ms`) })
+      Promise.allSettled(document.getAnimations().map(move => move.finished)).then(() => { root.classList.remove('arriving', 'arrives'); for (const group of groups) { group.classList.remove('comes'); group.style.removeProperty('--turn') } })
+    }
+    addEventListener('DOMContentLoaded', () => document.hidden ? document.addEventListener('visibilitychange', begin, { once: true }) : begin())
+  }
+
   // A page that comes back as it was shows its own chapter again.
   addEventListener('pageshow', ({ persisted }) => { if (persisted) choosing(location.pathname) })
   const choosing = path => { const side = $('.chapters .names'); if (side) for (const row of $$('a:not(.part)', side)) row.getAttribute('href') === path ? row.setAttribute('aria-current', 'true') : row.removeAttribute('aria-current') }

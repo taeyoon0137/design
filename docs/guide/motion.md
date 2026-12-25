@@ -37,14 +37,18 @@ Begin with no movement, and add one only where something is missing. Look at the
 1. **Do people miss something without it?** Say in one sentence what: that the press arrived, what changed, where it went or what they can do. "It looks smoother" and "the browser can do it" are no reasons. [Excessive motion distracts](https://developer.apple.com/design/human-interface-guidelines/motion).
 2. **Do they need it at this moment?** Someone who opens a page wants to read it. If its title already says where they are, a title that flies there from the list tells them nothing new.
 3. **Is it still good the hundredth time?** Go through ten pages in a row, or do the same thing ten times. In apps, [avoid extra motion](https://developer.apple.com/design/human-interface-guidelines/motion) for what happens often. If you notice the movement before the content, it is too much.
-4. **Can people read and press at once?** Never hide something that is ready only to let it arrive, and never let it push away what is already there. A text that moves suddenly [makes people lose their place or press the wrong thing](https://web.dev/articles/cls).
+4. **Can people read and press at once?** Never let something that comes late push away what is already there, and never make people wait for a scene. A text that moves suddenly [makes people lose their place or press the wrong thing](https://web.dev/articles/cls).
 5. **Is there always something to see?** Leave a trace of the old content, too blurred to read, until the new one lies over it. If the old one fades out completely first, the empty ground between them flashes.
 
 A no does not mean that the change has to be abrupt. First make it quieter: move nothing, and [replace what differs through a blur](#several-movements-at-once) in its place. Leave the movement out altogether only if nothing is missing then either.
 
+**Before you take a movement out, write down what it was for.** A complaint is about one fault, such as a heading that comes too late. The movement may still have a job, such as the first impression. Remove the fault and keep the job. Then look at each moment by itself: the first visit, loading anew, one page to the next, and the way back. A cure for one of them can spoil another.
+
 Ask the same about movements that are already there, all of them together, because each one may be fine alone and the screen still restless.
 
-**Between the pages of a website, change only the text.** The old text goes out of focus, and the new one comes into focus over it, title and all, as [between a row and its detail beside the list](#choose-the-transition). A list beside it stands still, and no title or name travels. Two texts meet [only while neither can be read](#let-a-text-come-into-focus). In the browser, [a view transition between two pages](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) does this. Let the old page blur without fading, so that no empty ground shows, and give the list a name of its own. On the first visit nothing moves: what is there when a page opens [simply stands there](#several-movements-at-once), and no heading comes later than the rest. This is a decision of this guide.
+**Between the pages of a website, change only the text.** The old text goes out of focus, and the new one comes into focus over it, title and all, as [between a row and its detail beside the list](#choose-the-transition). A list beside it stands still, and no title or name travels. Two texts meet [only while neither can be read](#let-a-text-come-into-focus). In the browser, [a view transition between two pages](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) does this. Let the old page blur without fading, so that no empty ground shows, and give the list a name of its own. This is a decision of this guide.
+
+**Let the first screen arrive.** It is the first impression, and people see it once, not a hundred times. A page that is suddenly there wastes it. So everything has its place from the start and gets sharp there. The title leads, [in the order of reading](#let-a-text-come-into-focus). Then one group after the other follows, each together with its heading, and each begins while the one before is still coming. If all the rest comes at once, it is suddenly there again, only softer. Nothing travels, nothing pushes, and all of it is over in about a second. People can press at any time. This is a decision of this guide.
 
 ## Let the system move it
 
@@ -384,7 +388,7 @@ The kind of impact in each row is a decision of this guide.
 
 - **Reserve the room.** The old and the new share one place, as large as the longer one needs. A button keeps its width while it works. The reason for a failure stands [near the button or the thing](controls.md#feedback). Only where a whole step failed, as in [a first run](onboarding.md#when-a-step-fails), does it take the place of the title.
 - **The wider a thing is, the less it shrinks as it changes:** a lone symbol clearly, a short word a little, a whole line not at all. Its ends would travel.
-- **Animate only a change that people could have seen.** What is there when a screen opens simply stands there.
+- **Animate only a change that people could have seen.** What is there when a screen opens simply stands there. Only [the first screen of a visit](#decide-whether-to-move-it) arrives.
 - **If a second line joins one that stood alone in the middle,** the first moves up in the same movement, until both together have the middle.
 
 <!-- figure: same-or-different | left the mark of a choice that cross-fades, so that two are visible midway, right the mark that travels, below a title that changes through a blur | what stays the same travels, what is different is replaced -->
@@ -398,7 +402,7 @@ When people open a short text to read it, let its words get sharp one after anot
 - **What goes, goes as a whole,** and faster. The new text begins when the old one can no longer be read.
 - **The blur fits the size of the letters.** About half of it makes a word unreadable but leaves its place visible. More only makes a cloud.
 - **Use it seldom.** It fits an About text, a greeting, the first screen. [What people do often](https://developer.apple.com/design/human-interface-guidelines/motion) should get no added motion, so rows, values, settings and answers to a press do not get it.
-- **Everything else stands still.** Two such texts at the same time have no first word.
+- **Everything else keeps its place.** Two such texts at the same time have no first word. On a first screen, the groups below get sharp one after the other while the title is still coming.
 
 **Turn one short line into another only if the second is the result of the first,** as when a number that was checked becomes the news that it was right. The change runs through the line in the order of reading: each part goes out of focus, becomes the new one and gets sharp, while the rest can still be read. Two texts may meet in one place only while both are out of focus. Any other new text, such as a label, [replaces the old one as a whole](#several-movements-at-once), or this sign loses its meaning. In the web files: `refocus.letters(element, text)`. This is a decision of this guide.
 
@@ -579,18 +583,19 @@ These are the values of the web files. Read as the time people perceive, they li
 Answer these from [a recording and its frames](#watch-it-move), never from pictures of the screens before and after.
 
 1. Take each movement out. Is [something missing](#decide-whether-to-move-it)? If not, leave it out. If the change is now abrupt, replace what differs through a blur.
-2. Load the first page anew, then open ten pages in a row, in light and in dark. Does everything stand in its place [from the first picture on](#decide-whether-to-move-it), and does the page change softly, without an empty one in between?
-3. Does the system have a movement for this change? If so, is it [the one people see](#let-the-system-move-it), with nothing on top? Compare with the same component in an empty screen.
-4. Hold down each thing that can be pressed, then tap it quickly, also inside a list that scrolls. Does [each go down both times](#answer-the-press), [within 100 ms](https://www.nngroup.com/articles/response-times-3-important-limits/), in light and in dark? Does it stay down as long as you hold it, and come up without acting when you slide away?
-5. Is the result clear [without the movement](https://developer.apple.com/design/human-interface-guidelines/motion)?
-6. Press twice quickly, and close it while it opens. Does it [go on from where it was](https://developer.apple.com/videos/play/wwdc2018/803/) and end in the right state?
-7. If it can be dragged: does it [go on at the speed of the hand](https://developer.apple.com/videos/play/wwdc2023/10158/)?
-8. With [reduced motion](#reduced-motion), is every result still there, without travel?
-9. Does it [leave the way it came](https://developer.apple.com/videos/play/wwdc2018/803/)?
-10. Halfway between two screens, does what is on both of them [continue](https://carbondesignsystem.com/elements/motion/choreography/)?
-11. Go back while it still moves. Does it [turn around from there](https://developer.apple.com/videos/play/wwdc2024/10145/), to the same place, with scroll position, choice and text intact?
-12. Load slowly, then fail. Is there [something to see at once](https://developer.apple.com/design/human-interface-guidelines/loading), and a way on?
-13. If a scene goes on by itself, can a slow reader [finish each line](#pace-a-scene-that-plays-once), in every language?
+2. Open the site as a stranger, in a new tab. Does [the first screen arrive](#decide-whether-to-move-it), in the order of reading, or is it suddenly there, all at once? Is any heading later than what belongs to it?
+3. Load the first page anew, then open ten pages in a row, in light and in dark. Does everything stand in its place [from the first picture on](#decide-whether-to-move-it), and does the page change softly, without an empty one in between?
+4. Does the system have a movement for this change? If so, is it [the one people see](#let-the-system-move-it), with nothing on top? Compare with the same component in an empty screen.
+5. Hold down each thing that can be pressed, then tap it quickly, also inside a list that scrolls. Does [each go down both times](#answer-the-press), [within 100 ms](https://www.nngroup.com/articles/response-times-3-important-limits/), in light and in dark? Does it stay down as long as you hold it, and come up without acting when you slide away?
+6. Is the result clear [without the movement](https://developer.apple.com/design/human-interface-guidelines/motion)?
+7. Press twice quickly, and close it while it opens. Does it [go on from where it was](https://developer.apple.com/videos/play/wwdc2018/803/) and end in the right state?
+8. If it can be dragged: does it [go on at the speed of the hand](https://developer.apple.com/videos/play/wwdc2023/10158/)?
+9. With [reduced motion](#reduced-motion), is every result still there, without travel?
+10. Does it [leave the way it came](https://developer.apple.com/videos/play/wwdc2018/803/)?
+11. Halfway between two screens, does what is on both of them [continue](https://carbondesignsystem.com/elements/motion/choreography/)?
+12. Go back while it still moves. Does it [turn around from there](https://developer.apple.com/videos/play/wwdc2024/10145/), to the same place, with scroll position, choice and text intact?
+13. Load slowly, then fail. Is there [something to see at once](https://developer.apple.com/design/human-interface-guidelines/loading), and a way on?
+14. If a scene goes on by itself, can a slow reader [finish each line](#pace-a-scene-that-plays-once), in every language?
 
 ## Related
 

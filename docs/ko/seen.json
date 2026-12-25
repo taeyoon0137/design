@@ -11,7 +11,7 @@
   "## Tokens": "e7a5bb3584",
   "### On each platform": "69390acae0",
   "## Web files": "2420983bb1",
-  "## Check and report": "7522a67d3f",
+  "## Check and report": "fd6fa9fb0f",
   "### Beside a finished sample": "fbc35a9424"
  },
  "docs/guide/accessibility.md": {
@@ -236,7 +236,7 @@
   "Start": "e3b0c44298",
   "# Motion": "87141e060a",
   "## Best practices": "56107e2864",
-  "## Decide whether to move it": "89215fe28e",
+  "## Decide whether to move it": "efd714af96",
   "## Let the system move it": "68d9483b4d",
   "## Answer the press": "59b66a74c6",
   "### What a press imitates": "99f2ea5635",
@@ -252,8 +252,8 @@
   "### When the device does the work": "b787f9d63a",
   "### Follow the scroll or play": "50095786cd",
   "### Let people feel it": "1c45e0d8fe",
-  "## Several movements at once": "49958a2659",
-  "### Let a text come into focus": "d5f2fcf6f7",
+  "## Several movements at once": "214f2e61de",
+  "### Let a text come into focus": "40851b71b8",
   "### Pace a scene that plays once": "e028c738b2",
   "## From one screen to the next": "de9d6e9663",
   "### What holds the screens": "73641ff5c5",
@@ -266,7 +266,7 @@
   "## Reduced motion": "f39e24fbf2",
   "## Platform considerations": "e189d2b18d",
   "## Specifications": "c0fe7e49ec",
-  "## Check": "e88efd7c4a",
+  "## Check": "0d993e332c",
   "## Related": "f04280e2a1"
  },
  "docs/guide/onboarding.md": {
