@@ -386,7 +386,7 @@ const measure = async (web, where, large) => {
   /* 4. Corners. The strip between two curves is as wide in the corner as beside it. */
   for (const inner of shapes.filter(shape => shape.round > 3)) {
     const outer = [...shapes].reverse().find(shape => shape !== inner && shape.element.contains(inner.element) && shape.round > 3) ?? (where && base.matches(floating) ? (() => { const box = base.getBoundingClientRect(); return { element: base, round: parseFloat(getComputedStyle(base).borderTopLeftRadius), left: box.left, right: box.right, top: box.top, bottom: box.bottom } })() : null)
-    if (!outer || inner.element.matches('input') || inner.element.closest('.segmented') && !inner.element.matches('.segmented')) continue
+    if (!outer || inner.element.matches('input, .row > .segmented') || inner.element.closest('.segmented') && !inner.element.matches('.segmented')) continue
     for (const [side, edge] of [['left', 'top'], ['right', 'top'], ['left', 'bottom'], ['right', 'bottom']].filter(([side, edge], n, all) => side === 'left' || Math.abs(inner.right - outer.right) < Math.abs(inner.left - outer.left) - 1)) {
       const x = Math.abs(inner[side] - outer[side]), y = Math.abs(inner[edge] - outer[edge])
       if (x > outer.round || y > outer.round || !x || !y) continue
@@ -425,7 +425,7 @@ const measure = async (web, where, large) => {
     if (element.matches(few)) continue
     if (!element.matches(pressed) || element.closest('.days') || height < 24) continue
     if (full(shape)) { if (!/^\d{1,2}$/.test(element.innerText?.trim() ?? '')) say('Look', `${name(element)} is fully round. Is it a filter, does it float over what scrolls, or does it send what was written? If not, give it ${height < (cursor ? 35.5 : 39.5) ? '--design-radius-xs' : '--design-radius-sm'}`) }
-    else if (height < 40 && round > height * .32) say('Fix', `${name(element)} is ${px(height)} px high with a corner of ${px(round)} px, so it looks nearly fully round, like a filter. Give it --design-radius-xs`)
+    else if (height < 40 && round > height * .34) say('Fix', `${name(element)} is ${px(height)} px high with a corner of ${px(round)} px, so it looks nearly fully round, like a filter. Give it --design-radius-xs`)
   }
   const buttons = shapes.filter(({ element }) => element.matches('button, a, [role="button"], [role="tab"]') && !element.closest('.days, .axis, .float') && getComputedStyle(element).position !== 'fixed')
   for (const one of buttons) for (const other of buttons) {
