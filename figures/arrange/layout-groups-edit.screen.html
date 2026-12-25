@@ -1,0 +1,54 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit City Library</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  /* The names at one side of the window, the values at the other, and the buttons at its lower edge. */
+  body { min-height: 100dvh; display: flex; flex-direction: column; --page: 100% }
+  .far { display: grid; gap: var(--design-gap-group) }
+  .far > label { display: flex; justify-content: space-between; align-items: center; gap: var(--design-gap-column); font: var(--design-type-label) }
+  .far input { width: min(16rem, 58%) }
+  .end { display: flex; justify-content: space-between; padding: var(--design-inset-edge) }
+</style>
+
+<main>
+  <h1 data-only="avoid">Edit City Library</h1>
+  <div class="far" data-only="avoid">
+    <label><span>User name</span><input type="text" value="hana.lee"></label>
+    <label><span>Password</span><input type="password" value="not-a-real-one"></label>
+    <label><span>Address</span><input type="text" value="library.example.org"></label>
+    <label><span>Second address</span><input type="text" value="catalog.example.org"></label>
+    <label><span>Recovery email</span><input type="text" value="hana@example.org"></label>
+    <label><span>Recovery phone</span><input type="text" value="555 0142"></label>
+  </div>
+  <h1 data-only="prefer">Edit City Library</h1>
+  <section data-only="prefer">
+    <h2>Sign-in</h2>
+    <div class="fields">
+      <label><span>User name</span><input type="text" value="hana.lee"></label>
+      <label><span>Password</span><input type="password" value="not-a-real-one"></label>
+    </div>
+  </section>
+  <section data-only="prefer">
+    <h2>Websites</h2>
+    <div class="group">
+      <div class="fields">
+        <label><span>Address</span><input type="text" value="library.example.org"></label>
+        <label><span>Second address</span><input type="text" value="catalog.example.org"></label>
+      </div>
+      <button type="button">Add website</button>
+    </div>
+  </section>
+  <section data-only="prefer">
+    <h2>Account recovery</h2>
+    <div class="fields">
+      <label><span>Recovery email</span><input type="text" value="hana@example.org"></label>
+      <label><span>Recovery phone</span><input type="text" value="555 0142"></label>
+    </div>
+  </section>
+</main>
+<div class="end" data-only="avoid"><button type="button">Add website</button><button class="main" type="button">Save</button></div>
+<div class="bar" data-only="prefer"><button class="main" type="button">Save</button></div>

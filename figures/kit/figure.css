@@ -1,0 +1,60 @@
+/* The ground, the screens and the marks of every figure. Sizes here belong to the picture. What is on a screen comes from the tokens only. */
+@import url("styles/tokens.touch.css");
+@import url("styles/controls.touch.css");
+
+:root {
+  --ground: light-dark(var(--design-chosen), var(--design-fill)); /* one step away from a screen, and from the page of GitHub in both themes */
+  --mark: light-dark(#1f6feb, #6cabff); /* the one color no product uses */
+  --edge-of-ground: 40px;
+  --screens-apart: 20px; /* two screens on one ground stand closer together than to its edge */
+}
+body { display: grid; justify-content: center; justify-items: start; gap: 12px; padding: 40px 24px 80px }
+
+/* ---------- One picture ---------- */
+
+/* A screen of 380, or up to 820 with .wide, and the ground around it. The guide shows the file 420 or 860 wide, so two still stand side by side on GitHub. The ground ends at the edge of the file on every side, so a picture also looks finished alone or above the other. The space between two comes from the text that shoot.mjs writes. */
+.shot { position: relative; box-sizing: border-box; display: flex; flex-flow: row wrap; place-content: flex-start center; align-items: flex-start; gap: 16px var(--screens-apart); width: calc(380px + 2 * var(--edge-of-ground)); margin: 0; padding: var(--edge-of-ground); background: var(--ground); overflow: clip }
+.shot.wide { width: calc(820px + 2 * var(--edge-of-ground)); max-width: none }
+.shot > * { margin: 0 } /* the parts of a product give a figure distances of its own */
+.pair { display: flex; flex-wrap: wrap; gap: 12px }
+.shot iframe { display: block; border: 0; background: var(--design-canvas) }
+.shot > iframe, .crop, .zoom { flex: none; border-radius: var(--design-radius-md); overflow: clip }
+.shot > .window { border-radius: var(--design-radius-sm) }
+.crop, .zoom { position: relative; background: var(--design-canvas) }
+.zoom > iframe { position: absolute; transform-origin: 0 0 }
+
+/* Words of the figure. They stand on the ground, never on a screen. */
+.shot > figcaption { flex: 1 0 100%; display: flex; align-items: center; gap: 6px; max-width: none; height: 12px; margin: 2px 0; font: var(--design-type-label); font-weight: var(--design-font-weight-strong) } /* as high as a capital, in whole pixels, so the screen below it stays sharp */
+iframe ~ figcaption { margin-block-start: 18px } /* closer to the screen it names than to the one above */
+.shot > figcaption > svg { flex: none; width: 20px; height: 20px; margin: -4px 0 -4px -3px; fill: currentColor }
+/* The verdict is a shape and a color. The word beside it says the same, for people who cannot tell the colors apart. */
+.shot svg[data-icon="xmark.circle.fill"] { color: var(--design-alert) }
+.shot svg[data-icon="checkmark.circle.fill"] { color: light-dark(#1a7f37, #3fb950) }
+.shot svg[data-icon="hand.thumbsup.circle.fill"] { color: var(--mark) }
+.shot > figcaption > small { font: inherit; font-weight: 400 }
+.caption { max-width: 40rem; margin-bottom: 32px }
+
+/* ---------- Marks ---------- */
+
+.note, .step, .gap, .area, .guide, .finger, .line { position: absolute; z-index: 1; pointer-events: none; color: var(--mark); font: var(--design-type-caption); font-weight: var(--design-font-weight-strong); font-style: normal }
+.note { translate: 0 -.5lh; max-width: 11rem } /* its first line is level with the part */
+.step { translate: 0 -50% }
+.note > small { display: block; color: var(--design-muted); font-weight: 400 }
+.note.left { text-align: end }
+.line { height: 1px; background: var(--mark) }
+.step { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--mark); color: var(--design-canvas) }
+.gap, .area { background: repeating-linear-gradient(-45deg, color-mix(in srgb, var(--mark) 34%, transparent) 0 1px, transparent 1px 5px), color-mix(in srgb, var(--mark) 12%, transparent) }
+.area { outline: 1px solid var(--mark); outline-offset: -1px }
+.gap > b { position: absolute; top: 50%; translate: 0 -50%; font: inherit; white-space: nowrap }
+.gap.right > b { left: calc(100% + 12px) }
+.gap.left > b { right: calc(100% + 12px) }
+.guide { width: 0; border-left: 1px dashed var(--mark) }
+.finger { width: 40px; height: 40px; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--mark) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--mark) }
+
+/* ---------- What people can try ---------- */
+
+/* It stands beside the pictures and is not in them. */
+.live { display: grid; justify-items: center; gap: 20px; width: min(380px + 2 * var(--edge-of-ground), 100%); padding: var(--edge-of-ground); background: var(--ground) }
+.live > iframe { width: 380px; max-width: 100%; border: 0; border-radius: var(--design-radius-md); background: var(--design-canvas) }
+.live > .tools { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px }
+.live > .tools > [aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--design-text); font-weight: var(--design-font-weight-strong) }

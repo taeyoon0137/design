@@ -1,0 +1,35 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files</title>
+<script src="../kit/screen.js"></script>
+<style>
+  .list.loose > a { grid-template-columns: auto minmax(0, 1fr) } /* no column of one width */
+</style>
+
+<main>
+  <nav class="list loose" aria-label="Files" data-only="avoid">
+    <a href="#"><svg class="symbol" data-icon="bookmark.fill"></svg><span>Saved</span></a>
+    <a href="#"><svg class="symbol" data-icon="doc.text.fill"></svg><span>Documents</span></a>
+    <a href="#"><svg class="symbol" data-icon="folder.fill"></svg><span>Team folders</span></a>
+    <a href="#"><svg class="symbol" data-icon="icloud.and.arrow.down.fill"></svg><span>Offline files</span></a>
+  </nav>
+  <nav class="list" aria-label="Files" data-only="prefer">
+    <a href="#"><svg class="symbol" data-icon="bookmark.fill"></svg><span>Saved</span></a>
+    <a href="#"><svg class="symbol" data-icon="doc.text.fill"></svg><span>Documents</span></a>
+    <a href="#"><svg class="symbol" data-icon="folder.fill"></svg><span>Team folders</span></a>
+    <a href="#"><svg class="symbol" data-icon="icloud.and.arrow.down.fill"></svg><span>Offline files</span></a>
+  </nav>
+</main>
+<script>
+  // The mistake: each symbol is only as wide as its drawing.
+  addEventListener('DOMContentLoaded', () => {
+    for (const symbol of document.querySelectorAll('.loose .symbol')) {
+      const image = symbol.querySelector('image'), x = +image.getAttribute('x'), width = +image.getAttribute('width')
+      symbol.setAttribute('viewBox', `${x} 0 ${width} 20`)
+      symbol.style.width = `calc(var(--design-size-symbol) * ${width / 20})`
+    }
+  })
+</script>

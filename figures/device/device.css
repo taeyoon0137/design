@@ -1,0 +1,16 @@
+/* Screens taken from the simulator, on the ground of the kit. The marks of figure.js measure an iframe, so the ones on a picture have places of their own here, with the same look. */
+.d { position: relative; margin: 0 }
+.d img { display: block; width: 100%; height: auto; border-radius: var(--design-radius-md) }
+.d > p { display: flex; align-items: center; height: 12px; margin: 2px 0 14px; font: var(--design-type-label); white-space: nowrap }
+.d .screen { position: relative }
+.d.d-small img { border-radius: 12px } /* the same corner at less than half the size */
+.d.window img { border-radius: var(--round); corner-shape: superellipse(1.72) } /* the corners of a window of iPadOS, measured in the screenshot */
+.d.phone img { border-radius: 0 } /* the corners are those of the device */
+.d.end img { border-radius: var(--design-radius-md) var(--design-radius-md) 0 0 }
+.shot.wide > figcaption { max-width: none } /* a part limits it, and the row centers what is left */
+.d-row { display: flex; justify-content: space-between; align-items: flex-start; width: 100% }
+.d-mark { position: absolute; pointer-events: none; box-sizing: border-box }
+.d-finger { width: 40px; height: 40px; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--mark) 22%, transparent); box-shadow: inset 0 0 0 1.5px var(--mark) }
+.d-guide { border-left: 1px dashed var(--mark) }
+.d-circle { translate: -50% 50%; border: 1.5px solid var(--mark); border-radius: 50%; clip-path: inset(0 50% 0 0) } /* only the round end itself, so the line crosses no word */
+.d-center { width: 6px; height: 6px; translate: -50% 50%; border-radius: 50%; background: var(--mark) }

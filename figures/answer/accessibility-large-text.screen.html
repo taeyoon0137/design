@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. data-only="normal" is the list at normal size. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  :root { font-size: 200% } /* the text size a person has chosen */
+  .panel > button > span { overflow: clip visible; text-overflow: ellipsis; white-space: nowrap }
+</style>
+<style data-only="prefer">
+  :root { font-size: 200% }
+</style>
+
+<main>
+  <div class="panel" data-only="normal">
+    <button type="button" aria-haspopup="dialog"><span>Notifications</span><span>Mentions only</span></button>
+    <button type="button" aria-haspopup="dialog"><span>Password</span><span>Changed Nov 2</span></button>
+  </div>
+  <!-- A name and its value no longer fit side by side, so both are cut off. -->
+  <div class="panel" data-only="avoid">
+    <button type="button" aria-haspopup="dialog"><span>Notifications</span><span>Mentions only</span></button>
+    <button type="button" aria-haspopup="dialog"><span>Password</span><span>Changed Nov 2</span></button>
+  </div>
+  <!-- The value goes below the name, in the second line every row can have. -->
+  <div class="panel" data-only="prefer">
+    <button type="button" aria-haspopup="dialog"><span>Notifications <small>Mentions only</small></span></button>
+    <button type="button" aria-haspopup="dialog"><span>Password <small>Changed Nov 2</small></span></button>
+  </div>
+</main>

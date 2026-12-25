@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saturday dinner</title>
+<!-- One conversation with an assistant that finds a table. ?only=… chooses a state. avoid and dialog are the mistakes: signs around every message, and a question that does not say what the yes is for. -->
+<script src="../kit/screen.js"></script>
+<script src="symbols.js"></script>
+<style data-only="avoid">
+  /* Avoid: both sides in bubbles, and a name, a picture and a time at each. */
+  .with { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--design-space-2) }
+  .with.mine { grid-template-columns: minmax(0, 1fr) auto }
+  .with > div { display: grid; justify-items: start; gap: var(--design-space-1); min-width: 0 }
+  .with.mine > div { justify-items: end }
+  .with small { color: var(--design-muted); font: var(--design-type-caption) }
+  .with p { margin: 0; padding: var(--design-space-4) var(--design-inset-field); border-radius: var(--design-radius-sm); background: var(--design-fill) }
+  .read section > .with + .with { margin-block-start: var(--design-gap-group) }
+</style>
+
+<main class="read">
+  <div class="top"><a class="icon" href="#back" aria-label="Back"><svg class="symbol" data-icon="chevron.left"></svg></a><b>Saturday dinner</b></div>
+
+  <section data-only="avoid">
+    <div class="with mine"><div><small>Hana, 12:36 PM</small><p>Is a table for four free on Saturday evening?</p></div><span class="person">HL</span></div>
+    <div class="with"><span class="person">A</span><div><small>Assistant, 12:36 PM</small><p>Yes, at 7:00 and at 8:30. You can cancel both until Thursday.</p></div></div>
+    <div class="with mine"><div><small>Hana, 12:38 PM</small><p>Which is better with two children?</p></div><span class="person">HL</span></div>
+    <div class="with"><span class="person">A</span><div><small>Assistant, 12:38 PM</small><p>The one at 7:00. The kitchen makes small portions until 8:00.</p></div></div>
+  </section>
+
+  <section data-only="prefer">
+    <div class="said" role="group" aria-label="You"><p>Is a table for four free on Saturday evening?</p></div>
+    <p>Yes, at 7:00 and at 8:30. You can cancel both until Thursday.</p>
+  </section>
+  <section data-only="prefer">
+    <div class="said" role="group" aria-label="You"><p>Which is better with two children?</p></div>
+    <p>The one at 7:00. The kitchen makes small portions until 8:00.</p>
+  </section>
+
+  <section data-only="empty one five comes">
+    <div class="said" role="group" aria-label="You"><p>Is a table for four free on Saturday evening?</p></div>
+    <p>Yes, at 7:00 and at 8:30. You can cancel both until Thursday.</p>
+  </section>
+  <section data-only="comes" aria-busy="true">
+    <div class="said" role="group" aria-label="You"><p>Which is better with two children?</p></div>
+    <details class="work" aria-busy="true"><summary><span>Reading the menu</span></summary></details>
+  </section>
+
+  <section data-only="dialog card">
+    <div class="said" role="group" aria-label="You"><p>Which is better with two children?</p></div>
+    <p>The one at 7:00. The kitchen makes small portions until 8:00.</p>
+  </section>
+  <section data-only="dialog card">
+    <div class="said" role="group" aria-label="You"><p>Book it, please.</p></div>
+    <p data-only="dialog card">I have filled in the form.</p>
+  </section>
+</main>
+
+<div class="bar">
+  <form class="write chat" data-only="avoid prefer empty one five comes dialog">
+    <button class="icon" type="button" aria-label="Add a file"><svg class="symbol" data-icon="plus"></svg></button>
+    <textarea rows="1" aria-label="Message" placeholder="Message" data-only="avoid prefer empty comes dialog"></textarea>
+    <textarea rows="1" aria-label="Message" data-only="one">Is the window table free?</textarea>
+    <textarea rows="1" aria-label="Message" data-only="five">Then please ask for the 7:00 table, by the window if it is free. We need a high chair for the little one, and Jun does not eat nuts. Can we also bring a cake?</textarea>
+    <button class="send stop" type="button" aria-label="Stop" data-only="comes"><svg class="symbol" data-icon="stop.fill"></svg></button>
+    <button class="send" aria-label="Send" disabled data-only="avoid prefer empty dialog"><svg class="symbol" data-icon="arrow.up"></svg></button>
+    <button class="send" aria-label="Send" data-only="one five"><svg class="symbol" data-icon="arrow.up"></svg></button>
+  </form>
+  <dialog class="sheet" id="ask" aria-labelledby="ask-title" data-only="card">
+    <div class="top">
+      <p><svg class="symbol" data-icon="paperplane.fill"></svg><span>Assistant · Send a form</span></p>
+      <button class="icon" type="button" aria-label="Answer later"><svg class="symbol" data-icon="xmark"></svg></button>
+    </div>
+    <h2 id="ask-title" tabindex="-1" autofocus>Send to booking.example.com</h2>
+    <p>It asks for four seats. You can cancel until Thursday.</p>
+    <dl>
+      <dt>Name</dt><dd>Hana Lee</dd>
+      <dt>Date</dt><dd>Saturday, December 26</dd>
+      <dt>Time</dt><dd>7:00 PM</dd>
+      <dt>Seats</dt><dd>4, with one high chair</dd>
+    </dl>
+    <div class="bar">
+      <button class="main" type="button">Always allow for this site</button>
+      <button type="button">Allow once</button>
+      <button class="quiet" type="button">Deny</button>
+    </div>
+  </dialog>
+</div>
+
+<dialog id="box" aria-labelledby="box-title" data-only="dialog">
+  <h2 id="box-title">Permission required</h2>
+  <p>The assistant needs your permission to continue.</p>
+  <form method="dialog"><button type="button">Cancel</button><button class="main" type="button">OK</button></form>
+</dialog>
+
+<script>
+  // screen.js keeps one state. A part of several states names them all.
+  { const only = new URLSearchParams(location.search).get('only'); for (const part of document.querySelectorAll('[data-only]')) part.dataset.only.split(' ').includes(only) ? part.removeAttribute('data-only') : part.remove() }
+  addEventListener('load', () => {
+    document.getElementById('ask')?.show()
+    document.getElementById('box')?.showModal()
+    document.activeElement?.blur()
+    scrollTo(0, 1e6) // people are at the end of the conversation
+  })
+</script>

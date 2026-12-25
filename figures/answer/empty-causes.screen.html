@@ -1,0 +1,26 @@
+<!doctype html>
+<!-- One list that is empty for three causes. Follow what is marked -prefer. What is marked -avoid is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Want to read</title>
+<script src="../kit/screen.js"></script>
+
+<main>
+  <header>
+    <h1>Want to read</h1>
+    <label class="search"><svg class="symbol" data-icon="magnifyingglass"></svg><input type="search" aria-label="Search books" placeholder="Search"></label>
+    <div class="empty" data-only="first-avoid"><p>No results</p></div>
+    <div class="empty" data-only="first-prefer"><p>Books you save appear here.</p><button type="button">Add book</button></div>
+    <div class="empty" data-only="search-avoid"><p>No results</p></div>
+    <div class="empty" data-only="search-prefer"><p>No book matches “Middelmarch”.</p><button type="button">Clear search</button></div>
+    <div class="empty" data-only="failed-avoid"><p>No results</p></div>
+    <div class="empty" data-only="failed-prefer"><p>The list could not be loaded.</p><button type="button">Try again</button></div>
+  </header>
+</main>
+
+<script>
+  // An empty collection has nothing to search.
+  if (location.search.includes('first-')) document.querySelector('.search').remove()
+  if (location.search.includes('search-')) document.querySelector('input').value = 'Middelmarch'
+</script>

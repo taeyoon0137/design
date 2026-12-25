@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First steps</title>
+<script src="../kit/screen.js"></script>
+<style>#step { white-space: nowrap }</style>
+<style data-only="avoid">
+  /* Each step is centered by itself, with its button right below the answer. */
+  body { justify-content: center }
+  .top { position: absolute; top: 0; inset-inline: var(--edge) }
+  main { flex: none; padding-block: 0 var(--design-gap-group) }
+  main > .top { margin-block: 0 }
+  .bar { margin-top: 0; padding-top: var(--design-gap-title) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button><small id="step"></small></div>
+  <header>
+    <div class="detail"><h1></h1><p></p></div>
+    <div id="answer"></div>
+  </header>
+</main>
+<div class="bar"><button class="main" type="button"></button></div>
+<script>
+  const rows = (names, on) => `<div class="list">${names.map((name, nr) => `<button type="button" aria-pressed="${nr === on}"><span>${name}</span></button>`).join('')}</div>`
+  const steps = [
+    ['Your book', 'It opens first every day.', rows(['Middlemarch <small>George Eliot</small>', 'Walden <small>Henry David Thoreau</small>', 'My Ántonia <small>Willa Cather</small>'], 0), 'Continue'],
+    ['Your page', 'Middlemarch opens there.', '<div class="fields"><label><span>Page, up to 880</span><input inputmode="numeric" value="412"></label></div>', 'Continue'],
+    ['Your library', 'Reserved books wait there.', rows(['Central', 'Hillside', 'Riverside'], 0), 'Start reading']
+  ]
+  const nr = +new URLSearchParams(location.search).get('step'), [title, reason, answer, go] = steps[nr - 1]
+  document.querySelector('#step').textContent = `Step ${nr} of 3`
+  document.querySelector('h1').textContent = title
+  document.querySelector('p').textContent = reason
+  document.querySelector('#answer').outerHTML = answer
+  document.querySelector('.main').textContent = go
+</script>

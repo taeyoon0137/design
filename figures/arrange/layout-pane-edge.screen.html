@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- One screen with three sides. Follow what stays without data-only, which is ?only=best. data-only="avoid" is the mistake, data-only="prefer" the simple way. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saved apartments</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  .scroll > .compare > * > tr > :first-child::after { inset-inline-end: -24px !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: linear-gradient(to right, var(--under) calc(100% - 36px), transparent) !important }
+</style>
+<style data-only="prefer">
+  .scroll > .compare > * > tr > :first-child::after { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; background: linear-gradient(var(--design-line) 0 0) no-repeat 100% 0 / 1px 100% var(--under) !important }
+</style>
+
+<main>
+  <header>
+    <h1>Saved</h1>
+    <div class="scroll" tabindex="0" role="region" aria-label="Saved apartments">
+      <table class="compare">
+        <thead><tr><td></td><th>Elm St</th><th>Oak St</th><th>Mill St</th><th>Pine St</th><th>Hill St</th></tr></thead>
+        <tbody>
+          <tr><th>Rent</th><td>$1,450</td><td>$1,380</td><td>$1,590</td><td>$1,520</td><td>$1,410</td></tr>
+          <tr><th>Size</th><td>672 ft²</td><td>590 ft²</td><td>740 ft²</td><td>705 ft²</td><td>610 ft²</td></tr>
+          <tr><th>Rooms</th><td>2</td><td>2</td><td>3</td><td>3</td><td>2</td></tr>
+          <tr><th>Floor</th><td>Fourth</td><td>Ground</td><td>Third</td><td>Second</td><td>Fifth</td></tr>
+          <tr><th>To work</th><td>25 min</td><td>40 min</td><td>15 min</td><td>30 min</td><td>20 min</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </header>
+</main>
+<script>addEventListener('load', () => { document.querySelector('.scroll').scrollLeft = 48 })</script>

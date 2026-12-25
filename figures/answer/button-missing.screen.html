@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New message</title>
+<script src="../kit/screen.js"></script>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Close" title="Close"><svg class="symbol" data-icon="xmark"></svg></button></div>
+  <header>
+    <h1>New message</h1>
+    <div class="fields">
+      <label><span>To</span><input type="text" autocomplete="off"></label>
+      <label><span>Subject</span><input type="text" value="Numbers for page 9"></label>
+      <label><span>Message</span><textarea>Page 9 still waits for your numbers. Can you send them today?</textarea></label>
+    </div>
+  </header>
+</main>
+
+<div class="bar">
+  <button class="main" type="button" disabled data-only="avoid">Send</button>
+  <button class="main" type="button" disabled data-only="prefer">Choose a recipient</button>
+</div>

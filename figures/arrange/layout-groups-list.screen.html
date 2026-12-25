@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files</title>
+<script src="../kit/screen.js"></script>
+<style>
+  /* One color for each kind of thing. It has a job here, so both sides keep it. */
+  .of-folder { --kind: light-dark(royalblue, cornflowerblue) }
+  .of-table { --kind: light-dark(seagreen, mediumseagreen) }
+  .of-text { --kind: light-dark(crimson, lightcoral) }
+</style>
+<style data-only="avoid">
+  .list > a > .symbol { color: var(--kind) }
+</style>
+<style data-only="prefer">
+  .list > a > .symbol { color: color-mix(in oklab, var(--kind) 45%, var(--design-control)) } /* as strong as any other symbol in a row, and still of its color */
+</style>
+
+<main class="minor"> <!-- people look for a file by its name, so the titles of the groups stay quiet -->
+  <header>
+    <h1>Files</h1>
+    <section>
+      <h2>Favorites</h2>
+      <div class="list">
+        <a href="#"><svg class="symbol of-folder" data-icon="folder.fill"></svg><span>Board</span><span>Today</span></a>
+        <a href="#"><svg class="symbol of-table" data-icon="doc.text.fill"></svg><span>Budget 2027.xlsx</span><span>Today</span></a>
+        <a href="#"><svg class="symbol of-text" data-icon="doc.text.fill"></svg><span>Quarterly report for the board, draft.pdf</span><span>Today</span></a>
+      </div>
+    </section>
+  </header>
+  <section>
+    <h2>Other files</h2>
+    <div class="list">
+      <a href="#"><svg class="symbol of-table" data-icon="doc.text.fill"></svg><span>Budget 2026.xlsx</span><span>Dec 9</span></a>
+      <a href="#"><svg class="symbol of-folder" data-icon="folder.fill"></svg><span>Interviews</span><span>Dec 16</span></a>
+      <a href="#"><svg class="symbol of-text" data-icon="doc.text.fill"></svg><span>Quarterly report for the board, appendix.pdf</span><span>Dec 18</span></a>
+      <a href="#"><svg class="symbol of-text" data-icon="doc.text.fill"></svg><span>Quarterly report for the board, Korean.pdf</span><span>Dec 21</span></a>
+    </div>
+  </section>
+</main>

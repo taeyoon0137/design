@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is left without data-only="avoid". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  main { --between: var(--design-gap-group) }
+  .figure { gap: var(--design-gap-group) }
+  .figure > b { font: var(--design-type-label); font-weight: var(--design-font-weight-strong); margin: 0 }
+  .figure > h1 { color: var(--design-text); font: var(--design-type-label) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button><b>Listening</b></div>
+  <div class="figure"><h1>December 14–20</h1><b>6 h 40 min</b></div>
+  <div class="list">
+    <div class="row"><span>Small Maps</span><span>2 h 35 min</span></div>
+    <div class="row"><span>Second Draft</span><span>1 h 50 min</span></div>
+    <div class="row"><span>Kitchen Chemistry</span><span>1 h 25 min</span></div>
+    <div class="row"><span>Weekday News in Brief</span><span>50 min</span></div>
+  </div>
+</main>

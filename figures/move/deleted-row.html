@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>deleted-row</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+
+<div class="live">
+  <iframe src="deleted-row.screen.html?touch&only=prefer" height="330" title="Up next"></iframe>
+  <div class="tools">
+    <button type="button" data-toggle="slow" aria-pressed="false">Slow</button>
+    <button type="button" data-toggle="calm" aria-pressed="false">Reduce motion</button>
+    <button type="button" data-again>Start again</button>
+  </div>
+</div>
+
+<div class="pair" style="align-items: start">
+  <figure class="shot" data-name="deleted-row-start" data-alt="A list of episodes before the deletion: The draft nobody read, Onions, slowly, and How three villages agreed on where the river ends, and why one of them left. Each has its length and a button to remove it.">
+    <figcaption>In both</figcaption>
+    <iframe src="deleted-row.screen.html?touch&film&only=prefer" width="380" height="194"></iframe>
+  </figure>
+  <figure class="shot" data-name="deleted-row-avoid-50ms" data-alt="Avoid. At 50 ms Onions, slowly is already gone and the rows below stand in new places. Nothing shows which row went.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="deleted-row.screen.html?touch&film&only=avoid" width="380" height="194" data-press="#onions .icon" data-time="50"></iframe>
+  </figure>
+  <figure class="shot" data-name="deleted-row-prefer-50ms" data-alt="Prefer. At 50 ms Onions, slowly begins to go out of focus, and the row below it has moved up a little.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="deleted-row.screen.html?touch&film&only=prefer" width="380" height="194" data-press="#onions .icon" data-time="50"></iframe>
+  </figure>
+  <figure class="shot" data-name="deleted-row-prefer-100ms" data-alt="Prefer. At 100 ms only a blurred trace of Onions, slowly is left. Its place is closing, and How three villages agreed on where the river ends moves up below The draft nobody read.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="deleted-row.screen.html?touch&film&only=prefer" width="380" height="194" data-press="#onions .icon" data-time="100"></iframe>
+  </figure>
+  <figure class="shot" data-name="deleted-row-prefer-200ms" data-alt="Prefer. At 200 ms Onions, slowly is gone, and How three villages agreed on where the river ends has almost arrived below The draft nobody read.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="deleted-row.screen.html?touch&film&only=prefer" width="380" height="194" data-press="#onions .icon" data-time="200"></iframe>
+  </figure>
+  <figure class="shot" data-name="deleted-row-end" data-alt="The list at the end: The draft nobody read, How three villages agreed on where the river ends, and why one of them left, and Wednesday, December 23.">
+    <figcaption>In both</figcaption>
+    <iframe src="deleted-row.screen.html?touch&film&only=prefer" width="380" height="194" data-press="#onions .icon" data-time="900"></iframe>
+  </figure>
+</div>
+
+<p class="caption">Without the steps between, people have to compare two lists to find out what is gone.</p>

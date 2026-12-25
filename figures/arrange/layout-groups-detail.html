@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout-groups-detail</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<style>
+  /* The same screen again, out of focus, as when somebody squints at it. */
+  .blurred > iframe { filter: blur(7px) }
+</style>
+
+<div class="pair">
+  <figure class="shot" data-name="layout-groups-detail-avoid" data-alt="Avoid. A saved account, City Library. User name, password, one-time code, website, the date of the password, passkey and recovery codes follow each other at one distance.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="layout-groups-detail.screen.html?touch&only=avoid" width="380" height="690"></iframe>
+  </figure>
+  <figure class="shot" data-name="layout-groups-detail-prefer" data-alt="Prefer. The same account and facts. The address library.example.org stands right below the name, and Changed November 2 in the row of the password. User name, password and one-time code are one block of rows, and the passkey and the recovery codes stand under the titles Other ways to sign in and Account recovery.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="layout-groups-detail.screen.html?touch&only=prefer" width="380" height="690"></iframe>
+  </figure>
+  <figure class="shot" data-name="layout-groups-detail-avoid-blurred" data-alt="Avoid. The same screen, blurred. It is one even column in which nothing holds together.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <div class="crop blurred" style="width: 380px; height: 690px"><iframe src="layout-groups-detail.screen.html?touch&only=avoid" width="380" height="690"></iframe></div>
+  </figure>
+  <figure class="shot" data-name="layout-groups-detail-prefer-blurred" data-alt="Prefer. The grouped screen, blurred. Four blocks remain: the name with its address, the rows for signing in, and one block below each of the two titles.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <div class="crop blurred" style="width: 380px; height: 690px"><iframe src="layout-groups-detail.screen.html?touch&only=prefer" width="380" height="690"></iframe></div>
+  </figure>
+</div>
+
+<p class="caption">Blurred, the even column falls apart into single facts, while the groups are still four blocks without a box around any of them.</p>

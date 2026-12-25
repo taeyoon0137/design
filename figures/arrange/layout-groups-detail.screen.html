@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>City Library</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  /* Every fact stands as far from the next as from any other. */
+  .fact { display: flex; justify-content: space-between; align-items: center }
+  .fact > span > small { display: block; margin-top: var(--design-space-1) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <div class="group" data-only="avoid">
+    <h1>City Library</h1>
+    <div class="fact"><span>User name<small>hana.lee</small></span><button class="small" type="button">Copy</button></div>
+    <div class="fact"><span>Password<small>••••••••••</small></span><button class="small" type="button">Copy</button></div>
+    <div class="fact"><span>One-time code<small>418 206</small></span><button class="small" type="button">Copy</button></div>
+    <div class="fact"><span>Website<small>library.example.org</small></span></div>
+    <div class="fact"><span>Password changed<small>November 2</small></span></div>
+    <div class="fact"><span>Passkey<small>Created August 14</small></span></div>
+    <div class="fact"><span>Recovery codes<small>8 of 10 left</small></span></div>
+  </div>
+  <header data-only="prefer">
+    <div class="detail">
+      <h1>City Library</h1>
+      <p>library.example.org</p>
+    </div>
+  </header>
+  <div class="list" data-only="prefer">
+    <div class="row"><span>User name<small>hana.lee</small></span><button class="small" type="button">Copy</button></div>
+    <div class="row"><span>Password<small>••••••••••</small><small>Changed November 2</small></span><button class="small" type="button">Copy</button></div>
+    <div class="row"><span>One-time code<small>418 206</small></span><button class="small" type="button">Copy</button></div>
+  </div>
+  <section data-only="prefer">
+    <h2>Other ways to sign in</h2>
+    <div class="list"><div class="row"><span>Passkey<small>Created August 14</small></span></div></div>
+  </section>
+  <section data-only="prefer">
+    <h2>Account recovery</h2>
+    <div class="list"><div class="row"><span>Recovery codes<small>8 of 10 left</small></span></div></div>
+  </section>
+</main>

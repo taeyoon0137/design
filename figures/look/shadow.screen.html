@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is left without data-only="avoid". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  [popover] { box-shadow: inset 0 0 0 1px var(--design-control), 0 2px 6px color-mix(in srgb, black 40%, transparent) }
+</style>
+
+<main>
+  <header>
+    <h1>Board</h1>
+    <div class="list">
+      <div class="row"><span>Budget 2027.xlsx <small>Today, 9:20 AM</small></span><button class="icon" type="button" popovertarget="more" aria-label="More for Budget 2027.xlsx"><svg class="symbol" data-icon="ellipsis"></svg></button></div>
+      <div class="row"><span><span lang="ko">회의록 2026-12-21.md</span> <small>Dec 21</small></span><button class="icon" type="button" aria-label="More for 회의록 2026-12-21.md"><svg class="symbol" data-icon="ellipsis"></svg></button></div>
+      <div class="row"><span>Quarterly report for the board, Korean.pdf <small>Dec 21</small></span><button class="icon" type="button" aria-label="More for Quarterly report for the board, Korean.pdf"><svg class="symbol" data-icon="ellipsis"></svg></button></div>
+      <div class="row"><span>Quarterly report for the board, appendix.pdf <small>Dec 18</small></span><button class="icon" type="button" aria-label="More for Quarterly report for the board, appendix.pdf"><svg class="symbol" data-icon="ellipsis"></svg></button></div>
+    </div>
+  </header>
+</main>
+
+<div id="more" popover>
+  <button type="button">Rename</button>
+  <button type="button">Move to</button>
+  <button type="button">Download</button>
+  <button class="delete" type="button">Delete</button>
+</div>
+<script>addEventListener('load', () => document.querySelector('[popovertarget]').click())</script>

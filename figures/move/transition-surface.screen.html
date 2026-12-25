@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- One button, two ways to open its panel. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<title>My Ántonia</title>
+<script src="../kit/screen.js"></script>
+<style>
+  main { padding-block: var(--edge) }
+  .place { position: relative; z-index: 1; align-self: stretch }
+  /* The surface. Closed, it is the button. Open, it is the panel, which reaches a little beyond the text on every side. */
+  .surface { --out: calc(-1 * var(--design-space-3)); position: absolute; inset: auto auto var(--out) var(--out); overflow: clip; width: var(--wide); height: var(--high); border-radius: calc(var(--design-radius-sm) + var(--edge)); background: var(--design-floating); box-shadow: var(--lifted) }
+  .surface > .group { position: absolute; inset: 0 auto auto 0; width: var(--wide); padding: var(--edge) }
+  .surface .main { width: 100% }
+</style>
+<style data-only="prefer">
+  .surface { transition: width var(--design-motion-enter), height var(--design-motion-enter), inset var(--design-motion-enter), border-radius var(--design-motion-enter), box-shadow var(--design-motion-fade) }
+  .surface::before { content: ""; position: absolute; inset: 0; background: linear-gradient(var(--design-fill) 0 0) var(--design-canvas); opacity: 0; transition: opacity var(--design-motion-fade) }
+  .surface > .group { transition: opacity var(--design-motion-fade), filter var(--design-motion-fade) }
+  .closed > .surface { --out: 0px; width: var(--from); height: var(--design-size-control); border-radius: var(--design-radius-sm); box-shadow: 0 0 0 0 transparent }
+  .closed > .surface::before { opacity: 1 }
+  .closed > .surface > .group { opacity: 0; filter: blur(var(--design-blur-change)) }
+  .place > button { z-index: 1; background: none; transition: opacity .12s ease-out, filter .12s ease-out } /* as in .refocus.away */
+  .place:not(.closed) > button { opacity: 0; filter: blur(var(--design-blur-change)); pointer-events: none }
+</style>
+<style data-only="avoid">
+  .surface { transition: opacity var(--design-motion-fade), visibility var(--design-motion-fade) }
+  .closed > .surface { opacity: 0; visibility: hidden }
+  .place > button { transition: visibility 0s .15s }
+  .place:not(.closed) > button { visibility: hidden }
+</style>
+
+<main>
+  <header>
+    <div class="detail"><h1>My Ántonia</h1><p>Willa Cather</p></div>
+  </header>
+  <div class="list">
+    <div class="row"><span>Central</span><span>Open until 8:00 PM</span></div>
+    <div class="row"><span>Hillside</span><span>Closed today</span></div>
+    <div class="row"><span>Riverside</span><span>Open until 6:00 PM</span></div>
+  </div>
+  <div class="place closed">
+      <button type="button" id="add" aria-expanded="false">Add a date</button>
+      <div class="surface" inert><div class="group">
+        <section>
+          <h2>Wednesday, December 23</h2>
+          <div class="days" role="group" aria-label="Day">
+            <button type="button" aria-pressed="true"><small>Wed</small><span>23</span></button>
+            <button type="button" aria-pressed="false"><small>Thu</small><span>24</span></button>
+            <button type="button" aria-pressed="false"><small>Sat</small><span>26</span></button>
+            <button type="button" aria-pressed="false"><small>Mon</small><span>28</span></button>
+            <button type="button" aria-pressed="false"><small>Tue</small><span>29</span></button>
+            <button type="button" aria-pressed="false"><small>Wed</small><span>30</span></button>
+            <button type="button" aria-pressed="false"><small>Thu</small><span>31</span></button>
+          </div>
+        </section>
+        <button class="main" type="button" id="done">Add December 23</button>
+      </div></div>
+  </div>
+</main>
+
+<script>
+  const place = document.querySelector('.place'), [add, surface] = place.children, days = surface.querySelector('.days'), done = document.querySelector('#done'), title = surface.querySelector('h2')
+  const names = { Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Sat: 'Saturday' }
+  const turn = open => { place.classList.toggle('closed', !open); surface.inert = !open; add.inert = open; add.setAttribute('aria-expanded', open); (open ? days.querySelector('[aria-pressed="true"]') : add).focus({ preventScroll: true, focusVisible: false }) }
+  addEventListener('load', () => { // both sizes are measured, so the surface can go from one to the other
+    place.style.setProperty('--wide', `calc(${place.offsetWidth}px + 2 * var(--design-space-3))`)
+    place.style.setProperty('--from', `${add.offsetWidth}px`)
+    place.style.setProperty('--high', `${surface.firstElementChild.offsetHeight}px`)
+    for (const move of document.getAnimations()) move.finish()
+  })
+  add.addEventListener('click', () => turn(true))
+  done.addEventListener('click', () => turn(false))
+  addEventListener('keydown', event => { if (event.key === 'Escape') turn(false) })
+  days.addEventListener('click', event => {
+    const day = event.target.closest('button')
+    if (!day) return
+    choose(day)
+    const [name, date] = [...day.children].map(part => part.textContent)
+    refocus(title, () => { title.textContent = `${names[name]}, December ${date}` })
+    done.textContent = `Add December ${date}`
+  })
+</script>

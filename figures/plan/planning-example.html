@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>planning-example</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<link rel="stylesheet" href="frame.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<script src="frame.js" defer></script>
+<style>
+  /* The plan stands on the ground beside the screen, one group for each line of its form. */
+  .plan { display: grid; align-content: start; gap: var(--design-gap-part); margin: 0; font: var(--design-type-label) }
+  .plan dt { margin-bottom: var(--design-gap-title); font-weight: var(--design-font-weight-strong) }
+  .plan dd { margin: 0; max-width: 22rem; line-height: 1.4 }
+  .facts { display: grid; gap: var(--design-gap-group) }
+  .facts > dd > b { color: var(--mark); font-weight: var(--design-font-weight-strong) }
+  .facts > dd > small { display: block }
+  .wide .plan { width: 420px; padding-top: 40px }
+  /* On a narrow figure two questions stand above the screen and two below, so each line is short and none crosses another. */
+  .ask { width: 336px; font: var(--design-type-label); line-height: 1.4 }
+  .ask > b { color: var(--mark); font-weight: var(--design-font-weight-strong) }
+  .ask > small { display: block }
+  .ask + .ask { margin-top: 10px }
+  .narrow > iframe { margin-block: var(--design-space-2) }
+</style>
+
+<figure class="shot wide" data-name="planning-example" data-alt="On the left the plan in words: the job, four questions, the order and the groups. Lines lead from three questions to a phone screen: what will I pay this month to the title $155.47 in January, for what and when to the rows with name, date and amount, and is one about to begin charging to Trial ends Jan 4. The fourth question, when did I last use it, has no line and says that the data does not tell.">
+  <dl class="plan">
+    <div><dt>Job</dt><dd>When a month starts, someone wants to see which subscriptions will charge them, so that they can stop those they no longer use.</dd></div>
+    <div><dt>Facts</dt><div class="facts">
+      <dd><b id="pay">What will I pay this month?</b><small>The total. First answer.</small></dd>
+      <dd><b id="when">For what, and when?</b><small>Name, date and amount in every row.</small></dd>
+      <dd><b id="trial">Is one about to begin charging?</b><small>The day on which the trial ends.</small></dd>
+      <dd><b>When did I last use it?</b><small>Unknown. The data does not say.</small></dd>
+    </div></div>
+    <div><dt>Order</dt><dd>The total, then rows by next date.</dd></div>
+    <div><dt>Groups</dt><dd>The month, the subscriptions.</dd></div>
+  </dl>
+  <iframe src="planning-facts.screen.html?touch&only=prefer" width="380" height="576"></iframe>
+</figure>
+
+<figure class="shot narrow" data-name="planning-example-narrow" data-narrow-of="planning-example">
+  <p class="ask"><b id="pay-narrow">What will I pay this month?</b><small>The total. First answer.</small></p>
+  <p class="ask"><b id="when-narrow">For what, and when?</b><small>Name, date and amount in every row.</small></p>
+  <iframe src="planning-facts.screen.html?touch&only=prefer" width="336" height="580"></iframe>
+  <p class="ask"><b id="trial-narrow">Is one about to begin charging?</b><small>The day on which the trial ends.</small></p>
+  <p class="ask"><b>When did I last use it?</b><small>Unknown. The data does not say.</small></p>
+</figure>
+
+<p class="caption">Three questions lead to a place on the screen. When people last used it is not in the data, so the plan says that instead of inventing an answer.</p>
+
+<script type="module">
+  draw(() => {
+    const [wide, narrow] = document.querySelectorAll('.shot'), screen = place(wide, 'iframe').left
+    ;[['#pay', 'h1', 36], ['#when', '.list > :nth-child(1) > :nth-child(1)', 28], ['#trial', '#language small', 20]].forEach(([from, to, lane]) => {
+      const a = place(wide, from), b = place(wide, 'iframe >> ' + to), y = (a.top + a.bottom) / 2, z = to === 'h1' ? (b.top + b.bottom) / 2 : to.includes('small') ? (b.top + b.bottom) / 2 : b.top + 6
+      line(wide, [[a.right + 8, y], [screen - lane, y], [screen - lane, z], [b.left - 6, z]], true)
+    })
+    const middle = at => (at.top + at.bottom) / 2, { left, right } = place(narrow, 'iframe')
+    for (const [from, to] of [['#pay-narrow', 'h1'], ['#trial-narrow', '#language small']]) {
+      const a = place(narrow, from), b = place(narrow, 'iframe >> ' + to), lane = left - 18
+      line(narrow, [[a.left - 6, middle(a)], [lane, middle(a)], [lane, middle(b)], [b.left - 5, middle(b)]], true)
+    }
+    const a = place(narrow, '#when-narrow'), b = place(narrow, 'iframe >> .list > :nth-child(1) > :nth-child(2)'), lane = right + 18
+    line(narrow, [[a.right + 8, middle(a)], [lane, middle(a)], [lane, middle(b)], [b.right + 5, middle(b)]], true)
+  })
+</script>

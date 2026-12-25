@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is left without data-only="avoid". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage</title>
+<script src="../kit/screen.js"></script>
+<style>
+  progress::-webkit-progress-value { background: var(--design-control) }
+</style>
+<style data-only="avoid">
+  .detail > p { color: var(--design-gray-14) }
+  .list > .row { color: var(--design-gray-17) }
+  .list > .row > span + span { color: var(--design-gray-12) }
+  .list > .row > .symbol:first-child { color: var(--design-gray-9) }
+  progress { background: var(--design-gray-10) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button><b>Storage</b></div>
+  <header>
+    <div class="detail">
+      <h1>51.4 GB free</h1>
+      <p>148.6 of 200 GB used</p>
+    </div>
+    <progress max="200" value="148.6" aria-label="Used"></progress>
+  </header>
+  <div class="list">
+    <div class="row"><svg class="symbol" data-icon="video.fill"></svg><span>Video</span><span><b>82.4 GB</b></span></div>
+    <div class="row"><svg class="symbol" data-icon="photo.fill"></svg><span>Images</span><span><b>39.1 GB</b></span></div>
+    <div class="row"><svg class="symbol" data-icon="doc.text.fill"></svg><span>Documents</span><span><b>14.9 GB</b></span></div>
+    <div class="row"><svg class="symbol" data-icon="trash.fill"></svg><span>Deleted files</span><span><b>12.2 GB</b></span></div>
+  </div>
+</main>
+
+<div class="bar">
+  <button class="main" type="button" data-only="avoid">Empty deleted files</button>
+  <button class="delete" type="button" data-only="prefer">Empty deleted files</button>
+  <button class="main" type="button">Change plan</button>
+</div>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>transition-surface</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+
+<div class="live">
+  <iframe src="transition-surface.screen.html?touch&only=prefer" height="376" title="My Ántonia"></iframe>
+  <div class="tools">
+    <button type="button" data-toggle="slow" aria-pressed="false">Slow</button>
+    <button type="button" data-toggle="calm" aria-pressed="false">Reduce motion</button>
+    <button type="button" data-again>Start again</button>
+  </div>
+</div>
+
+<div class="pair" style="align-items: start">
+  <figure class="shot" data-name="transition-surface-start" data-alt="The page of the book My Ántonia with three branches of the library, and below them the button Add a date.">
+    <figcaption>In both</figcaption>
+    <iframe src="transition-surface.screen.html?touch&film&only=prefer" width="380" height="376"></iframe>
+  </figure>
+  <figure class="shot" data-name="transition-surface-avoid-80ms" data-alt="Avoid. At 80 ms the whole panel lies half transparent over the list of branches and over the button, whose words still show through beside Add December 23.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="transition-surface.screen.html?touch&film&only=avoid" width="380" height="376" data-press="#add" data-time="80"></iframe>
+  </figure>
+  <figure class="shot" data-name="transition-surface-prefer-80ms" data-alt="Prefer. At 80 ms the button itself has grown to about two thirds of the width and height of the panel. Its old words are leaving, and the title and the days come into focus inside it.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="transition-surface.screen.html?touch&film&only=prefer" width="380" height="376" data-press="#add" data-time="80"></iframe>
+  </figure>
+  <figure class="shot" data-name="transition-surface-end" data-alt="The open panel with the title Wednesday, December 23, seven days and the button Add December 23. The days leave out Fridays and Sundays, when the library is closed.">
+    <figcaption>In both</figcaption>
+    <iframe src="transition-surface.screen.html?touch&film&only=prefer" width="380" height="376" data-press="#add" data-time="900"></iframe>
+  </figure>
+</div>
+
+<p class="caption">The surface goes on and its content is replaced, so people see that the panel is what the button became.</p>

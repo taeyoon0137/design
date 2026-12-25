@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Place over time, computed from the values of the web files. Follow ?only=prefer. ?only=avoid is the mistake. -->
+<title>A sheet that is caught and thrown</title>
+<script src="../kit/screen.js"></script>
+<style>
+  body { overflow: clip }
+  svg { display: block; width: 380px; height: 318px }
+  svg text { fill: var(--design-text); font: var(--design-type-caption) }
+  svg .quiet { fill: var(--design-muted) }
+  svg .axis { fill: none; stroke: var(--design-line) }
+  svg .hand { fill: var(--design-fill) }
+  svg .way { fill: none; stroke: var(--design-text); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round }
+  svg .speed { fill: none; stroke: var(--mark); stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round }
+  svg .mark { fill: var(--mark); font-weight: var(--design-font-weight-strong) }
+  :root { --mark: light-dark(#1f6feb, #6cabff) } /* the color of the marks in every figure */
+</style>
+<svg role="img" aria-label="Place of the sheet over time" data-figure></svg>
+<script>
+  addEventListener('load', () => {
+    const avoid = new URLSearchParams(location.search).get('only') === 'avoid'
+    const edge = 324 // from open until it is out of sight: a sheet 300 px high and the 24 px that drag() adds
+    // It opens with enter: response 300 ms, damping 1. A finger catches it at 200 ms, pulls it down faster and faster and lets go at 460 ms with 1 px per ms.
+    const enter = spring(edge, 0, 300), caught = 200, free = 460, speed = 1, held = enter(caught)[0], from = held + speed * (free - caught) / 2
+    // Then either leave, 200 ms of ease-in, as the browser runs it, or the spring of drag(), which starts with the speed of the hand.
+    const probe = document.body.appendChild(document.createElement('i')), [time, curve] = getComputedStyle(document.documentElement).getPropertyValue('--design-motion-leave').trim().split(/ (.*)/)
+    const move = probe.animate({ opacity: [0, 1] }, { duration: parseFloat(time) * (time.endsWith('ms') ? 1 : 1000), easing: curve, fill: 'both' })
+    move.pause()
+    const leave = t => { move.currentTime = t; return from + (edge - from) * getComputedStyle(probe).opacity }
+    const thrown = spring(from - edge * 1.5, speed, 600)
+    const place = t => t < caught ? enter(t)[0] : t < free ? held + speed * (t - caught) ** 2 / (free - caught) / 2 : Math.min(edge, avoid ? leave(t - free) : edge * 1.5 + thrown(t - free)[0])
+    const left = 20, right = 360, top = 62, bottom = 270, x = t => left + (right - left) * t / 720, y = to => top + (bottom - top) * to / edge, line = (a, b) => { const all = []; for (let t = a; t <= b; t += 2) all.push(`${x(t).toFixed(2)},${y(place(t)).toFixed(2)}`); return `M${all.join('L')}` }
+    let end = free; while (place(end) < edge - .01 && end < 720) end += 2
+    const on = 90 // how far the way of the hand is drawn on
+    document.querySelector('svg').innerHTML = `
+      <rect class="hand" x="${x(caught)}" y="${top - 12}" width="${x(free) - x(caught)}" height="${bottom - top + 24}" rx="8"/>
+      <path class="axis" d="M${left} ${top}H${right}M${left} ${bottom}H${right}"/>
+      <text class="quiet" x="${left}" y="${top - 24}">${'Open'}</text>
+      <text x="${x((caught + free) / 2)}" y="${top - 24}" text-anchor="middle">${'Dragging'}</text>
+      <text class="quiet" x="${left}" y="${bottom + 28}">${'Closed'}</text>
+      <text class="quiet" x="${x(caught)}" y="${bottom + 28}" text-anchor="middle">${caught}${' ms'}</text>
+      <text class="quiet" x="${x(free)}" y="${bottom + 28}" text-anchor="middle">${free}${' ms'}</text>
+      <text class="quiet" x="${right}" y="${bottom + 28}" text-anchor="end">${720}${' ms'}</text>
+      <path class="speed" d="M${x(free)} ${y(from)}L${x(free + on)} ${y(from + speed * on)}"/>
+      <path class="way" d="${line(0, end)}"/>
+      <text class="mark" x="${x(free) + 12}" y="${y(from) - 12}">${'Released'}</text>`
+    window.numbers = { held, from, end, slope: [free - 10, free, free + 10, free + 40, free + 100].map(t => [t, place(t)]) }
+  })
+</script>

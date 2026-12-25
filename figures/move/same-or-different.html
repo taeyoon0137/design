@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>same-or-different</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+
+<div class="live">
+  <iframe src="same-or-different.screen.html?touch&only=prefer" height="164" title="Listening"></iframe>
+  <div class="tools">
+    <button type="button" data-toggle="slow" aria-pressed="false">Slow</button>
+    <button type="button" data-toggle="calm" aria-pressed="false">Reduce motion</button>
+    <button type="button" data-again>Start again</button>
+  </div>
+</div>
+
+<div class="pair" style="align-items: start">
+  <figure class="shot" data-name="same-or-different-start" data-alt="A control with 2 weeks ago and Last week. The mark is on Last week. Below it stand December 14–20 and the large total 6 h 40 min.">
+    <figcaption>In both</figcaption>
+    <iframe src="same-or-different.screen.html?touch&film&only=prefer" width="380" height="164"></iframe>
+  </figure>
+  <figure class="shot" data-name="same-or-different-avoid-80ms" data-alt="Avoid. At 80 ms the mark of the choice is on both words, half there on each. Below, the line with the dates is out of focus and the total is counting.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="same-or-different.screen.html?touch&film&only=avoid" width="380" height="164" data-press="#before" data-time="80"></iframe>
+  </figure>
+  <figure class="shot" data-name="same-or-different-prefer-80ms" data-alt="Prefer. At 80 ms one mark is on its way from Last week to 2 weeks ago. Below, the line with the dates is out of focus and the total is counting.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="same-or-different.screen.html?touch&film&only=prefer" width="380" height="164" data-press="#before" data-time="80"></iframe>
+  </figure>
+  <figure class="shot" data-name="same-or-different-end" data-alt="The mark is on 2 weeks ago. Below it stand December 7–13 and the total 5 h 12 min.">
+    <figcaption>In both</figcaption>
+    <iframe src="same-or-different.screen.html?touch&film&only=prefer" width="380" height="164" data-press="#before" data-time="900"></iframe>
+  </figure>
+</div>
+
+<p class="caption">The mark is still the same mark, so it travels. The week is another week, so its dates are replaced through a blur.</p>

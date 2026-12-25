@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>desktop-quick-search</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="cells.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<script src="frame.js" defer></script>
+<style>
+  .ink > path { stroke-dasharray: 5 5 }
+</style>
+
+<figure class="shot" data-name="desktop-quick-search-before" data-alt="Before typing. A small panel over a window that is out of focus: an empty field, the quiet title Recently opened and six recipes, with the second one chosen. A dashed line runs directly below the field.">
+  <iframe id="a" src="recipes.screen.html?only=recent" width="380" height="390"></iframe>
+</figure>
+<figure class="shot" data-name="desktop-quick-search-letters" data-alt="Three letters. The panel holds cur, with Currant buns and Lemon curd below it. The letters c, u and r are dark and the rest gray. The panel has become shorter, and the dashed line below the field is at the same height.">
+  <iframe id="b" src="recipes.screen.html?only=some" width="380" height="390"></iframe>
+</figure>
+<figure class="shot" data-name="desktop-quick-search-nothing" data-alt="Nothing found. The panel holds curling and below it one sentence, No recipe with curling. The dashed line below the field is at the same height.">
+  <iframe id="c" src="recipes.screen.html?only=none" width="380" height="390"></iframe>
+</figure>
+<p class="caption">The field stays at one height, so the eye stays on it. Only the lower edge of the panel moves.</p>
+<script type="module">
+  // The same line in every picture: the field stays, only the lower edge of the panel moves.
+  draw(() => { for (const shot of shots) { const at = place(shot, 'iframe'), field = place(shot, 'iframe >> .search'); line(shot, [[at.left - 12, field.bottom + 4], [at.right + 12, field.bottom + 4]]) } })
+</script>

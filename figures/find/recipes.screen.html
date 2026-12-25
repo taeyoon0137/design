@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes</title>
+<!-- One recipe app. ?only=window and mac are the Mac window, without and with a search. recent, some and none are the quick search over that window. first, lem, lemo, nothing and two are the phone (?touch). -->
+<script src="../kit/screen.js"></script>
+<script src="symbols.js"></script>
+<style data-only="window mac recent some none">
+  /* The window: a sidebar, the list and the open recipe. The strip at the top has no line and no ground of its own. */
+  body { height: 100dvh; overflow: clip }
+  .window { height: 100dvh; display: grid; grid-template: 52px minmax(0, 1fr) / 160px 218px minmax(0, 1fr) }
+  aside { grid-area: 1 / 1 / 3; background: var(--design-surface); padding: 0 var(--edge) }
+  .controls { height: 52px; display: flex; align-items: center; gap: 8px }
+  .controls > i { width: 12px; height: 12px; border-radius: 50%; background: var(--design-control) }
+  aside > h2 { margin: var(--design-gap-group) 0 0; color: var(--design-muted); font: var(--design-type-caption); font-weight: var(--design-font-weight-strong) }
+  aside > h2 + .list { margin-block-start: calc(var(--design-space-5) - var(--pad)) } /* its letters start about as far from the title as the rows are apart, and the title stands 1.5 times as far from what is above it */
+  .window .list > button { --rule: transparent !important } /* one line each, so the rows need no lines between them */
+  .window > .list { grid-area: 2 / 2; align-content: start; padding: 0 var(--edge); max-width: none }
+  .window .list small { white-space: nowrap }
+  .open { grid-area: 1 / 3 / 3; border-inline-start: 1px solid var(--design-line) }
+  .strip { grid-area: 1 / 3; display: flex; align-items: center; gap: var(--design-space-1); padding-inline: var(--design-space-5) }
+  .strip > h1 { flex: 1; margin: 0; font: var(--design-type-label); font-weight: var(--design-font-weight-strong); white-space: nowrap }
+  .strip > .icon { color: var(--design-muted) }
+  .strip > .icon:last-of-type:not(:has(+ .search)) { margin-inline-end: calc((var(--design-size-symbol) - var(--tall)) / 2) } /* the drawing, not its button, ends on the margin */
+  .strip > .search { width: 10.5rem; margin-inline-start: var(--design-space-2) }
+  main { grid-area: 2 / 3; max-width: none; margin: 0; padding: 10px var(--design-space-5) 0 }
+  main > section + section { margin-block-start: calc(var(--design-space-6) - var(--design-gap-part)) }
+</style>
+<style data-only="recent some none">
+  /* The quick search hangs from a fixed line and grows downward. The words in the field and the names below it start on one line. */
+  body { position: relative }
+  .window { position: absolute; inset: 0 auto auto 0; width: 818px; translate: -166px 0; filter: blur(var(--design-blur-behind)) }
+  body::after { content: ""; position: absolute; inset: 0; background: var(--design-shade) }
+  .quick { --under: var(--design-floating); position: absolute; z-index: 1; inset: 56px var(--edge) auto; padding: 8px; border-radius: calc(var(--design-radius-sm) + 8px); background: var(--design-floating); box-shadow: var(--lifted) }
+  .quick input { background: none }
+  .quick > h2, .quick > p { margin: 0; padding: 10px 12px 8px 36px; color: var(--design-muted); font: var(--design-type-label) }
+  .quick > h2 { font: var(--design-type-caption); font-weight: var(--design-font-weight-strong); padding-block: 20px 12px }
+  .quick > p { padding-block: 18px 14px }
+  .quick > button { display: block; width: 100%; padding-inline: 36px 12px; background: none; text-align: start }
+  .quick > button[aria-selected="true"] { background: var(--design-chosen) }
+  .quick > .search + button { margin-block-start: 8px }
+  .quick .symbol { inset-inline-start: 10px }
+  .quick .search > input { padding-inline: 36px 12px }
+</style>
+<style>
+  /* What was found stays dark, the rest of the name steps back. */
+  .found { color: var(--design-muted) } .found > mark { background: none; color: var(--design-text) }
+  button > .found { display: inline }
+</style>
+<style data-only="first lem lemo nothing two">
+  /* The phone: results from the top, the field near the thumb. The keyboard is only a named area, because it belongs to the system. */
+  body { height: 100dvh; overflow: clip; display: grid; grid-template-rows: minmax(0, 1fr) auto auto }
+  main { width: 100%; box-sizing: border-box; margin: 0 }
+  .near { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--design-space-2); padding: var(--design-space-3) var(--edge) }
+  .near > .icon { background: var(--design-fill); color: var(--design-muted) }
+  .keys { height: 72px; display: grid; place-items: center; border-block-start: 1px solid var(--design-line); background: var(--design-surface); color: var(--design-muted); font: var(--design-type-caption) }
+  .going { margin-block-start: calc(var(--design-space-3) - var(--design-gap-part)) }
+</style>
+
+<style data-only="window recent some none">
+  /* In Korean the same ten recipes stand in the order of their Korean names. */
+  html[lang="ko"] .window > .list { display: flex; flex-direction: column }
+  html[lang="ko"] .window > .list > :nth-child(1) { order: 2 }
+  html[lang="ko"] .window > .list > :nth-child(2) { order: 7 }
+  html[lang="ko"] .window > .list > :nth-child(3) { order: 8 }
+  html[lang="ko"] .window > .list > :nth-child(4) { order: 5 }
+  html[lang="ko"] .window > .list > :nth-child(5) { order: 3 }
+  html[lang="ko"] .window > .list > :nth-child(6) { order: 4 }
+  html[lang="ko"] .window > .list > :nth-child(7) { order: 6 }
+  html[lang="ko"] .window > .list > :nth-child(8) { order: 1 }
+  html[lang="ko"] .window > .list > :nth-child(9) { order: 9 }
+  html[lang="ko"] .window > .list > :nth-child(10) { order: 10 }
+</style>
+
+<div class="window" data-only="window mac recent some none">
+  <aside data-design-on="surface">
+    <div class="controls"><i></i><i></i><i></i></div>
+    <div class="list">
+      <button type="button" aria-current="true"><svg class="symbol" data-icon="fork.knife"></svg><span>All recipes</span></button>
+      <button type="button"><svg class="symbol" data-icon="clock.fill"></svg><span>Recent</span></button>
+      <button type="button"><svg class="symbol" data-icon="heart.fill"></svg><span>Favorites</span></button>
+    </div>
+    <h2>Collections</h2>
+    <div class="list">
+      <button type="button"><svg class="symbol" data-icon="folder.fill"></svg><span>Cakes</span></button>
+      <button type="button"><svg class="symbol" data-icon="folder.fill"></svg><span>For guests</span></button>
+      <button type="button"><svg class="symbol" data-icon="folder.fill"></svg><span>Soups</span></button>
+    </div>
+  </aside>
+  <div class="list" data-only="window recent some none">
+    <button type="button"><span>Carrot cake</span><small>1 h 40 min</small></button>
+    <button type="button"><span>Clementine jam</span><small>50 min</small></button>
+    <button type="button"><span>Currant buns</span><small>2 h 30 min</small></button>
+    <button type="button"><span>Flatbread</span><small>45 min</small></button>
+    <button type="button" aria-current="true"><span>Lemon cake</span><small>1 h 10 min</small></button>
+    <button type="button"><span>Lemon curd</span><small>25 min</small></button>
+    <button type="button"><span>Onion soup</span><small>1 h 15 min</small></button>
+    <button type="button"><span>Potato salad</span><small>40 min</small></button>
+    <button type="button"><span>Tomato soup</span><small>35 min</small></button>
+    <button type="button"><span>Walnut bread</span><small>3 h</small></button>
+  </div>
+  <div class="list" data-only="mac">
+    <button type="button" aria-current="true"><span class="found"><mark>Lem</mark>on cake</span><small>1 h 10 min</small></button>
+    <button type="button"><span class="found"><mark>Lem</mark>on curd</span><small>25 min</small></button>
+    <button type="button"><span class="found">C<mark>lem</mark>entine jam</span><small>50 min</small></button>
+  </div>
+  <div class="open"></div>
+  <div class="strip">
+    <h1>Lemon cake</h1>
+    <button class="icon" type="button" aria-label="Share"><svg class="symbol" data-icon="square.and.arrow.up"></svg></button>
+    <button class="icon" type="button" aria-label="More"><svg class="symbol" data-icon="ellipsis"></svg></button>
+    <label class="search" data-only="mac"><svg class="symbol" data-icon="magnifyingglass"></svg><input aria-label="Recipes and ingredients" value="lem"></label>
+  </div>
+  <main>
+    <section>
+      <h2>Ingredients</h2>
+      <div class="list">
+        <div class="row"><span>Flour</span><span>250 g</span></div>
+        <div class="row"><span>Sugar</span><span>200 g</span></div>
+        <div class="row"><span>Butter</span><span>175 g</span></div>
+        <div class="row"><span>Eggs</span><span>4</span></div>
+        <div class="row"><span>Lemons</span><span>2</span></div>
+      </div>
+    </section>
+    <section>
+      <h2>Method</h2>
+      <p>Heat the oven to 175 °C. Beat the butter and the sugar until pale, then add the eggs one at a time. Fold in the flour and the zest of both lemons, and bake for 45 minutes.</p>
+    </section>
+  </main>
+</div>
+
+<div class="quick" data-only="recent some none">
+  <label class="search"><svg class="symbol" data-icon="magnifyingglass"></svg><input aria-label="Quick Search" placeholder="Go to a recipe" data-only="recent"><input aria-label="Quick Search" value="cur" data-only="some"><input aria-label="Quick Search" value="curling" data-only="none"></label>
+  <h2 data-only="recent">Recently opened</h2>
+  <button type="button" data-only="recent">Lemon cake</button>
+  <button type="button" data-only="recent" aria-selected="true">Carrot cake</button>
+  <button type="button" data-only="recent">Onion soup</button>
+  <button type="button" data-only="recent">Lemon curd</button>
+  <button type="button" data-only="recent">Flatbread</button>
+  <button type="button" data-only="recent">Currant buns</button>
+  <button type="button" data-only="some" aria-selected="true"><span class="found"><mark>Cur</mark>rant buns</span></button>
+  <button type="button" data-only="some"><span class="found">Lemon <mark>cur</mark>d</span></button>
+  <p data-only="none">No recipe with “curling”</p>
+</div>
+
+<main data-only="first lem lemo nothing two">
+  <section data-only="first">
+    <h2>Recently opened</h2>
+    <div class="list">
+      <button type="button"><span>Carrot cake</span></button>
+      <button type="button"><span>Lemon cake</span></button>
+      <button type="button"><span>Onion soup</span></button>
+      <button type="button"><span>Flatbread</span></button>
+    </div>
+  </section>
+  <div class="list" data-only="lem">
+    <button type="button"><span class="found"><mark>Lem</mark>on cake</span></button>
+    <button type="button"><span class="found"><mark>Lem</mark>on curd</span></button>
+    <button type="button"><span class="found">C<mark>lem</mark>entine jam</span></button>
+  </div>
+  <div class="list" data-only="lemo">
+    <button type="button"><span class="found"><mark>Lemo</mark>n cake</span></button>
+    <button type="button"><span class="found"><mark>Lemo</mark>n curd</span></button>
+  </div>
+  <details class="work going" aria-busy="true" data-only="lemo"><summary><span>Searching</span></summary></details>
+  <div class="group" data-only="nothing">
+    <h2>No recipe with “lemongrass”</h2>
+    <button type="button">Add “lemongrass”</button>
+  </div>
+  <div class="list" data-only="two">
+    <button type="button"><span><span class="found"><mark>Lem</mark>on cake</span> <small>1 h 10 min</small></span></button>
+    <button type="button"><span><span class="found"><mark>Lem</mark>on curd</span> <small>25 min</small></span></button>
+    <button type="button"><span><span class="found">C<mark>lem</mark>entine jam</span> <small>50 min</small></span></button>
+  </div>
+</main>
+<div class="near" data-only="first lem lemo nothing two">
+  <label class="search"><svg class="symbol" data-icon="magnifyingglass"></svg><input aria-label="Recipes and ingredients" placeholder="Recipes and ingredients" data-only="first"><input aria-label="Recipes and ingredients" value="lem" data-only="lem two"><input aria-label="Recipes and ingredients" value="lemo" data-only="lemo"><input aria-label="Recipes and ingredients" value="lemongrass" data-only="nothing"></label>
+  <button class="icon" type="button" aria-label="Close"><svg class="symbol" data-icon="xmark"></svg></button>
+</div>
+<div class="keys" data-only="first lem lemo nothing two">Keyboard</div>
+
+<script>
+  // screen.js keeps one state. A part of several states names them all.
+  { const only = new URLSearchParams(location.search).get('only'); for (const part of document.querySelectorAll('[data-only]')) part.dataset.only.split(' ').includes(only) ? part.removeAttribute('data-only') : part.remove() }
+</script>

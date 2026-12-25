@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>desktop-window</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<link rel="stylesheet" href="frame.css">
+<link rel="stylesheet" href="cells.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<script src="frame.js" defer></script>
+<style>
+  .parts { display: grid; grid-template-columns: 140px 198px minmax(0, 1fr); gap: 20px; margin-top: var(--design-space-4) }
+  .part { width: 380px; overflow: clip }
+  .part > iframe { display: block }
+  .shot.wide { height: 637px } .shot:not(.wide) { height: 1105px } /* whole pixels, or the edge of the picture gets a thin line */
+</style>
+
+<figure class="shot wide" data-name="desktop-window" data-alt="A Mac window with recipes. At the left a sidebar on a slightly darker ground: its symbols stand on one line, its names on another, and All recipes is chosen. Beside it a list of recipes with the row Lemon cake chosen. The widest pane shows the open recipe with its ingredients. Its title, Lemon cake, stands on the height of the window controls, with two symbols at the trailing end and no line below them.">
+  <div>
+    <div class="device"><iframe src="recipes.screen.html?only=window" width="818" height="470"></iframe></div>
+    <div class="parts">
+      <p class="says"><b>Sidebar</b>Two straight lines, one for symbols, one for names.</p>
+      <p class="says"><b>List</b>As wide as its longest usual row. One is chosen.</p>
+      <p class="says"><b>Open recipe</b>The widest pane, and the only one with strong words.</p>
+    </div>
+  </div>
+</figure>
+<figure class="shot" data-name="desktop-window-narrow" data-narrow-of="desktop-window">
+  <div class="cell"><div class="device part"><iframe src="recipes.screen.html?only=window" width="818" height="416"></iframe></div>
+    <p class="says"><b>Sidebar and list</b>Two straight lines, one for symbols, one for names. In the list, one row is chosen.</p></div>
+  <div class="cell"><div class="device part"><iframe src="recipes.screen.html?only=window" width="757" height="470" style="margin-left: -379px"></iframe></div>
+    <p class="says"><b>Open recipe</b>The widest pane, and the only one with strong words.</p></div>
+</figure>
+<p class="caption">The frame of the window is quiet. The open recipe is the only strong thing in it.</p>

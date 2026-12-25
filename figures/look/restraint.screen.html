@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is left without data-only="avoid". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading list</title>
+<script src="../kit/screen.js"></script>
+<style>
+  /* The colors of the kinds belong to the product. Each stands for one kind, and its word says the same. */
+  .novel { --kind: royalblue } .memoir { --kind: chocolate } .story { --kind: seagreen }
+  .list .kind { color: color-mix(in oklab, var(--kind) 72%, var(--design-text)) }
+  .list small > b { font-weight: inherit }
+</style>
+<style data-only="avoid">
+  .list { display: grid; row-gap: var(--design-space-2); margin: 0 }
+  .list > .row { padding: var(--design-space-3) var(--design-space-4) calc(var(--design-space-4) + var(--design-space-1)); border-radius: var(--design-radius-md); background: var(--design-floating); box-shadow: var(--lifted) }
+  .list small > b { color: var(--design-text); font-weight: var(--design-font-weight-strong) }
+  main .list > .row > .tag:not(:first-child) { padding: calc(var(--design-space-1) / 2) var(--design-space-3); background: color-mix(in oklab, var(--kind) 88%, black); color: white; font: var(--design-type-label); font-weight: var(--design-font-weight-strong) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header>
+    <h1>Reading list</h1>
+  </header>
+  <div class="list">
+    <div class="row"><span>Middlemarch <small><span data-only="prefer"><span class="kind novel">Novel</span> · </span>George Eliot · <b>Yesterday</b></small></span><span class="tag novel" data-only="avoid">Novel</span></div>
+    <div class="row"><span>Narrative of the Life of Frederick Douglass, an American Slave <small><span data-only="prefer"><span class="kind memoir">Memoir</span> · </span>Frederick Douglass · <b>Dec 19</b></small></span><span class="tag memoir" data-only="avoid">Memoir</span></div>
+    <div class="row"><span>Moby-Dick; or, The Whale <small><span data-only="prefer"><span class="kind novel">Novel</span> · </span>Herman Melville · <b>Dec 17</b></small></span><span class="tag novel" data-only="avoid">Novel</span></div>
+    <div class="row"><span><span lang="ko">운수 좋은 날</span> <small><span data-only="prefer"><span class="kind story">Story</span> · </span><span lang="ko">현진건</span> · <b>Dec 12</b></small></span><span class="tag story" data-only="avoid">Story</span></div>
+  </div>
+</main>

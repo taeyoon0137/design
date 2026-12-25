@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is left without data-only="avoid". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why harbors move</title>
+<script src="../kit/screen.js"></script>
+<style>
+  .playing { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: var(--design-space-4) }
+  .playing > button { width: var(--tall); padding: 0 }
+  .playing > button > .symbol { width: 1.75rem; height: 1.75rem } /* the one thing this page is for */
+  .times { display: flex; justify-content: space-between; margin-top: var(--design-space-2); font-variant-numeric: tabular-nums }
+</style>
+<style data-only="avoid">
+  .detail { --between: var(--design-space-5) } /* 1: almost as far apart as two groups */
+  main { --between: var(--design-space-6) }
+  .playing > button > .symbol { translate: -9.375% } /* 2: the middle of the drawing's box, not of its weight */
+  .panel { box-shadow: inset 0 0 0 1px var(--design-control) } /* 3: an edge around a fill that already has one */
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <div class="detail">
+    <h1>Why harbors move</h1>
+    <p>Small Maps, Dec 18</p>
+  </div>
+  <div class="playing">
+    <button class="main" type="button" aria-label="Play"><svg class="symbol" data-icon="play.fill"></svg></button>
+    <div>
+      <progress max="2520" value="1100" aria-label="Played"></progress>
+      <small class="times"><span>18:20</span><span>−23:40</span></small>
+    </div>
+  </div>
+  <div class="panel">
+    <label><span>Playback speed</span><select><option>1.2×</option></select></label>
+    <label><span>Download on Wi-Fi only</span><input type="checkbox" role="switch" checked></label>
+  </div>
+</main>

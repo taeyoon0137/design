@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>case-scan-scene</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<link rel="stylesheet" href="../plan/frame.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<style>
+  .wide .phone { width: 247px; height: 338px }
+  .wide .phone > iframe { transform: scale(calc(245 / 380)); transform-origin: 0 0 }
+  .wide .device:not(.phone) { width: 553px; height: 338px }
+  .wide .device:not(.phone) > iframe { transform: scale(.75); transform-origin: 0 0 }
+  .narrow .phone { width: 380px; height: 520px }
+  .narrow .device:not(.phone) { width: 380px; height: 274px } /* smaller than the phone, so that both are in sight at once */
+  .narrow .device:not(.phone) > iframe { transform: scale(.8); transform-origin: 0 0 }
+</style>
+
+<figure class="shot wide" data-name="case-scan-scene-launch" data-alt="The phone shows only the symbol of the app, a small frame of four corners with a bar inside. The computer shows Connect phone, Scan this code with your phone, a QR code and Send as message.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="200"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-launch-narrow" data-narrow-of="case-scan-scene-launch">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="200"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-apart" data-alt="On the phone, the symbol has come apart. Its four corners fly out, and its bar has grown into the shape of a button. The computer shows Connect phone, Scan this code with your phone, a QR code and Send as message.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="430"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-apart-narrow" data-narrow-of="case-scan-scene-apart">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="430"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-request" data-alt="On the phone, the four corners stand far apart around the title Code on your computer, one sentence and the main button Turn on camera. The computer shows Connect phone, Scan this code with your phone, a QR code and Send as message.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="1700"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-request-narrow" data-narrow-of="case-scan-scene-request">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="1700"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-camera" data-alt="The camera picture fills the phone and shows the code on the computer. The four corners stand around it, and Other ways to connect lies at the bottom. The computer shows Connect phone, Scan this code with your phone, a QR code and Send as message.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="3300"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-camera-narrow" data-narrow-of="case-scan-scene-camera">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="3300"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-found" data-alt="On the phone, the four corners stand close around the code and are tilted like it. A card says Looking for the computer and has Stop. The computer shows Connect phone, Scan this code with your phone, a QR code and Send as message.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="4000"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-found-narrow" data-narrow-of="case-scan-scene-found">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="4000"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=code" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-columns" data-alt="On the phone, the last column of the code moves down into a sheet, where the ones before it already form the digits of 736 204. The corners stand where the code was. The computer shows Connect phone, the same number 736 204 and Point the phone at this number.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="5150"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=number" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-columns-narrow" data-narrow-of="case-scan-scene-columns">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="5150"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=number" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-number" data-alt="On the phone, the corners stand around the number in the camera picture. A sheet says Point at the number on the computer, 736 204 and Opens the notes of Hana Lee. The computer shows Connect phone, the same number 736 204 and Point the phone at this number.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="7000"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=number" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-number-narrow" data-narrow-of="case-scan-scene-number">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="7000"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=number" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-news" data-alt="In the middle of the phone, the number is turning into words from its first letter on: You are is there, and 204 is still left. The computer asks Connect this device? for iPhone, used by Hana Lee, with Do not connect and Yes, connect.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="7870"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=question" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-news-narrow" data-narrow-of="case-scan-scene-news">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="7870"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=question" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-connected" data-alt="The phone shows only You are connected, in the middle. The computer asks Connect this device? for iPhone, used by Hana Lee, with Do not connect and Yes, connect.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="9000"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=question" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-connected-narrow" data-narrow-of="case-scan-scene-connected">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="9000"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=question" width="473" height="340"></iframe></div>
+</figure>
+
+<figure class="shot wide" data-name="case-scan-scene-note" data-alt="The phone shows Notes with three suggestions and the field New note. The computer says You are connected, iPhone, used by Hana Lee, and Keep this computer on.">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="11600"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=done" width="735" height="448"></iframe></div>
+</figure>
+<figure class="shot narrow" data-name="case-scan-scene-note-narrow" data-narrow-of="case-scan-scene-note">
+  <div class="device phone"><iframe src="case-scan-scene.screen.html?touch&film" width="380" height="520" data-press="#go" data-time="11600"></iframe></div>
+  <div class="device"><iframe src="case-scan-scene-computer.screen.html?only=done" width="473" height="340"></iframe></div>
+</figure>
+
+<p class="caption">Each thing is made of the last one.</p>

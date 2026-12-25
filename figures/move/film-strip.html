@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>film-strip</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+
+<div class="pair" style="align-items: start">
+  <figure class="shot" data-name="film-strip-start" data-alt="The first frame, before the change, the same in all three strips. The list Up next with The draft nobody read and Onions, slowly.">
+    <figcaption>In all three</figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=slide" width="380" height="154"></iframe>
+  </figure>
+  <figure class="shot" data-name="film-strip-prefer" data-alt="Prefer, it slides. At 50, 100 and 150 ms the episode Onions, slowly comes in from the right over the list Up next, which moves away to the left. In each frame a larger part of the episode is there.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer <small>it slides</small></figcaption>
+    <figcaption><small>50 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=slide" width="380" height="154" data-press="#onions" data-time="50"></iframe>
+    <figcaption><small>100 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=slide" width="380" height="154" data-press="#onions" data-time="100"></iframe>
+    <figcaption><small>150 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=slide" width="380" height="154" data-press="#onions" data-time="150"></iframe>
+  </figure>
+  <figure class="shot" data-name="film-strip-avoid-jumps" data-alt="Avoid, it jumps. The episode Onions, slowly is already complete at 50 ms, and the frames at 100 and 150 ms look the same.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid <small>it jumps</small></figcaption>
+    <figcaption><small>50 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=cut" width="380" height="154" data-press="#onions" data-time="50"></iframe>
+    <figcaption><small>100 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=cut" width="380" height="154" data-press="#onions" data-time="100"></iframe>
+    <figcaption><small>150 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=cut" width="380" height="154" data-press="#onions" data-time="150"></iframe>
+  </figure>
+  <figure class="shot" data-name="film-strip-avoid-empty" data-alt="Avoid, it goes through nothing. At 50 ms the list Up next is half gone, at 100 ms the screen is empty, and at 150 ms the episode Onions, slowly is half there.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid <small>it goes through nothing</small></figcaption>
+    <figcaption><small>50 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=empty" width="380" height="154" data-press="#onions" data-time="50"></iframe>
+    <figcaption><small>100 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=empty" width="380" height="154" data-press="#onions" data-time="100"></iframe>
+    <figcaption><small>150 ms</small></figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=empty" width="380" height="154" data-press="#onions" data-time="150"></iframe>
+  </figure>
+  <figure class="shot" data-name="film-strip-end" data-alt="The last frame, the same in all three strips. The episode Onions, slowly, with Kitchen Chemistry, 18 min and the button Play.">
+    <figcaption>In all three</figcaption>
+    <iframe src="film-strip.screen.html?touch&film&only=slide" width="380" height="154" data-press="#onions" data-time="700"></iframe>
+  </figure>
+</div>
+
+<p class="caption">The first and the last pictures are the same. Only the frames between them show which change people can follow.</p>

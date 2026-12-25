@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is left without data-only="avoid". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  button { border-radius: var(--design-radius-full) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button><button class="icon" type="button" aria-label="Open file" title="Open file"><svg class="symbol" data-icon="doc.text.fill"></svg></button></div>
+  <header>
+    <div class="detail">
+      <h1>Quarterly report for the board, draft.pdf</h1>
+      <p>Mina Seo, due today</p>
+    </div>
+    <button class="main" type="button">Approve</button>
+  </header>
+  <section>
+    <h2>Comments</h2>
+    <div class="group">
+    <div class="filters" role="group" aria-label="Show">
+      <button type="button" aria-pressed="true">All</button>
+      <button type="button" aria-pressed="false">Open</button>
+      <button type="button" aria-pressed="false">Mine</button>
+    </div>
+    <div class="list">
+      <div class="row"><span class="person" aria-hidden="true">DO</span><span>Daniel Okafor <small>Who may see the salaries in the appendix, and from which day on?</small></span></div>
+      <div class="row"><span class="person" aria-hidden="true">ID</span><span>Ines Duarte <small>The names on page 9 are correct now.</small></span></div>
+      <div class="row"><span class="person" aria-hidden="true">MS</span><span>Mina Seo <small>Pages 4 and 9 still wait for numbers from Jun.</small></span></div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<button class="float icon" type="button" aria-label="New comment"><svg class="symbol" data-icon="plus"></svg></button>

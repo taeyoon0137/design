@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout-sheet-head</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<style>
+  /* A band is as high as the distance and stands where no word or symbol is, with its name beside it. --start is the line on which the sheet starts. */
+  .shot { --start: calc(var(--edge-of-ground) + var(--design-space-2) + var(--design-inset-edge) + 1px) }
+  .shot > .gap { width: var(--design-size-control) !important }
+  .shot > .below-button { left: calc(var(--start) + var(--design-size-symbol)) !important; width: calc(var(--design-size-control) - var(--design-size-symbol)) !important } /* below the button, beside the symbol of the row */
+  .shot > .beside-title { left: calc(var(--start) + 2 * var(--design-size-control)) !important }
+  .shot > .below-title { left: calc(50% - var(--design-size-control) / 2) !important }
+</style>
+
+<div class="pair">
+  <figure class="shot" data-name="layout-sheet-head-avoid" data-alt="Avoid. A sheet called Move to. The close button and the title share the first line, with the folder Board right below. Two bands show the distances: Board is nearer to the button, whose pressable area is outlined, than to the title.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="layout-sheet-head.screen.html?touch&only=avoid" width="380" height="424"></iframe>
+    <i class="area" data-at=".sheet .icon"></i>
+    <i class="gap below-button" data-from=".sheet .icon" data-to=".list > :first-child > span">nearer</i>
+    <i class="gap below-title" data-from=".sheet h2" data-to=".list > :first-child > span">further</i>
+  </figure>
+  <figure class="shot" data-name="layout-sheet-head-prefer" data-alt="Prefer. The same sheet, a little taller. The close button has the first line to itself, and the title stands below it. Board, Interviews, Budget and Shared with me follow. Two bands beside the title show the distances: Board is nearer to the title than the button is.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="layout-sheet-head.screen.html?touch&only=prefer" width="380" height="424"></iframe>
+    <i class="area" data-at=".sheet .icon"></i>
+    <i class="gap beside-title" data-from=".sheet .icon" data-to=".sheet h2">further</i>
+    <i class="gap beside-title" data-from=".sheet h2" data-to=".list > :first-child > span">nearer</i>
+  </figure>
+</div>
+
+<p class="caption">On one line, the first folder seems to belong to the button. With a line of its own, the title is close to its folders.</p>

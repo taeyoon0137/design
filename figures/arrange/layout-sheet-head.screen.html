@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Move to</title>
+<script src="../kit/screen.js"></script>
+<style>.sheet > .top:has(> .icon + h2) { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--design-space-3); padding-block-start: var(--edge) } .sheet > .top > .icon + h2 { grid-column: 2 } /* the mistake: the title beside the button */</style>
+
+<main>
+  <h1>Files</h1>
+</main>
+<dialog class="sheet" id="sheet" aria-labelledby="title" autofocus>
+  <div class="top" data-only="avoid"><button class="icon" type="button" aria-label="Close" title="Close"><svg class="symbol" data-icon="xmark"></svg></button><h2 id="title">Move to</h2></div>
+  <div class="top" data-only="prefer"><button class="icon" type="button" aria-label="Close" title="Close"><svg class="symbol" data-icon="xmark"></svg></button></div>
+  <h2 id="title" data-only="prefer">Move to</h2>
+  <div class="list">
+    <button type="button"><svg class="symbol" data-icon="folder.fill"></svg><span>Board</span></button>
+    <button type="button"><svg class="symbol" data-icon="folder.fill"></svg><span>Interviews</span></button>
+    <button type="button"><svg class="symbol" data-icon="folder.fill"></svg><span>Budget</span></button>
+    <button type="button"><svg class="symbol" data-icon="folder.fill"></svg><span>Shared with me</span></button>
+  </div>
+</dialog>
+<script>addEventListener('DOMContentLoaded', () => { sheet.showModal(); for (const move of document.getAnimations()) move.finish() })</script>

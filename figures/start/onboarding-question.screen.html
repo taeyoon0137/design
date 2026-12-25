@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A shared space</title>
+<script src="../kit/screen.js"></script>
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header>
+    <div class="detail" data-only="avoid">
+      <h1>Let’s get to know each other</h1>
+      <p>This helps us improve your experience.</p>
+    </div>
+    <div class="fields" data-only="avoid">
+      <label><span>Name</span><input value="Hana Lee" autocomplete="name"></label>
+      <label><span>Role</span><select><option>Choose</option></select></label>
+      <label><span>How did you hear about us?</span><select><option>Choose</option></select></label>
+    </div>
+    <div class="detail" data-only="prefer">
+      <h1 id="name">Name of the shared space</h1>
+      <p id="why">Everyone you invite sees this name.</p>
+    </div>
+    <div class="fields" data-only="prefer">
+      <label><input value="Quarterly report" aria-labelledby="name" aria-describedby="why"></label>
+    </div>
+  </header>
+</main>
+<div class="bar"><button class="main" type="button">Create space</button></div>

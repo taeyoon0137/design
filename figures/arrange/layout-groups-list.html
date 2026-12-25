@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout-groups-list</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<style>
+  /* The same screen again, out of focus, as when somebody squints at it. */
+  .blurred > iframe { filter: blur(7px) }
+</style>
+
+<div class="pair">
+  <figure class="shot" data-name="layout-groups-list-avoid" data-alt="Avoid. A list of files. Small gray titles name the groups Favorites and Other files. The symbols before the names are strong blue, green and red.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="layout-groups-list.screen.html?touch&only=avoid" width="380" height="610"></iframe>
+  </figure>
+  <figure class="shot" data-name="layout-groups-list-prefer" data-alt="Prefer. The same files at the same distances. The titles are the same, and the symbols keep their blue, green and red in a softer tone.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="layout-groups-list.screen.html?touch&only=prefer" width="380" height="610"></iframe>
+  </figure>
+  <figure class="shot" data-name="layout-groups-list-avoid-blurred" data-alt="Avoid. The same list, blurred. The colored spots are seen first and join rows of both groups.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <div class="crop blurred" style="width: 380px; height: 610px"><iframe src="layout-groups-list.screen.html?touch&only=avoid" width="380" height="610"></iframe></div>
+  </figure>
+  <figure class="shot" data-name="layout-groups-list-prefer-blurred" data-alt="Prefer. The list with the softer symbols, blurred. The names and the gap between the two groups are left.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <div class="crop blurred" style="width: 380px; height: 610px"><iframe src="layout-groups-list.screen.html?touch&only=prefer" width="380" height="610"></iframe></div>
+  </figure>
+</div>
+
+<p class="caption">The same titles and distances on both sides. Once the symbols are no stronger than the names, the two groups are seen before the three colors.</p>

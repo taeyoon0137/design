@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>planning-path</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<link rel="stylesheet" href="frame.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<script src="frame.js" defer></script>
+<style>
+  .shot { justify-content: flex-end }
+  .number { position: absolute; translate: -50% -50% }
+</style>
+
+<div class="pair">
+  <figure class="shot" data-name="planning-path-avoid" data-alt="Avoid. A page titled Change plan with three prices, $3, $8 and $15, and Monthly or Yearly below them. A numbered path runs from the prices, 1, down to Monthly or Yearly, 2, and back up to the prices, 3.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="planning-path.screen.html?touch&only=avoid" width="320" height="464"></iframe>
+  </figure>
+  <figure class="shot" data-name="planning-path-prefer" data-alt="Prefer. The same page with Monthly or Yearly above the prices. The numbered path only runs down: Monthly or Yearly, 1, the prices, 2, and the button Continue with 1 TB, 3.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="planning-path.screen.html?touch&only=prefer" width="320" height="464"></iframe>
+  </figure>
+</div>
+
+<p class="caption">When the switch stands below the prices it changes, the planned path has to go back up. It is a plan, not a measurement of where people look.</p>
+
+<script type="module">
+  // The numbers stand beside the screen, level with the part they mean. A step back up gets a lane of its own.
+  draw(() => {
+    const [avoid, prefer] = document.querySelectorAll('.shot'), near = 84, far = 52
+    const go = (shot, stops) => {
+      const at = stops.map(([part, x]) => { const { top, bottom } = place(shot, 'iframe >> ' + part); return [x, (top + bottom) / 2] })
+      at.forEach(([x, y], nr) => { const number = Object.assign(document.createElement('b'), { className: 'number', textContent: nr + 1 }); number.style.cssText = 'left:' + x + 'px;top:' + y + 'px'; shot.append(number) })
+      for (let nr = 1; nr < at.length; nr++) {
+        const [a, b] = [at[nr - 1], at[nr]], way = Math.sign(b[1] - a[1])
+        a[0] === b[0] ? line(shot, [[a[0], a[1] + 16 * way], [b[0], b[1] - 17 * way]], true) : line(shot, [[a[0] - 16, a[1]], [b[0], a[1]], [b[0], b[1] - 17 * way]], true)
+      }
+    }
+    go(avoid, [['.list > :first-child', near], ['.segmented', near], ['.list > :first-child', far]])
+    go(prefer, [['.segmented', near], ['.list > :first-child', near], ['.main', near]])
+  })
+</script>

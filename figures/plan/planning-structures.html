@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>planning-structures</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<link rel="stylesheet" href="frame.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<script src="frame.js" defer></script>
+<style>
+  /* The stack of a phone: each screen lies on the one it came from. */
+  .stack > .phone:not(:nth-child(2)) { margin-left: -130px }
+  .stack { gap: 16px 0 }
+  /* On a narrow figure they lie lower and lower, so each title stays in sight. */
+  .narrow.stack > .phone { margin-left: 0 }
+  .narrow.stack > .phone:nth-child(3) { margin-top: -364px }
+  .narrow.stack > .phone:nth-child(4) { margin-top: -340px }
+</style>
+
+<figure class="shot wide" data-name="planning-structures-web" data-alt="Browser. One window with two tabs, Elm Street 12 and Harbor Road 5. The first is open and shows its rent of $1,450, five more facts and a floor plan. The second tab holds the same kind of page for the other apartment.">
+  <figcaption>Browser <small>One tab for each apartment</small></figcaption>
+  <div class="device">
+    <div class="tabs"><div class="tab on">Elm Street 12<svg data-icon="xmark"></svg></div><div class="tab">Harbor Road 5<svg data-icon="xmark"></svg></div></div>
+    <div class="address"><svg data-icon="chevron.left"></svg><svg data-icon="chevron.right" data-off></svg><span>homes.example/elm-street-12</span></div>
+    <iframe src="planning-structures.screen.html?only=page-elm" width="818" height="394"></iframe>
+  </div>
+</figure>
+<figure class="shot" data-name="planning-structures-web-narrow" data-narrow-of="planning-structures-web">
+  <figcaption>Browser <small>One tab for each apartment</small></figcaption>
+  <div class="device">
+    <div class="tabs"><div class="tab on">Elm Street 12<svg data-icon="xmark"></svg></div><div class="tab">Harbor Road 5<svg data-icon="xmark"></svg></div></div>
+    <div class="address"><svg data-icon="chevron.left"></svg><svg data-icon="chevron.right" data-off></svg><span>homes.example/elm-street-12</span></div>
+    <iframe src="planning-structures.screen.html?touch&only=pane-elm" width="378" height="416"></iframe>
+  </div>
+</figure>
+
+<figure class="shot wide" data-name="planning-structures-desktop" data-alt="Desktop. Two windows side by side. The first has the list of apartments with Elm Street 12 chosen and its facts beside it. The second window shows the same six facts for Harbor Road 5, at the same height.">
+  <figcaption>Desktop <small>A second window beside the first</small></figcaption>
+  <div class="device">
+    <div class="titled"><svg data-icon="xmark"></svg>Elm Street 12</div>
+    <div class="panes"><iframe src="planning-structures.screen.html?only=side" width="210" height="336"></iframe><iframe src="planning-structures.screen.html?only=pane-elm" width="297" height="336"></iframe></div>
+  </div>
+  <div class="device">
+    <div class="titled"><svg data-icon="xmark"></svg>Harbor Road 5</div>
+    <iframe src="planning-structures.screen.html?only=pane-harbor" width="289" height="336"></iframe>
+  </div>
+</figure>
+<figure class="shot" data-name="planning-structures-desktop-narrow" data-narrow-of="planning-structures-desktop">
+  <figcaption>Desktop <small>One window for each apartment</small></figcaption>
+  <div class="device">
+    <div class="titled"><svg data-icon="xmark"></svg>Elm Street 12</div>
+    <iframe src="planning-structures.screen.html?only=pane-elm" width="378" height="336"></iframe>
+  </div>
+  <div class="device">
+    <div class="titled"><svg data-icon="xmark"></svg>Harbor Road 5</div>
+    <iframe src="planning-structures.screen.html?only=pane-harbor" width="378" height="336"></iframe>
+  </div>
+</figure>
+
+<figure class="shot wide stack" data-name="planning-structures-phone" data-alt="Phone. Three screens lie on each other: the list Apartments, on it Elm Street 12 with its facts, and on top its floor plan. The two upper screens have a Back button at the top.">
+  <figcaption>Phone <small>Each screen lies on the last, and Back takes it off</small></figcaption>
+  <div class="device phone"><iframe src="planning-structures.screen.html?touch&only=list" width="358" height="436"></iframe></div>
+  <div class="device phone"><iframe src="planning-structures.screen.html?touch&only=apartment" width="358" height="436"></iframe></div>
+  <div class="device phone"><iframe src="planning-structures.screen.html?touch&only=plan" width="358" height="436"></iframe></div>
+</figure>
+<figure class="shot stack narrow" data-name="planning-structures-phone-narrow" data-narrow-of="planning-structures-phone">
+  <figcaption>Phone <small>Back takes the top screen off</small></figcaption>
+  <div class="device phone"><iframe src="planning-structures.screen.html?touch&only=list" width="378" height="436"></iframe></div>
+  <div class="device phone"><iframe src="planning-structures.screen.html?touch&only=apartment" width="378" height="436"></iframe></div>
+  <div class="device phone"><iframe src="planning-structures.screen.html?touch&only=plan" width="378" height="436"></iframe></div>
+</figure>
+
+<p class="caption">One job, comparing two apartments, in three structures: tabs to switch between, windows beside each other, and one screen at a time with a way back.</p>
