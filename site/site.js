@@ -280,12 +280,21 @@
 
     /* ---------- Pictures ---------- */
 
+    // Every row is measured before any of them changes. One after the other, each would make the browser work out the whole page again, and the page would stand still while it opens.
+    const show = ways => {
+      const all = ways.map(way => ({ way, at: way.scrollLeft, end: way.scrollWidth - way.clientWidth }))
+      for (const { way, at, end } of all) {
+        const turn = way.parentElement.querySelector('.turn'), [back, next] = turn.children
+        turn.hidden = end < 2; back.disabled = at < 2; next.disabled = at > end - 2
+        way.style.setProperty('--before', `${Math.min(at, 56)}px`); way.style.setProperty('--after', `${Math.min(end - at, 56)}px`)
+      }
+    }
+    const sizes = new ResizeObserver(all => show(all.map(one => one.target)))
     for (const row of $$('.shots.row')) {
-      const way = $('div', row), turn = $('.turn', row), [back, next] = turn.children
-      const show = () => { const end = way.scrollWidth - way.clientWidth; turn.hidden = end < 2; back.disabled = way.scrollLeft < 2; next.disabled = way.scrollLeft > end - 2; way.style.setProperty('--before', `${Math.min(way.scrollLeft, 56)}px`); way.style.setProperty('--after', `${Math.min(end - way.scrollLeft, 56)}px`) }
+      const way = $('div', row), [back, next] = $('.turn', row).children
       const go = by => way.scrollBy({ left: by * (way.children[1].offsetLeft - way.children[0].offsetLeft), behavior: calm ? 'auto' : 'smooth' })
       back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1))
-      way.addEventListener('scroll', show, { passive: true }); new ResizeObserver(show).observe(way)
+      way.addEventListener('scroll', () => show([way]), { passive: true }); sizes.observe(way)
     }
 
     /* ---------- Examples ---------- */
