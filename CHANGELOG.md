@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.1.0
+
+- The site colors code by language, names the language above it and keeps the copy button in view. The Korean home page has a new title.
+- New rule: set code a little smaller than the text around it, because a monospaced font looks larger. `controls.css` sets `code`, `kbd`, `samp` and `pre` to `.9em`. If your project already makes code smaller, keep only one of the two.
+- The whole guide is now in Korean, too: `DESIGN.ko.md`, every chapter in `guide/ko/`, `README.ko.md`, `guide.zip` and the website under [/ko](https://design.taeyoon.xyz/ko), with its own search and a link on every page to the same section in the other language. README.md and docs/adoption.md are in English now, and the sources moved from `src/` to `docs/`. `DESIGN.md` and `guide/` keep their addresses.
+- New rule: the change from one tab to another is the same in every app. The old screen blurs away and the new one comes into focus within 0.2 seconds, while both move a little along the bar. On the web, `refocus.place()` in `moves.js` does it.
+
 ## v1.0.1
 
 - The first link of a `.top` now returns to the page people came from, at the place where they left it. Until now it opened its `href` as a new page. The `href` is still used by people who came from elsewhere. Load `moves.js` on the page to get this.
