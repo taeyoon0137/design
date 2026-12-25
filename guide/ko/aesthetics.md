@@ -23,15 +23,15 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/restraint-avoid-dark.png">
-  <img src="../figures/restraint-avoid.png" width="420" alt="피할 예. 책 네 권의 독서 목록이며 책마다 그림자가 있는 카드에 담겨 있습니다. Novel, Memoir, Story라고 쓴 크고 밝은 태그가 있고 날짜도 강해서, 이름, 태그, 날짜가 서로 먼저 읽히려고 다툽니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/restraint-avoid-dark.png">
+  <img src="figures/restraint-avoid.png" width="420" alt="피할 예. 책 네 권의 독서 목록이며 책마다 그림자가 있는 카드에 담겨 있습니다. 소설, 회고록, 단편이라고 쓴 크고 밝은 태그가 있고 날짜도 강해서, 이름, 태그, 날짜가 서로 먼저 읽히려고 다툽니다.">
 </picture>
 
 카드와 요란한 태그, 굵은 날짜가 책 이름과 다툽니다. 모두 먼저 읽어 달라고 하는 셈입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/restraint-prefer-dark.png">
-  <img src="../figures/restraint-prefer.png" width="420" alt="권장. 같은 책 네 권을 여백만으로 나눈 행입니다. 종류는 이름 아래 회색 줄의 첫 단어로 들어가고 색은 그대로입니다. Novel은 파란색, Memoir는 주황색, Story는 초록색입니다. 이름이 가장 먼저 읽힙니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/restraint-prefer-dark.png">
+  <img src="figures/restraint-prefer.png" width="420" alt="권장. 같은 책 네 권을 여백만으로 나눈 행입니다. 종류는 이름 아래 회색 줄의 첫 단어로 들어가고 색은 그대로입니다. 소설은 파란색, 회고록은 주황색, 단편은 초록색입니다. 이름이 가장 먼저 읽힙니다.">
 </picture>
 
 카드와 요란한 태그가 없으니 이름이 가장 먼저 보입니다. 정보는 모두 남아 있고 종류마다 색도 그대로입니다.
@@ -95,15 +95,15 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/tension-avoid-dark.png">
-  <img src="../figures/tension-avoid.png" width="420" alt="피할 예. 한 주의 청취 기록입니다. December 14–20, 6 h 40 min, 프로그램 네 개의 글자 크기와 간격이 모두 같아 먼저 눈에 띄는 것이 없습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/tension-avoid-dark.png">
+  <img src="figures/tension-avoid.png" width="420" alt="피할 예. 한 주 동안 들은 시간입니다. ‘12월 14일~20일’, ‘6시간 40분’, 프로그램 네 개의 글자 크기와 간격이 모두 같아 먼저 눈에 띄는 것이 없습니다.">
 </picture>
 
 기간, 합계, 프로그램의 글자 크기와 간격이 모두 같아 먼저 눈에 띄는 것이 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/tension-prefer-dark.png">
-  <img src="../figures/tension-prefer.png" width="420" alt="권장. 같은 주의 기록입니다. 6 h 40 min이 가장 크고, 바로 위에 기간이 작은 회색 글자로 있으며, 프로그램 네 개의 목록은 넓은 간격을 하나 두고 이어집니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/tension-prefer-dark.png">
+  <img src="figures/tension-prefer.png" width="420" alt="권장. 같은 주의 기록입니다. ‘6시간 40분’이 가장 크고, 바로 위에 기간이 작은 회색 글자로 있으며, 프로그램 네 개의 목록은 넓은 간격을 하나 두고 이어집니다.">
 </picture>
 
 큰 숫자 하나, 그 위의 작은 기간, 넓은 간격 하나로 차분한 화면에 중심이 생깁니다.
@@ -181,18 +181,18 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/critique-avoid-dark.png">
-  <img src="../figures/critique-avoid.png" width="420" alt="피할 예. 팟캐스트 에피소드 Why harbors move의 화면이며 문제가 세 곳 있습니다. 제목과 Small Maps, Dec 18 사이의 간격이 플레이어 앞의 간격과 거의 같습니다. 재생 아이콘을 상자 기준으로 가운데에 맞춰 버튼 안에서 왼쪽으로 치우쳐 보입니다. 설정 묶음의 회색 채움 둘레에 선이 또 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/critique-avoid-dark.png">
+  <img src="figures/critique-avoid.png" width="420" alt="피할 예. 팟캐스트 에피소드 ‘항구는 왜 옮겨 갈까’의 화면이며 문제가 세 곳 있습니다. 제목과 ‘작은 지도, 12월 18일’ 사이의 간격이 플레이어 앞의 간격과 거의 같습니다. 재생 아이콘을 상자 기준으로 가운데에 맞춰 버튼 안에서 왼쪽으로 치우쳐 보입니다. 설정 묶음의 회색 채움 둘레에 선이 또 있습니다.">
 </picture>
 
-‘덜 된 것 같다’는 느낌의 원인은 세 가지입니다. Small Maps 위아래의 간격이 거의 같고, 재생 아이콘이 가운데에서 벗어나 보이며, 설정 묶음에는 채움이 있는데도 테두리를 또 그렸습니다.
+‘덜 된 것 같다’는 느낌의 원인은 세 가지입니다. ‘작은 지도, 12월 18일’ 위아래의 간격이 거의 같고, 재생 아이콘이 가운데에서 벗어나 보이며, 설정 묶음에는 채움이 있는데도 테두리를 또 그렸습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/critique-prefer-dark.png">
-  <img src="../figures/critique-prefer.png" width="420" alt="권장. 같은 화면에서 세 곳을 고쳤습니다. 프로그램 이름이 제목에 가까이 붙고, 플레이어는 뚜렷하게 더 넓은 간격을 두고 이어집니다. 재생 아이콘이 가운데에 있는 것처럼 보입니다. 설정 묶음에는 채움만 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/critique-prefer-dark.png">
+  <img src="figures/critique-prefer.png" width="420" alt="권장. 같은 화면에서 세 곳을 고쳤습니다. 프로그램 이름이 제목에 가까이 붙고, 플레이어는 뚜렷하게 더 넓은 간격을 두고 이어집니다. 재생 아이콘이 가운데에 있는 것처럼 보입니다. 설정 묶음에는 채움만 있습니다.">
 </picture>
 
-원인마다 하나씩만 고쳤습니다. Small Maps는 플레이어보다 제목에 가깝고, 재생 아이콘은 가운데에 있어 보이며, 설정 묶음에는 채움만 남았습니다.
+원인마다 하나씩만 고쳤습니다. 프로그램 이름은 플레이어보다 제목에 가깝고, 재생 아이콘은 가운데에 있어 보이며, 설정 묶음에는 채움만 남았습니다.
 
 <!-- end of the row -->
 

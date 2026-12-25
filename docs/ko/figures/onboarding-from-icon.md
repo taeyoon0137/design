@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-press-dark.png">
-  <img src="../figures/onboarding-from-icon-press.png" width="420" alt="iPhone의 독서 앱입니다. 책이 그려진 아이콘이 눌려 있고, 아래에 Reading이라는 이름이 있습니다.">
+  <img src="../figures/onboarding-from-icon-press.png" width="420" alt="iPhone의 독서 앱입니다. 책이 그려진 아이콘이 눌려 있고, 아래에 독서라는 이름이 있습니다.">
 </picture>
 
 **누르는 순간.** 방금 책 아이콘을 눌렀습니다. 이어지는 화면에서 이 책이 계속 보이는지 살펴보세요.
@@ -35,14 +35,14 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-welcome-dark.png">
-  <img src="../figures/onboarding-from-icon-welcome.png" width="420" alt="피할 예. 흰 화면에 Welcome과 All your books in one place라는 글이 있고 Next 버튼이 있습니다. 책은 없습니다.">
+  <img src="../figures/onboarding-from-icon-welcome.png" width="420" alt="피할 예. 흰 화면에 ‘환영합니다’와 ‘내 책을 모두 한곳에’라는 글이 있고 다음 버튼이 있습니다. 책은 없습니다.">
 </picture>
 
-**환영 화면.** 책은 다시 사라졌고, 버튼은 Next 하나뿐입니다.
+**환영 화면.** 책은 다시 사라졌고, 버튼은 ‘다음’ 하나뿐입니다.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/onboarding-from-icon-choice-dark.png">
-  <img src="../figures/onboarding-from-icon-choice.png" width="420" alt="권장. 제목 위에 작은 책이 있는 첫 선택 화면입니다. Which book are you reading이라고 묻고 책 네 권을 보여 줍니다. Middlemarch가 선택돼 있고 버튼은 Start with Middlemarch입니다.">
+  <img src="../figures/onboarding-from-icon-choice.png" width="420" alt="권장. 제목 위에 작은 책이 있는 첫 선택 화면입니다. ‘지금 어떤 책을 읽고 있나요?’라고 묻고 책 네 권을 보여 줍니다. 미들마치가 선택돼 있고 버튼은 ‘미들마치부터 시작하기’입니다.">
 </picture>
 
 **첫 선택.** 책이 제목 위에 자리 잡고, 지금 읽는 책을 바로 고를 수 있습니다.

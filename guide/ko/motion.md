@@ -46,88 +46,88 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-rest-avoid-dark.png">
-  <img src="../figures/system-tab-bar-rest-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바에 Files, Reviews, Messages가 있습니다. 선택된 Files에 회색 도형이 깔려 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-rest-avoid-dark.png">
+  <img src="figures/system-tab-bar-rest-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바에 파일, 검토, 메시지가 있습니다. 선택된 파일에 회색 도형이 깔려 있습니다.">
 </picture>
 
-**가만히 있을 때.** 선택된 Files에 회색 도형이 깔려 있습니다. 손가락에 어떻게 반응하는지는 아직 알 수 없습니다.
+**가만히 있을 때.** 선택된 파일에 회색 도형이 깔려 있습니다. 손가락에 어떻게 반응하는지는 아직 알 수 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-rest-prefer-dark.png">
-  <img src="../figures/system-tab-bar-rest-prefer.png" width="420" alt="권장. iOS의 탭 바에 Files, Reviews, Messages가 있습니다. 선택된 Files에 선택 표시가 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-rest-prefer-dark.png">
+  <img src="figures/system-tab-bar-rest-prefer.png" width="420" alt="권장. iOS의 탭 바에 파일, 검토, 메시지가 있습니다. 선택된 파일에 선택 표시가 있습니다.">
 </picture>
 
-**가만히 있을 때.** Files의 선택 표시가 바에 놓여 있습니다. 손가락이 닿으면 바로 움직이기 시작합니다.
+**가만히 있을 때.** 파일의 선택 표시가 바에 놓여 있습니다. 손가락이 닿으면 바로 움직이기 시작합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-press-avoid-dark.png">
-  <img src="../figures/system-tab-bar-press-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바의 Files에 손가락을 대고 있습니다. 탭 바는 손을 대기 전과 똑같습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-press-avoid-dark.png">
+  <img src="figures/system-tab-bar-press-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바의 파일에 손가락을 대고 있습니다. 탭 바는 손을 대기 전과 똑같습니다.">
 </picture>
 
-**Files에 손가락을 댔을 때.** 아무것도 바뀌지 않아 탭 바가 손길을 알아챘는지 알 수 없습니다.
+**파일에 손가락을 댔을 때.** 아무것도 바뀌지 않아 탭 바가 손길을 알아챘는지 알 수 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-press-prefer-dark.png">
-  <img src="../figures/system-tab-bar-press-prefer.png" width="420" alt="권장. iOS 탭 바의 Files에 손가락을 대고 있습니다. 선택 표시가 바에서 떠올라 아이콘을 확대합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-press-prefer-dark.png">
+  <img src="figures/system-tab-bar-press-prefer.png" width="420" alt="권장. iOS 탭 바의 파일에 손가락을 대고 있습니다. 선택 표시가 바에서 떠올라 아이콘을 확대합니다.">
 </picture>
 
-**Files에 손가락을 댔을 때.** 닿자마자 선택 표시가 바에서 떠오르며 아이콘을 확대합니다. 탭 바가 손길을 알아챘다는 것이 바로 보입니다.
+**파일에 손가락을 댔을 때.** 닿자마자 선택 표시가 바에서 떠오르며 아이콘을 확대합니다. 탭 바가 손길을 알아챘다는 것이 바로 보입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-drag-avoid-dark.png">
-  <img src="../figures/system-tab-bar-drag-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바에서 손가락을 Files와 Reviews 사이로 끌었습니다. 회색 도형은 여전히 Files에 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-drag-avoid-dark.png">
+  <img src="figures/system-tab-bar-drag-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바에서 손가락을 파일과 검토 사이로 끌었습니다. 회색 도형은 여전히 파일에 있습니다.">
 </picture>
 
-**두 탭 사이로 끌 때.** 손가락은 옮겨 갔지만 회색 도형은 여전히 Files에 있습니다.
+**두 탭 사이로 끌 때.** 손가락은 옮겨 갔지만 회색 도형은 여전히 파일에 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-drag-prefer-dark.png">
-  <img src="../figures/system-tab-bar-drag-prefer.png" width="420" alt="권장. iOS 탭 바에서 손가락을 Files와 Reviews 사이로 끌었습니다. 떠오른 선택 표시가 두 탭 사이의 손가락 아래에 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-drag-prefer-dark.png">
+  <img src="figures/system-tab-bar-drag-prefer.png" width="420" alt="권장. iOS 탭 바에서 손가락을 파일과 검토 사이로 끌었습니다. 떠오른 선택 표시가 두 탭 사이의 손가락 아래에 있습니다.">
 </picture>
 
-**두 탭 사이로 끌 때.** Files와 Reviews의 중간에서도 선택 표시가 손가락을 따라옵니다.
+**두 탭 사이로 끌 때.** 파일과 검토의 중간에서도 선택 표시가 손가락을 따라옵니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-hold-avoid-dark.png">
-  <img src="../figures/system-tab-bar-hold-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바에서 손가락이 Messages 위에 머뭅니다. 회색 도형은 여전히 Files에 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-hold-avoid-dark.png">
+  <img src="figures/system-tab-bar-hold-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바에서 손가락이 메시지 위에 머뭅니다. 회색 도형은 여전히 파일에 있습니다.">
 </picture>
 
-**마지막 탭에 머물 때.** 손가락은 Messages에 있는데 탭 바는 아직도 Files를 가리킵니다.
+**마지막 탭에 머물 때.** 손가락은 메시지에 있는데 탭 바는 아직도 파일을 가리킵니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-hold-prefer-dark.png">
-  <img src="../figures/system-tab-bar-hold-prefer.png" width="420" alt="권장. iOS 탭 바에서 손가락이 Messages 위에 머뭅니다. 떠오른 선택 표시가 Messages에 있고 아이콘을 확대합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-hold-prefer-dark.png">
+  <img src="figures/system-tab-bar-hold-prefer.png" width="420" alt="권장. iOS 탭 바에서 손가락이 메시지 위에 머뭅니다. 떠오른 선택 표시가 메시지에 있고 아이콘을 확대합니다.">
 </picture>
 
-**마지막 탭에 머물 때.** 선택 표시가 Messages까지 따라와 아이콘을 확대합니다. 손을 떼기 전에 무엇이 선택될지 보입니다.
+**마지막 탭에 머물 때.** 선택 표시가 메시지까지 따라와 아이콘을 확대합니다. 손을 떼기 전에 무엇이 선택될지 보입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-release-avoid-dark.png">
-  <img src="../figures/system-tab-bar-release-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바에서 손을 뗐습니다. 회색 도형이 바를 가로질러 미끄러지며 Reviews를 지나고, 위의 두 화면은 글자가 겹친 채 페이드됩니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-release-avoid-dark.png">
+  <img src="figures/system-tab-bar-release-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바에서 손을 뗐습니다. 회색 도형이 바를 가로질러 미끄러지며 검토를 지나고, 위의 두 화면은 글자가 겹친 채 페이드됩니다.">
 </picture>
 
 **손을 뗐을 때.** 이제야 회색 도형이 바를 가로질러 미끄러지고, 위의 두 화면은 서로 겹치며 페이드됩니다. 탭 바 위의 화면이 어떻게 바뀌는지는 [아래](#탭-사이의-전환)에서 설명합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-release-prefer-dark.png">
-  <img src="../figures/system-tab-bar-release-prefer.png" width="420" alt="권장. iOS 탭 바에서 손을 뗐습니다. Messages의 선택 표시가 바에 내려앉는 중이고, 위의 화면은 이미 메시지로 바뀌어 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-release-prefer-dark.png">
+  <img src="figures/system-tab-bar-release-prefer.png" width="420" alt="권장. iOS 탭 바에서 손을 뗐습니다. 메시지의 선택 표시가 바에 내려앉는 중이고, 위의 화면은 이미 메시지로 바뀌어 있습니다.">
 </picture>
 
 **손을 뗐을 때.** 위의 화면은 페이드 없이 이미 바뀌어 있고, 선택 표시는 다시 바에 내려앉습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-end-avoid-dark.png">
-  <img src="../figures/system-tab-bar-end-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바가 다시 멈췄습니다. 회색 도형이 Messages에 있고, 위의 화면에는 메시지가 보입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-end-avoid-dark.png">
+  <img src="figures/system-tab-bar-end-avoid.png" width="420" alt="피할 예. 따라 만든 탭 바가 다시 멈췄습니다. 회색 도형이 메시지에 있고, 위의 화면에는 메시지가 보입니다.">
 </picture>
 
-**다시 멈췄을 때.** Messages가 선택됐지만, 탭 바는 손가락이 떠난 뒤에야 움직였습니다.
+**다시 멈췄을 때.** 메시지가 선택됐지만, 탭 바는 손가락이 떠난 뒤에야 움직였습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/system-tab-bar-end-prefer-dark.png">
-  <img src="../figures/system-tab-bar-end-prefer.png" width="420" alt="권장. iOS 탭 바가 다시 멈췄습니다. 선택 표시가 Messages에 있고, 위의 화면에는 메시지가 보입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-end-prefer-dark.png">
+  <img src="figures/system-tab-bar-end-prefer.png" width="420" alt="권장. iOS 탭 바가 다시 멈췄습니다. 선택 표시가 메시지에 있고, 위의 화면에는 메시지가 보입니다.">
 </picture>
 
-**다시 멈췄을 때.** 선택 표시가 Messages에 자리 잡았습니다. 탭 바는 처음부터 끝까지 손가락에 반응했습니다.
+**다시 멈췄을 때.** 선택 표시가 메시지에 자리 잡았습니다. 탭 바는 처음부터 끝까지 손가락에 반응했습니다.
 
 <!-- end of the row -->
 
@@ -217,36 +217,36 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/press-signs-buttons-dark.png">
-  <img src="../figures/press-signs-buttons.png" width="420" alt="회색 버튼과 주요 버튼의 평소, 누르고 있을 때, 돌아오는 중입니다. 누르고 있을 때는 둘 다 작아집니다. 회색 버튼의 채움은 더 도드라지고 주요 버튼의 채움은 덜 도드라집니다. 돌아오는 중에는 둘 다 원래 모습으로 되돌아가고 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-buttons-dark.png">
+  <img src="figures/press-signs-buttons.png" width="420" alt="회색 버튼과 주요 버튼의 평소, 누르고 있을 때, 돌아오는 중입니다. 누르고 있을 때는 둘 다 작아집니다. 회색 버튼의 채움은 더 도드라지고 주요 버튼의 채움은 덜 도드라집니다. 돌아오는 중에는 둘 다 원래 모습으로 되돌아가고 있습니다.">
 </picture>
 
 누르면 두 버튼 모두 작아집니다. 회색 채움은 더 도드라지고 주요 버튼의 채움은 덜 도드라져서, 저마다 눌린 것이 보입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/press-signs-card-dark.png">
-  <img src="../figures/press-signs-card.png" width="420" alt="한 주의 기록을 그림으로 보여 주고 합계 6 h 40 min이 적힌 카드의 평소, 누르고 있을 때, 돌아오는 중입니다. 누르고 있을 때는 카드 전체가 함께 눌립니다. 막대와 합계도 같이 작아지고 채움이 더 도드라집니다. 돌아오는 중에는 원래 모습으로 되돌아가고 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-card-dark.png">
+  <img src="figures/press-signs-card.png" width="420" alt="한 주의 기록을 그림으로 보여 주고 합계 6시간 40분이 적힌 카드의 평소, 누르고 있을 때, 돌아오는 중입니다. 누르고 있을 때는 카드 전체가 함께 눌립니다. 막대와 합계도 같이 작아지고 채움이 더 도드라집니다. 돌아오는 중에는 원래 모습으로 되돌아가고 있습니다.">
 </picture>
 
 카드는 통째로 눌립니다. 막대와 합계도 카드와 함께 작아집니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/press-signs-bare-dark.png">
-  <img src="../figures/press-signs-bare.png" width="420" alt="아이콘과 행의 평소, 누르고 있을 때, 돌아오는 중입니다. 평소에는 둘 다 채움이 없습니다. 누르고 있을 때 아이콘 뒤에 채움이 나타납니다. 행은 채움만 바뀌고 글자는 제자리에 있습니다. 돌아오는 중에는 둘 다 원래 모습으로 되돌아가고 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-bare-dark.png">
+  <img src="figures/press-signs-bare.png" width="420" alt="아이콘과 행의 평소, 누르고 있을 때, 돌아오는 중입니다. 평소에는 둘 다 채움이 없습니다. 누르고 있을 때 아이콘 뒤에 채움이 나타납니다. 행은 채움만 바뀌고 글자는 제자리에 있습니다. 돌아오는 중에는 둘 다 원래 모습으로 되돌아가고 있습니다.">
 </picture>
 
 평소에는 면이 없으므로 누르는 동안 채움이 나타납니다. 행의 글자는 제자리에 그대로 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/press-signs-opacity-avoid-dark.png">
-  <img src="../figures/press-signs-opacity-avoid.png" width="420" alt="피할 예. 회색 Comment 버튼의 평소, 누르고 있을 때, 돌아오는 중입니다. 누르고 있을 때 불투명도만 조금 낮아집니다. 글자는 살짝 약해지지만, 채움과 비치는 바탕의 색이 거의 같아서 버튼 면은 세 번 모두 똑같아 보입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-opacity-avoid-dark.png">
+  <img src="figures/press-signs-opacity-avoid.png" width="420" alt="피할 예. 회색 댓글 버튼의 평소, 누르고 있을 때, 돌아오는 중입니다. 누르고 있을 때 불투명도만 조금 낮아집니다. 글자는 살짝 약해지지만, 채움과 비치는 바탕의 색이 거의 같아서 버튼 면은 세 번 모두 똑같아 보입니다.">
 </picture>
 
 불투명도만 바뀝니다. 회색 버튼은 바탕과 색이 비슷해서 눌러도 반응이 없는 것처럼 보입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/press-signs-opacity-prefer-dark.png">
-  <img src="../figures/press-signs-opacity-prefer.png" width="420" alt="권장. 같은 Comment 버튼입니다. 누르고 있을 때는 작아지고 채움이 더 도드라지며, 돌아오는 중에는 두 모습의 중간입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-opacity-prefer-dark.png">
+  <img src="figures/press-signs-opacity-prefer.png" width="420" alt="권장. 같은 댓글 버튼입니다. 누르고 있을 때는 작아지고 채움이 더 도드라지며, 돌아오는 중에는 두 모습의 중간입니다.">
 </picture>
 
 같은 회색 버튼이 작아지고 채움도 더 도드라져서, 눌린 것이 바로 보입니다.
@@ -341,36 +341,36 @@ struct PressStyle: ButtonStyle {
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/film-strip-start-dark.png">
-  <img src="../figures/film-strip-start.png" width="420" alt="바뀌기 전의 첫 장면이며 세 전환이 모두 같습니다. Up next 목록에 The draft nobody read와 Onions, slowly가 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-start-dark.png">
+  <img src="figures/film-strip-start.png" width="420" alt="바뀌기 전의 첫 장면이며 세 전환이 모두 같습니다. ‘다음 에피소드’ 목록에 ‘아무도 읽지 않은 원고’와 ‘양파는 천천히’가 있습니다.">
 </picture>
 
 **0ms.** 바뀌기 전의 목록입니다. 세 전환 모두 이 장면에서 시작합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/film-strip-prefer-dark.png">
-  <img src="../figures/film-strip-prefer.png" width="420" alt="권장, 밀려 들어옵니다. 50, 100, 150ms에 에피소드 Onions, slowly가 오른쪽에서 Up next 목록 위로 들어오고 목록은 왼쪽으로 물러납니다. 장면마다 에피소드가 더 많이 보입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-prefer-dark.png">
+  <img src="figures/film-strip-prefer.png" width="420" alt="권장, 밀려 들어옵니다. 50, 100, 150ms에 에피소드 ‘양파는 천천히’가 오른쪽에서 ‘다음 에피소드’ 목록 위로 들어오고 목록은 왼쪽으로 물러납니다. 장면마다 에피소드가 더 많이 보입니다.">
 </picture>
 
 에피소드가 장면마다 조금씩 더 목록 위로 들어옵니다. 에피소드가 어디서 오고 목록이 어디로 가는지 눈으로 따라갈 수 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/film-strip-avoid-jumps-dark.png">
-  <img src="../figures/film-strip-avoid-jumps.png" width="420" alt="피할 예, 건너뜁니다. 50ms에 에피소드 Onions, slowly가 이미 다 보이고, 100ms와 150ms의 장면도 똑같습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-avoid-jumps-dark.png">
+  <img src="figures/film-strip-avoid-jumps.png" width="420" alt="피할 예, 건너뜁니다. 50ms에 에피소드 ‘양파는 천천히’가 이미 다 보이고, 100ms와 150ms의 장면도 똑같습니다.">
 </picture>
 
 50ms에 이미 에피소드가 와 있고 그 뒤로는 아무것도 바뀌지 않습니다. 목록이 어떻게 에피소드로 바뀌었는지 보여 주는 장면이 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/film-strip-avoid-empty-dark.png">
-  <img src="../figures/film-strip-avoid-empty.png" width="420" alt="피할 예, 빈 화면을 거칩니다. 50ms에 Up next 목록이 반쯤 사라졌고, 100ms에는 화면이 비어 있으며, 150ms에는 에피소드 Onions, slowly가 반쯤 나타나 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-avoid-empty-dark.png">
+  <img src="figures/film-strip-avoid-empty.png" width="420" alt="피할 예, 빈 화면을 거칩니다. 50ms에 ‘다음 에피소드’ 목록이 반쯤 사라졌고, 100ms에는 화면이 비어 있으며, 150ms에는 에피소드 ‘양파는 천천히’가 반쯤 나타나 있습니다.">
 </picture>
 
 100ms에는 두 화면이 모두 사라졌습니다. 에피소드가 나오기 전에 목록이 먼저 사라져서 둘이 이어지지 않습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/film-strip-end-dark.png">
-  <img src="../figures/film-strip-end.png" width="420" alt="끝 장면이며 세 전환이 모두 같습니다. 에피소드 Onions, slowly와 Kitchen Chemistry, 18 min, Play 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-end-dark.png">
+  <img src="figures/film-strip-end.png" width="420" alt="끝 장면이며 세 전환이 모두 같습니다. 에피소드 ‘양파는 천천히’와 ‘부엌의 화학, 18분’, 재생 버튼이 있습니다.">
 </picture>
 
 **끝.** 끝 장면도 세 전환이 모두 같습니다. 첫 장면과 끝 장면만 봐서는 어느 전환을 눈으로 따라갈 수 있는지 알 수 없습니다.
@@ -417,15 +417,15 @@ struct PressStyle: ButtonStyle {
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/curve-and-spring-avoid-dark.png">
-  <img src="../figures/curve-and-spring-avoid.png" width="420" alt="피할 예. 시간에 따른 시트의 위치입니다. 시트가 열리다가 200ms에 손가락에 잡혀 아래로 끌리고 460ms에 놓입니다. 그 지점에서 선이 꺾입니다. leave 곡선은 정지 상태에서 시작하므로 시트가 거의 멈췄다가 다시 움직입니다. 점선은 손이 움직이던 방향을 나타냅니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/curve-and-spring-avoid-dark.png">
+  <img src="figures/curve-and-spring-avoid.png" width="420" alt="피할 예. 시간에 따른 시트의 위치입니다. 시트가 열리다가 200ms에 손가락에 잡혀 아래로 끌리고 460ms에 놓입니다. 그 지점에서 선이 꺾입니다. leave 곡선은 정지 상태에서 시작하므로 시트가 거의 멈췄다가 다시 움직입니다. 점선은 손이 움직이던 방향을 나타냅니다.">
 </picture>
 
 손을 놓는 지점에서 선이 꺾입니다. 곡선은 정지 상태에서 다시 시작하므로 시트가 거의 멈췄다가 다시 움직입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/curve-and-spring-prefer-dark.png">
-  <img src="../figures/curve-and-spring-prefer.png" width="420" alt="권장. 같은 시트를 같은 시점에 잡았다가 놓습니다. 스프링은 손의 속도에서 시작하므로 선이 꺾이지 않고 점선을 따라 이어지며, 시트가 더 빨리 화면에서 사라집니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/curve-and-spring-prefer-dark.png">
+  <img src="figures/curve-and-spring-prefer.png" width="420" alt="권장. 같은 시트를 같은 시점에 잡았다가 놓습니다. 스프링은 손의 속도에서 시작하므로 선이 꺾이지 않고 점선을 따라 이어지며, 시트가 더 빨리 화면에서 사라집니다.">
 </picture>
 
 선이 꺾이지 않고 점선을 따라 이어집니다. 스프링은 손의 속도를 그대로 이어받으므로 시트도 더 빨리 화면에서 사라집니다.
@@ -489,43 +489,43 @@ CSS의 `ease-in-out`과 `ease-in`은 출발과 멈춤이 더 짧은 다른 곡�
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/deleted-row-start-dark.png">
-  <img src="../figures/deleted-row-start.png" width="420" alt="삭제하기 전의 에피소드 목록입니다. The draft nobody read, Onions, slowly, How three villages agreed on where the river ends, and why one of them left가 있고, 행마다 길이와 삭제 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-start-dark.png">
+  <img src="figures/deleted-row-start.png" width="420" alt="삭제하기 전의 에피소드 목록입니다. ‘아무도 읽지 않은 원고’, ‘양파는 천천히’, ‘세 마을이 오랜 다툼 끝에 강이 끝나는 곳을 함께 정하게 된 사연과 그중 한 마을이 끝내 떠난 까닭’이 있고, 행마다 길이와 삭제 버튼이 있습니다.">
 </picture>
 
-**0ms.** Onions, slowly를 삭제하기 전의 목록입니다.
+**0ms.** ‘양파는 천천히’를 삭제하기 전의 목록입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/deleted-row-avoid-50ms-dark.png">
-  <img src="../figures/deleted-row-avoid-50ms.png" width="420" alt="피할 예. 50ms에 Onions, slowly가 이미 사라졌고 아래 행들은 새 자리에 있습니다. 어느 행이 사라졌는지 알 수 없습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-avoid-50ms-dark.png">
+  <img src="figures/deleted-row-avoid-50ms.png" width="420" alt="피할 예. 50ms에 ‘양파는 천천히’가 이미 사라졌고 아래 행들은 새 자리에 있습니다. 어느 행이 사라졌는지 알 수 없습니다.">
 </picture>
 
 **50ms.** 행이 이미 사라졌고 나머지는 새 자리에 있습니다. 무엇이 없어졌는지 알려면 두 목록을 비교해야 합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/deleted-row-prefer-50ms-dark.png">
-  <img src="../figures/deleted-row-prefer-50ms.png" width="420" alt="권장. 50ms에 Onions, slowly가 흐려지기 시작하고, 그 아래 행이 조금 올라왔습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-prefer-50ms-dark.png">
+  <img src="figures/deleted-row-prefer-50ms.png" width="420" alt="권장. 50ms에 ‘양파는 천천히’가 흐려지기 시작하고, 그 아래 행이 조금 올라왔습니다.">
 </picture>
 
-**50ms.** Onions, slowly가 흐려지기 시작하므로 어느 행이 사라지는지 보입니다.
+**50ms.** ‘양파는 천천히’가 흐려지기 시작하므로 어느 행이 사라지는지 보입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/deleted-row-prefer-100ms-dark.png">
-  <img src="../figures/deleted-row-prefer-100ms.png" width="420" alt="권장. 100ms에 Onions, slowly는 흐린 흔적만 남았습니다. 그 자리가 닫히면서 How three villages agreed on where the river ends가 The draft nobody read 아래로 올라옵니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-prefer-100ms-dark.png">
+  <img src="figures/deleted-row-prefer-100ms.png" width="420" alt="권장. 100ms에 ‘양파는 천천히’는 흐린 흔적만 남았습니다. 그 자리가 닫히면서 ‘세 마을이 오랜 다툼 끝에 강이 끝나는 곳을 함께 정하게 된 사연’으로 시작하는 행이 ‘아무도 읽지 않은 원고’ 아래로 올라옵니다.">
 </picture>
 
 **100ms.** 행은 흔적만 남았습니다. 그 자리가 닫히는 동안 아래 행들이 올라옵니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/deleted-row-prefer-200ms-dark.png">
-  <img src="../figures/deleted-row-prefer-200ms.png" width="420" alt="권장. 200ms에 Onions, slowly는 사라졌고, How three villages agreed on where the river ends가 The draft nobody read 아래에 거의 다 올라왔습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-prefer-200ms-dark.png">
+  <img src="figures/deleted-row-prefer-200ms.png" width="420" alt="권장. 200ms에 ‘양파는 천천히’는 사라졌고, ‘세 마을이 오랜 다툼 끝에 강이 끝나는 곳을 함께 정하게 된 사연’으로 시작하는 행이 ‘아무도 읽지 않은 원고’ 아래에 거의 다 올라왔습니다.">
 </picture>
 
 **200ms.** 행은 사라졌고 나머지는 거의 제자리에 왔습니다. 올라오는 것을 봤으므로 아까 그 행들이라는 것을 알 수 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/deleted-row-end-dark.png">
-  <img src="../figures/deleted-row-end.png" width="420" alt="끝 장면의 목록입니다. The draft nobody read, How three villages agreed on where the river ends, and why one of them left, Wednesday, December 23이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-end-dark.png">
+  <img src="figures/deleted-row-end.png" width="420" alt="끝 장면의 목록입니다. ‘아무도 읽지 않은 원고’, ‘세 마을이 오랜 다툼 끝에 강이 끝나는 곳을 함께 정하게 된 사연과 그중 한 마을이 끝내 떠난 까닭’, ‘12월 23일 수요일’이 있습니다.">
 </picture>
 
 **끝.** 중간 과정이 있든 없든 끝 장면은 같습니다. 무엇이 사라졌는지는 중간 과정에서만 드러납니다.
@@ -596,32 +596,32 @@ Apple 플랫폼에서는 시스템의 바가 이렇게 합니다. 웹 파일에�
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/same-or-different-start-dark.png">
-  <img src="../figures/same-or-different-start.png" width="420" alt="2 weeks ago와 Last week를 고르는 컨트롤이며 선택 표시는 Last week에 있습니다. 그 아래에 December 14–20과 큰 합계 6 h 40 min이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-start-dark.png">
+  <img src="figures/same-or-different-start.png" width="420" alt="2주 전과 지난주를 고르는 컨트롤이며 선택 표시는 지난주에 있습니다. 그 아래에 12월 14일~20일과 큰 합계 6시간 40분이 있습니다.">
 </picture>
 
-**0ms.** Last week가 선택돼 있고, 이제 2 weeks ago를 누르려는 참입니다.
+**0ms.** 지난주가 선택돼 있고, 이제 2주 전을 누르려는 참입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/same-or-different-avoid-80ms-dark.png">
-  <img src="../figures/same-or-different-avoid-80ms.png" width="420" alt="피할 예. 80ms에 선택 표시가 두 항목 모두에 반쯤씩 나타나 있습니다. 그 아래 날짜 줄은 흐려져 있고 합계의 숫자는 바뀌는 중입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-avoid-80ms-dark.png">
+  <img src="figures/same-or-different-avoid-80ms.png" width="420" alt="피할 예. 80ms에 선택 표시가 두 항목 모두에 반쯤씩 나타나 있습니다. 그 아래 날짜 줄은 흐려져 있고 합계의 숫자는 바뀌는 중입니다.">
 </picture>
 
 **80ms.** 선택 표시가 두 항목에 반쯤씩 나타나 있어, 잠시 두 주가 함께 선택된 것처럼 보입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/same-or-different-prefer-80ms-dark.png">
-  <img src="../figures/same-or-different-prefer-80ms.png" width="420" alt="권장. 80ms에 선택 표시 하나가 Last week에서 2 weeks ago로 가는 중입니다. 그 아래 날짜 줄은 흐려져 있고 합계의 숫자는 바뀌는 중입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-prefer-80ms-dark.png">
+  <img src="figures/same-or-different-prefer-80ms.png" width="420" alt="권장. 80ms에 선택 표시 하나가 지난주에서 2주 전으로 가는 중입니다. 그 아래 날짜 줄은 흐려져 있고 합계의 숫자는 바뀌는 중입니다.">
 </picture>
 
 **80ms.** 선택 표시는 바뀐 뒤에도 같은 표시이므로 옮겨 갑니다. 주는 다른 주로 바뀌므로 날짜는 블러를 거쳐 교체됩니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/same-or-different-end-dark.png">
-  <img src="../figures/same-or-different-end.png" width="420" alt="선택 표시가 2 weeks ago에 있습니다. 그 아래에 December 7–13과 합계 5 h 12 min이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-end-dark.png">
+  <img src="figures/same-or-different-end.png" width="420" alt="선택 표시가 2주 전에 있습니다. 그 아래에 12월 7일~13일과 합계 5시간 12분이 있습니다.">
 </picture>
 
-**끝.** 날짜가 다시 또렷해졌고, 합계의 숫자는 5 h 12 min까지 내려왔습니다.
+**끝.** 날짜가 다시 또렷해졌고, 합계의 숫자는 5시간 12분까지 내려왔습니다.
 
 <!-- end of the row -->
 
@@ -702,29 +702,29 @@ Apple 플랫폼에서는 시스템의 바가 이렇게 합니다. 웹 파일에�
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/transition-surface-start-dark.png">
-  <img src="../figures/transition-surface-start.png" width="420" alt="책 My Ántonia의 화면입니다. 도서관 분관 세 곳이 있고 그 아래에 Add a date 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-start-dark.png">
+  <img src="figures/transition-surface-start.png" width="420" alt="책 《나의 안토니아》의 화면입니다. 도서관 분관 세 곳이 있고 그 아래에 날짜 추가 버튼이 있습니다.">
 </picture>
 
-**0ms.** 분관 목록 아래에 Add a date 버튼이 있습니다.
+**0ms.** 분관 목록 아래에 날짜 추가 버튼이 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/transition-surface-avoid-80ms-dark.png">
-  <img src="../figures/transition-surface-avoid-80ms.png" width="420" alt="피할 예. 80ms에 패널 전체가 반투명하게 분관 목록과 버튼을 덮고, Add December 23 옆으로 버튼의 글자가 아직 비쳐 보입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-avoid-80ms-dark.png">
+  <img src="figures/transition-surface-avoid-80ms.png" width="420" alt="피할 예. 80ms에 패널 전체가 반투명하게 분관 목록과 버튼을 덮고, 12월 23일 추가 옆으로 버튼의 글자가 아직 비쳐 보입니다.">
 </picture>
 
 **80ms.** 패널 전체가 반투명하게 목록과 버튼을 덮습니다. 글자가 서로 겹쳐 보이고, 패널이 버튼에서 나왔다는 것도 알 수 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/transition-surface-prefer-80ms-dark.png">
-  <img src="../figures/transition-surface-prefer-80ms.png" width="420" alt="권장. 80ms에 버튼 자체가 패널 너비와 높이의 약 3분의 2까지 커졌습니다. 원래 글자는 사라지는 중이고, 그 안에서 제목과 날짜가 또렷해지고 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-prefer-80ms-dark.png">
+  <img src="figures/transition-surface-prefer-80ms.png" width="420" alt="권장. 80ms에 버튼 자체가 패널 너비와 높이의 약 3분의 2까지 커졌습니다. 원래 글자는 사라지는 중이고, 그 안에서 제목과 날짜가 또렷해지고 있습니다.">
 </picture>
 
 **80ms.** 버튼 자체가 커지고 내용만 교체되므로, 버튼이 패널로 바뀌었다는 것을 알 수 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/transition-surface-end-dark.png">
-  <img src="../figures/transition-surface-end.png" width="420" alt="열린 패널에 제목 Wednesday, December 23, 날짜 일곱 개, Add December 23 버튼이 있습니다. 날짜에는 도서관이 쉬는 금요일과 일요일이 빠져 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-end-dark.png">
+  <img src="figures/transition-surface-end.png" width="420" alt="열린 패널에 제목 12월 23일 수요일, 날짜 일곱 개, 12월 23일 추가 버튼이 있습니다. 날짜에는 도서관이 쉬는 금요일과 일요일이 빠져 있습니다.">
 </picture>
 
 **끝.** 패널이 열렸고, 도서관이 여는 날만 보입니다. 끝 장면은 어느 쪽이든 같습니다.

@@ -98,7 +98,7 @@
 - **멈춘 곳으로 돌려보내세요.** 스크롤 위치와 창까지 [그만둔 때의 상태](https://developer.apple.com/design/human-interface-guidelines/launching) 그대로 되살립니다. 실행 화면은 첫날과 같지만, 앱이 가장 먼저 보여 주는 것은 지난번에 보던 내용입니다. 환영 인사는 [처음 쓰는 사람](https://m1.material.io/growth-communications/onboarding.html)에게만 합니다.
 - **누른 것을 여세요.** [위젯](https://developer.apple.com/design/human-interface-guidelines/widgets)이나 [알림](https://developer.apple.com/design/human-interface-guidelines/notifications)은 시작 페이지가 아니라 그 내용으로 이어집니다.
 
-> **독서 앱의 예입니다.** 위의 규칙을 적용했습니다. *피할 예:* 아이콘 → 흰 화면 → 로고 → “Welcome” → **Next**. *iPhone과 iPad:* 아이콘 → 같은 색 위의 같은 심벌 → 심벌이 제목 위로 옮겨 가고 첫 선택지와 버튼이 나타남. *Mac(그림에는 없음):* Dock의 아이콘 → 그 선택지가 있는 창. *다음 날부터:* 아이콘 → 실행 화면이 있다면 같은 실행 화면 → 읽다가 멈춘 페이지.
+> **독서 앱의 예입니다.** 위의 규칙을 적용했습니다. *피할 예:* 아이콘 → 흰 화면 → 로고 → “환영합니다” → **다음**. *iPhone과 iPad:* 아이콘 → 같은 색 위의 같은 심벌 → 심벌이 제목 위로 옮겨 가고 첫 선택지와 버튼이 나타남. *Mac(그림에는 없음):* Dock의 아이콘 → 그 선택지가 있는 창. *다음 날부터:* 아이콘 → 실행 화면이 있다면 같은 실행 화면 → 읽다가 멈춘 페이지.
 
 <!-- figure: onboarding-from-icon -->
 
@@ -214,10 +214,10 @@
 [한 화면에 질문 하나로 시작하세요](https://design-system.service.gov.uk/patterns/question-pages/). 서로 관련된 입력란은 여러 개를 함께 둘 수 있습니다. 위에서부터 차례로 둡니다.
 
 1. **뒤로 가기.** 모든 단계에 [돌아가는 방법](https://design-system.service.gov.uk/patterns/question-pages/)이 있어야 합니다.
-2. **제목.** 질문이나, 무엇에 관한 단계인지 말하는 [짧은 문구](https://design-system.service.gov.uk/patterns/question-pages/)입니다. 이 지침은 “Name of the shared space”처럼 명사구로 쓰도록 정했습니다.
-3. **이유.** 답하는 데 도움이 되거나 답을 어디에 쓰는지 알려 주는 [짧은 한 문장](https://design-system.service.gov.uk/patterns/question-pages/)입니다. “Everyone you invite sees this name.”은 이유입니다. “더 나은 경험을 위해서입니다.”는 [이유가 아닙니다](https://www.nngroup.com/articles/permission-requests/). 마침표를 찍은 완전한 문장으로 쓰세요. 이 지침에서 정한 규칙입니다.
+2. **제목.** 질문이나, 무엇에 관한 단계인지 말하는 [짧은 문구](https://design-system.service.gov.uk/patterns/question-pages/)입니다. 이 지침은 “공유 공간 이름”처럼 명사구로 쓰도록 정했습니다.
+3. **이유.** 답하는 데 도움이 되거나 답을 어디에 쓰는지 알려 주는 [짧은 한 문장](https://design-system.service.gov.uk/patterns/question-pages/)입니다. “초대한 사람 모두에게 이 이름이 보입니다.”는 이유입니다. “더 나은 경험을 위해서입니다.”는 [이유가 아닙니다](https://www.nngroup.com/articles/permission-requests/). 마침표를 찍은 완전한 문장으로 쓰세요. 이 지침에서 정한 규칙입니다.
 4. **답.** 되도록 [입력하는 대신](https://developer.apple.com/design/human-interface-guidelines/entering-data) 고르게 하세요. [적당한 값](https://developer.apple.com/design/human-interface-guidelines/entering-data)을 미리 채우되, 비밀번호는 절대 채우지 않습니다. 슬라이더가 주된 방법이라면 [입력란을 더하세요](https://design-system.service.gov.uk/patterns/question-pages/). 슬라이더를 쓰기 어려운 사람도 있기 때문입니다.
-5. **주요 버튼.** 다음 단계로 넘어가기만 하는 단계에서는 **계속**처럼 [진행을 뜻하는 말 하나](https://developer.apple.com/design/human-interface-guidelines/writing)를 매번 똑같이 씁니다. 무언가를 실행하는 단계에서는 **Create space**처럼 무엇을 하는지 말하는 [동사](https://developer.apple.com/design/human-interface-guidelines/buttons)를 씁니다. 답이 비어 있는 동안 버튼이 어떻게 동작하는지는 [컨트롤](controls.md#when-the-button-cannot-work-yet)에서 설명합니다.
+5. **주요 버튼.** 다음 단계로 넘어가기만 하는 단계에서는 **계속**처럼 [진행을 뜻하는 말 하나](https://developer.apple.com/design/human-interface-guidelines/writing)를 매번 똑같이 씁니다. 무언가를 실행하는 단계에서는 **공간 만들기**처럼 무엇을 하는지 말하는 [동사](https://developer.apple.com/design/human-interface-guidelines/buttons)를 씁니다. 답이 비어 있는 동안 버튼이 어떻게 동작하는지는 [컨트롤](controls.md#when-the-button-cannot-work-yet)에서 설명합니다.
 
 - **골랐다고 해서 저절로 넘어가지 않게 하세요.** 무언가를 골랐을 때 예고 없이 [다음으로 넘기면 안 됩니다](https://www.w3.org/WAI/WCAG22/Understanding/on-input.html). 버튼을 눌러야 넘어갑니다.
 - **같은 것을 두 번 묻지 마세요.** 같은 과정에서 앞서 입력한 내용은 [미리 채우거나 고를 수 있게 합니다](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html).
@@ -306,7 +306,7 @@
 
 [표준 컨트롤이나 기기 사용법](https://developer.apple.com/design/human-interface-guidelines/onboarding)은 설명하지 마세요. [동작이 세 번을 넘으면](https://developer.apple.com/design/human-interface-guidelines/offering-help) 팁으로 알려 주기에는 많습니다. 어디에서나 쓰는 제스처는 [한 번 설명하면](https://developer.apple.com/videos/play/wwdc2018/803/) 쓰면서 익히게 됩니다. 드물게 쓰는 제스처는 잊어버립니다.
 
-*아쉬운 예:* 페이지 다섯 장에 저마다 다른 그림, 기능 하나, **Next** 버튼. *나은 예:* 바로 쓸 수 있는 목록에 “Swipe this to finish it.”이라고 적힌 행 하나.
+*아쉬운 예:* 페이지 다섯 장에 저마다 다른 그림, 기능 하나, **다음** 버튼. *나은 예:* 바로 쓸 수 있는 목록에 “쓸어 넘겨 완료하세요”라고 적힌 행 하나.
 
 <!-- figure: onboarding-doing -->
 

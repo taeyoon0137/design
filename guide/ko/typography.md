@@ -93,15 +93,15 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/typography-weight-ko-korean-dark.png">
-  <img src="../figures/typography-weight-ko-korean.png" width="420" alt="국문 제목 ‘이번 주 문서’가 레귤러 굵기의 행 두 개 위에 세 번 있습니다. 500은 400보다 아주 조금만 굵고, 600은 행과 뚜렷하게 구별됩니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/typography-weight-ko-korean-dark.png">
+  <img src="figures/typography-weight-ko-korean.png" width="420" alt="국문 제목 ‘이번 주 문서’가 레귤러 굵기의 행 두 개 위에 세 번 있습니다. 500은 400보다 아주 조금만 굵고, 600은 행과 뚜렷하게 구별됩니다.">
 </picture>
 
 국문은 500과 400을 구별하기 어렵습니다. 600이 되어야 제목이 행과 뚜렷하게 구별됩니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/typography-weight-ko-english-dark.png">
-  <img src="../figures/typography-weight-ko-english.png" width="420" alt="영문 제목 ‘Documents this week’가 레귤러 굵기의 행 두 개 위에 세 번 있습니다. 500부터 이미 400보다 굵고 넓으며, 600은 행과 뚜렷하게 구별됩니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/typography-weight-ko-english-dark.png">
+  <img src="figures/typography-weight-ko-english.png" width="420" alt="영문 제목 ‘Documents this week’가 레귤러 굵기의 행 두 개 위에 세 번 있습니다. 500부터 이미 400보다 굵고 넓으며, 600은 행과 뚜렷하게 구별됩니다.">
 </picture>
 
 영문은 500부터 이미 400보다 굵고 넓습니다. 600에서는 제목이 뚜렷하게 구별됩니다.
@@ -145,18 +145,18 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/typography-long-names-avoid-dark.png">
-  <img src="../figures/typography-long-names-avoid.png" width="420" alt="피할 예. 최근 파일이 한 줄씩 있는 표입니다. 이름 세 개가 끝에서 잘려 모두 Quarterly report for the로 보이므로 서로 구별할 수 없습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/typography-long-names-avoid-dark.png">
+  <img src="figures/typography-long-names-avoid.png" width="420" alt="피할 예. 최근 파일이 한 줄씩 있는 표입니다. 이름 세 개가 끝에서 잘려 모두 ‘2026년 4분기 이사회 보고…’로 보이므로 서로 구별할 수 없습니다.">
 </picture>
 
 이 세 파일은 끝부분으로 구별되는데, 바로 그 끝이 잘렸습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/typography-long-names-prefer-dark.png">
-  <img src="../figures/typography-long-names-prefer.png" width="420" alt="권장. 같은 표입니다. 이름 세 개의 가운데를 줄여 각각 draft.pdf, Korean.pdf, appendix.pdf로 끝납니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/typography-long-names-prefer-dark.png">
+  <img src="figures/typography-long-names-prefer.png" width="420" alt="권장. 같은 표입니다. 이름 세 개의 가운데를 줄여 각각 ‘초안.pdf’, ‘국문.pdf’, ‘부록.pdf’로 끝납니다.">
 </picture>
 
-줄일 곳은 가운데입니다. 이름이 draft.pdf, Korean.pdf, appendix.pdf로 끝나 서로 구별됩니다.
+줄일 곳은 가운데입니다. 이름이 ‘초안.pdf’, ‘국문.pdf’, ‘부록.pdf’로 끝나 서로 구별됩니다.
 
 <!-- end of the row -->
 

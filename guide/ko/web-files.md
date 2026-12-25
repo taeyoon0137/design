@@ -10,10 +10,10 @@
 
 ```html
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Order a cake</title>
+<title>케이크 주문</title>
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="controls.css">
 <script src="moves.js"></script>
@@ -21,44 +21,44 @@
 <main>
   <header>
     <div class="detail">
-      <h1>Lemon cake</h1>
-      <p>Serves 4 to 12</p>
+      <h1>레몬 케이크</h1>
+      <p>4~12인분</p>
     </div>
     <section>
-      <h2>Size</h2>
-      <div class="choices" role="group" aria-label="Size">
-        <button aria-pressed="false" onclick="pick(this)">Mini</button>
-        <button aria-pressed="false" onclick="pick(this)">Small</button>
-        <button aria-pressed="false" onclick="pick(this)">Large</button>
+      <h2>크기</h2>
+      <div class="choices" role="group" aria-label="크기">
+        <button aria-pressed="false" onclick="pick(this)">미니</button>
+        <button aria-pressed="false" onclick="pick(this)">소</button>
+        <button aria-pressed="false" onclick="pick(this)">대</button>
       </div>
     </section>
   </header>
   <div class="fields">
-    <label><span>Pick up at</span><input id="at" type="time" value="12:00" aria-errormessage="at-error" onchange="wrong(this)"></label>
-    <p class="error" id="at-error" role="alert">Enter a time.</p>
-    <label><span>Name</span><input id="who" autocomplete="name" aria-errormessage="who-error" onchange="wrong(this)"></label>
-    <p class="error" id="who-error" role="alert">Enter your name.</p>
+    <label><span>받는 시각</span><input id="at" type="time" value="12:00" aria-errormessage="at-error" onchange="wrong(this)"></label>
+    <p class="error" id="at-error" role="alert">시각을 입력하세요.</p>
+    <label><span>이름</span><input id="who" autocomplete="name" aria-errormessage="who-error" onchange="wrong(this)"></label>
+    <p class="error" id="who-error" role="alert">이름을 입력하세요.</p>
   </div>
 </main>
 <div class="bar">
   <p class="error" id="failed" role="alert"></p>
-  <button class="main" id="order" disabled><span>Choose a size</span></button>
+  <button class="main" id="order" disabled><span>크기 선택</span></button>
 </div>
 
 <script>
-  const label = order.firstElementChild, sold = ['Small'] // 예시 데이터: 그사이 품절됨
+  const label = order.firstElementChild, sold = ['소'] // 예시 데이터: 그사이 품절됨
   let size
   const say = text => refocus(label, () => { label.textContent = text })
   const wrong = field => field.ariaInvalid = !field.value.trim()
-  const pick = button => { size = button; choose(size); failed.textContent = ''; order.disabled = false; say(`Order ${size.textContent}`) }
+  const pick = button => { size = button; choose(size); failed.textContent = ''; order.disabled = false; say(`${size.textContent} 주문`) }
   const send = async () => { // 실제 요청을 넣는 곳
     size.focus() // 버튼을 비활성화하기 전에
     order.disabled = true
-    if (!sold.includes(size.textContent)) return say(`Ordered for ${at.value}`)
-    failed.textContent = `${size.textContent} just sold out. Choose another size.`
+    if (!sold.includes(size.textContent)) return say(`${at.value}에 받는 케이크 주문됨`)
+    failed.textContent = `방금 ${size.textContent} 크기가 품절됐습니다. 다른 크기를 고르세요.`
     size.disabled = true
     size.ariaPressed = false
-    say('Choose a size')
+    say('크기 선택')
     size.parentElement.querySelector(':enabled')?.focus()
   }
   order.onclick = () => { const first = [at, who].filter(wrong)[0]; first ? first.focus() : busy(order, send) }
@@ -71,11 +71,11 @@
 
 ```html
 <dialog class="sheet" id="fillings" closedby="any" aria-labelledby="fillings-title">
-  <div class="top"><button class="icon" aria-label="Close" onclick="fillings.close()"><svg class="symbol" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button></div>
-  <h2 id="fillings-title" tabindex="-1" autofocus>Choose a filling</h2>
+  <div class="top"><button class="icon" aria-label="닫기" onclick="fillings.close()"><svg class="symbol" viewBox="0 0 256 256" fill="currentColor"><path d="M208.49,191.51a12,12,0,0,1-17,17L128,145,64.49,208.49a12,12,0,0,1-17-17L111,128,47.51,64.49a12,12,0,0,1,17-17L128,111l63.51-63.52a12,12,0,0,1,17,17L145,128Z"/></svg></button></div>
+  <h2 id="fillings-title" tabindex="-1" autofocus>속재료 선택</h2>
   <div class="list">
-    <button aria-pressed="true" onclick="choose(this)"><span>Lemon curd <small>Contains egg</small></span><span>$4</span></button>
-    <button aria-pressed="false" onclick="choose(this)"><span>Raspberry <small>Vegan</small></span><span>$3</span></button>
+    <button aria-pressed="true" onclick="choose(this)"><span>레몬 커드 <small>달걀 포함</small></span><span>4,000원</span></button>
+    <button aria-pressed="false" onclick="choose(this)"><span>라즈베리 <small>비건</small></span><span>3,000원</span></button>
   </div>
 </dialog>
 <script>drag(fillings)</script>
@@ -87,18 +87,18 @@
 <main class="read" aria-live="polite">
   <div class="top">…</div>
   <section>
-    <div class="said" role="group" aria-label="Your message"><p>Which of the two offers is better?</p></div>
-    <details class="work"><summary><span>2 steps</span></summary><ol><li>Read offers.pdf</li><li>Compared the extra costs</li></ol></details>
-    <p>The first one. The lift is part of its price.</p>
-    <div class="after" role="group" aria-label="Answer"><button class="icon" type="button" aria-label="Copy">…</button></div>
+    <div class="said" role="group" aria-label="내 메시지"><p>두 제안 중 어느 쪽이 더 좋아?</p></div>
+    <details class="work"><summary><span>2단계</span></summary><ol><li>제안서.pdf 읽음</li><li>추가 비용 비교함</li></ol></details>
+    <p>첫 번째 제안입니다. 가격에 사다리차 비용이 들어 있습니다.</p>
+    <div class="after" role="group" aria-label="답변"><button class="icon" type="button" aria-label="복사">…</button></div>
   </section>
 </main>
 <div class="bar">
   <form class="write chat">
-    <button class="icon" type="button" aria-label="Add a file">…</button>
-    <textarea rows="1" aria-label="Message" placeholder="Message"></textarea>
-    <button class="send stop" type="button" aria-label="Stop" hidden>…</button>
-    <button class="send" aria-label="Send" disabled>…</button>
+    <button class="icon" type="button" aria-label="파일 추가">…</button>
+    <textarea rows="1" aria-label="메시지" placeholder="메시지"></textarea>
+    <button class="send stop" type="button" aria-label="멈추기" hidden>…</button>
+    <button class="send" aria-label="보내기" disabled>…</button>
   </form>
 </div>
 ```
@@ -112,20 +112,20 @@
 ```html
 <div class="list">
   <!-- 읽기만 하는 행 -->
-  <div class="row"><span>Fern <small>Hallway, water weekly</small></span></div>
+  <div class="row"><span>고사리 <small>복도, 매주 물 주기</small></span></div>
   <!-- 화면을 여는 행. 시트를 열면 button aria-haspopup="dialog" -->
-  <a href="#fern"><span>Fern <small>Hallway, water weekly</small></span></a>
+  <a href="#fern"><span>고사리 <small>복도, 매주 물 주기</small></span></a>
   <!-- 체크하는 행. 버튼이 따로 있음. 버튼이 없으면 label이 곧 행 -->
   <div class="row">
-    <label><input type="checkbox"><span>Fern <small class="beside">200 ml</small><small>Hallway</small></span></label>
-    <button class="small">Skip</button>
+    <label><input type="checkbox"><span>고사리 <small class="beside">200 ml</small><small>복도</small></span></label>
+    <button class="small">건너뛰기</button>
   </div>
   <!-- 비교하는 값이 있는 행 -->
-  <div class="row"><span>Potting soil <small>Opened in May</small></span><span><b>3 kg</b></span></div>
+  <div class="row"><span>분갈이 흙 <small>5월에 개봉</small></span><span><b>3 kg</b></span></div>
   <!-- 평소와 다른 상태를 보여 주는 행 -->
-  <div class="row"><span>Orchid <small>Bedroom, water weekly</small></span><span class="tag alert">3 days late</span></div>
+  <div class="row"><span>난초 <small>침실, 매주 물 주기</small></span><span class="tag alert">3일 지남</span></div>
   <!-- 버튼이 하나 있는 행 -->
-  <div class="row"><span>Basil <small>No reminder yet</small></span><button class="small">Remind me</button></div>
+  <div class="row"><span>바질 <small>아직 알림 없음</small></span><button class="small">알림 받기</button></div>
 </div>
 ```
 
@@ -152,7 +152,7 @@
 | 목록의 필터 | 목록 위에 `.filters`, 필터마다 `button aria-pressed` |
 | 사람 | `img.person`, 또는 이름의 머리글자를 넣은 `span.person`. 행의 맨 앞에 둡니다 |
 | 개수 | 숫자만 넣은 `span.count`. 해당하는 글 뒤나 맨 끝에 둡니다 |
-| 상태 | 상태를 나타내는 말을 넣은 `span.tag`. 행 끝이나 이름 뒤에 둡니다. 잘못된 것에는 `.tag.alert`. 행 하나에 표시도 하나이므로 `3 days late`처럼 상태와 값을 함께 씁니다 |
+| 상태 | 상태를 나타내는 말을 넣은 `span.tag`. 행 끝이나 이름 뒤에 둡니다. 잘못된 것에는 `.tag.alert`. 행 하나에 표시도 하나이므로 `3일 지남`처럼 상태와 값을 함께 씁니다 |
 | 직접 정하는 시간 | `.fields` 안의 `label`에 `input type="time"`. 자주 쓰는 시간 몇 개에는 `.choices` |
 | 축 위의 시간 | `.hours`와, 대상마다 `.lane`이 하나씩 든 `.axis`. `.lane`에는 `.entry`, `.entry.mine`, `button.gap`을 넣습니다. 일정은 제목으로 시작하고, 보는 사람이 열어 볼 것이 있을 때만 `button`으로 만듭니다. `--now`는 하루 내내 현재 시각으로 맞추고, 이미 시작된 빈 시간은 현재 시각부터 시작하게 합니다 |
 | 비교하는 것 | `table.compare`. 세 개부터는 `div.scroll` 안에 넣습니다. 비교 항목의 이름은 값 옆이나 위에 둡니다. 결정을 좌우하는 내용은 첫 `tbody`에 이름 없는 행 하나로 넣습니다. 고른 대상의 `th`에 `aria-current="true"`를 붙이면 그 열이 채워집니다. 그 대상을 후보에서 탈락시키는 값에는 `td.out`, 없는 값에는 `td.unknown` |

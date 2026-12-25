@@ -2,7 +2,7 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-widths-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/layout-widths-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-widths-dark.png">
-  <img src="../figures/layout-widths.png" width="860" alt="넓은 창입니다. 왼쪽 목록에 메시지 여섯 개가 있고, 메시지마다 보낸 사람과 제목이 있으며 행 끝에 시간이 있습니다. 첫 번째인 Mina Seo의 The draft is ready for you가 선택돼 목록 옆에 열려 있습니다.">
+  <img src="../figures/layout-widths.png" width="860" alt="넓은 창입니다. 왼쪽 목록에 메시지 여섯 개가 있고, 메시지마다 보낸 사람과 제목이 있으며 행 끝에 시간이 있습니다. 첫 번째인 서미나의 ‘초안이 준비됐어요’가 선택돼 목록 옆에 열려 있습니다.">
 </picture>
 
 넓은 창에는 열린 메시지를 목록 옆에 둘 자리가 있습니다. 목록에서 시간은 행 끝에 놓입니다.

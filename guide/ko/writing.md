@@ -57,15 +57,15 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/say-it-once-avoid-dark.png">
-  <img src="../figures/say-it-once-avoid.png" width="420" alt="피할 예. 제목이 Bookings인 화면입니다. 제목 아래에 Your 3 bookings at a glance라고 쓰여 있고, 이어서 미용실, 치과, 저녁 식사 예약이 각각 날짜와 시간과 함께 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/say-it-once-avoid-dark.png">
+  <img src="figures/say-it-once-avoid.png" width="420" alt="피할 예. 제목이 예약인 화면입니다. 제목 아래에 “예약 3건을 한눈에 확인하세요”라고 쓰여 있고, 이어서 미용실, 치과, 저녁 식사 예약이 각각 날짜와 시간과 함께 있습니다.">
 </picture>
 
 무엇인지는 제목이 알려 주고 몇 개인지는 행을 보면 압니다. 그 사이의 문장은 더해 주는 것이 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/say-it-once-prefer-dark.png">
-  <img src="../figures/say-it-once-prefer.png" width="420" alt="권장. 제목과 행 세 개는 같고, 그 사이의 문장은 없습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/say-it-once-prefer-dark.png">
+  <img src="figures/say-it-once-prefer.png" width="420" alt="권장. 제목과 행 세 개는 같고, 그 사이의 문장은 없습니다.">
 </picture>
 
 제목 바로 다음에 행이 옵니다. 문장이 없어도 빠진 것이 없습니다.
@@ -133,23 +133,23 @@
 - **본문:** [무엇이 얼마나 사라지는지](https://www.nngroup.com/articles/confirmation-dialog/) 쓰고, 되돌릴 수 없으면 그렇다고 알립니다. `지출 내역 128건이 삭제됩니다. 되돌릴 수 없습니다.` 예약처럼 간단히 다시 할 수 있는 일에는 이런 주의가 필요 없습니다. [버튼이 하는 일](https://developer.apple.com/design/human-interface-guidelines/alerts#Content)은 설명하지 않습니다.
 - **버튼:** 그만두는 버튼과 [제목에 쓴 동사](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons)를 둡니다. `취소`, `삭제`
 
-*아쉬운 예:* [`Are you sure?`](https://www.nngroup.com/articles/confirmation-dialog/)라고 묻고 버튼으로 **Yes**와 **No**를 둡니다.
+*아쉬운 예:* [`정말 진행할까요?`](https://www.nngroup.com/articles/confirmation-dialog/)라고 묻고 버튼으로 **예**와 **아니요**를 둡니다.
 
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/delete-question-avoid-dark.png">
-  <img src="../figures/delete-question-avoid.png" width="420" alt="피할 예. 데이터 설정 위에 뜬 대화상자가 Are you sure?라고 묻습니다. 버튼은 No와 Yes입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/delete-question-avoid-dark.png">
+  <img src="figures/delete-question-avoid.png" width="420" alt="피할 예. 데이터 설정 위에 뜬 대화상자가 “정말 진행할까요?”라고 묻습니다. 버튼은 아니요와 예입니다.">
 </picture>
 
-버튼만 남기고 모두 가려 보세요. **No**와 **Yes**만으로는 무엇에 동의하는지 알 수 없습니다.
+버튼만 남기고 모두 가려 보세요. **아니요**와 **예**만으로는 무엇에 동의하는지 알 수 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/delete-question-prefer-dark.png">
-  <img src="../figures/delete-question-prefer.png" width="420" alt="권장. 같은 자리에 뜬 대화상자의 제목은 Delete all records이고, 128 expenses will be gone. This cannot be undone.이라고 쓰여 있습니다. 버튼은 Cancel과 Delete입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/delete-question-prefer-dark.png">
+  <img src="figures/delete-question-prefer.png" width="420" alt="권장. 같은 자리에 뜬 대화상자의 제목은 전체 내역 삭제이고, “지출 내역 128건이 삭제됩니다. 되돌릴 수 없습니다.”라고 쓰여 있습니다. 버튼은 취소와 삭제입니다.">
 </picture>
 
-버튼만 남기고 모두 가려 보세요. 그래도 **Cancel**과 **Delete** 중에서 고를 수 있습니다.
+버튼만 남기고 모두 가려 보세요. 그래도 **취소**와 **삭제** 중에서 고를 수 있습니다.
 
 <!-- end of the row -->
 
@@ -175,46 +175,46 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/empty-causes-first-avoid-dark.png">
-  <img src="../figures/empty-causes-first-avoid.png" width="420" alt="피할 예. 아직 아무것도 추가하지 않은 Want to read 목록입니다. No results라고만 쓰여 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-first-avoid-dark.png">
+  <img src="figures/empty-causes-first-avoid.png" width="420" alt="피할 예. 아직 아무것도 추가하지 않은 읽고 싶은 책 목록입니다. 결과 없음이라고만 쓰여 있습니다.">
 </picture>
 
-**아직 추가한 것이 없습니다.** 화면에는 **No results**라고만 나와, 여기에 무엇이 모이고 어떻게 시작하는지 알 수 없습니다.
+**아직 추가한 것이 없습니다.** 화면에는 **결과 없음**이라고만 나와, 여기에 무엇이 모이고 어떻게 시작하는지 알 수 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/empty-causes-first-prefer-dark.png">
-  <img src="../figures/empty-causes-first-prefer.png" width="420" alt="권장. 똑같이 비어 있는 목록에 Books you save appear here와 Add book 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-first-prefer-dark.png">
+  <img src="figures/empty-causes-first-prefer.png" width="420" alt="권장. 똑같이 비어 있는 목록에 “저장한 책이 여기에 모입니다.”라는 문장과 책 추가 버튼이 있습니다.">
 </picture>
 
-**아직 추가한 것이 없습니다.** 여기에 무엇이 모이는지 문장으로 알려 주고, **Add book**으로 시작하게 합니다.
+**아직 추가한 것이 없습니다.** 여기에 무엇이 모이는지 문장으로 알려 주고, **책 추가**로 시작하게 합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/empty-causes-search-avoid-dark.png">
-  <img src="../figures/empty-causes-search-avoid.png" width="420" alt="피할 예. Want to read 목록에서 Middelmarch를 검색했지만 결과가 없습니다. No results라고만 쓰여 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-search-avoid-dark.png">
+  <img src="figures/empty-causes-search-avoid.png" width="420" alt="피할 예. 읽고 싶은 책 목록에서 미들마츠를 검색했지만 결과가 없습니다. 결과 없음이라고만 쓰여 있습니다.">
 </picture>
 
-**검색 결과가 없습니다.** 화면에는 **No results**라고만 나오고, 다음에 할 일은 알려 주지 않습니다.
+**검색 결과가 없습니다.** 화면에는 **결과 없음**이라고만 나오고, 다음에 할 일은 알려 주지 않습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/empty-causes-search-prefer-dark.png">
-  <img src="../figures/empty-causes-search-prefer.png" width="420" alt="권장. 같은 검색에 No book matches “Middelmarch”와 Clear search 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-search-prefer-dark.png">
+  <img src="figures/empty-causes-search-prefer.png" width="420" alt="권장. 같은 검색에 “‘미들마츠’와 일치하는 책이 없습니다.”라는 문장과 검색어 지우기 버튼이 있습니다.">
 </picture>
 
-**검색 결과가 없습니다.** 무엇을 찾았는지 문장에 그대로 보여 주고, **Clear search**로 검색을 지우게 합니다.
+**검색 결과가 없습니다.** 무엇을 찾았는지 문장에 그대로 보여 주고, **검색어 지우기**로 검색을 지우게 합니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/empty-causes-failed-avoid-dark.png">
-  <img src="../figures/empty-causes-failed-avoid.png" width="420" alt="피할 예. Want to read 목록을 불러오지 못했습니다. No results라고만 쓰여 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-failed-avoid-dark.png">
+  <img src="figures/empty-causes-failed-avoid.png" width="420" alt="피할 예. 읽고 싶은 책 목록을 불러오지 못했습니다. 결과 없음이라고만 쓰여 있습니다.">
 </picture>
 
-**목록을 불러오지 못했습니다.** 화면에는 **No results**라고만 나와, 문제가 생겼다는 것을 알 수 없습니다.
+**목록을 불러오지 못했습니다.** 화면에는 **결과 없음**이라고만 나와, 문제가 생겼다는 것을 알 수 없습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/empty-causes-failed-prefer-dark.png">
-  <img src="../figures/empty-causes-failed-prefer.png" width="420" alt="권장. 같은 목록에 The list could not be loaded와 Try again 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-failed-prefer-dark.png">
+  <img src="figures/empty-causes-failed-prefer.png" width="420" alt="권장. 같은 화면에 “목록을 불러오지 못했습니다.”라는 문장과 다시 시도 버튼이 있습니다.">
 </picture>
 
-**목록을 불러오지 못했습니다.** 무엇이 잘못됐는지 문장으로 알려 주고, **Try again**으로 다시 시도하게 합니다.
+**목록을 불러오지 못했습니다.** 무엇이 잘못됐는지 문장으로 알려 주고, **다시 시도**로 한 번 더 불러오게 합니다.
 
 <!-- end of the row -->
 

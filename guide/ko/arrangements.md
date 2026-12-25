@@ -32,20 +32,20 @@
 - **이름:** 정각은 레인 옆에 `muted`로 쓰고 제목과 같은 선에서 시작합니다. 레인 이름은 레인 위에 굵은 `caption`으로 씁니다. `6인실`처럼 이름에 덧붙이는 말은 [같은 크기](hierarchy.md#위계-단계마다-모양-정하기)의 레귤러로 더 옅게 이어 씁니다. 레인 이름과 첫 번째 정각의 선 사이에는 여백을 두세요. 컴포넌트에서는 20 px입니다. 더 가까우면 이름이 선 위에 얹힌 것처럼 보입니다. 이 지침에서 정한 규칙입니다.
 - **가장 중요한 내용이 축에서 한눈에 보이지 않으면 글로 쓰세요.** [제목이나 그 아래 설명](https://developer.apple.com/design/human-interface-guidelines/charting-data)에 **3:00까지 비어 있음**처럼 넣으세요. [두 번째 제목](layout.md#머리글은-짧게-쓰기)으로 만들지는 마세요. 이 내용을 보려고 [무언가를 눌러야](https://developer.apple.com/design/human-interface-guidelines/charts) 해서는 안 됩니다.
 
-**나쁜 예:** 두 사람의 회의를 높이가 같은 카드로 보여 줍니다. 30분이 2시간처럼 보이고, 빈 시간은 보이지 않습니다. **좋은 예:** 축 하나에 회의마다 걸리는 시간만큼의 길이로 놓고, 그 사이에 **Both free 2:00–3:30 PM**이라고 씁니다.
+**나쁜 예:** 두 사람의 회의를 높이가 같은 카드로 보여 줍니다. 30분이 2시간처럼 보이고, 빈 시간은 보이지 않습니다. **좋은 예:** 축 하나에 회의마다 걸리는 시간만큼의 길이로 놓고, 그 사이에 **둘 다 비어 있음 오후 2:00–3:30**이라고 씁니다.
 
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-time-axis-avoid-dark.png">
-  <img src="../figures/layout-time-axis-avoid.png" width="420" alt="피할 예. Mina와 Daniel의 12월 23일 수요일 일정이 높이가 같은 카드 여덟 개로 있습니다. Morning 아래에 네 개, Afternoon 아래에 네 개이며, 카드마다 일정 이름, 사람, 시작과 끝 시간이 있습니다. Standup은 30분이고 Interviews with Ines는 1시간 30분인데 길이가 같아 보이고, 두 사람이 모두 비는 시간도 보이지 않습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-time-axis-avoid-dark.png">
+  <img src="figures/layout-time-axis-avoid.png" width="420" alt="피할 예. 미나와 대니얼의 12월 23일 수요일 일정이 높이가 같은 카드 여덟 개로 있습니다. ‘오전’ 아래에 네 개, ‘오후’ 아래에 네 개이며, 카드마다 일정 이름, 사람, 시작과 끝 시간이 있습니다. ‘아침 회의’는 30분이고 ‘이네스와 인터뷰’는 1시간 30분인데 길이가 같아 보이고, 두 사람이 모두 비는 시간도 보이지 않습니다.">
 </picture>
 
 카드의 높이가 모두 같아 30분도 1시간 30분처럼 보입니다. 두 사람이 모두 비는 시간도 보이지 않습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-time-axis-prefer-dark.png">
-  <img src="../figures/layout-time-axis-prefer.png" width="420" alt="권장. 같은 날을 하나의 시간 축에 그리고 Mina와 Daniel의 레인을 나눴습니다. 일정마다 채움이 있고, 걸리는 시간만큼 깁니다. 1:40에 있는 현재 시각 선이 일정 위를 지납니다. 시간 선만 있는 빈 바탕에는 두 레인에 걸쳐 Both free 2:00–3:30 PM이라고 쓰여 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-time-axis-prefer-dark.png">
+  <img src="figures/layout-time-axis-prefer.png" width="420" alt="권장. 같은 날을 하나의 시간 축에 그리고 미나와 대니얼의 레인을 나눴습니다. 일정마다 채움이 있고, 걸리는 시간만큼 깁니다. 1:40에 있는 현재 시각 선이 일정 위를 지납니다. 시간 선만 있는 빈 바탕에는 두 레인에 걸쳐 ‘둘 다 비어 있음 오후 2:00–3:30’이라고 쓰여 있습니다.">
 </picture>
 
 일정마다 걸리는 시간만큼 길게 그렸습니다. 그래서 2:00부터 3:30까지 두 사람이 모두 비는 시간이 빈 바탕으로 눈에 띕니다.

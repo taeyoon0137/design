@@ -110,8 +110,8 @@
 
 **계정 편집.**
 
-- **아쉬운 예:** 이름이 한 열에, 값이 오른쪽 멀리 다른 열에 있고, 똑같은 행이 여섯 개 이어집니다. **Save**는 넓은 창의 맨 아래에 있어 [저장할 내용에서 멉니다](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/).
-- **나은 예:** 이름은 모두 [입력란 위](https://www.nngroup.com/articles/form-design-white-space/)에 있고, 관련 있는 입력란은 [제목 아래에 묶여](https://www.nngroup.com/articles/form-design-white-space/) 있습니다. **Add website**는 웹사이트 묶음의 끝에 있습니다. 넓은 창에서는 **Save**를 마지막 묶음에서 `gap-part`만큼 띄워 그 뒤에 둡니다.
+- **아쉬운 예:** 이름이 한 열에, 값이 오른쪽 멀리 다른 열에 있고, 똑같은 행이 여섯 개 이어집니다. **저장**은 넓은 창의 맨 아래에 있어 [저장할 내용에서 멉니다](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/).
+- **나은 예:** 이름은 모두 [입력란 위](https://www.nngroup.com/articles/form-design-white-space/)에 있고, 관련 있는 입력란은 [제목 아래에 묶여](https://www.nngroup.com/articles/form-design-white-space/) 있습니다. **웹사이트 추가**는 웹사이트 묶음의 끝에 있습니다. 넓은 창에서는 **저장**을 마지막 묶음에서 `gap-part`만큼 띄워 그 뒤에 둡니다.
 
 **즐겨찾기와 나머지로 나눈 목록.**
 

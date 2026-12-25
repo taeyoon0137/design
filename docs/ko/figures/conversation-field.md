@@ -7,7 +7,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-field-one-dark.png">
-  <img src="../figures/conversation-field-one.png" width="420" alt="한 줄. 입력란에 Is the window table free?가 있고 높이는 같습니다. 보내기 버튼은 같은 자리에서 진해졌습니다.">
+  <img src="../figures/conversation-field-one.png" width="420" alt="한 줄. 입력란에 창가 자리도 비어 있나요?가 있고 높이는 같습니다. 보내기 버튼은 같은 자리에서 진해졌습니다.">
 </picture>
 
 **한 줄을 썼을 때.** 높이는 그대로이고 보내기 버튼만 진해집니다. 이제 누를 수 있다는 뜻입니다.
@@ -21,7 +21,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-field-answer-dark.png">
-  <img src="../figures/conversation-field-answer.png" width="420" alt="답변이 나오는 동안. 질문 아래에 고리 모양 표시와 Reading the menu가 있습니다. 입력란은 다시 한 줄이고, 같은 자리에서 보내기가 중지로 바뀌었습니다.">
+  <img src="../figures/conversation-field-answer.png" width="420" alt="답변이 나오는 동안. 질문 아래에 고리 모양 표시와 메뉴를 읽는 중이라는 글이 있습니다. 입력란은 다시 한 줄이고, 같은 자리에서 보내기가 중지로 바뀌었습니다.">
 </picture>
 
 **답변이 나오는 동안.** 같은 자리에서 보내기가 중지로 바뀝니다. 바뀌는 것은 버튼 안의 아이콘뿐입니다.

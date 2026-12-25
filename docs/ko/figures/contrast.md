@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/contrast-avoid-light-dark.png">
-  <img src="../figures/contrast-avoid-light.png" width="420" alt="피할 예. 라이트 테마의 메시지 네 개입니다. Mina Seo 같은 보낸 사람 이름은 회색이고, 미리보기와 시간은 너무 옅어서 거의 보이지 않습니다.">
+  <img src="../figures/contrast-avoid-light.png" width="420" alt="피할 예. 라이트 테마의 메시지 네 개입니다. 서미나 같은 보낸 사람 이름은 회색이고, 미리보기와 시간은 너무 옅어서 거의 보이지 않습니다.">
 </picture>
 
 미리보기와 시간에 disabled 색을 썼습니다. 읽을 글자에 쓰는 색이 아니어서 거의 보이지 않습니다.

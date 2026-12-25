@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/text-in-focus-avoid-dark.png">
-  <img src="../figures/text-in-focus-avoid.png" width="420" alt="피할 예. 단순한 크로스페이드로 제목이 About 글로 바뀝니다. 150ms에 제목 One line a day.와 세 문단이 겹쳐 있고, 양쪽 모두 반쯤 보입니다.">
+  <img src="../figures/text-in-focus-avoid.png" width="420" alt="피할 예. 단순한 크로스페이드로 제목이 소개 글로 바뀝니다. 150ms에 제목 ‘하루에 한 줄.’과 세 문단이 겹쳐 있고, 양쪽 모두 반쯤 보입니다.">
 </picture>
 
 단순한 크로스페이드에서는 중간에 제목과 글이 겹칩니다. 그 순간에는 어느 쪽도 읽기 어렵습니다.

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-grid-avoid-dark.png">
-  <img src="../figures/layout-grid-avoid.png" width="420" alt="피할 예. Pick up My Ántonia라는 시트에 시간 네 개, 입력란, Another day와 Pick up 버튼이 있고, 그 뒤에 너비가 같은 네 열이 그려져 있습니다. 시간은 마지막 열에 못 미쳐 끝나고, 두 버튼 사이의 간격은 둘째 열 안에 있습니다. 시작과 끝이 열에 맞는 것은 입력란뿐입니다.">
+  <img src="../figures/layout-grid-avoid.png" width="420" alt="피할 예. ‘나의 안토니아 받기’라는 시트에 시간 네 개, 입력란, ‘다른 날 고르기’와 ‘받기’ 버튼이 있고, 그 뒤에 너비가 같은 네 열이 그려져 있습니다. 시간은 마지막 열에 못 미쳐 끝나고, 두 버튼 사이의 간격은 둘째 열 안에 있습니다. 시작과 끝이 열에 맞는 것은 입력란뿐입니다.">
 </picture>
 
 시간은 마지막 열에 못 미쳐 끝나고, 버튼 사이의 간격은 열 한가운데에 걸립니다. 묶음마다 너비를 제각각 나눴기 때문입니다.

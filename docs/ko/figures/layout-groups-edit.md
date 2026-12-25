@@ -2,19 +2,19 @@
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-avoid-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/layout-groups-edit-avoid-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-avoid-dark.png">
-  <img src="../figures/layout-groups-edit-avoid.png" width="860" alt="피할 예. City Library를 편집하는 넓은 창입니다. 똑같은 행 여섯 개에서 이름은 왼쪽 가장자리에, 입력란은 오른쪽 가장자리에 있고, Add website와 Save는 창 아래쪽에 있습니다.">
+  <img src="../figures/layout-groups-edit-avoid.png" width="860" alt="피할 예. 시립도서관 계정을 편집하는 넓은 창입니다. 똑같은 행 여섯 개에서 이름은 왼쪽 가장자리에, 입력란은 오른쪽 가장자리에 있고, ‘웹사이트 추가’와 ‘저장’ 버튼은 창 아래쪽에 있습니다.">
 </picture>
 
-이름과 입력란이 양쪽 가장자리로 떨어져 있고 여섯 행이 모두 똑같습니다. Add website도 주소와 멀리 떨어져 있습니다.
+이름과 입력란이 양쪽 가장자리로 떨어져 있고 여섯 행이 모두 똑같습니다. ‘웹사이트 추가’ 버튼도 주소와 멀리 떨어져 있습니다.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-prefer-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/layout-groups-edit-prefer-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-prefer-dark.png">
-  <img src="../figures/layout-groups-edit-prefer.png" width="860" alt="권장. 같은 값 여섯 개를 더 높은 창에 담았습니다. 이름은 각 입력란 위에 있고, 입력란은 제목 Sign-in, Websites, Account recovery 아래에 나뉘어 있습니다. Add website는 두 번째 묶음의 끝에 있고 Save는 마지막 묶음 다음에 있습니다.">
+  <img src="../figures/layout-groups-edit-prefer.png" width="860" alt="권장. 같은 값 여섯 개를 더 높은 창에 담았습니다. 이름은 각 입력란 위에 있고, 입력란은 제목 ‘로그인’, ‘웹사이트’, ‘계정 복구’ 아래에 나뉘어 있습니다. ‘웹사이트 추가’ 버튼은 두 번째 묶음의 끝에 있고 ‘저장’ 버튼은 마지막 묶음 다음에 있습니다.">
 </picture>
 
-이름이 입력란 바로 위에 있고 묶음마다 제목이 있습니다. Add website는 주소 묶음의 끝에 있습니다.
+이름이 입력란 바로 위에 있고 묶음마다 제목이 있습니다. ‘웹사이트 추가’ 버튼은 주소 묶음의 끝에 있습니다.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-avoid-blurred-narrow-dark.png">

@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-list-avoid-dark.png">
-  <img src="../figures/layout-groups-list-avoid.png" width="420" alt="피할 예. 파일 목록입니다. 회색의 작은 제목이 Favorites와 Other files 묶음을 나타냅니다. 이름 앞의 아이콘은 강한 파란색, 초록색, 빨간색입니다.">
+  <img src="../figures/layout-groups-list-avoid.png" width="420" alt="피할 예. 파일 목록입니다. 회색의 작은 제목이 ‘즐겨찾기’와 ‘다른 파일’ 묶음을 나타냅니다. 이름 앞의 아이콘은 강한 파란색, 초록색, 빨간색입니다.">
 </picture>
 
 아이콘의 색이 파일 이름과 작은 제목보다 강합니다. 그래서 세 가지 색에 먼저 눈이 갑니다.
