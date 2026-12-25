@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.1
+
+- The writing chapter now keeps a title in one piece, without a first person, and leaves whole sentences to the description.
+
 ## v1.2.0
 
 - The writing chapter now says how to write the one sentence that introduces a product, in English and in Korean.
