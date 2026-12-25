@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.4
+
+- The home page has a new title in English and Korean.
+
 ## v1.2.3
 
 - Choose words by their exact meaning, and the Korean guide now does so throughout.
