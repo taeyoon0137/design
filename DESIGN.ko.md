@@ -12,7 +12,7 @@ colors:
     fill: "rgb(8 30 53 / 4.5%)" # The one soft gray. Shows where a button, a choice, a group or an entry ends
     hover: "rgb(8 30 53 / 4.5%)" # Fill under the pointer
     chosen: "rgb(18 30 55 / 8%)" # What is being pressed, and the open item in navigation
-    shade: "rgb(21 30 47 / 12%)" # Covers the screen behind a sheet or dialog
+    shade: "rgb(23 30 49 / 8%)" # Covers the screen behind a sheet or dialog
     shade-sharp: "rgb(22 30 44 / 32.5%)" # The same where people turn off transparency, so nothing behind it is blurred
     text: "#1d1e1f" # Titles, body, values
     muted: "#4b4d52" # Supporting text people still need to read
@@ -35,7 +35,7 @@ colors:
     fill: "rgb(213 227 254 / 11.2%)"
     hover: "rgb(213 227 254 / 11.2%)"
     chosen: "rgb(219 231 255 / 17%)"
-    shade: "rgb(0 0 0 / 40%)"
+    shade: "rgb(0 0 0 / 28%)"
     shade-sharp: "rgb(0 0 0 / 60%)"
     text: "#e6e7e9"
     muted: "#a7aab1"
@@ -58,7 +58,7 @@ colors:
     fill: "rgb(30 30 30 / 4.5%)"
     hover: "rgb(30 30 30 / 4.5%)"
     chosen: "rgb(30 30 30 / 8%)"
-    shade: "rgb(30 30 30 / 12%)"
+    shade: "rgb(30 30 30 / 8%)"
     shade-sharp: "rgb(30 30 30 / 32.5%)"
     text: "#1e1e1e"
     muted: "#4d4d4d"
@@ -80,7 +80,7 @@ colors:
     fill: "rgb(231 231 231 / 11%)"
     hover: "rgb(231 231 231 / 11%)"
     chosen: "rgb(231 231 231 / 17%)"
-    shade: "rgb(0 0 0 / 40%)"
+    shade: "rgb(0 0 0 / 28%)"
     shade-sharp: "rgb(0 0 0 / 60%)"
     text: "#e7e7e7"
     muted: "#aaaaaa"

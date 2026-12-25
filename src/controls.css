@@ -653,8 +653,6 @@ main:has(.days) { overflow-x: clip } /* the empty side of the last cell reaches 
 
 /* One of two to five views. */
 :is(.list, .panel) .row:has(> .segmented) { --high: max(28px, var(--design-size-row) - 16px); display: flex; flex-wrap: wrap; gap: 12px; padding-block: calc((var(--design-size-row) - var(--high)) / 2) }
-.panel > .row:has(> .segmented):first-child { padding-top: var(--side) } /* as far from the edge above or below as from the one beside it */
-.panel > .row:has(> .segmented):last-child { padding-bottom: var(--side) }
 :is(.list, .panel) .row > :where(:has(+ .segmented)) { flex: 9999 0 auto; max-width: 100% }
 :is(.list, .panel) .row > .segmented { --corner: var(--design-radius-xs); flex: 1 0 auto; max-width: 100%; margin-block: 0 }
 .segmented { --corner: var(--design-radius-sm); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 2px; border-radius: var(--corner); background: var(--design-fill) }
@@ -1018,12 +1016,13 @@ dialog > form > button { --tall: var(--main) }
 @starting-style { .sheet[open] { opacity: 1; scale: 1; translate: 0 calc(100% + 24px) } }
 /* The way out is as far from the top as from the side, and its corner and the corner of the sheet have one center.
    The bar holds only buttons. The title is an h2 below it, on the line of the content, so its distance to the button and its distance to its rows are two values. */
-:is(.sheet, .sheet > form) > .top { grid-template-columns: var(--tall) minmax(0, 1fr) var(--tall); min-height: 0; margin: 0; padding-block: var(--edge) 0 }
-:is(.sheet, .sheet > form) > .top > .icon { background-color: var(--design-fill); color: var(--design-muted) }
+:is(.sheet, .sheet > form) > .top { --tall: calc(1.5 * var(--design-size-symbol)); grid-template-columns: var(--tall) minmax(0, 1fr) var(--tall); min-height: 0; margin: 0; padding-block: var(--edge) 0 }
+/* The way out has to be found, not looked at first. So its fill is only half a symbol larger than the symbol, and it is pressed as large as any other button. */
+:is(.sheet, .sheet > form) > .top > .icon { border-radius: var(--design-radius-xs); background-color: var(--design-fill); color: var(--design-muted); &::before { inset: min(0px, (var(--tall) - var(--control)) / 2) } }
 /* A sheet that only lists places or choices needs no line for the button alone. Its h2 stands in the .top, before the button. The center of the button is the center of the corner beside it, so its distance to the top, to the side and to the curve is the same. */
-:is(.sheet, .sheet > form) > .top:has(> h2) { --tall: var(--small); --in: calc(var(--design-radius-lg) - var(--tall) / 2); grid-template-columns: minmax(0, 1fr) auto; padding-block-start: var(--in) }
+:is(.sheet, .sheet > form) > .top:has(> h2) { --in: calc(var(--design-radius-lg) - var(--tall) / 2); grid-template-columns: minmax(0, 1fr) auto; padding-block-start: var(--in) }
 :is(.sheet, .sheet > form) > .top > h2 { grid-column: 1; padding-block: .25em; text-align: start; font: var(--design-type-heading); font-weight: var(--design-font-weight-strong) }
-:is(.sheet, .sheet > form) > .top > h2 + .icon { grid-column: 2; margin-inline-end: calc(var(--in) - var(--edge)); border-radius: calc(var(--design-radius-lg) - var(--in)); &::before { inset: calc((var(--small) - var(--control)) / 2) } }
+:is(.sheet, .sheet > form) > .top > h2 + .icon { grid-column: 2; margin-inline-end: calc(var(--in) - var(--edge)); border-radius: calc(var(--design-radius-lg) - var(--in)) }
 dialog h2[tabindex="-1"] { outline: 0 } /* it has the focus when the sheet opens, so its name is heard first and no button looks chosen */
 /* In a sheet longer than the screen the way out stays in sight, and what scrolls goes out of focus under it, not at the edge of the sheet. */
 :is(.sheet, .sheet > form) > .top::before, :is(.sheet, .sheet > form) > .top::after { inset-inline: calc(-1 * var(--edge)); border-radius: var(--design-radius-lg) var(--design-radius-lg) 0 0 }

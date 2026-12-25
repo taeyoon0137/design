@@ -140,7 +140,7 @@ That the limit follows from what stays in sight is a decision of this guide.
 | --- | --- |
 | Nothing is written | Send, off, without the dark fill |
 | Something is written | Send, dark |
-| An answer is on its way, and the field is empty | Stop, with a filled square as its symbol |
+| An answer is on its way, and the field is empty | Stop, dark, with a filled square as its symbol. It is the main thing people can do now |
 | An answer is on its way, and people have written something | Send in the usual place, Stop beside it. If the product cannot take a message now, Stop stays alone, and the field keeps the text |
 
 The table is a decision of this guide. Faults follow from the shared place, so take care of each:
@@ -162,7 +162,7 @@ The table is a decision of this guide. Faults follow from the shared place, so t
 
 ## Ask for an approval
 
-When work cannot go on without a yes, the question takes the place of the field. People answer where they write, and nobody can miss it. The [three answers and their order](controls.md#buttons) are decided. This is the order of what stands above them, a decision of this guide:
+When work cannot go on without a yes, the question takes the place of the field. People answer where they write, and nobody can miss it. [Controls](controls.md#buttons) has the three answers, their order and how to choose the filled one. This is the order of what stands above them, a decision of this guide:
 
 1. **Who asks,** and for what kind of thing: a `caption` in `muted`, with a symbol of one color. `Assistant · Send a form`
 2. **What will happen, and to what.** A `heading`, the largest text on the card. Take the thing people recognize, such as the address, the file or the amount. `Send to booking.example.com`. Not `Permission required`.
@@ -184,8 +184,6 @@ When work cannot go on without a yes, the question takes the place of the field.
 2. The line people read [stays where it is](#new-messages-and-the-scroll). If something follows the card, the card closes in one movement, and what is below moves up. If the card is the last thing, it keeps its height, or the whole conversation would come down.
 
 This is a decision of this guide.
-
-<!-- pending: decision | whether Always allow is also the filled answer when each request has to be judged anew, such as one of a child to a parent -->
 
 **For a question that is no approval,** such as which of three rooms, the card has the same head. The answers are rows. A row gets a second line only if its name does not say enough to choose. The last row lets people [write something else](controls.md#choosing). For a day, a time or an amount, take the control from [Choosing](controls.md#choosing).
 

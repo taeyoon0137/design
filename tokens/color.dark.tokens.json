@@ -9,7 +9,7 @@
     "fill": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.11, "hex": "#e7e7e7" } },
     "hover": { "$value": "{color.fill}" },
     "chosen": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.17, "hex": "#e7e7e7" } },
-    "shade": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.4, "hex": "#000000" } },
+    "shade": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.28, "hex": "#000000" } },
     "shade-sharp": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.6, "hex": "#000000" } },
     "text": { "$value": "{gray.dark.20}" },
     "muted": { "$value": "{gray.dark.17}" },

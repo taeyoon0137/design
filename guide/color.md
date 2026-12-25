@@ -180,7 +180,7 @@ Sender in text, preview in step 15: the previews stay quiet and can still be rea
 | `fill` | `#081e35` 4.5% | `#d5e3fe` 11.2% | `#1e1e1e` 4.5% | `#e7e7e7` 11% | The one soft gray. Shows where a button, a choice, a group or an entry ends | The gray of your palette, not System fill |
 | `hover` | `#081e35` 4.5% | `#d5e3fe` 11.2% | `#1e1e1e` 4.5% | `#e7e7e7` 11% | Fill under the pointer | Built into system controls |
 | `chosen` | `#121e37` 8% | `#dbe7ff` 17% | `#1e1e1e` 8% | `#e7e7e7` 17% | What is being pressed, and the open item in navigation | Built into system controls |
-| `shade` | `#151e2f` 12% | `#000000` 40% | `#1e1e1e` 12% | `#000000` 40% | Covers the screen behind a sheet or dialog | Built into sheets and alerts |
+| `shade` | `#171e31` 8% | `#000000` 28% | `#1e1e1e` 8% | `#000000` 28% | Covers the screen behind a sheet or dialog | Built into sheets and alerts |
 | `shade-sharp` | `#161e2c` 32.5% | `#000000` 60% | `#1e1e1e` 32.5% | `#000000` 60% | The same where people turn off transparency, so nothing behind it is blurred | Built into sheets and alerts |
 | `text` | `#1d1e1f` | `#e6e7e9` | `#1e1e1e` | `#e7e7e7` | Titles, body, values | `primary` |
 | `muted` | `#4b4d52` | `#a7aab1` | `#4d4d4d` | `#aaaaaa` | Supporting text people still need to read | The gray of your palette, not `secondary` |

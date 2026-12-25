@@ -29,7 +29,15 @@
 3. **얼마나 크게 할까?** 한 묶음을 이루는 버튼은 크기가 같습니다. [권하는 버튼은 크기가 아니라 스타일로 드러냅니다](https://developer.apple.com/design/human-interface-guidelines/buttons#Style). [모양](shape-and-depth.md#rounded-square-or-fully-round)도 같아야 한다는 것은 이 지침에서 정한 규칙입니다.
 4. **어디에 둘까?** [버튼이 작용하는 대상 곁에](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy), [충분한 여백을 두고](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices) 놓습니다. 행 안, 휴대폰, 넓은 창에서의 자리는 [레이아웃](layout.md#pairs-on-one-line)에 있습니다. 경고에서 버튼 두 개가 나란히 있으면 누를 가능성이 높은 버튼을 [끝 쪽에, 위아래로 쌓았으면 맨 위에](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons) 둡니다.
 
-**승인을 요청할 때는 답을 위아래로 쌓으세요.** 이 지침에서 정한 규칙입니다. 권한처럼 무언가를 승인해 달라고 묻는 카드에는 답을 정확히 세 개, 위에서 아래로 놓습니다. **항상 허용**, **한 번만 허용**, **거부**입니다. 채움이 있는 버튼은 **항상 허용**입니다. 카드가 넓으면 세 버튼을 같은 너비로 한 줄에 놓고, 채움이 있는 버튼을 [경고에서처럼](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons) 끝 쪽에 둡니다. 그러면 카드가 낮아져서 읽던 내용이 더 많이 보입니다. 나중에 답해도 되는 질문이면 맨 위에 닫기 아이콘을 둡니다. 닫기는 [*나중에*](conversation.md#ask-for-an-approval)라는 뜻이지 네 번째 답이 아닙니다. 다른 말로 답하고 싶으면 평소처럼 글로 입력합니다. [연결을 기다리는 기기](cases/scan.md)를 연결할 때처럼 한 번만 일어나는 일은 예외입니다. 항상 허용할 것이 없으므로 예와 아니요, 두 가지 답만 둡니다. 이 방식은 승인에만 씁니다. 다른 질문에서는 순서와 강조를 위의 단계에 따라 정하고, 잃을 수 있는 것이 있으면 [삭제와 실행 취소](#deleting-and-undoing)도 따릅니다.
+**승인을 요청할 때는 답을 위아래로 쌓으세요.** 이 지침에서 정한 규칙입니다. 권한처럼 무언가를 승인해 달라고 묻는 카드에는 답을 정확히 세 개, 위에서 아래로 놓습니다. **항상 허용**, **한 번만 허용**, **거부**입니다. 채움이 있는 버튼은 많아야 하나이고, [경고에서처럼](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons) 맨 위에 둡니다. 회색 버튼 사이에는 두지 않습니다. **한 번만 허용**을 채운다면 **항상 허용**보다 위로 올립니다. 카드가 넓으면 세 버튼을 같은 너비로 한 줄에 놓고, 채움이 있는 버튼을 끝 쪽에 둡니다. 그러면 카드가 낮아져서 읽던 내용이 더 많이 보입니다. 나중에 답해도 되는 질문이면 맨 위에 닫기 아이콘을 둡니다. 닫기는 [*나중에*](conversation.md#ask-for-an-approval)라는 뜻이지 네 번째 답이 아닙니다. 다른 말로 답하고 싶으면 평소처럼 글로 입력합니다. [연결을 기다리는 기기](cases/scan.md)를 연결할 때처럼 한 번만 일어나는 일은 예외입니다. 항상 허용할 것이 없으므로 예와 아니요, 두 가지 답만 둡니다. 이 방식은 승인에만 씁니다. 다른 질문에서는 순서와 강조를 위의 단계에 따라 정하고, 잃을 수 있는 것이 있으면 [삭제와 실행 취소](#deleting-and-undoing)도 따릅니다.
+
+**어느 답을 채울지는 제품의 의도와 사용자의 의도를 저울질해 정하세요.** 시스템은 [사람들이 고를 가능성이 가장 큰 답](https://developer.apple.com/design/human-interface-guidelines/buttons#Role)을 채웁니다. 그 답은 제품마다, 요청마다 다르므로 매번 물어봐야 합니다. 다음 질문은 이 지침에서 정한 규칙입니다.
+
+1. **사용자는 무엇을 하러 왔나요?** 어느 답이 가장 덜 방해하면서 그 일을 끝내 주나요?
+2. **제품은 무엇을 내세우나요?** 알아서 일하는 제품은 덜 묻고 싶어 합니다. 신중함을 믿고 쓰는 제품은 단계마다 보여 주고 싶어 합니다.
+3. **잘못 허용하면 무엇을 잃나요?** 되돌릴 수 있나요?
+
+세 질문의 답이 같은 버튼을 가리키면 그 버튼을 채웁니다. 제품에만 이로운 답은 채우지 않습니다. 사용자가 원하지 않는 쪽으로 이끄는 것은 [기만적인 디자인](https://www.nngroup.com/articles/deceptive-patterns/)입니다. 그래서 아직 취소할 수 있는 예약에는 **항상 허용**을 채웁니다. 자녀가 부모에게 보낸 요청처럼 매번 판단해야 하는 일에는 **한 번만 허용**을 채웁니다. 영구 삭제에는 아무것도 채우지 않습니다. [삭제 버튼은 절대 주요 버튼이 아니기](#deleting-and-undoing) 때문입니다.
 
 **무엇에 동의하는지 정확히 보여 주세요.** 계정과 금액처럼 [중요한 정보를 알아볼 수 있어야](https://cheatsheetseries.owasp.org/cheatsheets/Transaction_Authorization_Cheat_Sheet.html) 합니다. 대상이나 값은 절대 줄여 쓰지 않습니다. 카드가 너무 길어지면 동의할 내용을 적은 부분만 스크롤됩니다. 글자를 크게 키웠거나 휴대폰을 가로로 눕혔을 때는 그 위의 내용까지 함께 스크롤되어도 됩니다. 어느 경우든 답은 계속 보입니다. 이렇게 스크롤하는 방식은 이 지침에서 정한 규칙입니다. 이런 카드가 입력란 자리에 나타날 때 답 위에 무엇을 두는지는 [대화](conversation.md#ask-for-an-approval)에 있습니다.
 
@@ -134,7 +142,7 @@
 
 **시트 상단:**
 
-1. 닫기 버튼은 맨 위 [시작 쪽](https://developer.apple.com/design/human-interface-guidelines/sheets#iOS-iPadOS)에 있습니다. [표준 닫기 아이콘](https://developer.apple.com/design/human-interface-guidelines/toolbars#Navigation)을 쓰고 옆에 글을 붙이지 않습니다.
+1. 닫기 버튼은 맨 위 [시작 쪽](https://developer.apple.com/design/human-interface-guidelines/sheets#iOS-iPadOS)에 있습니다. [표준 닫기 아이콘](https://developer.apple.com/design/human-interface-guidelines/toolbars#Navigation)을 쓰고 옆에 글을 붙이지 않습니다. 필요할 때 찾을 수 있으면 되고 먼저 눈에 띌 필요는 없으므로, 다른 버튼보다 확실히 작게 그립니다. 누를 수 있는 범위는 [가로세로 44포인트 이상](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices)을 지킵니다. 작게 보이게 하는 것은 이 지침에서 정한 규칙입니다.
 2. 제목은 `heading`으로 쓰고 [할 일을 말합니다](https://developer.apple.com/design/human-interface-guidelines/modality#Best-practices).
 
 시트에 장소나 선택지 목록만 있으면 한 줄로 충분합니다. 한쪽에 제목을, 반대쪽 끝에 닫기 버튼을 둡니다. 제목은 첫 행처럼 보이지 않도록 이때도 `heading`으로 씁니다. 버튼의 중심은 곁에 있는 시트 모서리의 중심에 맞춥니다. 그러면 [안팎으로 겹친 모서리](shape-and-depth.md)가 늘 그렇듯 위, 옆, 곡선까지의 거리가 모두 같아집니다. 버튼 한 줄과 제목 한 줄을 따로 두면 정작 보러 온 내용보다 상단이 더 높아집니다. 이 지침에서 정한 규칙입니다.

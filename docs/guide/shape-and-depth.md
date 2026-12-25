@@ -170,7 +170,7 @@ Use blur often. This is a decision of this guide. The [table](#specifications) h
 - **While something changes.** Two texts that swap places go out of focus as they do. A short text that people open to read can [come into focus word by word](motion.md#let-a-text-come-into-focus). [Motion](motion.md) has the timing. At rest, nothing in front is blurred.
 - **Blur has no ranks.** In [the same study](https://www.cvast.tuwien.ac.at/sites/default/files/bibcite/168/kos_vissym2002.pdf), people could tell two degrees of blur apart, but not say how blurred one thing was. Do not show importance with it.
 
-<!-- pending: decision | how strong the blur behind a sheet is, or whether the shade alone is enough there, whether the state behind the form sheet of a first run on iPhone has to be readable, and the value of the blur that hides content. No token yet for the last -->
+<!-- pending: decision | whether the state behind the form sheet of a first run on iPhone has to be readable, and the value of the blur that hides content. No token yet for the last -->
 
 When people ask for less transparency, [backgrounds have to be opaque](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency). In the web files, bars and columns that stay then are opaque and the shade behind a sheet is darker. [Motion](motion.md#reduced-motion) says what changes with less movement.
 
