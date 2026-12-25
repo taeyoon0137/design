@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.3
+
+- Choose words by their exact meaning, and the Korean guide now does so throughout.
+
 ## v1.2.2
 
 - The section on introducing a product keeps only the rules that have a source and change the sentence.
