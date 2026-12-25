@@ -90,7 +90,7 @@ refocus.place = (page, change, was, now) => {
 }
 
 // A text comes into focus word by word, in the order people read it. The first words are sharp at once, so nobody waits for the last ones. Afterwards it is one text again, for a selection and a screen reader.
-const read = (element, delay = 0) => {
+const read = (element, delay = 0, apart = 9) => {
   if (reduced()) { element.animate({ opacity: [0, 1] }, { duration: 150, delay, easing: 'ease-out', fill: 'backwards' }); return } // as a whole and without the blur
   const texts = [], walk = document.createTreeWalker(element, NodeFilter.SHOW_TEXT)
   while (walk.nextNode()) if (walk.currentNode.data.trim()) texts.push(walk.currentNode)
@@ -100,7 +100,7 @@ const read = (element, delay = 0) => {
     text.replaceWith(run)
     return [run, text]
   })
-  const words = runs.flatMap(([run]) => [...run.children]), step = Math.min(9, 700 / words.length)
+  const words = runs.flatMap(([run]) => [...run.children]), step = Math.min(apart, 700 / words.length)
   const moves = words.map((word, n) => word.animate({ opacity: [0, 1], filter: ['blur(.5em)', 'blur(0)'] }, { duration: 550, delay: delay + n * step, easing: 'ease-out', fill: 'backwards' }))
   element.reading = Promise.allSettled(moves.map(move => move.finished)).then(() => { for (const [run, text] of runs) run.replaceWith(text); element.reading = null })
 }

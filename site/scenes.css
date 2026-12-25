@@ -5,6 +5,11 @@
 
 /* ---------- The first page ---------- */
 
+/* Who comes from outside sees the page get sharp in its place: the title in the order of reading, then one group after the other, each with its heading. Nothing travels. scenes.js finds what is in sight and gives it its turn. */
+.arriving:not(.arrives) :is(.home :is(h1, header p, .find, .names), .shelf, .site, .foot, .book > *) { opacity: 0 }
+.arrives :is(.site, .chapters) { animation: come .45s ease-out backwards }
+.arrives .comes { animation: come .45s ease-out var(--turn) backwards }
+
 /* The title of the group gets as dark as the names while people point into it, so they see where they are. */
 .home .names h2 { transition: color var(--design-motion-fade) }
 @media (hover: hover) { .home .names section:has(a:hover) h2 { color: var(--design-text) } }
