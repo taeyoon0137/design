@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.2
+
+- The section on introducing a product keeps only the rules that have a source and change the sentence.
+
 ## v1.2.1
 
 - The writing chapter now keeps a title in one piece, without a first person, and leaves whole sentences to the description.
