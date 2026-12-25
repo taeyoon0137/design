@@ -67,7 +67,7 @@ The title says what they are, and the rows show how many. The line between them 
 
 ## Introduce the product
 
-The title of a front page, the line in a store and the description of a repository have the same job: someone who has never heard of the product now knows what it is. Write one plain sentence or two short ones. It may be long, if every part of it is a fact. A slogan leaves the job to the next line. This is a decision of this guide.
+The title of a front page, the line in a store and the description of a repository have the same job: someone who has never heard of the product now knows what it is. A title is one line in one piece. It may be long, if every part of it is a fact. A slogan leaves the job to the next line, and a title cut into two sentences reads like the start of a manual. Speak of the product, not of yourself: no `I` and no `my`. A description below the title or in a store has room for whole sentences. These are decisions of this guide.
 
 1. **Say what it is and what it does.** [Begin with that](https://www.ycombinator.com/blog/how-to-pitch-your-company/), not with the problem or the reason it was made.
 2. **Put a fact where the praise would stand.** [Definite and concrete words](https://www.gutenberg.org/files/37134/37134-h/37134-h.htm) hold attention. Name what is in it, what people do with it or what it leaves out.
@@ -295,16 +295,16 @@ An English phrase names the thing first: `a guide for …`. In Korean everything
 | --- | --- | --- | --- |
 | One layer in front of a noun, never a description inside a description | `바쁜 직장인이 건강한 식단을 챙기기 위해 만든 간편한 식단 관리 앱` | `먹은 음식을 사진으로 남기면 하루 영양을 계산해 줍니다.` | [Stacked modifiers are hard to read](https://www.korean.go.kr/nkview/nklife/2012_1/22_0106.pdf) |
 | A verb in place of nouns tied together | `효과적인 읽기의 방법` | `효과적으로 읽는 방법` | [National Institute of Korean Language](https://www.korean.go.kr/nkview/nklife/2012_1/22_0108.pdf) |
-| A verb at the end, once the phrase is long | `가족이 함께 일정을 공유하고 관리할 수 있는 캘린더 서비스` | `가족의 일정을 한 달력에 모아 보여 줍니다.` | [Too many endings in a noun weaken a text](https://sgsg.hankyung.com/tag/20230829104512053) |
+| A verb at the end of a description, once the phrase is long | `가족이 함께 일정을 공유하고 관리할 수 있는 캘린더 서비스` | `가족의 일정을 한 달력에 모아 보여 줍니다.` | [Too many endings in a noun weaken a text](https://sgsg.hankyung.com/tag/20230829104512053) |
 | No description without an exact meaning | `스마트한 가계부` | `카드 문자를 읽어 지출을 적는 가계부` | [Ministry of Government Legislation](https://opinion.lawmaking.go.kr/file/static/pdf/CF1704) |
 
-- **A short phrase may end in a noun,** if one description leads to a thing everyone knows: [`어느 플랫폼에서든 사용할 수 있는 system-ui 대체 글꼴`](https://github.com/orioncactus/pretendard).
+- **A title ends in the noun that says what it is,** without `-입니다`. One description leads to it, with at most two verbs joined by `-고`: `먹은 음식을 기록하고 영양을 계산하는 앱`. Another in use: [`어느 플랫폼에서든 사용할 수 있는 system-ui 대체 글꼴`](https://github.com/orioncactus/pretendard).
 - **Take `-을 위한` and `-기 위해` apart.** Who does what? If the verb says more, write the verb: not `기록을 위한 앱` but `기록하는 앱`.
-- **If you stop for breath, make two sentences.** The first says what it is, the second how it differs.
+- **If you stop for breath, take something out of a title.** Only in a description, make two sentences: the first says what it is, the second how it differs.
 
 Read two sentences in use aloud: [`한글라이즈는 외래어를 한글로 변환하는 도구입니다.`](https://github.com/hangulize/hangulize) and [`프로그래밍 문제를 풀고 온라인으로 채점받을 수 있는 곳입니다.`](https://www.acmicpc.net) Both unfold from the front, and nobody has to go back.
 
-The last two rules, and the order of the words above, are decisions of this guide.
+These three rules, and the order of the words above, are decisions of this guide.
 
 ### Spaces and particles
 
