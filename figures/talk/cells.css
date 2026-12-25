@@ -1,0 +1,6 @@
+/* Several moments of one screen on one ground, each with its name above it. */
+.shot:has(> .cell) { row-gap: var(--design-space-6) }
+.cell { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; gap: var(--design-space-3) }
+.cell > h2 { margin: 0; color: var(--design-text); font: var(--design-type-label); font-weight: var(--design-font-weight-strong); text-box: trim-both cap alphabetic }
+.cell > iframe { border-radius: var(--design-radius-md) }
+.shot:not(.wide) > .cell { width: 380px }

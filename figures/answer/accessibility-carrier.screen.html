@@ -1,0 +1,24 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  .dot { justify-self: end; width: var(--design-space-3); height: var(--design-space-3); border-radius: var(--design-radius-full) }
+  .synced { background: light-dark(seagreen, mediumseagreen) }
+  .waiting { background: light-dark(darkorange, orange) }
+  .failed { background: var(--design-alert) }
+</style>
+
+<main>
+  <header>
+    <h1>Board</h1>
+    <div class="list">
+      <button type="button" aria-haspopup="dialog"><span>Budget 2027.xlsx <small data-only="avoid">Today, 9:20 AM</small><small data-only="prefer">Synced today, 9:20 AM</small></span><span class="dot synced" data-only="avoid"></span></button>
+      <button type="button" aria-haspopup="dialog"><span>Quarterly report for the board, Korean.pdf <small>Dec 21</small></span><span class="dot waiting" data-only="avoid"></span><span class="tag" data-only="prefer">Waiting</span></button>
+      <button type="button" aria-haspopup="dialog"><span>Reader interviews.zip <small>Dec 16</small></span><span class="dot failed" data-only="avoid"></span><span class="tag alert" data-only="prefer">Failed</span></button>
+    </div>
+  </header>
+</main>

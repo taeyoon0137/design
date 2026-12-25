@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Today</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  .picture { padding: var(--design-space-2) var(--design-inset-field); border-radius: var(--design-radius-md); background: var(--design-fill) }
+  .picture > div { display: flex; align-items: center; gap: var(--design-space-3); height: var(--design-size-row) }
+  .picture .symbol { color: var(--design-control) }
+</style>
+<style data-only="prefer">
+  /* The row follows the finger, and what the swipe does comes out behind it. --pull is how far it has gone. */
+  .swipe { --pull: 6.5rem; position: relative; margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); overflow-x: clip }
+  .list > .row { translate: var(--pull) }
+  .finish { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: var(--edge); width: calc(var(--pull) - var(--over)); display: grid; place-items: center; border-radius: var(--design-radius-sm); background: var(--design-action); color: var(--design-on-action) }
+</style>
+
+<main data-only="avoid">
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header>
+    <div class="picture" aria-hidden="true">
+      <div><svg class="symbol" data-icon="checkmark.circle.fill"></svg><span>Water the plants</span></div>
+      <div><svg class="symbol" data-icon="checkmark.circle.fill"></svg><span>Call the dentist</span></div>
+      <div><svg class="symbol" data-icon="checkmark.circle.fill"></svg><span>Buy bread and milk</span></div>
+    </div>
+    <div class="detail">
+      <h1>Stay on top of your tasks</h1>
+      <p>Swipe a task to finish it. Everything you have to do is in one list.</p>
+    </div>
+  </header>
+</main>
+<div class="bar" data-only="avoid"><button class="main" type="button">Next</button></div>
+
+<main data-only="prefer">
+  <header>
+    <div class="detail"><h1>Today</h1><p>Wednesday, December 23</p></div>
+    <div class="swipe">
+      <div class="list"><div class="row" id="first"><input type="checkbox" aria-label="Finish"><span>Swipe this to finish it <small>Or press the box</small></span></div></div>
+      <div class="finish"><svg class="symbol" data-icon="checkmark"></svg></div>
+    </div>
+  </header>
+</main>
+<div class="bar" data-only="prefer"><button class="main new" type="button"><svg class="symbol" data-icon="plus"></svg><span>New task</span></button></div>

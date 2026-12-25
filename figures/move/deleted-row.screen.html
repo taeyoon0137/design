@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- One list, two ways to delete. Follow the side without ?only=avoid. With it, the row is simply gone, which is the mistake. -->
+<title>Up next</title>
+<script src="../kit/screen.js"></script>
+<style>
+  main { padding-block: var(--design-inset-edge) 0 } /* .list gives back as much */
+</style>
+
+<main>
+  <div class="list">
+    <div class="row"><span>The draft nobody read</span><span>31 min</span><button class="icon" type="button" aria-label="Remove The draft nobody read"><svg class="symbol" data-icon="xmark"></svg></button></div>
+    <div class="row" id="onions"><span>Onions, slowly</span><span>18 min</span><button class="icon" type="button" aria-label="Remove Onions, slowly"><svg class="symbol" data-icon="xmark"></svg></button></div>
+    <div class="row"><span>How three villages agreed on where the river ends, and why one of them left</span><span>54 min</span><button class="icon" type="button" aria-label="Remove How three villages agreed on where the river ends, and why one of them left"><svg class="symbol" data-icon="xmark"></svg></button></div>
+    <div class="row"><span>Wednesday, December 23</span><span>9 min</span><button class="icon" type="button" aria-label="Remove Wednesday, December 23"><svg class="symbol" data-icon="xmark"></svg></button></div>
+    <div class="row"><span>Salt</span><span>22 min</span><button class="icon" type="button" aria-label="Remove Salt"><svg class="symbol" data-icon="xmark"></svg></button></div>
+  </div>
+</main>
+
+<script>
+  document.querySelector('.list').addEventListener('click', event => {
+    const row = event.target.closest('.icon')?.parentElement
+    if (!row) return
+    const next = row.nextElementSibling ?? row.previousElementSibling
+    next?.querySelector('.icon').focus({ preventScroll: true, focusVisible: event.target.matches(':focus-visible') })
+    if (new URLSearchParams(location.search).get('only') === 'avoid') row.remove()
+    else room(row, false, () => row.remove())
+  })
+</script>

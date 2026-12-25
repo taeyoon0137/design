@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>accessibility-large-text</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+
+<div class="pair">
+  <figure class="shot" data-name="accessibility-large-text-normal" data-alt="A settings list at normal size. Notifications stands beside Mentions only, and Password beside Changed Nov 2, each complete in one line.">
+    <figcaption><small>Normal size</small></figcaption>
+    <iframe src="accessibility-large-text.screen.html?touch&only=normal" width="380" height="292"></iframe>
+  </figure>
+</div>
+<div class="pair">
+  <figure class="shot" data-name="accessibility-large-text-avoid" data-alt="Avoid. The same list with text at 200%. The rows keep the name and the value side by side, and both sides of each row are cut off: Notifications beside Mentions only, and Password beside Changed Nov 2.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="accessibility-large-text.screen.html?touch&only=avoid" width="380" height="292"></iframe>
+  </figure>
+  <figure class="shot" data-name="accessibility-large-text-prefer" data-alt="Prefer. The same list with text at 200%. The value stands below the name: Notifications, Mentions only, and Password, Changed Nov 2. All four are complete and the rows are taller.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="accessibility-large-text.screen.html?touch&only=prefer" width="380" height="292"></iframe>
+  </figure>
+</div>
+
+<p class="caption">At 200%, the value moves below the name, and neither is shortened.</p>

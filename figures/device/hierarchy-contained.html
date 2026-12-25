@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hierarchy-contained</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<link rel="stylesheet" href="device.css">
+<script src="../kit/icons.js" defer></script>
+<script src="ko.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<!-- Made by hand. The screens come from app/agenda, started with avoid, plain or nothing. -->
+
+<figure class="shot" data-name="hierarchy-contained-avoid" data-alt="Avoid. A list of events at a library. Every row has the name and the whole date, such as Wed, December 23, 2:30 PM, in the same black.">
+  <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+  <div class="d" style="width: 380px"><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="img/contained-avoid-dark.png"><img src="img/contained-avoid.png" alt=""></picture></div></div>
+</figure>
+<figure class="shot" data-name="hierarchy-contained-prefer" data-alt="Prefer. The same events. December and January are titles, the day stands once at the left with its weekday below, and each event says only its time. Everything is black.">
+  <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+  <div class="d" style="width: 380px"><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="img/contained-plain-dark.png"><img src="img/contained-plain.png" alt=""></picture></div></div>
+</figure>
+<figure class="shot" data-name="hierarchy-contained-best" data-alt="Best. The same events in the same places, but only the names and the numbers of the days are black. The months are gray, and the weekdays and times are a paler gray.">
+  <figcaption><svg data-icon="hand.thumbsup.circle.fill"></svg>Best</figcaption>
+  <div class="d" style="width: 380px"><div class="screen"><picture><source media="(prefers-color-scheme: dark)" srcset="img/contained-best-dark.png"><img src="img/contained-best.png" alt=""></picture></div></div>
+</figure>
+
+<p class="caption">Place shows what belongs together. Gray then shows what to read first: the name and the day, and only then the month, the weekday and the time.</p>

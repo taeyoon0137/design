@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes</title>
+<!-- The screens of one app for recipes, chosen with ?only=… A recipe is one page: in a narrow window its two parts stand below each other. -->
+<script src="../kit/screen.js"></script>
+
+<main data-only="page-lemon">
+  <header>
+    <h1>Lemon cake</h1>
+    <p>Serves 12, 1 h 10 min</p>
+  </header>
+  <div class="columns">
+    <section>
+      <h2>Ingredients</h2>
+      <div class="list">
+      <div class="row"><span>Flour</span><span>250 g</span></div>
+      <div class="row"><span>Sugar</span><span>200 g</span></div>
+      <div class="row"><span>Butter</span><span>175 g</span></div>
+      <div class="row"><span>Eggs</span><span>4</span></div>
+      <div class="row"><span>Lemons</span><span>2</span></div>
+    </div>
+    </section>
+    <section>
+      <h2>Method</h2>
+      <ol class="list"><li><span>Beat the butter and the sugar until pale.</span></li><li><span>Add the eggs one by one, then the flour and the zest.</span></li><li><span>Bake for 45 minutes. Pour the juice over it while it is hot.</span></li></ol>
+    </section>
+  </div>
+</main>
+
+<main data-only="page-carrot">
+  <header>
+    <h1>Carrot cake</h1>
+    <p>Serves 10, 1 h 40 min</p>
+  </header>
+  <div class="columns">
+    <section>
+      <h2>Ingredients</h2>
+      <div class="list">
+      <div class="row"><span>Flour</span><span>220 g</span></div>
+      <div class="row"><span>Sugar</span><span>180 g</span></div>
+      <div class="row"><span>Oil</span><span>150 ml</span></div>
+      <div class="row"><span>Eggs</span><span>3</span></div>
+      <div class="row"><span>Carrots</span><span>300 g</span></div>
+    </div>
+    </section>
+    <section>
+      <h2>Method</h2>
+      <ol class="list"><li><span>Beat the eggs, the sugar and the oil.</span></li><li><span>Stir in the flour and the grated carrots.</span></li><li><span>Bake for 55 minutes. Let it cool before you cut it.</span></li></ol>
+    </section>
+  </div>
+</main>
+
+<main data-only="compare">
+  <div class="top"><a class="icon" href="#back" aria-label="Back"><svg class="symbol" data-icon="chevron.left"></svg></a></div>
+  <header><h1>Compare cakes</h1></header>
+  <table class="compare">
+    <thead><tr><th scope="col">Lemon cake</th><th scope="col">Carrot cake</th></tr></thead>
+    <tbody><tr><td>1 h 10 min</td><td>1 h 40 min</td></tr></tbody>
+    <tbody><tr><th colspan="2" scope="rowgroup"><span>Serves</span></th></tr><tr><td>12</td><td>10</td></tr></tbody>
+    <tbody><tr><th colspan="2" scope="rowgroup"><span>Eggs</span></th></tr><tr><td>4</td><td>3</td></tr></tbody>
+    <tbody><tr><th colspan="2" scope="rowgroup"><span>Fat</span></th></tr><tr><td>Butter, 175 g</td><td>Oil, 150 ml</td></tr></tbody>
+    <tbody><tr><th colspan="2" scope="rowgroup"><span>Flavor</span></th></tr><tr><td>2 lemons</td><td>300 g carrots</td></tr></tbody>
+  </table>
+</main>

@@ -1,0 +1,19 @@
+<!doctype html>
+<!-- One screen with two sides. Follow the one without data-only. What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interviews</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">.top::before { inset: 0 -20px !important; mask: none !important; background: var(--design-surface) !important } .top::after { content: none !important }</style>
+
+<main class="read">
+  <div class="top"><a class="icon" href="#" aria-label="Files" title="Files"><svg class="symbol" data-icon="chevron.left"></svg></a><b>Interviews</b><button class="icon" type="button" aria-label="Find" title="Find"><svg class="symbol" data-icon="magnifyingglass"></svg></button></div>
+  <h1>Interviews</h1>
+  <p>Eight readers told us how they choose their next book. Six of them start from a person and not from a list: a friend, a teacher or somebody at the library.</p>
+  <p>Most keep a pile at home and still borrow new ones. The pile is for later, they say, and a borrowed book has a date.</p>
+  <p>Nobody wanted to count pages. They remember a place in the story, so the last sentence they read helps them more than a number does.</p>
+  <p>Two stopped in the middle of a long book because they had lost the names. Both would have gone on with a short reminder of who is who.</p>
+  <p>In January we show four of them the new page and ask them to find the place where they stopped.</p>
+</main>
+<script>addEventListener('load', () => scrollTo({ top: 233, behavior: 'instant' }))</script>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout-grid</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<script type="module">
+  // Four columns with gap-column between them, inside the edges of the real sheet. They stand behind its parts and leave out the buttons and the field, so nothing on the sheet changes its color.
+  await window.ready
+  for (const shot of document.querySelectorAll('.shot')) {
+    const page = shot.querySelector('iframe').contentDocument, sheet = page.querySelector('.sheet'), field = page.querySelector('.fields').getBoundingClientRect(), base = sheet.getBoundingClientRect()
+    const columns = page.createElement('div'), mark = getComputedStyle(shot).getPropertyValue('--mark')
+    columns.dataset.figure = ''
+    columns.setAttribute('aria-hidden', 'true')
+    columns.innerHTML = '<i></i>'.repeat(4)
+    columns.style.cssText = `position: absolute; z-index: -1; top: 0; left: ${field.left - base.left}px; width: ${field.width}px; height: ${base.height}px; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--design-gap-column); pointer-events: none`
+    for (const column of columns.children) column.style.cssText = `background: color-mix(in srgb, ${mark} 14%, transparent); box-shadow: -1px 0 color-mix(in srgb, ${mark} 60%, transparent), 1px 0 color-mix(in srgb, ${mark} 60%, transparent)`
+    const holes = [...sheet.querySelectorAll('button, input')].map(part => {
+      const { left, top, width: w, height: h } = part.getBoundingClientRect(), r = parseFloat(getComputedStyle(part).borderTopLeftRadius)
+      return `M${left - field.left + r} ${top - base.top}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 ${-r} ${r}h${2 * r - w}a${r} ${r} 0 0 1 ${-r} ${-r}v${2 * r - h}a${r} ${r} 0 0 1 ${r} ${-r}z`
+    })
+    columns.style.clipPath = `path(evenodd, "M-1 0H${field.width + 1}V${base.height}H-1z${holes.join('')}")`
+    sheet.append(columns)
+  }
+</script>
+
+<div class="pair">
+  <figure class="shot" data-name="layout-grid-avoid" data-alt="Avoid. A sheet called Pick up My Ántonia with four times, a field and the buttons Another day and Pick up, with four equal columns drawn behind its parts. The times end short of the last column, and the gap between the two buttons falls inside the second column. Only the field begins and ends with the columns.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="layout-grid.screen.html?touch&only=avoid" width="380" height="446"></iframe>
+  </figure>
+  <figure class="shot" data-name="layout-grid-prefer" data-alt="Prefer. The same sheet on the same four columns. Each time takes one column, each button two and the field all four, so every edge meets the edge of a column and the gap between the buttons continues the gap between 2:30 and 3:00.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="layout-grid.screen.html?touch&only=prefer" width="380" height="446"></iframe>
+  </figure>
+</div>
+
+<p class="caption">On four shared columns, the gap between the buttons stands right below the gap between the second and the third time.</p>

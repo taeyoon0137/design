@@ -1,0 +1,29 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File details</title>
+<script src="../kit/screen.js"></script>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header>
+    <h1>File details</h1>
+    <!-- What can be typed into looks like the facts around it. -->
+    <div class="panel" data-only="avoid">
+      <label><span>File name</span><span contenteditable="plaintext-only" role="textbox" aria-label="File name">Quarterly report for the board, draft</span></label>
+      <div class="row"><span>Owner</span><span>Mina Seo</span></div>
+      <div class="row"><span>Changed</span><span>Today, 11:52 AM</span></div>
+      <div class="row"><span>Size</span><span>2.4 MB</span></div>
+    </div>
+    <div class="fields" data-only="prefer">
+      <label><span>File name</span><input type="text" value="Quarterly report for the board, draft"></label>
+    </div>
+  </header>
+  <div class="list" data-only="prefer">
+    <div class="row"><span>Owner</span><span>Mina Seo</span></div>
+    <div class="row"><span>Changed</span><span>Today, 11:52 AM</span></div>
+    <div class="row"><span>Size</span><span>2.4 MB</span></div>
+  </div>
+</main>

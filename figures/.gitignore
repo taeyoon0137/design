@@ -1,0 +1,11 @@
+# Drawn from the SF Symbols of a Mac. Apple allows them in pictures, not handed on as files.
+kit/icons.js
+kit/icons.css
+symbols.js
+# Made by the tools
+kit/styles/
+lines/
+prof-shoot-*/
+device/shots/
+device/tmp/
+*.app/

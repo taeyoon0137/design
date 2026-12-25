@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is left without data-only="avoid". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recording</title>
+<script src="../kit/screen.js"></script>
+<style>
+  .card { position: relative; padding: var(--gap); border-radius: var(--outer); background: var(--design-gray-5); /* a step and no role, because the frame has to be seen */ --outer: var(--design-radius-md); --gap: var(--design-space-2) }
+  .video { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: max(0px, var(--outer) - var(--gap)) }
+  .video > * { grid-area: 1 / 1 }
+  .video > small { place-self: end; padding: var(--design-space-3); font-variant-numeric: tabular-nums }
+  .card > .detail { padding: var(--design-space-4) var(--design-space-3) var(--design-space-3) }
+  .card h2 { color: var(--design-text) } .card p { color: var(--design-muted) }
+  .corner { position: absolute; inset: 0 auto auto 0; width: 78px; height: 40px } /* what the figure enlarges */
+</style>
+<style data-only="avoid">.video { border-radius: var(--outer) }</style>
+
+<main>
+  <div class="card">
+    <div class="video" data-design-theme="dark"><svg class="symbol" data-icon="play.fill"></svg><small>1:30:00</small></div>
+    <div class="detail"><h2>Interviews with Ines</h2><p>Mina Seo, today</p></div>
+    <i class="corner"></i>
+  </div>
+</main>

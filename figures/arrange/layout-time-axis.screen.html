@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wednesday, December 23</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  .items > li { display: flex; flex-direction: column; gap: var(--design-space-2); padding: var(--design-inset-field); border-radius: var(--design-radius-md); background: var(--design-fill) }
+  .items > li > * { text-box: trim-both cap alphabetic }
+  .items > li > span { font: var(--design-type-label) }
+</style>
+<style data-only="prefer">
+  /* Time that both have is one button across both lanes. */
+  .both { inset-inline-end: calc(-100% - var(--design-space-2)) }
+  .both > span { font-weight: var(--design-font-weight-strong) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header data-only="avoid">
+    <h1>Wednesday, December 23</h1>
+    <section>
+      <h2>Morning</h2>
+      <ul class="items">
+      <li><span>Standup</span><small>Mina</small><small>9:30–10:00</small></li>
+      <li><span>Standup</span><small>Daniel</small><small>9:30–10:00</small></li>
+      <li><span>Interviews with Ines</span><small>Mina</small><small>10:00–11:30</small></li>
+      <li><span>Contract call</span><small>Daniel</small><small>11:00–12:00</small></li>
+      </ul>
+    </section>
+  </header>
+  <section data-only="avoid">
+    <h2>Afternoon</h2>
+    <ul class="items">
+      <li><span>Busy</span><small>Mina</small><small>1:00–2:00</small></li>
+      <li><span>Busy</span><small>Daniel</small><small>1:00–2:00</small></li>
+      <li><span>Budget 2027</span><small>Mina</small><small>3:30–4:30</small></li>
+      <li><span>Rehearsal</span><small>Daniel</small><small>3:30–5:00</small></li>
+    </ul>
+  </section>
+  <header data-only="prefer">
+    <h1>Wednesday, December 23</h1>
+  <div class="axis" style="--first: 9.5; --last: 17; --now: 13.6667">
+    <ul class="hours">
+      <li style="--at: 10">10:00</li><li style="--at: 11">11:00</li><li style="--at: 12">12:00</li><li style="--at: 13">1:00</li><li class="now" style="--at: 13.6667">1:40</li><li style="--at: 14">2:00</li><li style="--at: 15">3:00</li><li style="--at: 16">4:00</li><li style="--at: 17">5:00</li>
+    </ul>
+    <div class="lane"><h3>Mina</h3><div>
+      <div class="entry past" style="--from: 9.5; --to: 10"><span>Standup</span></div>
+      <div class="entry past" style="--from: 10; --to: 11.5"><span>Interviews with Ines</span><span>10:00–11:30</span></div>
+      <div class="entry" style="--from: 13; --to: 14"><span>Busy</span><span>1:00–2:00</span></div>
+      <button class="gap both" type="button" style="--from: 14; --to: 15.5"><span>Both free 2:00–3:30 PM</span></button>
+      <div class="entry" style="--from: 15.5; --to: 16.5"><span>Budget 2027</span><span>3:30–4:30</span></div>
+    </div></div>
+    <div class="lane"><h3>Daniel</h3><div>
+      <div class="entry past" style="--from: 9.5; --to: 10"><span>Standup</span></div>
+      <div class="entry past" style="--from: 11; --to: 12"><span>Contract call</span><span>11:00–12:00</span></div>
+      <div class="entry" style="--from: 13; --to: 14"><span>Busy</span><span>1:00–2:00</span></div>
+      <div class="entry" style="--from: 15.5; --to: 17"><span>Rehearsal</span><span>3:30–5:00</span></div>
+    </div></div>
+  </div>
+  </header>
+</main>

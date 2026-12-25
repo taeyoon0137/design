@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>structure-one-app</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<link rel="stylesheet" href="frame.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<script src="frame.js" defer></script>
+<style>
+
+  .shot:not(.wide) .tab { gap: var(--design-space-1); padding-inline: var(--design-space-2) }
+</style>
+
+<figure class="shot wide" data-name="structure-one-app-web" data-alt="Web. A browser with two tabs, Lemon cake, Recipes and Carrot cake, Recipes. The title of each begins with the name of the dish. The first is open with its ingredients and its method.">
+  <figcaption>Web <small>Two tabs, and the dish comes first in each title</small></figcaption>
+  <div class="device">
+    <div class="tabs"><div class="tab on">Lemon cake, Recipes<svg data-icon="xmark"></svg></div><div class="tab">Carrot cake, Recipes<svg data-icon="xmark"></svg></div></div>
+    <div class="address"><svg data-icon="chevron.left"></svg><svg data-icon="chevron.right" data-off></svg><span>recipes.example/lemon-cake</span></div>
+    <iframe src="structure-one-app.screen.html?only=page-lemon" width="818" height="396"></iframe>
+  </div>
+</figure>
+<figure class="shot" data-name="structure-one-app-web-narrow" data-narrow-of="structure-one-app-web">
+  <figcaption>Web <small>The dish comes first in each title</small></figcaption>
+  <div class="device">
+    <div class="tabs"><div class="tab on">Lemon cake, Recipes<svg data-icon="xmark"></svg></div><div class="tab">Carrot cake, Recipes<svg data-icon="xmark"></svg></div></div>
+    <div class="address"><svg data-icon="chevron.left"></svg><svg data-icon="chevron.right" data-off></svg><span>recipes.example/lemon-cake</span></div>
+    <iframe src="structure-one-app.screen.html?touch&only=page-lemon" width="378" height="428"></iframe>
+  </div>
+</figure>
+
+<figure class="shot wide" data-name="structure-one-app-mac" data-alt="Mac. Two windows side by side, titled Lemon cake and Carrot cake. The same five kinds of ingredients stand at the same height in both, so 4 eggs and 3 eggs can be compared.">
+  <figcaption>Mac <small>Two windows, each with the name of its dish</small></figcaption>
+  <div class="device">
+    <div class="titled"><svg data-icon="xmark"></svg>Lemon cake</div>
+    <iframe src="structure-one-app.screen.html?only=page-lemon" width="398" height="376"></iframe>
+  </div>
+  <div class="device">
+    <div class="titled"><svg data-icon="xmark"></svg>Carrot cake</div>
+    <iframe src="structure-one-app.screen.html?only=page-carrot" width="398" height="376"></iframe>
+  </div>
+</figure>
+<figure class="shot" data-name="structure-one-app-mac-narrow" data-narrow-of="structure-one-app-mac">
+  <figcaption>Mac <small>Two windows, each with the name of its dish</small></figcaption>
+  <div class="device">
+    <div class="titled"><svg data-icon="xmark"></svg>Lemon cake</div>
+    <iframe src="structure-one-app.screen.html?only=page-lemon" width="378" height="376"></iframe>
+  </div>
+  <div class="device">
+    <div class="titled"><svg data-icon="xmark"></svg>Carrot cake</div>
+    <iframe src="structure-one-app.screen.html?only=page-carrot" width="378" height="376"></iframe>
+  </div>
+</figure>
+
+<figure class="shot wide" data-name="structure-one-app-phone" data-alt="iPhone. One screen titled Compare cakes with a column for Lemon cake and one for Carrot cake. The time stands large below each name, then servings, eggs, fat and flavor beside each other.">
+  <figcaption>iPhone <small>Both recipes on one screen</small></figcaption>
+  <div class="device phone"><iframe src="structure-one-app.screen.html?touch&only=compare" width="378" height="528"></iframe></div>
+</figure>
+<figure class="shot" data-name="structure-one-app-phone-narrow" data-narrow-of="structure-one-app-phone">
+  <figcaption>iPhone <small>Both recipes on one screen</small></figcaption>
+  <div class="device phone"><iframe src="structure-one-app.screen.html?touch&only=compare" width="378" height="528"></iframe></div>
+</figure>
+
+<p class="caption">People compare the same two recipes. Tabs and windows let them open both, and on a phone the app puts both on one screen.</p>

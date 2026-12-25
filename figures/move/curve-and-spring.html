@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>curve-and-spring</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+
+<div class="pair">
+  <figure class="shot" data-name="curve-and-spring-avoid" data-alt="Avoid. The place of a sheet over time. It opens, is caught at 200 ms, is pulled down and let go at 460 ms. There the line bends: the curve leave starts from rest, so the sheet nearly stops before it goes on. A dotted line shows where the hand was going.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid <small>a curve</small></figcaption>
+    <iframe src="curve-and-spring.screen.html?touch&only=avoid" width="380" height="318"></iframe>
+  </figure>
+  <figure class="shot" data-name="curve-and-spring-prefer" data-alt="Prefer. The same sheet, caught and let go at the same moments. The line leaves the hand along the dotted one, without a bend, because the spring starts with the speed of the hand, and the sheet is out of sight sooner.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer <small>a spring</small></figcaption>
+    <iframe src="curve-and-spring.screen.html?touch&only=prefer" width="380" height="318"></iframe>
+  </figure>
+</div>
+
+<p class="caption">Where the hand lets go, the curve starts again from rest. The spring goes on as fast as the hand.</p>

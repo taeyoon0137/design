@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick up My Ántonia</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  /* Each group divides the width by the length of its own words. */
+  .detail > span { font: var(--design-type-caption); text-box: trim-both cap alphabetic }
+  .times { display: flex; gap: var(--design-space-2) }
+  .times > button { padding-inline: var(--design-inset-field) }
+  .times > [aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--design-text); font-weight: var(--design-font-weight-strong) }
+  .ends { display: flex; gap: var(--design-space-2) }
+  .ends > button { --tall: var(--design-size-main) }
+  .ends > .main { flex: 1 }
+</style>
+
+<main>
+  <h1>My Ántonia</h1>
+</main>
+<dialog class="sheet" id="sheet" aria-labelledby="title" autofocus>
+  <div class="top"><button class="icon" type="button" aria-label="Close" title="Close"><svg class="symbol" data-icon="xmark"></svg></button></div>
+  <h2 id="title">Pick up My Ántonia</h2>
+  <div class="detail">
+    <span>This afternoon</span>
+    <div class="times" data-only="avoid"><button type="button">2:00</button><button type="button" aria-pressed="true">2:30</button><button type="button">3:00</button><button type="button">4:30</button></div>
+    <div class="choices" role="group" aria-label="This afternoon" data-only="prefer"><button type="button" aria-pressed="false">2:00</button><button type="button" aria-pressed="true">2:30</button><button type="button" aria-pressed="false">3:00</button><button type="button" aria-pressed="false">4:30</button></div>
+  </div>
+  <div class="fields"><label><span>Name on the shelf</span><input value="Hana Lee"></label></div>
+  <div class="ends" data-only="avoid"><button type="button">Another day</button><button class="main" type="button">Pick up</button></div>
+  <div class="bar" data-only="prefer"><button type="button">Another day</button><button class="main" type="button">Pick up</button></div>
+</dialog>
+<script>addEventListener('DOMContentLoaded', () => { sheet.showModal(); for (const move of document.getAnimations()) move.finish() })</script>

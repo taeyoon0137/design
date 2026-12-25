@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recipes</title>
+<!-- Small pages of one app for recipes, chosen with ?only=… -->
+<script src="../kit/screen.js"></script>
+
+<main data-only="recipes">
+  <header>
+    <h1>Recipes</h1>
+    <div class="list">
+      <button type="button"><span>Lemon cake</span></button>
+      <button type="button"><span>Carrot cake</span></button>
+      <button type="button"><span>Lemon curd</span></button>
+    </div>
+  </header>
+</main>
+
+<main data-only="cake">
+  <header>
+    <h1>Lemon cake</h1>
+    <div class="list">
+      <div class="row"><span>Flour</span><span>250 g</span></div>
+      <div class="row"><span>Sugar</span><span>200 g</span></div>
+      <div class="row"><span>Butter</span><span>175 g</span></div>
+    </div>
+  </header>
+</main>
+
+<main data-only="curd">
+  <header>
+    <h1>Lemon curd</h1>
+    <div class="list">
+      <div class="row"><span>Lemons</span><span>3</span></div>
+      <div class="row"><span>Sugar</span><span>150 g</span></div>
+      <div class="row"><span>Butter</span><span>80 g</span></div>
+    </div>
+  </header>
+</main>
+
+<main data-only="carrot">
+  <header>
+    <h1>Carrot cake</h1>
+    <div class="list">
+      <div class="row"><span>Flour</span><span>220 g</span></div>
+      <div class="row"><span>Sugar</span><span>180 g</span></div>
+      <div class="row"><span>Oil</span><span>150 ml</span></div>
+    </div>
+  </header>
+</main>
+
+<main data-only="open">
+  <header>
+    <h1>Recipes</h1>
+    <div class="list">
+      <button type="button" aria-current="true"><span>Lemon cake</span></button>
+      <button type="button"><span>Carrot cake</span></button>
+      <button type="button"><span>Lemon curd</span></button>
+    </div>
+  </header>
+</main>
+
+<main data-only="phone-cake">
+  <div class="top"><a class="icon" href="#back" aria-label="Back"><svg class="symbol" data-icon="chevron.left"></svg></a></div>
+  <header>
+    <h1>Lemon cake</h1>
+    <div class="list">
+      <div class="row"><span>Flour</span><span>250 g</span></div>
+      <div class="row"><span>Sugar</span><span>200 g</span></div>
+      <div class="row"><span>Butter</span><span>175 g</span></div>
+    </div>
+  </header>
+</main>
+
+<main data-only="phone-curd">
+  <div class="top"><a class="icon" href="#back" aria-label="Back"><svg class="symbol" data-icon="chevron.left"></svg></a></div>
+  <header>
+    <h1>Lemon curd</h1>
+    <div class="list">
+      <div class="row"><span>Lemons</span><span>3</span></div>
+      <div class="row"><span>Sugar</span><span>150 g</span></div>
+      <div class="row"><span>Butter</span><span>80 g</span></div>
+    </div>
+  </header>
+</main>

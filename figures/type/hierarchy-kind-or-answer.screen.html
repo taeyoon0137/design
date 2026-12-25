@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Ántonia</title>
+<script src="../kit/screen.js"></script>
+<style>
+  .answer { color: var(--design-text) }
+  .quiet-line { color: var(--design-muted) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header>
+    <div class="detail">
+      <h1>My Ántonia</h1>
+      <p class="quiet-line">Willa Cather</p>
+    </div>
+  </header>
+  <div class="grid" data-only="avoid">
+    <div class="detail half"><h2>Status</h2><p class="quiet-line">On the shelf</p></div>
+    <div class="detail quarter"><h2>Branch</h2><p class="quiet-line">Central</p></div>
+    <div class="detail quarter"><h2>Shelf</h2><p class="quiet-line">813 CAT</p></div>
+  </div>
+  <div class="detail" data-only="prefer">
+    <h2 class="answer">On the shelf in Central</h2>
+    <p class="quiet-line">Shelf 813 CAT</p>
+  </div>
+  <section>
+    <h2>Other branches</h2>
+    <div class="list">
+      <div class="row"><span>Hillside</span><span>Closed today</span></div>
+      <div class="row"><span>Riverside</span><span>Back on January 4</span></div>
+    </div>
+  </section>
+</main>
+
+<div class="bar"><button class="main" type="button">Reserve in Central</button></div>

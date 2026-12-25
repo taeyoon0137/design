@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The computer of the scan case, chosen with ?only=code, number, question or done. What the phone reads stands in one place all the time. -->
+<title>Connect phone</title>
+<script src="../kit/screen.js"></script>
+<style>
+  main { min-height: 100dvh; box-sizing: border-box; display: grid; place-items: center; padding: var(--edge) }
+  .step { display: grid; justify-items: center; gap: var(--design-gap-group); text-align: center }
+  .step > div { display: grid; justify-items: center; gap: var(--design-gap-title) }
+  .step h1 { font: var(--design-type-heading) }
+  .step p { color: var(--design-muted) }
+  .step output { font: var(--design-type-title); font-variant-numeric: tabular-nums }
+  #code { width: 148px; height: 148px; padding: 12px; border-radius: var(--design-radius-sm); background: #fff; image-rendering: pixelated }
+  .answers { grid-template-columns: 9.75rem 9.75rem; gap: var(--design-space-3) !important }
+  .answers > button { width: 100% }
+</style>
+<main>
+  <section class="step" data-only="code">
+    <div><h1>Connect phone</h1><p>Scan this code with your phone.</p></div>
+    <canvas id="code" width="29" height="29" role="img" aria-label="QR code"></canvas>
+    <button type="button">Send as message</button>
+  </section>
+  <section class="step" data-only="number">
+    <div><h1>Connect phone</h1></div>
+    <output>736 204</output>
+    <p>Point the phone at this number.</p>
+  </section>
+  <section class="step" data-only="question">
+    <div><h1>Connect this device?</h1><p>iPhone, used by Hana Lee</p></div>
+    <div class="answers"><button type="button">Do not connect</button><button type="button">Yes, connect</button></div>
+  </section>
+  <section class="step" data-only="done">
+    <div><h1>You are connected</h1><p>iPhone, used by Hana Lee</p></div>
+    <p>Keep this computer on.</p>
+  </section>
+</main>
+<script>
+// A QR code of version 3 with error correction M: 29 × 29 squares, up to 42 bytes. qr(text) gives rows of 0 and 1.
+function qr(text) {
+  const N = 29, data = [...new TextEncoder().encode(text)]
+  if (data.length > 42) throw Error('Too long for version 3-M')
+  const bits = []; const put = (v, n) => { while (n--) bits.push(v >> n & 1) }
+  put(4, 4); put(data.length, 8); data.forEach(b => put(b, 8)); put(0, Math.min(4, 352 - bits.length)); while (bits.length % 8) bits.push(0)
+  const words = []; for (let i = 0; i < bits.length; i += 8) words.push(parseInt(bits.slice(i, i + 8).join(''), 2))
+  for (let p = 236; words.length < 44; p ^= 236 ^ 17) words.push(p)
+  // Reed-Solomon, 26 words
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 0x11d }
+  const mul = (a, b) => a && b ? exp[(log[a] + log[b]) % 255] : 0
+  let gen = [1]; for (let i = 0; i < 26; i++) { const n = Array(gen.length + 1).fill(0); gen.forEach((g, j) => { n[j] ^= g; n[j + 1] ^= mul(g, exp[i]) }); gen = n }
+  const rest = [...words, ...Array(26).fill(0)]
+  for (let i = 0; i < 44; i++) { const f = rest[i]; if (f) gen.forEach((g, j) => rest[i + j] ^= mul(g, f)) }
+  const all = [...words, ...rest.slice(44)].flatMap(w => [7, 6, 5, 4, 3, 2, 1, 0].map(k => w >> k & 1))
+  // What stands still
+  const m = Array.from({ length: N }, () => Array(N).fill(0)), fixed = Array.from({ length: N }, () => Array(N).fill(false))
+  const set = (r, c, v) => { if (r >= 0 && c >= 0 && r < N && c < N) { m[r][c] = +v; fixed[r][c] = true } }
+  for (const [y, x] of [[3, 3], [3, N - 4], [N - 4, 3]]) for (let r = -4; r < 5; r++) for (let c = -4; c < 5; c++) { const d = Math.max(Math.abs(r), Math.abs(c)); set(y + r, x + c, d != 2 && d != 4) }
+  for (let r = -2; r < 3; r++) for (let c = -2; c < 3; c++) set(22 + r, 22 + c, Math.max(Math.abs(r), Math.abs(c)) != 1)
+  for (let i = 8; i < N - 8; i++) { set(6, i, i % 2 == 0); set(i, 6, i % 2 == 0) }
+  const format = (g, k) => { let d = k << 10; for (let i = 14; i > 9; i--) if (d >> i & 1) d ^= 0x537 << i - 10; const f = (k << 10 | d) ^ 0x5412, b = i => f >> i & 1
+    for (let i = 0; i < 6; i++) g(i, 8, b(i)); g(7, 8, b(6)); g(8, 8, b(7)); g(8, 7, b(8)); for (let i = 9; i < 15; i++) g(8, 14 - i, b(i))
+    for (let i = 0; i < 8; i++) g(8, N - 1 - i, b(i)); for (let i = 8; i < 15; i++) g(N - 15 + i, 8, b(i)); g(N - 8, 8, 1) }
+  format(set, 0)
+  let i = 0; for (let x = N - 1; x > 0; x -= 2) { if (x == 6) x--; for (let k = 0; k < N; k++) for (const c of [x, x - 1]) { const r = (x + 1 & 2) == 0 ? N - 1 - k : k; if (!fixed[r][c]) m[r][c] = all[i++] ?? 0 } }
+  const masks = [(r, c) => (r + c) % 2, r => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => ((r >> 1) + (c / 3 | 0)) % 2, (r, c) => r * c % 2 + r * c % 3, (r, c) => (r * c % 2 + r * c % 3) % 2, (r, c) => ((r + c) % 2 + r * c % 3) % 2]
+  let best, low = Infinity
+  masks.forEach((f, k) => { const g = m.map((row, r) => row.map((v, c) => fixed[r][c] ? v : v ^ +(f(r, c) == 0))); format((r, c, v) => { g[r][c] = +v }, k)
+    let p = 0, dark = 0
+    for (let a = 0; a < N; a++) for (const at of [b => g[a][b], b => g[b][a]]) { let run = 0, was = -1, line = ''; for (let b = 0; b < N; b++) { const v = at(b); line += v; run = v == was ? run + 1 : 1; was = v; if (run == 5) p += 3; else if (run > 5) p++ }
+      for (let b = 0; b + 11 <= N; b++) if (/^(10111010000|00001011101)$/.test(line.slice(b, b + 11))) p += 40 }
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { dark += g[r][c]; if (r && c && g[r][c] == g[r - 1][c] && g[r][c] == g[r][c - 1] && g[r][c] == g[r - 1][c - 1]) p += 3 }
+    p += Math.floor(Math.abs(dark * 20 / (N * N) - 10)) * 10
+    if (p < low) { low = p; best = g } })
+  return best
+}
+const canvas = document.querySelector('#code')
+if (canvas) qr('https://notes.example/c/K7MP2QXR').forEach((row, y) => row.forEach((dark, x) => { if (dark) canvas.getContext('2d').fillRect(x, y, 1, 1) }))
+</script>

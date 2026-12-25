@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- The phone of the scan case, from the symbol of the app to the first note. The camera picture is drawn. film(press, ms) shows the scene ms after it began. The computer beside it is case-scan-scene-computer. -->
+<title>Connect by scanning a code</title>
+<script src="../kit/screen.js"></script>
+<style>
+  main { padding: 0; max-width: none }
+  .phone { position: relative; isolation: isolate; width: 380px; height: 100dvh; overflow: clip; background: var(--design-canvas); font: var(--design-type-body) }
+  .phone *, .phone ::before { transition: none; animation: none }
+  .phone :is(h1, h2, p) { margin: 0 }
+  .phone :is(section, .answers) { padding: 0 }
+  .phone canvas { position: absolute; inset: 0; width: 380px; height: 100%; pointer-events: none }
+  #top { z-index: 8 }
+  /* The request, inside the frame */
+  .in { position: absolute; inset: 42px 30px auto; height: 320px; display: grid; align-content: center; justify-items: center; gap: var(--design-gap-group); text-align: center }
+  .in > div { display: grid; gap: var(--design-gap-title) } /* the title of the screen and its remark */
+  .in > button { justify-self: center }
+  /* The first screen of the product */
+  .home { position: absolute; inset: calc(2 * var(--edge)) var(--edge) var(--edge); display: grid; grid-template-rows: auto auto 1fr; gap: var(--design-gap-group) }
+  .home > .minor { margin-block-start: var(--design-gap-group) } /* twice gap-group below the head, because its rows stand further from it than gap-group */
+  .home .write { align-self: end }
+  .float { position: absolute; z-index: 3; inset: auto auto var(--edge) 50%; translate: -50%; white-space: nowrap }
+  /* The question */
+  .ask { position: absolute; z-index: 6; inset: auto 12px 12px; padding: 28px 20px 20px; border-radius: var(--design-radius-lg); background: var(--design-floating); box-shadow: var(--lifted); text-align: center }
+  .ask :is(h2, p, output) { text-box: trim-both cap alphabetic }
+  .ask h2 { font: var(--design-type-label); font-weight: var(--design-font-weight-strong) }
+  .ask p { color: var(--design-muted) }
+  .ask output { display: block; width: max-content; margin: 24px auto; font: var(--design-type-title); font-variant-numeric: tabular-nums }
+  /* The card while the code is read, and the news the number turns into */
+  .card { position: absolute; z-index: 5; inset: auto 12px 12px; display: flex; align-items: center; justify-content: space-between; min-height: 72px; box-sizing: border-box; padding: 12px 12px 12px 20px; border-radius: var(--design-radius-lg); background: var(--design-floating); box-shadow: var(--lifted); font: var(--design-type-label) }
+  .news { position: absolute; z-index: 9; inset: 50% 0 auto; translate: 0 -50%; display: grid; justify-items: center; font: var(--design-type-title); font-variant-numeric: tabular-nums; white-space: pre }
+  .news > * { grid-area: 1 / 1 } .news span { display: inline-block; white-space: pre }
+  .desk {
+    --design-type-title: 700 1.5rem/1.2 var(--design-font-family); --design-type-heading: 600 1.25rem/1.2 var(--design-font-family); --design-type-label: 400 .875rem/1.2 var(--design-font-family); --design-type-body: 400 .875rem/1.5 var(--design-font-family);
+    --design-size-control: 36px; --design-radius-sm: 10px;
+  }
+
+  /* ---------- Camera picture ---------- */
+  .camera { --wall: linear-gradient(200deg, light-dark(#e9eaec, #232427), light-dark(#f5f6f7, #17181a) 40%); position: absolute; inset: 0; will-change: filter, opacity }
+  .camera::before { content: ""; position: absolute; inset: -60px; background: var(--wall) } /* larger than the phone, so that a blur draws no white from outside */
+  .desk { position: absolute; left: 0; top: 0; width: 1400px; height: 1200px; transform-origin: 0 0; font: var(--design-type-body) }
+  .panel-lit { position: absolute; inset: 0 -400px -400px; background: var(--design-canvas) }
+  .rim { position: absolute; inset: -18px -400px auto; height: 18px; background: light-dark(#16171a, #000); filter: blur(5.5px) }
+  .web { position: absolute; inset: 0; text-align: center }
+  .web > * { position: absolute; left: 50%; translate: -50% -50%; white-space: nowrap }
+  .web > b { font: var(--design-type-heading) }
+  [data-page="six"] > b { font: var(--design-type-label); font-weight: var(--design-font-weight-strong) }
+  .web > strong { font: var(--design-type-title); font-variant-numeric: tabular-nums }
+  .web .key { display: grid; place-items: center; height: 36px; padding-inline: 20px; border-radius: var(--design-radius-sm); background: var(--design-fill); font: var(--design-type-label); font-style: normal }
+  .web .lead { background: var(--design-action); color: var(--design-on-action); font-weight: var(--design-font-weight-strong) }
+  .web .pair { display: grid; grid-template-columns: 150px 150px; gap: 12px }
+  .far1 { filter: blur(.7px) } .far2 { filter: blur(2.2px) }
+  .plate { position: absolute; left: 588px; top: 166px; width: 224px; height: 224px; border-radius: 16px; background: #fff }
+  .light { position: absolute; inset: -60px; background: radial-gradient(circle at 219px 240px, transparent 40px, rgb(20 23 32 / 1.5%) 220px, rgb(20 23 32 / 5%) 420px, rgb(20 23 32 / 10%) 760px) }
+</style>
+<main><div class="phone" id="phone" data-figure>
+  <!-- The drawn camera picture: a wall, the rim of a display and the page on it -->
+  <div class="camera" id="camera" aria-hidden="true">
+    <div class="desk" id="desk">
+      <div class="panel-lit"></div>
+      <div class="rim"></div>
+      <div class="web" data-page="code">
+        <b style="top:122px">Connect phone</b>
+        <p style="top:150px">Scan this code with your phone.</p>
+        <p style="top:408px"><time></time> left</p>
+        <i class="key far1" style="top:456px">Send as message</i>
+      </div>
+      <div class="plate" id="plate"></div>
+      <div class="web" data-page="six">
+        <b style="top:212px">Connect phone</b>
+        <strong style="top:262px" id="there"></strong>
+        <p style="top:312px">Point the phone at this number.</p>
+      </div>
+    </div>
+    <canvas id="code"></canvas>
+    <div class="light"></div>
+  </div>
+
+  <section class="in">
+    <div><h1 data-s="title">Code on your<br>computer</h1><p data-s="body">Connect once, and every note<br>you write here appears there.</p></div>
+    <button class="main" data-s="go" id="go">Turn on camera</button>
+  </section>
+
+  <section class="home">
+    <h1 data-s="hello">Notes</h1>
+    <section class="minor">
+      <h2 data-s="ideas">Suggestions</h2>
+      <div class="list">
+        <button data-s="idea0">Bread, milk and two lemons</button>
+        <button data-s="idea1">Call the dentist before noon</button>
+        <button data-s="idea2">Look up trains for Saturday</button>
+      </div>
+    </section>
+    <form class="write">
+      <textarea data-s="note" rows="1" id="note" aria-label="Note" placeholder="New note"></textarea>
+      <button class="send" type="button" data-s="send" aria-label="Send" disabled><svg class="symbol" data-icon="arrow.up"></svg></button>
+    </form>
+  </section>
+
+  <button class="float" data-s="float">Other ways to connect</button>
+
+  <!-- The question. Its number is built from the squares of the code. -->
+  <div class="ask" id="ask" role="dialog" aria-labelledby="q">
+    <h2 data-s="q" id="q">Point at the number on the computer</h2>
+    <output id="here"></output>
+    <p data-s="then">Opens the notes of Hana Lee</p>
+  </div>
+  <div class="card" data-s="card"><span>Looking for the computer</span><button type="button">Stop</button></div>
+  <div class="news" id="news"><b id="old"></b><b id="new"></b></div>
+  <canvas id="top" aria-hidden="true"></canvas>
+</div></main>
+<script>
+{ // its spring() is not the one of moves.js
+// A QR code of version 3 with error correction M: 29 × 29 squares, up to 42 bytes. qr(text) gives rows of 0 and 1.
+function qr(text) {
+  const N = 29, data = [...new TextEncoder().encode(text)]
+  if (data.length > 42) throw Error('Too long for version 3-M')
+  const bits = []; const put = (v, n) => { while (n--) bits.push(v >> n & 1) }
+  put(4, 4); put(data.length, 8); data.forEach(b => put(b, 8)); put(0, Math.min(4, 352 - bits.length)); while (bits.length % 8) bits.push(0)
+  const words = []; for (let i = 0; i < bits.length; i += 8) words.push(parseInt(bits.slice(i, i + 8).join(''), 2))
+  for (let p = 236; words.length < 44; p ^= 236 ^ 17) words.push(p)
+  // Reed-Solomon, 26 words
+  const exp = [], log = []; for (let i = 0, x = 1; i < 255; i++) { exp[i] = x; log[x] = i; x <<= 1; if (x > 255) x ^= 0x11d }
+  const mul = (a, b) => a && b ? exp[(log[a] + log[b]) % 255] : 0
+  let gen = [1]; for (let i = 0; i < 26; i++) { const n = Array(gen.length + 1).fill(0); gen.forEach((g, j) => { n[j] ^= g; n[j + 1] ^= mul(g, exp[i]) }); gen = n }
+  const rest = [...words, ...Array(26).fill(0)]
+  for (let i = 0; i < 44; i++) { const f = rest[i]; if (f) gen.forEach((g, j) => rest[i + j] ^= mul(g, f)) }
+  const all = [...words, ...rest.slice(44)].flatMap(w => [7, 6, 5, 4, 3, 2, 1, 0].map(k => w >> k & 1))
+  // What stands still
+  const m = Array.from({ length: N }, () => Array(N).fill(0)), fixed = Array.from({ length: N }, () => Array(N).fill(false))
+  const set = (r, c, v) => { if (r >= 0 && c >= 0 && r < N && c < N) { m[r][c] = +v; fixed[r][c] = true } }
+  for (const [y, x] of [[3, 3], [3, N - 4], [N - 4, 3]]) for (let r = -4; r < 5; r++) for (let c = -4; c < 5; c++) { const d = Math.max(Math.abs(r), Math.abs(c)); set(y + r, x + c, d != 2 && d != 4) }
+  for (let r = -2; r < 3; r++) for (let c = -2; c < 3; c++) set(22 + r, 22 + c, Math.max(Math.abs(r), Math.abs(c)) != 1)
+  for (let i = 8; i < N - 8; i++) { set(6, i, i % 2 == 0); set(i, 6, i % 2 == 0) }
+  const format = (g, k) => { let d = k << 10; for (let i = 14; i > 9; i--) if (d >> i & 1) d ^= 0x537 << i - 10; const f = (k << 10 | d) ^ 0x5412, b = i => f >> i & 1
+    for (let i = 0; i < 6; i++) g(i, 8, b(i)); g(7, 8, b(6)); g(8, 8, b(7)); g(8, 7, b(8)); for (let i = 9; i < 15; i++) g(8, 14 - i, b(i))
+    for (let i = 0; i < 8; i++) g(8, N - 1 - i, b(i)); for (let i = 8; i < 15; i++) g(N - 15 + i, 8, b(i)); g(N - 8, 8, 1) }
+  format(set, 0)
+  let i = 0; for (let x = N - 1; x > 0; x -= 2) { if (x == 6) x--; for (let k = 0; k < N; k++) for (const c of [x, x - 1]) { const r = (x + 1 & 2) == 0 ? N - 1 - k : k; if (!fixed[r][c]) m[r][c] = all[i++] ?? 0 } }
+  const masks = [(r, c) => (r + c) % 2, r => r % 2, (r, c) => c % 3, (r, c) => (r + c) % 3, (r, c) => ((r >> 1) + (c / 3 | 0)) % 2, (r, c) => r * c % 2 + r * c % 3, (r, c) => (r * c % 2 + r * c % 3) % 2, (r, c) => ((r + c) % 2 + r * c % 3) % 2]
+  let best, low = Infinity
+  masks.forEach((f, k) => { const g = m.map((row, r) => row.map((v, c) => fixed[r][c] ? v : v ^ +(f(r, c) == 0))); format((r, c, v) => { g[r][c] = +v }, k)
+    let p = 0, dark = 0
+    for (let a = 0; a < N; a++) for (const at of [b => g[a][b], b => g[b][a]]) { let run = 0, was = -1, line = ''; for (let b = 0; b < N; b++) { const v = at(b); line += v; run = v == was ? run + 1 : 1; was = v; if (run == 5) p += 3; else if (run > 5) p++ }
+      for (let b = 0; b + 11 <= N; b++) if (/^(10111010000|00001011101)$/.test(line.slice(b, b + 11))) p += 40 }
+    for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) { dark += g[r][c]; if (r && c && g[r][c] == g[r - 1][c] && g[r][c] == g[r][c - 1] && g[r][c] == g[r - 1][c - 1]) p += 3 }
+    p += Math.floor(Math.abs(dark * 20 / (N * N) - 10)) * 10
+    if (p < low) { low = p; best = g } })
+  return best
+}
+
+// The scene of the case, cut down to its path in the film. Everything is a function of time: draw(t) reads what the tracks hold.
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)]
+const W = 380, H = innerHeight
+const clamp = x => Math.min(1, Math.max(0, x)), mix = (a, b, p) => a + (b - a) * p
+const ease = (a, b, t) => { const x = clamp((t - a) / (b - a)); return x * x * (3 - 2 * x) }
+const spring = (t, at, dur, bounce = 0) => { const s = t - at; if (s <= 0) return 0; const w = 2 * Math.PI / dur, z = 1 - bounce
+  if (z >= 1) return 1 - Math.exp(-w * s) * (1 + w * s); const d = w * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w * s) * (Math.cos(d * s) + z * w / d * Math.sin(d * s)) }
+
+const phone = $('#phone'), desk = $('#desk'), camera = $('#camera')
+let calm = false, end = 0
+
+// ---------- Tracks ----------
+class Track {
+  constructor(v) { this.first = v; this.keys = [] }
+  reset(v = this.first) { this.first = v; this.keys = []; return this }
+  // soft: a fade. Otherwise a spring, which with reduced motion becomes a jump between two halves of a fade
+  go(v, at, dur, bounce = 0, soft = false) { this.keys.push({ v, at, dur, bounce, soft }); end = Math.max(end, at + dur * (soft ? 1 : 2.4) + .3); return this }
+  fade(v, at, dur) { return this.go(v, at, dur, 0, true) }
+  cut(t) { this.keys = this.keys.filter(k => k.at <= t) }
+  part(k, t) { return k.soft ? ease(k.at, k.at + k.dur, t) : calm ? +(t >= k.at + .14) : spring(t, k.at, k.dur, k.bounce) }
+  at(t, blend = mix) { return this.keys.reduce((x, k) => blend(x, k.v, this.part(k, t)), this.first) }
+  dip(t) { return calm ? this.keys.reduce((a, k) => k.soft ? a : a * clamp(Math.abs(t - k.at - .14) / .14), 1) : 1 }
+}
+const track = {
+  frame: new Track('tiny'), seen: new Track(0), open: new Track(0), pic: new Track(0), blur: new Track(16),
+  ask: new Track(0), news: new Track(1), code: new Track(1), number: new Track(0), asked: new Track(1),
+}
+const page = Object.fromEntries($$('[data-page]').map(e => [e.dataset.page, new Track(0)]))
+const show = {}; for (const e of $$('[data-s]')) show[e.dataset.s] ??= new Track(0)
+const every = () => [...Object.values(track), ...Object.values(page), ...Object.values(show)]
+
+// ---------- The computer in front of the camera ----------
+const Mid = { x: 700, y: 278 }, On = { x: 190, y: 214 }, Code = { x: 602, y: 180, s: 196 }
+const turn = 9 * Math.PI / 180, lean = -7 * Math.PI / 180, roll = -2.6 * Math.PI / 180
+function put(x, y) { // a point of the page on the display -> a point on the phone
+  const X = (x - Mid.x) * .93, Y = (y - Mid.y) * .93, x1 = X * Math.cos(turn), z1 = -X * Math.sin(turn), y2 = Y * Math.cos(lean) - z1 * Math.sin(lean), z2 = Y * Math.sin(lean) + z1 * Math.cos(lean), k = 900 / (900 + z2)
+  return [On.x + (x1 * Math.cos(roll) - y2 * Math.sin(roll)) * k, On.y + (x1 * Math.sin(roll) + y2 * Math.cos(roll)) * k]
+}
+const quad = (x, y, w, h) => [put(x, y), put(x + w, y), put(x + w, y + h), put(x, y + h)]
+const pose = (() => { // the same as a matrix, from four points
+  const from = [[0, 0], [1400, 0], [1400, 1200], [0, 1200]], a = []
+  from.forEach(([x, y]) => { const [u, v] = put(x, y); a.push([x, y, 1, 0, 0, 0, -u * x, -u * y, u], [0, 0, 0, x, y, 1, -v * x, -v * y, v]) })
+  for (let i = 0; i < 8; i++) { let p = i; for (let r = i; r < 8; r++) if (Math.abs(a[r][i]) > Math.abs(a[p][i])) p = r; [a[i], a[p]] = [a[p], a[i]]
+    for (let r = 0; r < 8; r++) if (r != i) { const f = a[r][i] / a[i][i]; for (let c = i; c < 9; c++) a[r][c] -= f * a[i][c] } }
+  const h = a.map((r, i) => r[8] / r[i]); return `matrix3d(${[h[0], h[3], 0, h[6], h[1], h[4], 0, h[7], 0, 0, 1, 0, h[2], h[5], 0, 1]})`
+})()
+// The phone comes to the code, then is held as still as a hand can.
+let held = 0
+function hand(t) {
+  if (calm) return [1, 0, 0, 1, 0, 0]
+  const come = 1 - spring(t, held + .25, 1.15), l = t - held
+  const x = 24 * come + 1.1 * Math.sin(l * 1.7) + .5 * Math.sin(l * 4.1), y = 34 * come + 1.2 * Math.cos(l * 1.3) + .4 * Math.sin(l * 3.7), a = .03 * come + .0022 * Math.sin(l * 1.1), z = 1 + .08 * come
+  const c = Math.cos(a) * z, s = Math.sin(a) * z; return [c, s, -s, c, On.x + x - c * On.x + s * On.y, On.y + y - s * On.x - c * On.y]
+}
+const by = (m, [x, y]) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]]
+
+// ---------- The frame ----------
+const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]
+let rest = 15 // around the code, and in dark around the white plate it stands on
+const place = {} // the field and the number are measured once the text is there
+const frames = {
+  tiny: () => ({ q: box(167, 179, 46, 46), r: 11, arm: .5, ink: 0 }),
+  finder: () => ({ q: box(30, 42, 320, 320), r: 30, arm: .15, ink: 0 }),
+  code: m => ({ q: quad(Code.x - rest, Code.y - rest, Code.s + 2 * rest, Code.s + 2 * rest).map(p => by(m, p)), r: 16, arm: .2, ink: 0 }),
+  six: m => ({ q: quad(...place.six).map(p => by(m, p)), r: 12, arm: .28, ink: 0 }),
+}
+const blend = (a, b, p) => { const c = clamp(p); return { q: a.q.map((v, i) => [mix(v[0], b.q[i][0], p), mix(v[1], b.q[i][1], p)]), r: mix(a.r, b.r, c), arm: mix(a.arm, b.arm, b.arm == .5 ? clamp(p * 1.12) : c), ink: mix(a.ink, b.ink, c) } }
+function frameAt(t, m) { const f = track.frame; return f.keys.reduce((x, k) => blend(x, frames[k.v](m), f.part(k, t)), frames[f.first](m)) }
+const toward = (a, b, d) => { const l = Math.max(.01, Math.hypot(b[0] - a[0], b[1] - a[1])); return [a[0] + (b[0] - a[0]) * d / l, a[1] + (b[1] - a[1]) * d / l] }
+function corners(g, { q, r, arm, ink }, alpha) {
+  const quiet = ease(.35, .95, ink), side = q.map((p, i) => Math.hypot(q[(i + 1) % 4][0] - p[0], q[(i + 1) % 4][1] - p[1]))
+  g.beginPath()
+  q.forEach((c, i) => { const b = q[(i + 3) % 4], n = q[(i + 1) % 4], lb = side[(i + 3) % 4], ln = side[i], fix = Math.min(lb, ln) * Math.min(arm, .5), k = clamp((arm - .3) / .2)
+    g.moveTo(...toward(c, b, Math.max(r, mix(fix, lb / 2, k)))); g.arcTo(...c, ...n, r); g.lineTo(...toward(c, n, Math.max(r, mix(fix, ln / 2, k)))) })
+  g.globalAlpha = alpha; g.lineWidth = mix(3.5, 1, quiet); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = tone(color.text, color.control, quiet); g.stroke(); g.globalAlpha = 1
+}
+
+// ---------- Colors, from the tokens ----------
+let color = {}
+const tone = (a, b, p) => `rgb(${a.map((v, i) => Math.round(mix(v, b[i], p)))})`
+function readColors() { const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), s = getComputedStyle(phone)
+  rest = matchMedia('(prefers-color-scheme: dark)').matches ? 26 : 15
+  for (const n of ['text', 'control', 'canvas', 'action']) { c.fillStyle = s.getPropertyValue('--design-' + n); c.fillRect(0, 0, 1, 1); color[n] = [...c.getImageData(0, 0, 1, 1).data].slice(0, 3) } }
+
+// ---------- From the code to the number ----------
+const code = ['K7MP2QXR', '736 204']
+let on = [], flight = null
+const inPhone = r => { const p = phone.getBoundingClientRect(), k = p.width / W; return { x: (r.x - p.x) / k, y: (r.y - p.y) / k, w: r.width / k, h: r.height / k } }
+
+/** Gives every dark square of the code a seat in the digits. There are as many seats as squares. */
+function seats() {
+  const [id, digits] = code, grid = qr('https://notes.example/c/' + id)
+  on = grid.flatMap((row, r) => row.flatMap((v, c) => v ? [[c, r]] : [])).sort((a, b) => a[0] - b[0] || a[1] - b[1])
+  const out = $('#here'); out.textContent = digits; 0
+  const s = getComputedStyle(out), font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`, Z = 10, range = document.createRange(), shapes = []
+  const stay = $('#ask').style.transform; $('#ask').style.transform = 'none'
+  ;[...digits].forEach((ch, i) => { if (ch == ' ') return
+    range.setStart(out.firstChild, i); range.setEnd(out.firstChild, i + 1); const b = inPhone(range.getBoundingClientRect())
+    const c = document.createElement('canvas'); c.width = Math.ceil(b.w * Z); c.height = Math.ceil(b.h * Z); const g = c.getContext('2d', { willReadFrequently: true })
+    g.font = font; const m = g.measureText(ch); g.scale(Z, Z); g.fillText(ch, (b.w - m.width) / 2, (b.h - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2 + m.fontBoundingBoxAscent)
+    const d = g.getImageData(0, 0, c.width, c.height).data, full = (x, y) => { const u = Math.floor(x * Z), v = Math.floor(y * Z); return u >= 0 && v >= 0 && u < c.width && v < c.height && d[(v * c.width + u) * 4 + 3] > 127 }
+    let x0 = 1e9, x1 = 0, y0 = 1e9, y1 = 0; for (let v = 0; v < c.height; v++) for (let u = 0; u < c.width; u++) if (d[(v * c.width + u) * 4 + 3] > 127) { x0 = Math.min(x0, u); x1 = Math.max(x1, u + 1); y0 = Math.min(y0, v); y1 = Math.max(y1, v + 1) }
+    shapes.push({ x: b.x, y: b.y, full, box: [x0 / Z, y0 / Z, x1 / Z, y1 / Z] }) })
+  $('#ask').style.transform = stay
+  const cells = p => shapes.map(({ x, y, full, box: [x0, y0, x1, y1] }) => { const nx = Math.ceil((x1 - x0) / p), ny = Math.ceil((y1 - y0) / p), ax = (x0 + x1 - nx * p) / 2, ay = (y0 + y1 - ny * p) / 2, a = []
+    for (let r = 0; r < ny; r++) for (let c = 0; c < nx; c++) { let n = 0; for (let i = 0; i < 5; i++) for (let j = 0; j < 5; j++) n += full(ax + (c + (i + .5) / 5) * p, ay + (r + (j + .5) / 5) * p); if (n > 10) a.push({ x: x + ax + c * p, y: y + ay + r * p, w: p, h: p, n }) }
+    return a })
+  const count = g => g.reduce((n, d) => n + d.length, 0)
+  let p = 2.6, g = cells(p); while (count(g) < on.length) g = cells(p -= .01)
+  while (count(g) > on.length) { let at = null; g.forEach(d => d.forEach((q, i) => { if (!at || q.n < at.d[at.i].n) at = { d, i } })); at.d.splice(at.i, 1) }
+  // Columns go to the digits from left to right, so that paths do not cross.
+  let from = 0; flight = { n: Infinity, squares: [] }
+  g.forEach((d, digit) => { const mine = on.slice(from, from += d.length), x0 = Math.min(...mine.map(m => m[0])), x1 = Math.max(...mine.map(m => m[0])) + 1
+    const L = Math.min(...d.map(q => q.x)), R = Math.max(...d.map(q => q.x + q.w)), T = Math.min(...d.map(q => q.y)), B = Math.max(...d.map(q => q.y + q.h))
+    const have = mine.map(m => [(m[0] + .5 - x0) / (x1 - x0), (m[1] + .5) / 29]), want = d.map(q => [(q.x + q.w / 2 - L) / (R - L), (q.y + q.h / 2 - T) / (B - T)]), cost = (i, j) => (have[i][0] - want[j][0]) ** 2 + 1.6 * (have[i][1] - want[j][1]) ** 2
+    const rank = a => a.map((_, i) => i).sort((i, j) => a[i][1] - a[j][1]), seat = [], to = rank(want); rank(have).forEach((i, n) => seat[i] = to[n])
+    for (let moved = true; moved;) { moved = false; for (let i = 0; i < seat.length; i++) for (let j = i + 1; j < seat.length; j++) if (cost(i, seat[j]) + cost(j, seat[i]) + 1e-6 < cost(i, seat[i]) + cost(j, seat[j])) { [seat[i], seat[j]] = [seat[j], seat[i]]; moved = true } }
+    const w = (R - L) / (x1 - x0), h = (B - T) / 29
+    mine.forEach((m, i) => flight.squares.push({ m, digit, seat: d[seat[i]], lane: { x: L + (m[0] - x0) * w, y: T + m[1] * h, w, h } })) })
+}
+
+/** Each column leaves in one piece, its lower end a moment ahead. Only on the last part of the way its squares take their seats. */
+function squares(g, t, m, flying, alpha) {
+  const plate = by(m, put(Mid.x, 390))[1], cell = Code.s / 29, word = track.number.at(t); g.globalAlpha = alpha * (flying ? 1 - ease(.5, 1, word) : 1); g.beginPath()
+  for (const q of flight.squares) {
+    const [c, r] = q.m, from = quad(Code.x + c * cell, Code.y + r * cell, cell, cell).map(p => by(m, p)), go = flying ? spring(t, flight.n + .1 + .1 * q.digit + .03 * (28 - r) / 28, .44) : 0
+    const k = ease(.6, .96, go), gap = .07 * (1 - word), s = q.seat, l = q.lane, x = mix(l.x, s.x + s.w * gap, k), y = mix(l.y, s.y + s.h * gap, k), w = mix(l.w, s.w * (1 - 2 * gap), k), h = mix(l.h, s.h * (1 - 2 * gap), k)
+    const cx = (from[0][0] + from[2][0]) / 2, cy = (from[0][1] + from[2][1]) / 2, whole = go ? 1 : 1.08, to = box(x, y, w, h)
+    if (flying) { g.fillStyle = tone([22, 23, 26], color.text, ease(plate - 6, plate + 6, mix(cy, y, go))); g.beginPath() } // dark on the plate, then the color of text
+    from.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](mix(cx + (p[0] - cx) * whole, to[i][0], go), mix(cy + (p[1] - cy) * whole, to[i][1], go))); if (flying) g.fill()
+  }
+  if (!flying) { g.fillStyle = tone([22, 23, 26], color.text, 0); g.fill() } // one shape, so that a faint code shows no seams
+  g.globalAlpha = 1
+}
+
+// ---------- Draw ----------
+let sharp = 0, turned = Infinity, risen = 0
+function size() { const k = Math.max(2, Math.ceil(devicePixelRatio)); if (k == sharp) return; sharp = k; for (const c of $$('#phone canvas')) { c.width = W * k; c.height = H * k } }
+const clean = id => { const g = $(id).getContext('2d'); g.setTransform(sharp, 0, 0, sharp, 0, 0); g.clearRect(0, 0, W, H); return g }
+const dress = (e, p, extra = '') => { p = clamp(p); e.style.opacity = p; e.style.filter = p > .995 || calm ? '' : `blur(${6 * (1 - p)}px)`; e.style.visibility = p < .004 ? 'hidden' : ''; }
+function draw(t) {
+  size(); const m = hand(t), open = track.open.at(t), pic = clamp(track.pic.at(t)), top = clean('#top'), low = clean('#code')
+  // The camera
+  const near = pic >= .004
+  camera.style.visibility = near ? '' : 'hidden'
+  if (near) {
+    const blur = calm ? 0 : track.blur.at(t), gap = a => mix(a, -24, open); camera.style.opacity = Math.max(.002, pic * track.open.dip(t))
+    camera.style.filter = blur < .1 ? '' : `blur(${blur}px)`
+    camera.style.clipPath = open > .999 ? '' : `inset(${gap(43)}px ${gap(31)}px ${gap(H - 361)}px ${gap(31)}px round ${mix(30, 0, clamp(open))}px)`
+    desk.style.transform = `matrix(${m}) ${pose}`
+    for (const e of $$('[data-page]')) { const p = page[e.dataset.page].at(t); e.style.opacity = p; e.style.visibility = p < .004 ? 'hidden' : '' }
+    $('#plate').style.opacity = Math.max(page.code.at(t), (1 - ease(flight.n + .7, flight.n + .95, t)) * +(t > held && page.six.at(t) < .01))
+    const left = Math.max(0, 599.4 - (t - held)), time = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`; if ($('time').textContent != time) $('time').textContent = time
+  }
+  // The sheet
+  { const e = $('#ask'), v = track.ask.at(t); e.style.transform = `translateY(${(1 - v) * (e.offsetHeight + 16)}px)`; e.style.opacity = track.ask.dip(t); e.style.visibility = v < .002 ? 'hidden' : '' }
+  $('#here').style.opacity = ease(0, .6, track.number.at(t)) * track.asked.at(t); $('#here').style.visibility = track.number.at(t) < .01 ? 'hidden' : ''
+  // Words
+  for (const e of $$('[data-s]')) dress(e, show[e.dataset.s].at(t))
+  // The number rises to the middle and turns into the news, from the first letter to the last
+  { const on = t >= turned, p = spring(t, turned, .7), e = $('#news'); e.style.visibility = on ? '' : 'hidden'; e.style.opacity = track.news.at(t); e.style.transform = `translateY(${(1 - p) * risen}px)`
+    for (const [row, out, step] of [[$('#old'), true, .07], [$('#new'), false, document.documentElement.lang === 'ko' ? .09 : .036]]) [...row.children].forEach((c, i) => { const k = ease(.12 + step * i, .32 + step * i, t - turned), v = out ? 1 - k : k; c.style.opacity = v; c.style.filter = v > .995 ? '' : `blur(${6 * (1 - v)}px)` }) }
+  // The code, the frame and what travels
+  const flying = !calm && t >= flight.n, a = track.code.at(t)
+  if (near && !flying && a > 0) squares(low, t, m, false, a)
+  { // The bar of the symbol is the seed of the button
+    const p = spring(t, .3, .6, .14), a = 1 - ease(.66, .84, t), b = $('#go'), o = inPhone(b.getBoundingClientRect())
+    if (a > 0) { const q = [[180, o.x], [199.5, o.y], [20, o.w], [5, o.h]].map(([u, v]) => mix(u, v, p)); top.globalAlpha = a; top.fillStyle = tone(color.text, color.action, clamp(p)); top.beginPath(); top.roundRect(...q, Math.min(q[3] / 2, mix(2.5, 14, clamp(p)))); top.fill(); top.globalAlpha = 1 }
+  }
+  const seen = track.seen.at(t)
+  if (seen > 0) corners(top, frameAt(t, m), seen * track.frame.dip(t))
+  if (flying && track.number.at(t) < 1 && a > 0) squares(top, t, m, true, a)
+}
+
+// ---------- What happens, in seconds ----------
+function play(pressed, found, yes) {
+  held = pressed; seats(); $('#there').textContent = code[1]
+  { const d = $('#there'); place.six = [Mid.x - d.offsetWidth / 2 - 30, 262 - 27, d.offsetWidth + 60, 54] }
+  // The request
+  track.seen.fade(1, 0, .12); track.frame.go('finder', .3, .6, .14); show.title.fade(1, .62, .32); show.body.fade(1, .7, .32); show.go.fade(1, .8, .32)
+  // The camera turns on
+  for (const k of ['title', 'body', 'go']) show[k].fade(0, pressed, .18)
+  page.code.fade(1, pressed, .01); track.open.go(1, pressed + .06, .62); track.pic.fade(1, pressed + .08, .2); track.blur.fade(0, pressed + .2, .75); show.float.fade(1, pressed + .8, .3)
+  // It finds the code and reads it
+  track.frame.go('code', found, .34, .2); page.code.fade(0, found, .1); show.float.fade(0, found, .18)
+  show.card.fade(1, found, .2); show.card.fade(0, found + .75, .15)
+  const n = flight.n = found + .9, stands = n + 1.06
+  track.ask.go(1, n, .36); track.number.fade(1, stands, .16); show.q.fade(1, stands + .06, .28); show.then.fade(1, stands + .14, .28)
+  track.frame.go('six', stands + .1, .5, .08); page.six.fade(1, stands + .34, .26)
+  // The number was read, and the computer asks
+  turned = yes; { const o = inPhone($('#here').getBoundingClientRect()); risen = o.y + o.h / 2 - H / 2 }
+  for (const [id, words] of [['#old', code[1]], ['#new', 'You are connected']]) $(id).replaceChildren(...[...words].map(c => Object.assign(document.createElement('span'), { textContent: c })))
+  track.asked.fade(0, yes, .01); track.ask.go(0, yes + .04, .42); track.pic.fade(0, yes, .3); track.blur.fade(14, yes, .3); track.seen.fade(0, yes, .2)
+  // The person at the computer allows it
+  yes += 2.4; track.news.fade(0, yes, .2)
+  show.hello.fade(1, yes + .34, .3); show.ideas.fade(1, yes + .4, .3); [0, 1, 2].forEach(i => show['idea' + i].fade(1, yes + .46 + .05 * i, .3)); show.note.fade(1, yes + .5, .3); show.send.fade(1, yes + .5, .3)
+}
+const ready = Promise.all([document.fonts.ready, new Promise(done => addEventListener('load', done))]).then(() => { readColors(); play(1.95, 3.45, 7.4); draw(0) })
+window.film = async (press, ms) => { await ready; draw(ms / 1000) }
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', async () => { await ready; readColors() })
+}
+</script>

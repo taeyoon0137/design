@@ -1,0 +1,38 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>December budget</title>
+<script src="../kit/screen.js"></script>
+<style>
+  .quiet-line { color: var(--design-muted) }
+  .grown { font-size: 2.75rem } /* the mistake: the number grows, and the names stay strong */
+  .strong-names span:first-child { font-weight: var(--design-font-weight-strong) }
+  .quiet-names span:first-child { color: var(--design-muted) }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header>
+    <div class="detail">
+      <h1 class="grown" data-only="avoid">$120 left</h1>
+      <h1 data-only="prefer">$120 left</h1>
+      <p class="quiet-line">of $1,000 in December</p>
+    </div>
+  </header>
+    <div class="list strong-names" data-only="avoid">
+      <div class="row"><span>Groceries</span><span>$318.40</span></div>
+      <div class="row"><span>Home</span><span>$210.83</span></div>
+      <div class="row"><span>Eating out</span><span>$146.80</span></div>
+      <div class="row"><span>Subscriptions</span><span>$115.97</span></div>
+      <div class="row"><span>Transport</span><span>$88.00</span></div>
+    </div>
+    <div class="list quiet-names" data-only="prefer">
+      <div class="row"><span>Groceries</span><span>$318.40</span></div>
+      <div class="row"><span>Home</span><span>$210.83</span></div>
+      <div class="row"><span>Eating out</span><span>$146.80</span></div>
+      <div class="row"><span>Subscriptions</span><span>$115.97</span></div>
+      <div class="row"><span>Transport</span><span>$88.00</span></div>
+    </div>
+</main>

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Try the corner</title>
+<script src="../kit/screen.js"></script>
+<style>
+  .card { position: relative; padding: var(--gap); border-radius: var(--outer); background: var(--design-gray-5); /* a step and no role, because the frame has to be seen */ }
+  .video { display: grid; place-items: center; aspect-ratio: 16 / 9; border-radius: var(--inner) }
+  .video > * { grid-area: 1 / 1 }
+  .video > small { place-self: end; padding: var(--design-space-3); font-variant-numeric: tabular-nums }
+  .card > .detail { padding: var(--design-space-4) var(--design-space-3) var(--design-space-3) }
+</style>
+
+<main>
+  <div class="card">
+    <div class="video" data-design-theme="dark"><svg class="symbol" data-icon="play.fill"></svg><small>1:30:00</small></div>
+    <div class="detail"><h2>Interviews with Ines</h2><p>Mina Seo, today</p></div>
+  </div>
+  <div class="fields">
+    <label><span>Gap <b id="gap-now"></b></span><input id="gap" type="range" min="2" max="24"></label>
+    <label><span>Outer corner <b id="outer-now"></b></span><input id="outer" type="range" min="0" max="40"></label>
+  </div>
+  <div class="panel"><label><span>Inner corner: outer minus gap</span><input id="less" type="checkbox" role="switch" checked></label></div>
+</main>
+<script>
+  const card = document.querySelector('.card'), token = name => parseFloat(getComputedStyle(document.documentElement).getPropertyValue(name))
+  const show = () => {
+    const inner = less.checked ? Math.max(0, outer.value - gap.value) : outer.value
+    for (const [name, value] of Object.entries({ gap: gap.value, outer: outer.value, inner })) card.style.setProperty(`--${name}`, `${value}px`)
+    document.querySelector('#gap-now').textContent = gap.value
+    document.querySelector('#outer-now').textContent = outer.value
+  }
+  addEventListener('load', () => { gap.value = token('--design-space-2'); outer.value = token('--design-radius-md'); show() })
+  addEventListener('input', show)
+</script>

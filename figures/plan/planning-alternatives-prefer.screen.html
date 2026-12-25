@@ -1,0 +1,40 @@
+<!doctype html>
+<!-- Three alternatives for one job, chosen with ?only=question, shared or device. Something else leads in each. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Files</title>
+<script src="../kit/screen.js"></script>
+
+<main data-only="question">
+  <header><h1>Import files</h1></header>
+  <div class="list">
+    <a href="#mac"><svg class="symbol" data-icon="desktopcomputer"></svg><span>Computer <small>Connect a Mac or PC</small></span></a>
+    <a href="#mail"><svg class="symbol" data-icon="envelope.fill"></svg><span>Email <small>Choose from attachments</small></span></a>
+    <a href="#person"><svg class="symbol" data-icon="person.2.fill"></svg><span>Shared folder <small>Open an invitation</small></span></a>
+    <a href="#new"><svg class="symbol" data-icon="folder.fill"></svg><span>New folder <small>Start without files</small></span></a>
+  </div>
+</main>
+
+<main data-only="shared">
+  <header>
+    <h1>Documents this week</h1>
+    <p>Shared by Mina Seo</p>
+  </header>
+  <div class="list">
+    <a href="#report"><svg class="symbol" data-icon="doc.text.fill"></svg><span>Quarterly report for the board, draft.pdf</span></a>
+    <a href="#final"><svg class="symbol" data-icon="doc.text.fill"></svg><span>Quarterly report for the board, appendix.pdf</span></a>
+    <a href="#budget"><svg class="symbol" data-icon="tablecells.fill"></svg><span>Budget 2027.xlsx</span></a>
+  </div>
+</main>
+<div class="bar" data-only="shared"><button class="main" type="button">Add to my files</button></div>
+
+<main data-only="device">
+  <div class="figure"><h1>Code for your Mac</h1><b>482 615</b></div>
+  <ol class="list">
+    <li><span>Open Files on the Mac</span></li>
+    <li><span>Choose Add Phone</span></li>
+    <li><span>Enter the code</span></li>
+  </ol>
+</main>
+<div class="bar" data-only="device"><button type="button">Send link to Mac</button></div>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>accessibility-carrier</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+
+<div class="pair">
+  <figure class="shot" data-name="accessibility-carrier-avoid" data-alt="Avoid. A folder named Board with three files. A green dot stands beside Budget 2027.xlsx, an orange one beside the Korean quarterly report and a red one beside Reader interviews.zip.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="accessibility-carrier.screen.html?touch&only=avoid" width="380" height="312"></iframe>
+  </figure>
+  <figure class="shot" data-name="accessibility-carrier-prefer" data-alt="Prefer. The same folder. The line below Budget 2027.xlsx says Synced today, 9:20 AM. The Korean quarterly report has a tag Waiting at the end of its row, and Reader interviews.zip a red tag Failed.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="accessibility-carrier.screen.html?touch&only=prefer" width="380" height="312"></iframe>
+  </figure>
+</div>
+<div class="pair">
+  <figure class="shot" data-name="accessibility-carrier-avoid-gray" data-alt="Avoid. The folder with the dots, shown in gray. Three gray dots are left, and nothing says which file has a problem.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="accessibility-carrier.screen.html?touch&only=avoid" width="380" height="312" style="filter: grayscale(1)"></iframe>
+  </figure>
+  <figure class="shot" data-name="accessibility-carrier-prefer-gray" data-alt="Prefer. The folder with the words, shown in gray. Synced today, Waiting and Failed can all still be read.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="accessibility-carrier.screen.html?touch&only=prefer" width="380" height="312" style="filter: grayscale(1)"></iframe>
+  </figure>
+</div>
+
+<p class="caption">Without color, the dots no longer say which file failed. The words still do.</p>

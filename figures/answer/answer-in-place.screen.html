@@ -1,0 +1,25 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board</title>
+<script src="../kit/screen.js"></script>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header>
+    <h1>Board</h1>
+    <div class="list">
+      <button type="button" aria-haspopup="dialog"><span>Budget 2027.xlsx <small>Today, 9:20 AM</small></span></button>
+      <button type="button" aria-haspopup="dialog"><span>Quarterly report for the board, draft.pdf <small>Today, 11:52 AM</small></span></button>
+      <button type="button" aria-haspopup="dialog"><span>Quarterly report for the board, appendix.pdf <small>Dec 18</small></span></button>
+      <button type="button" aria-haspopup="dialog"><span>Quarterly report for the board, Korean.pdf <small>Dec 21</small></span></button>
+      <button type="button" aria-haspopup="dialog" data-only="avoid"><span>Reader interviews.zip <small>Dec 16</small></span></button>
+      <button type="button" aria-haspopup="dialog" data-only="prefer"><span>Reader interviews, round 1.zip <small>Dec 16</small></span></button>
+      <button type="button" aria-haspopup="dialog"><span>회의록 2026-12-21.md <small>Dec 21</small></span></button>
+    </div>
+  </header>
+</main>
+
+<div class="notice" role="status" data-only="avoid"><span>Renamed</span><button class="icon" type="button" aria-label="Close" title="Close"><svg class="symbol" data-icon="xmark"></svg></button></div>

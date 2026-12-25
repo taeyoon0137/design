@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- One page, two ways to its About text. Follow the side with data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<title>Daybook</title>
+<script src="../kit/screen.js"></script>
+<style>
+  /* The bar and the foot stay where they are. What changes stands between them, a little above the middle, because what stands alone there looks too low. */
+  body { display: grid; grid-template-rows: auto 1fr auto; height: 100dvh; padding: 0 var(--design-gap-screen, 20px) }
+  .head { display: flex; align-items: center; justify-content: space-between; height: 4rem }
+  .head > button { min-width: 0; padding-inline: 12px; margin-inline-end: -12px; background-color: transparent; color: var(--design-muted) } /* the word ends on the margin, the place to press goes past it */
+  .head > button[aria-expanded="true"] { color: var(--design-text) }
+  .head .swap { justify-items: end }
+  main.layers { align-items: center; width: auto; max-width: none; min-height: 0; margin: 0; padding: 0 0 3dvh }
+  .layers > * { justify-self: center }
+  .layers h1 { text-align: center }
+  #about { display: grid; gap: var(--design-space-5); max-width: 34em }
+  footer { padding-block: var(--design-space-5); text-align: center }
+  body > * { min-width: 0 }
+</style>
+<style data-only="avoid">
+  .layers > * { transition: opacity .4s ease-out }
+  .layers > [inert] { visibility: visible }
+</style>
+
+<div class="head"><b>Daybook</b><button type="button" aria-expanded="false" aria-controls="about"><span class="swap"><span>About</span><span aria-hidden="true">Close</span></span></button></div>
+<main class="layers">
+  <section id="home"><h1>One line a day.</h1></section>
+  <section id="about" aria-label="About" inert>
+    <p><b>A diary for people who never keep one.</b> Write one line in the evening. That is all it asks of you, and most days it is enough.</p>
+    <p><b>Last year is always there.</b> Below today’s line stands what you wrote on this day in the years before.</p>
+    <p><b>It stays with you.</b> The lines are kept on your phone, and nobody else can read them.</p>
+  </section>
+</main>
+<footer><small>Made in Harbor Street</small></footer>
+
+<script>
+  const button = document.querySelector('.head button'), home = document.querySelector('#home'), about = document.querySelector('#about')
+  const show = opens => {
+    if (opens === !about.inert) return
+    button.ariaExpanded = opens
+    const [from, to] = opens ? [home, about] : [about, home]
+    if (new URLSearchParams(location.search).get('only') === 'avoid') { from.inert = true; to.inert = false }
+    else giveWay(from, to, !opens)
+  }
+  button.addEventListener('click', () => show(about.inert))
+  // ?opened begins with the text open, so a figure can show the way back.
+  if (new URLSearchParams(location.search).has('opened')) { button.ariaExpanded = true; home.inert = true; about.inert = false }
+  addEventListener('keydown', event => { if (event.key === 'Escape') show(false) })
+</script>

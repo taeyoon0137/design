@@ -1,0 +1,21 @@
+<!doctype html>
+<!-- Avoid. Three alternatives in which only the picture differs, chosen with ?only=folder, kinds or cloud. Do not follow it. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All your files, everywhere</title>
+<script src="../kit/screen.js"></script>
+<style>
+  body { height: 100dvh; overflow: hidden }
+  .picture { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--design-space-4); height: 240px; margin-inline: auto; fill: var(--design-control) }
+</style>
+
+<div class="picture" data-only="folder"><svg data-icon="folder.fill" width="112"></svg></div>
+<div class="picture" data-only="kinds"><svg data-icon="doc.text.fill" width="64"></svg><svg data-icon="photo.fill" width="64"></svg><svg data-icon="video.fill" width="64"></svg></div>
+<div class="picture" data-only="cloud"><svg data-icon="icloud.and.arrow.down.fill" width="112"></svg></div>
+<dialog class="sheet" open aria-labelledby="title" style="padding-top: var(--design-inset-edge)">
+  <h2 id="title">All your files, everywhere</h2>
+  <p>Open, share and sign on every device.</p>
+  <button class="main" type="button">Create an account</button>
+  <button class="quiet" type="button">Sign in</button>
+</dialog>

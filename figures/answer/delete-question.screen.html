@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data</title>
+<script src="../kit/screen.js"></script>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <h1>Data</h1>
+  <div class="panel">
+    <button type="button" aria-haspopup="dialog"><span>Backup</span><span>Dec 21</span></button>
+    <button type="button" aria-haspopup="dialog"><span>Currency</span><span>US dollar</span></button>
+    <button type="button" aria-haspopup="dialog"><span>Import records</span></button>
+    <button type="button" aria-haspopup="dialog"><span>Export records</span></button>
+  </div>
+  <div class="panel"><button class="delete" type="button" aria-haspopup="dialog"><span>Delete all records</span></button></div>
+</main>
+
+<dialog role="alertdialog" aria-labelledby="unclear" data-only="avoid">
+  <h2 id="unclear">Are you sure?</h2>
+  <form method="dialog"><button>No</button><button class="delete">Yes</button></form>
+</dialog>
+<dialog role="alertdialog" aria-labelledby="ask" aria-describedby="lost" data-only="prefer">
+  <h2 id="ask">Delete all records</h2>
+  <p id="lost">128 expenses will be gone. This cannot be undone.</p>
+  <form method="dialog"><button>Cancel</button><button class="delete">Delete</button></form>
+</dialog>
+
+<script>addEventListener('load', () => document.querySelector('dialog').showModal())</script>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- One change of two screens in three ways. Follow ?only=slide. ?only=cut and ?only=empty are the mistakes. -->
+<title>Up next</title>
+<script src="../kit/screen.js"></script>
+<style>
+  main { position: relative; height: 100dvh; padding: 0; overflow: clip }
+  .view { position: absolute; inset: 0; padding: var(--edge); background: var(--design-canvas) }
+  .view > h2 { color: var(--design-text) } /* here it is the title of a screen, as large as so small a window allows */
+  .view:last-child { visibility: hidden }
+  .open > .view:last-child { visibility: visible }
+</style>
+<style data-only="slide">
+  .view { transition: translate var(--design-motion-move) }
+  .view:last-child { visibility: visible; translate: 100% }
+  .open > .view:first-child { translate: -30% }
+  .open > .view:last-child { translate: 0; box-shadow: 0 0 0 1px var(--design-line) }
+</style>
+<style data-only="empty">
+  .view { transition: opacity .1s ease-out }
+  .view:last-child { visibility: visible; opacity: 0; background: none; transition-delay: .1s }
+  .open > .view:first-child { opacity: 0 }
+  .open > .view:last-child { opacity: 1 }
+</style>
+
+<main>
+  <section class="view">
+    <h2>Up next</h2>
+    <div class="list">
+      <button type="button"><span>The draft nobody read</span></button>
+      <button type="button" id="onions"><span>Onions, slowly</span></button>
+    </div>
+  </section>
+  <section class="view" inert>
+    <h2>Onions, slowly</h2>
+    <p>Kitchen Chemistry, 18 min</p>
+    <button class="main" type="button">Play</button>
+  </section>
+</main>
+<script>
+  const views = document.querySelector('main')
+  document.querySelector('#onions').addEventListener('click', () => { views.classList.add('open'); views.children[0].inert = true; views.children[1].inert = false })
+</script>

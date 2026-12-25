@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>text-in-focus</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+
+<div class="live">
+  <iframe src="text-in-focus.screen.html?touch&only=prefer" height="560" title="Daybook"></iframe>
+  <div class="tools">
+    <button type="button" data-toggle="slow" aria-pressed="false">Slow</button>
+    <button type="button" data-toggle="calm" aria-pressed="false">Reduce motion</button>
+    <button type="button" data-again>Start again</button>
+  </div>
+</div>
+
+<figure class="shot" data-name="text-in-focus-avoid" data-alt="Avoid. The page changes from its title to its About text with a plain cross-fade. At 150 ms the title One line a day. and all three paragraphs lie over each other, both half visible.">
+  <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+  <iframe src="text-in-focus.screen.html?touch&film&only=avoid" width="380" height="560" data-press=".head button" data-time="150"></iframe>
+</figure>
+<figure class="shot" data-name="text-in-focus-prefer" data-alt="Prefer. The same page at 700 ms. The title is gone. The first paragraph is getting sharp from its first words on, the second one is blurred and the third one is only a trace.">
+  <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+  <iframe src="text-in-focus.screen.html?touch&film&only=prefer" width="380" height="560" data-press=".head button" data-time="700"></iframe>
+</figure>
+<p class="caption">What leaves goes as a whole. What comes gets sharp in the order people read it.</p>

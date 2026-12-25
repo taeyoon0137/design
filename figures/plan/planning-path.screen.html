@@ -1,0 +1,32 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Change plan</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  main > header { margin-block-end: calc(var(--design-space-6) - var(--design-space-8)) !important } /* a list without a fill right below the head */
+</style>
+
+<main>
+  <header>
+    <h1>Change plan</h1>
+  </header>
+  <div class="group">
+    <div class="segmented" role="radiogroup" aria-label="Pay" data-only="prefer">
+      <label><input type="radio" name="pay" checked>Monthly</label>
+      <label><input type="radio" name="pay">Yearly</label>
+    </div>
+    <div class="list">
+      <button type="button" aria-pressed="false"><span>200 GB <small>Current plan, 148.6 GB used</small></span><span>$3</span></button>
+      <button type="button" aria-pressed="true"><span>1 TB <small>Files up to 20 GB</small></span><span>$8</span></button>
+      <button type="button" aria-pressed="false"><span>2 TB <small>Files up to 50 GB</small></span><span>$15</span></button>
+    </div>
+    <div class="segmented" role="radiogroup" aria-label="Pay" data-only="avoid">
+      <label><input type="radio" name="period" checked>Monthly</label>
+      <label><input type="radio" name="period">Yearly</label>
+    </div>
+  </div>
+</main>
+<div class="bar"><button class="main" type="button">Continue with 1 TB</button></div>

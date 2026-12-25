@@ -1,0 +1,23 @@
+/* What holds a screen in the figures of this folder: a browser, a window, a phone. Thin lines only, no brand. What is on the screens comes from the real parts. */
+.device { position: relative; isolation: isolate; flex: none; box-sizing: border-box; overflow: clip; border: 1px solid var(--design-control); border-radius: var(--design-radius-sm); background: var(--design-canvas) }
+.device.phone { border-radius: var(--design-radius-md) }
+.panes { display: flex }
+.panes > iframe + iframe { border-left: 1px solid var(--design-line) }
+:is(.device, .tab) svg[data-icon] { flex: none; width: 12px; height: 12px; fill: var(--design-control) }
+
+.tabs { display: flex; gap: var(--design-space-1); padding: var(--design-space-2) var(--design-space-2) 0; border-bottom: 1px solid var(--design-control) }
+.tab { flex: 0 1 220px; min-width: 0; box-sizing: border-box; display: flex; align-items: center; justify-content: space-between; gap: var(--design-space-2); margin-bottom: -1px; padding: var(--design-space-2) var(--design-space-3); border: 1px solid var(--design-line); border-bottom-color: var(--design-control); border-radius: var(--design-radius-xs) var(--design-radius-xs) 0 0; color: var(--design-muted); font: var(--design-type-caption); white-space: nowrap }
+.tab.on { border-color: var(--design-control); border-bottom-color: var(--design-canvas); background: var(--design-canvas); color: var(--design-text); font-weight: var(--design-font-weight-strong) }
+.address { display: flex; align-items: center; gap: var(--design-space-4); padding: var(--design-space-2) var(--design-space-4); border-bottom: 1px solid var(--design-line); font: var(--design-type-caption) }
+.address svg[data-icon] { width: 16px; height: 16px; fill: var(--design-text) }
+.address svg[data-off] { fill: var(--design-disabled) }
+.address > span { flex: 1; padding: var(--design-space-1) var(--design-space-3); border: 1px solid var(--design-line); border-radius: var(--design-radius-xs) }
+.titled { display: flex; align-items: center; gap: var(--design-space-3); padding: var(--design-space-2) var(--design-space-4); border-bottom: 1px solid var(--design-line); font: var(--design-type-caption); font-weight: var(--design-font-weight-strong) }
+
+.shot > figcaption { max-width: none } /* in a wide figure, too, it starts where the screens start */
+
+/* Words and lines of the figure, in the one color no product uses. */
+.ink { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; fill: none; stroke: var(--mark); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round }
+.number { display: inline-grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border-radius: 50%; background: var(--mark); color: var(--design-canvas); font: var(--design-type-caption); font-weight: var(--design-font-weight-strong) }
+.says { margin: 0; color: var(--design-text); font: var(--design-type-caption) }
+.says b { display: block; color: var(--mark); font-weight: var(--design-font-weight-strong) }

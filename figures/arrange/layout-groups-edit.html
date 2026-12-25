@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>layout-groups-edit</title>
+<link rel="stylesheet" href="../kit/figure.css">
+<script src="../kit/icons.js" defer></script>
+<script src="../kit/figure.js" defer></script>
+<style>
+  /* The same screen again, out of focus, as when somebody squints at it. */
+  .blurred > iframe { filter: blur(7px) }
+</style>
+
+<div class="pair">
+  <figure class="shot wide" data-name="layout-groups-edit-avoid" data-alt="Avoid. A wide window for editing City Library. Six equal rows have the names at the left edge and their fields at the right edge, and Add website and Save stand at the bottom of the window.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe class="window" src="layout-groups-edit.screen.html?only=avoid" width="820" height="620"></iframe>
+  </figure>
+  <figure class="shot" data-name="layout-groups-edit-avoid-narrow" data-narrow-of="layout-groups-edit-avoid">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <iframe src="layout-groups-edit.screen.html?touch&only=avoid" width="380" height="680"></iframe>
+  </figure>
+  <figure class="shot wide" data-name="layout-groups-edit-prefer" data-alt="Prefer. The same six values in a taller window. Each name stands above its field, and the fields stand under the titles Sign-in, Websites and Account recovery. Add website ends the second group, and Save follows the last one.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe class="window" src="layout-groups-edit.screen.html?only=prefer" width="820" height="884"></iframe>
+  </figure>
+  <figure class="shot" data-name="layout-groups-edit-prefer-narrow" data-narrow-of="layout-groups-edit-prefer">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <iframe src="layout-groups-edit.screen.html?touch&only=prefer" width="380" height="953"></iframe>
+  </figure>
+  <figure class="shot wide" data-name="layout-groups-edit-avoid-blurred" data-alt="Avoid. The same window, blurred. Two separate columns remain, the names at the left and the fields at the right.">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <div class="crop blurred window" style="width: 820px; height: 620px"><iframe src="layout-groups-edit.screen.html?only=avoid" width="820" height="620"></iframe></div>
+  </figure>
+  <figure class="shot" data-name="layout-groups-edit-avoid-blurred-narrow" data-narrow-of="layout-groups-edit-avoid-blurred">
+    <figcaption><svg data-icon="xmark.circle.fill"></svg>Avoid</figcaption>
+    <div class="crop blurred" style="width: 380px; height: 680px"><iframe src="layout-groups-edit.screen.html?touch&only=avoid" width="380" height="680"></iframe></div>
+  </figure>
+  <figure class="shot wide" data-name="layout-groups-edit-prefer-blurred" data-alt="Prefer. The grouped window, blurred. Three groups remain, each with its title and its two fields.">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <div class="crop blurred window" style="width: 820px; height: 884px"><iframe src="layout-groups-edit.screen.html?only=prefer" width="820" height="884"></iframe></div>
+  </figure>
+  <figure class="shot" data-name="layout-groups-edit-prefer-blurred-narrow" data-narrow-of="layout-groups-edit-prefer-blurred">
+    <figcaption><svg data-icon="checkmark.circle.fill"></svg>Prefer</figcaption>
+    <div class="crop blurred" style="width: 380px; height: 953px"><iframe src="layout-groups-edit.screen.html?touch&only=prefer" width="380" height="953"></iframe></div>
+  </figure>
+</div>
+
+<p class="caption">With the names above their fields and a title for each group, the picture shows what belongs together even when no word can be read.</p>

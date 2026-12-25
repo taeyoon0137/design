@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- One screen with two sides. Follow what is marked data-only="prefer". What is marked data-only="avoid" is the mistake. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The page you stopped at</title>
+<script src="../kit/screen.js"></script>
+<style data-only="avoid">
+  .picture { display: grid; place-items: center; height: 21rem; border-radius: var(--design-radius-md); background: var(--design-fill); color: var(--design-control) }
+  .picture > .symbol { width: 7rem; height: 7rem }
+</style>
+<style data-only="prefer">
+  /* The pages of the book as they are printed, two wide by three high. The next ones reach past the edge of the screen, so people see that the pages move. */
+  .pages { --width: 14rem; display: flex; gap: var(--design-gap-column); margin: calc(-1 * var(--design-space-5)) calc(-1 * var(--design-gap-screen, 20px)); padding: var(--design-space-5) calc(50% - var(--width) / 2); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; list-style: none }
+  .page { flex: none; box-sizing: border-box; display: flex; flex-direction: column; width: var(--width); height: 21rem; padding: 1.25rem 1.375rem 1rem; overflow: hidden; scroll-snap-align: center; border-radius: 3px; background: var(--design-floating); box-shadow: 0 0 0 .5px var(--design-line), var(--design-shadow-grip), 0 10px 24px -6px rgb(0 0 0 / 14%) }
+  /* A picture of a printed page, so it has the letters of one. */
+  .page, .page * { font-family: ui-serif, Georgia, serif }
+  .page > div { height: 16.875rem; overflow: visible clip } /* 18 lines, so a page ends with a whole line */
+  .page p { margin: 0; text-box: normal; font-size: .625rem; line-height: .9375rem; text-align: justify; hyphens: auto; color: var(--design-text) }
+  .page p + p { text-indent: 1em }
+  .page h2 { margin: .9375rem 0; text-box: normal; line-height: .9375rem; font-size: .8125rem; font-weight: 400; letter-spacing: .06em; text-align: center }
+  .page .motto { margin: 0 -.5rem .9375rem; font-size: .5625rem; font-style: italic; text-align: center }
+  html[lang="ko"] :is(.page, .page *) { font-family: AppleMyungjo, "Nanum Myeongjo", serif } /* a printed Korean page */
+  html[lang="ko"] .page p { word-break: normal }
+  html[lang="ko"] .page .motto { font-style: normal }
+  .page > small { margin-top: auto; text-box: normal; font-size: .625rem; line-height: 1; text-align: center; font-variant-numeric: oldstyle-nums }
+</style>
+
+<main>
+  <div class="top"><button class="icon" type="button" aria-label="Back" title="Back"><svg class="symbol" data-icon="chevron.left"></svg></button></div>
+  <header>
+    <div class="detail">
+      <h1>The page you stopped at</h1>
+      <p>Middlemarch opens there next time.</p>
+    </div>
+    <div class="picture" data-only="avoid"><svg class="symbol" data-icon="book.fill"></svg></div>
+    <div class="pages" data-only="prefer" role="group" aria-label="Pages of Middlemarch" tabindex="0">
+      <div class="page" data-page="411"><div>
+        <p>of a town loiterer obliged to do a bit of country journeying on foot, looked as incongruous amid this moist rural quiet and industry as if he had been a baboon escaped from a menagerie. But there were none to stare at him except the long-weaned calves, and none to show dislike of his appearance except the little water-rats which rustled away at his approach.</p>
+        <p>He was fortunate enough when he got on to the highroad to be overtaken by the stage-coach, which carried him to Brassing; and there he took the new-made railway, observing to his fellow-passengers that he considered it pretty well seasoned now it had done for Huskisson. Mr. Raffles on most occasions kept up the sense of having been educated at an academy, and being able, if he chose, to pass well everywhere;</p>
+      </div><small>411</small></div>
+      <div class="page" data-page="412"><div>
+        <h2>CHAPTER XLII</h2>
+        <p class="motto">How much, methinks, I could despise this man<br>Were I not bound in charity against it!</p>
+        <p style="text-indent: 0">One of the professional calls made by Lydgate soon after his return from his wedding-journey was to Lowick Manor, in consequence of a letter which had requested him to fix a time for his visit.</p>
+        <p>Mr. Casaubon had never put any question concerning the nature of his illness to Lydgate, nor had he even to Dorothea betrayed any anxiety as to how far it might be likely to cut short his labors or his life. On this point, as on all others, he shrank from pity; and if the suspicion of being pitied for anything in his lot surmised or known in spite of himself was embittering,</p>
+      </div><small>412</small></div>
+      <div class="page" data-page="413"><div>
+        <p>On this point, as on all others, he shrank from pity; and if the suspicion of being pitied for anything in his lot surmised or known in spite of himself was embittering, the idea of calling forth a show of compassion by frankly admitting an alarm or a sorrow was necessarily intolerable to him. Every proud mind knows something of this experience, and perhaps it is only to be overcome by a sense of fellowship deep enough to make all efforts at isolation seem mean and petty instead of exalting.</p>
+        <p>But Mr. Casaubon was now brooding over something through which the question of his health and life haunted his silence with a more harassing importunity even than through the autumnal unripeness of his authorship. It is true that this last might be called his central ambition; but there are some kinds of authorship in which by far the largest result is the uneasy susceptibility</p>
+      </div><small>413</small></div>
+    </div>
+    <div class="fields"><label><span>Page, up to 880</span><input id="page" inputmode="numeric" value="412"></label></div>
+  </header>
+</main>
+<div class="bar"><button class="main" type="button" id="start">Start at page 412</button></div>
+<script>
+  // The pages and the field are one value: a swipe moves by a page, the field jumps to one. This sample holds three pages. An app has them all.
+  addEventListener('DOMContentLoaded', () => {
+    const pages = document.querySelector('.pages'), field = document.querySelector('#page'), start = document.querySelector('#start')
+    const middle = page => page.offsetLeft - pages.offsetLeft + page.offsetWidth / 2 - pages.clientWidth / 2
+    const go = number => { const page = pages?.querySelector(`[data-page="${number}"]`); if (page) pages.scrollLeft = middle(page) }
+    const name = number => start.textContent = `Start at page ${number}`
+    go(412)
+    pages?.addEventListener('scroll', () => {
+      if (document.activeElement === field) return
+      const near = [...pages.children].reduce((a, b) => Math.abs(middle(a) - pages.scrollLeft) < Math.abs(middle(b) - pages.scrollLeft) ? a : b)
+      name(field.value = near.dataset.page)
+    })
+    field.addEventListener('input', () => { if (+field.value >= 1 && +field.value <= 880) { name(+field.value); go(+field.value) } })
+  })
+</script>
