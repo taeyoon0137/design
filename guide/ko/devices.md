@@ -14,7 +14,7 @@ Mac을 쓰는 사람은 대개 [앱을 둘 이상 켜 두고 창을 오가며 �
 
 **시스템에 마련된 자리가 있다면 앱을 열지 않고도 끝낼 수 있게 하세요.** [제어 항목](https://developer.apple.com/design/human-interface-guidelines/controls#Best-practices)은 앱을 열지 않고 할 때 가장 쓸모 있는 동작에 씁니다. 앱을 열기만 하는 [알림 버튼](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions)은 없는 편이 낫습니다.
 
-**곧바로 실행하고, 있던 곳으로 돌려보내세요.** 사람들은 [1~2초 넘게](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices) 기다리고 싶어 하지 않을 때가 있습니다. 앱이 다시 시작되면 스크롤 위치, 창의 상태와 위치 같은 세부 사항을 되도록 많이 되살립니다.
+**곧바로 실행하고, 있던 곳에서 이어 가게 하세요.** 사람들은 [1~2초 넘게](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices) 기다리고 싶어 하지 않을 때가 있습니다. 앱이 다시 시작되면 스크롤 위치, 창의 상태와 위치 같은 세부 사항을 되도록 많이 되살립니다.
 
 **언제 떠나도 괜찮게 준비하세요.** 언제 다른 앱으로 옮겨 갈지 알 수 없으므로, 앱은 하던 일을 [항상 저장하고 되살릴 수 있어야](https://developer.apple.com/design/human-interface-guidelines/multitasking#Best-practices) 합니다. 주의를 기울여야 하는 것은 멈추고, 다운로드처럼 사람들이 시작한 일은 끝까지 마칩니다.
 
@@ -132,7 +132,7 @@ iPhone은 한 손이나 두 손으로 들고, 필요하면 돌려 가며 [1분�
 ## Apple Watch
 
 - **보지 않고 누를 때를 고려하세요.** 동작 버튼을 두 번째로 눌렀을 때 하는 일은 [첫 번째에서 자연스럽게 이어져야](https://developer.apple.com/design/human-interface-guidelines/action-button#watchOS) 합니다.
-- **앱의 바깥부터 디자인하세요.** 컴플리케이션을 탭하면 [앱으로 바로 들어갑니다](https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos#Best-practices). 사람들은 앱보다 [컴플리케이션, 알림, Siri](https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos)를 더 자주 쓰기도 합니다. 컴플리케이션은 [지금의 정보](https://developer.apple.com/design/human-interface-guidelines/complications#Best-practices)를 보여 줄 때 가장 반갑습니다.
+- **앱의 바깥부터 디자인하세요.** 컴플리케이션을 탭하면 [앱으로 바로 들어갑니다](https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos#Best-practices). 사람들은 앱보다 [컴플리케이션, 알림, Siri](https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos)를 더 자주 쓰기도 합니다. 컴플리케이션은 [지금의 정보](https://developer.apple.com/design/human-interface-guidelines/complications#Best-practices)를 보여 줄 때 가장 유용합니다.
 - **화면 하나, 제스처 한두 번으로 끝내세요.** 한 번 쓰는 시간이 [1분이 안 될](https://developer.apple.com/design/human-interface-guidelines/designing-for-watchos#Best-practices) 수도 있습니다.
 - **Digital Crown에 맞춰 세로로 만드세요.** 돌리는 것이 [주된 이동 방법](https://developer.apple.com/design/human-interface-guidelines/digital-crown#Apple-Watch)이고, 터치로도 똑같이 할 수 있습니다. Digital Crown을 누르는 동작은 시스템이 씁니다.
 - **손목을 내리면 화면도 차분해져야 합니다.** 움직임은 [부드럽게 끝나고](https://developer.apple.com/design/human-interface-guidelines/always-on#Best-practices), 컨트롤은 사라지는 대신 쓸 수 없는 모습으로 보이며, 사적인 내용은 숨겨집니다.

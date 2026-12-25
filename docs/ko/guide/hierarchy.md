@@ -115,7 +115,7 @@
 
 - **결정에 필요한 정보는 `text`로 둡니다.** 기한을 보고 어느 주문을 먼저 처리할지 정한다면, 기한을 옅은 설명에 넣지 마세요.
 - **같은 종류의 정보는 모든 행에서 같은 회색으로 씁니다.** 끝난 일만 뒤로 물러나며, 이때는 이름까지 행 전체가 물러납니다.
-- **그런 다음 화면을 흐리게 보거나** 한 걸음 떨어져 [눈을 가늘게 뜨고](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) 보세요. 제목, 묶음, 이름의 순서로 보여야 하고, [작은 제목](#choose-the-title-of-a-group)은 이름보다 나중에 보여야 합니다. 전체가 고른 회색으로 보인다면 `text`를 너무 많이 쓴 것입니다.
+- **그런 다음 화면을 흐리게 보거나** 한 걸음 떨어져 [눈을 가늘게 뜨고](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) 보세요. 제목, 묶음, 이름의 순서로 보여야 하고, [작은 제목](#choose-the-title-of-a-group)은 이름보다 나중에 보여야 합니다. 전체가 균일한 회색으로 보인다면 `text`를 너무 많이 쓴 것입니다.
 
 표와 규칙은 이 지침에서 정했습니다.
 
@@ -138,7 +138,7 @@
 - **표에 없는 제목은 바로 아래 내용과 같은 역할을 세미볼드로 씁니다.** [macOS](https://developer.apple.com/design/human-interface-guidelines/typography)에서도 헤드라인과 본문은 굵기만 다릅니다. 그래서 글의 세 번째 수준 제목은 세미볼드 `read`입니다. 내용이 `caption`인 시간 축에서는 레인의 이름이 세미볼드 `caption`입니다.
 - **버튼의 위계는 스타일로 나타내고,** [크기로 나타내지 마세요](https://developer.apple.com/design/human-interface-guidelines/buttons). 눈에 띄는 버튼을 몇 개까지 둘지는 [색](color.md#the-dark-button)에 있습니다.
 
-## 강조 아껴 쓰기
+## 강조 절제하기
 
 [굵은 글자가 너무 많으면](https://www.gov.uk/guidance/style-guide/a-to-z) 눈여겨봐야 할 것이 묻힙니다. 한 실험에서는 색을 넣은 단어가 하나일 때 [건너뛰는 일이 줄었지만](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0210900), 셋일 때는 그 효과가 사라졌습니다.
 

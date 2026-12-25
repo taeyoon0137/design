@@ -225,7 +225,7 @@
 | 결과를 보면서 되풀이해 입력하는 단계 | 결과 옆: macOS에서는 [패널](https://developer.apple.com/design/human-interface-guidelines/sheets#macOS), iPhone과 iPad에서는 [뒤의 화면을 계속 쓸 수 있는 시트](https://developer.apple.com/design/human-interface-guidelines/sheets#Best-practices) |
 | 길거나 복잡한 단계 | 시트가 아니라 [별도의 화면이나 창](https://developer.apple.com/design/human-interface-guidelines/sheets#Best-practices) |
 
-시트 위에 시트가 또 필요하다면 그 단계를 화면으로 만드세요. [시트는 한 번에 하나만 보여 줍니다](https://developer.apple.com/design/human-interface-guidelines/sheets#Best-practices). 시트로 사용자를 멈춰 세우는 것은 [분명한 이점이 있을 때](https://developer.apple.com/design/human-interface-guidelines/modality#Best-practices)로 한정하세요.
+시트 위에 시트가 또 필요하다면 그 단계를 화면으로 만드세요. [시트는 한 번에 하나만 보여 줍니다](https://developer.apple.com/design/human-interface-guidelines/sheets#Best-practices). 시트로 사용자의 작업을 중단시키는 것은 [분명한 이점이 있을 때](https://developer.apple.com/design/human-interface-guidelines/modality#Best-practices)로 한정하세요.
 
 **긴 양식에서는 한 번에 하나씩 물으세요.** [한 페이지에 한 가지로 시작합니다](https://www.gov.uk/service-manual/design/form-structure). 비교할 것은 [한곳에 두어](https://www.nngroup.com/articles/comparison-tables/) 값을 기억하지 않아도 되게 하세요.
 
@@ -258,7 +258,7 @@
 
 1. **대안마다 고유한 아이디어를 담으세요.** 배치가 같고 그림만 다른 두 안은 하나의 대안입니다. 이 지침에서 정한 규칙입니다.
 2. **변형을 새 대안으로 세지 마세요.** 앞의 대안을 조금 바꾼 것은 또 하나의 대안이 아닙니다. 이 지침에서 정한 규칙입니다.
-3. **[세 개에서 다섯 개](https://www.nngroup.com/articles/parallel-and-iterative-design/)를 대강 만드세요.** 와이어프레임이면 충분합니다.
+3. **[세 개에서 다섯 개](https://www.nngroup.com/articles/parallel-and-iterative-design/)를 간략하게 만드세요.** 와이어프레임이면 충분합니다.
 4. **이미 있는 해결책부터 살펴보고** [새 대안은 무엇이 다른지 밝히세요](https://developer.apple.com/design/human-interface-guidelines/design-principles).
 5. **좋은 부분을 합치세요.** 네 가지 안을 합친 디자인이 [가장 좋은 안 하나보다 쓰기 쉬웠습니다](https://www.nngroup.com/articles/parallel-and-iterative-design/).
 

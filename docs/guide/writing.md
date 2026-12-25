@@ -66,7 +66,7 @@ The title of a front page and the description of a repository tell someone who h
 | `A simple, beautiful way to cook better every day` | `Choose the week's meals and get one shopping list` |
 | `The smart notes app built to unlock your ideas` | `Notes that stay on your Mac as plain text files` |
 
-Write the Korean [as Korean](#introduce-it-in-korean), not as a translation of the English.
+Check [every word](#replace-words-nobody-uses) for its exact meaning: `goes easy on decoration` is casual, `keeps decoration to a minimum` is not. Write the Korean [as Korean](#introduce-it-in-korean), not as a translation of the English.
 
 ## Names and explanations
 
@@ -244,8 +244,9 @@ A text can keep every rule above and still sound odd, because it was thought in 
 
 1. **Read each text alone,** in a plain list without the screen or the English. If it [can mean two things](https://korean.go.kr/common/download.do?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=guide.pdf), make it exact: `첫 화면` can be where the app starts or the view it shows by default, `기본 보기`.
 2. **Look each name up.** Search for the same action or state in the Korean interface of the platform, then in Korean products of this kind, and [take their word](https://www.nngroup.com/articles/ten-usability-heuristics/), whether it is Korean, Sino-Korean or borrowed: `날짜 선택`, not `날짜 고르기`, and `일정 확정`, not `일정 컨펌`. If you find your word nowhere, you probably made it up. If you could not look, say so. Spell borrowed words by the standard: `메시지`, not `메세지`.
-3. **Ask who acts in each sentence.** A thing that does what only people do is [translated English](https://korean.go.kr/common/download.do?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=guide.pdf): `이 목록은 지난 검색을 기억합니다.` Write `지난 검색어가 이 목록에 표시됩니다.`
-4. **Change only what failed,** and then change it everywhere it stands. What people already say stays as it is.
+3. **Check what each word means, and what it goes with.** Look it up in a dictionary and read every sense. [`아끼다`](https://stdict.korean.go.kr/search/searchResult.do?searchKeyword=%EC%95%84%EB%81%BC%EB%8B%A4) is to use sparingly and also to hold dear, so `장식을 아끼는 디자인` can say the opposite. `장식을 절제한 디자인` cannot. Where two words are equally exact and clear, a title or a document takes the more formal one.
+4. **Ask who acts in each sentence.** A thing that does what only people do is [translated English](https://korean.go.kr/common/download.do?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=guide.pdf): `이 목록은 지난 검색을 기억합니다.` Write `지난 검색어가 이 목록에 표시됩니다.`
+5. **Change only what failed,** and then change it everywhere it stands. What people already say stays as it is.
 
 ### Introduce it in Korean
 

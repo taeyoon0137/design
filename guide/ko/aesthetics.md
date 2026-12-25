@@ -38,7 +38,7 @@
 1. **사람들에게 도움이 되나요?** [장식일 뿐이면](https://www.nngroup.com/articles/aesthetic-minimalist-design/) 뺍니다. [하는 일이 없는](color.md#회색-고르기) 회색 면도 뺍니다.
 2. **여백만으로도 묶음이 똑같이 잘 보이나요?** 그렇다면 [테두리나 배경](https://www.nngroup.com/articles/common-region/)을 뺍니다. [없으면 묶음이 흩어져 보일 때](layout.md#묶음을-눈으로-확인하기)는 남깁니다.
 3. **빼면 필요한 것이 사라지나요?** 그렇다면 남깁니다. [너무 적게](https://www.nngroup.com/articles/aesthetic-minimalist-design/) 보여 줘도 쓰기 불편합니다.
-4. **필요하지만 너무 튀나요?** 그렇다면 빼지 말고 [채도를 낮추는](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) 식으로 누그러뜨립니다.
+4. **필요하지만 너무 두드러지나요?** 그렇다면 빼지 말고 [채도를 낮추는](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) 식으로 누그러뜨립니다.
 
 **절제는 아무것도 남기지 않는 것이 아닙니다.** [종류나 상태, 누를 수 있는 곳을 알려 주는](https://developer.apple.com/design/human-interface-guidelines/color) 색은 남깁니다. 색을 다듬는 방법은 [색](color.md#모범-사례)에 있습니다.
 
@@ -114,7 +114,7 @@
 | 보이는 모습 | 이유 | 보정 |
 | --- | --- | --- |
 | 재생 아이콘이 가운데에 있지 않은 것 같음 | [무게](https://developer.apple.com/design/human-interface-guidelines/icons)가 한쪽으로 쏠려 있습니다 | 가운데로 보일 때까지 한쪽에 여백을 더합니다 |
-| 크기가 같은 두 아이콘이 달라 보임 | 하나가 [더 무거워 보입니다](https://developer.apple.com/design/human-interface-guidelines/icons) | [아이콘](icons.md)에서 설명하듯 튀는 쪽의 크기를 조절합니다 |
+| 크기가 같은 두 아이콘이 달라 보임 | 하나가 [더 무거워 보입니다](https://developer.apple.com/design/human-interface-guidelines/icons) | [아이콘](icons.md)에서 설명하듯 달라 보이는 쪽의 크기를 조절합니다 |
 | 버튼 안의 글자가 위나 아래로 치우쳐 보임 | 줄 전체를 가운데에 맞췄는데, [줄이 차지하는 자리는 서체마다 다릅니다](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box-trim) | 대문자 윗선부터 기준선까지를 가운데에 맞춥니다. 웹 파일은 이렇게 되어 있습니다. SwiftUI에서는 [넓힌 행간](typography.md#플랫폼별-고려-사항)이 원인일 수 있습니다 |
 | 화면 가운데에 혼자 있는 것이 아래로 처져 보임 | 세로선의 절반을 눈으로 짚으면 [실제보다 위를 짚는 경향이 있습니다](https://www.cambridge.org/core/journals/journal-of-the-international-neuropsychological-society/article/agerelated-changes-in-the-allocation-of-vertical-attention/3B0E5DAB3F7695C3A5F2B6275C84CB6E). 그래픽 디자인에서는 영역의 [시각적 중심](https://sites.math.duke.edu/education/ccp/resources/write/design/graphic7.html)이 실제 중심보다 조금 위에 있다고 봅니다 | 요소가 놓인 화면, 창, 영역이나 시트에서 요소를 빼고 남는 높이의 1~2%만큼 올립니다. 어떤 크기에도 맞도록 고정된 거리가 아니라 비율을 씁니다. 앱을 열 때 보이는 심벌, 내용이 없을 때의 메시지, 가운데에 둔 로그인에 모두 해당합니다. 올리는 양은 이 지침에서 정한 규칙입니다 |
 | 큰 제목이 아래 행보다 안쪽에서 시작함 | 첫 글자에 빈 공간이 들어 있습니다. 빈 공간의 크기는 서체와 글자마다 다릅니다 | 아래 글의 첫 획에서 위로 선을 긋고, 제목의 첫 획이 선에 닿을 때까지 제목을 바깥으로 옮깁니다. 첫 글자를 여러 가지로 바꿔 보고, 옮길 거리를 글자 크기의 일정한 비율로 하나만 정합니다. 웹 파일에는 눈으로 보고 정한 비율이 들어 있습니다. 서체를 바꾸면 다시 확인합니다 |
@@ -130,7 +130,7 @@
 
 - **큰 글자와 긴 이름.** 글이 잘리지 않고 행이 [커지나요](https://developer.apple.com/design/human-interface-guidelines/layout)?
 - **아직 아무것도 없을 때.** [다음에 할 일](https://developer.apple.com/design/human-interface-guidelines/writing)을 알려 주나요?
-- **불러오는 중일 때.** [자리 표시자](https://developer.apple.com/design/human-interface-guidelines/loading)가 바로 나타나고, 내용이 들어올 때 화면이 [튀지](https://web.dev/articles/cls) 않나요?
+- **불러오는 중일 때.** [자리 표시자](https://developer.apple.com/design/human-interface-guidelines/loading)가 바로 나타나고, 내용이 들어올 때 화면이 [갑자기 밀리지](https://web.dev/articles/cls) 않나요?
 - **실패했을 때.** 메시지가 [원인 가까이에](https://developer.apple.com/design/human-interface-guidelines/writing) 있나요?
 - **키보드로 쓸 때.** 초점이 있는 요소가 바 아래에 [절대로 가려지지 않나요](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html)?
 - **사진 위의 글.** [대비가 충분한가요](https://developer.apple.com/design/human-interface-guidelines/image-views)?
