@@ -90,16 +90,23 @@ There are three weights for general use. Regular is for content, strong (600) fo
 
 **Do not use italics or capitals for rank.** Fonts for Korean [seldom have italics](https://developer.mozilla.org/en-US/docs/Web/CSS/font-synthesis), and a slant made by the browser can harm reading. Avoid [all capitals](https://fluent2.microsoft.design/typography), too.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/typography-weight-ko-korean-dark.png">
   <img src="figures/typography-weight-ko-korean.png" width="420" alt="The Korean title 이번 주 문서 above two regular rows, three times. At 500 it is only slightly heavier than at 400, and at 600 it stands out from the rows.">
-</picture>&ensp;
+</picture>
+
+In Korean, 500 is hard to tell from 400. Only at 600 does the title stand out from the rows.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/typography-weight-ko-english-dark.png">
   <img src="figures/typography-weight-ko-english.png" width="420" alt="The English title Documents this week above two regular rows, three times. At 500 it is already heavier and wider than at 400, and at 600 it stands out from the rows.">
 </picture>
 
-In Korean, 500 is harder to tell from 400 than in English. At 600 the title stands out in both.
+In English, 500 is already heavier and wider than 400. At 600 the title stands out clearly.
+
+<!-- end of the row -->
 
 ## Line height
 
@@ -135,16 +142,23 @@ The ranges are a decision of this guide. They lie close to [1 to 1.35 for headin
 | A text that has only one line, as in a dense table | It ends in an ellipsis, and the full text can be [opened](https://developer.apple.com/design/human-interface-guidelines/typography) or [shown in a tooltip](https://developer.apple.com/design/human-interface-guidelines/entering-data) |
 | A file name or a path in such a place | The [middle is left out](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables), so that the beginning and the end still tell two of them apart |
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/typography-long-names-avoid-dark.png">
   <img src="figures/typography-long-names-avoid.png" width="420" alt="Avoid. Recent files in a table with one line for each. Three names are cut off at the end and all read Quarterly report for the, so nobody can tell them apart.">
-</picture>&ensp;
+</picture>
+
+The end is what tells these three files apart, and it is cut off.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/typography-long-names-prefer-dark.png">
   <img src="figures/typography-long-names-prefer.png" width="420" alt="Prefer. The same table. The middle of the three names is left out, so they end in draft.pdf, Korean.pdf and appendix.pdf.">
 </picture>
 
-The end is what tells these three files apart, so the middle is what can go.
+The middle is what can go. The names now end in draft.pdf, Korean.pdf and appendix.pdf.
+
+<!-- end of the row -->
 
 **Let people copy what is useful.** An error message, an address or a number of an order [can be selected](https://developer.apple.com/design/human-interface-guidelines/labels).
 

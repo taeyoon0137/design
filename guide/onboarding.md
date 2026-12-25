@@ -102,21 +102,58 @@ On later days, the app opens with what people left, which has no place for the s
 
 > **An app for reading.** This example applies the rules above. *Avoid:* icon → white screen → logo → "Welcome" → **Next**. *On iPhone and iPad:* icon → the same symbol on the same color → the symbol moves above the title, and the first choice and its button appear. *On a Mac, not in the picture:* icon in the Dock → the window with that choice. *On every later day:* icon → the same launch screen, if there is one → the page where people stopped.
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-avoid-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/onboarding-from-icon-avoid-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-avoid-dark.png">
-  <img src="figures/onboarding-from-icon-avoid.png" width="860" alt="Avoid. An app for reading on an iPhone, from the press to the first screen: the pressed icon with a book, a white screen, a logo alone on white, and a page that says Welcome, All your books in one place, with a Next button.">
-</picture>
+<!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-prefer-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/onboarding-from-icon-prefer-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-prefer-dark.png">
-  <img src="figures/onboarding-from-icon-prefer.png" width="860" alt="Prefer. The same app: the pressed icon, a launch screen with the same book alone in the middle on the color of the icon, the book halfway to the top left and smaller, and the first choice, where the book stays above the title. The screen asks Which book are you reading, lists four books with Middlemarch chosen, and has the button Start with Middlemarch.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-press-dark.png">
+  <img src="figures/onboarding-from-icon-press.png" width="420" alt="An app for reading on an iPhone. Its icon, a book, is pressed. The name below it is Reading.">
 </picture>
 
-The symbol people pressed stays in sight. It waits in the middle while the app opens, and then goes to its place above the title.
+**The press.** People have just touched a book. The screens that follow either keep it in sight or lose it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-white-dark.png">
+  <img src="figures/onboarding-from-icon-white.png" width="420" alt="Avoid. The app opens with a white screen that has nothing on it but the status bar.">
+</picture>
+
+**White screen.** The book people pressed is gone, and nothing has taken its place.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-launch-dark.png">
+  <img src="figures/onboarding-from-icon-launch.png" width="420" alt="Prefer. The launch screen has the color of the icon, and the same book stands alone in the middle.">
+</picture>
+
+**Launch screen.** The same book waits in the middle, on the color of its icon, while the app opens.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-logo-dark.png">
+  <img src="figures/onboarding-from-icon-logo.png" width="420" alt="Avoid. After the white screen, the book appears alone as a logo in the middle, still on white.">
+</picture>
+
+**Logo.** The book comes back only now, as a logo alone on white.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-coming-dark.png">
+  <img src="figures/onboarding-from-icon-coming.png" width="420" alt="Prefer. The book is halfway to the top left and has become smaller. The color behind it has not changed.">
+</picture>
+
+**On its way.** The book gets smaller and moves toward the top left, so it never leaves sight.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-welcome-dark.png">
+  <img src="figures/onboarding-from-icon-welcome.png" width="420" alt="Avoid. A white page says Welcome, All your books in one place, and has a Next button. The book is gone.">
+</picture>
+
+**Welcome.** The book has disappeared again, and the only button is Next.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-from-icon-choice-dark.png">
+  <img src="figures/onboarding-from-icon-choice.png" width="420" alt="Prefer. The first choice, with the small book above the title. The screen asks Which book are you reading, lists four books with Middlemarch chosen, and has the button Start with Middlemarch.">
+</picture>
+
+**The first choice.** The book has arrived above the title and stays there, and people can already choose what they are reading.
+
+<!-- end of the row -->
 
 ## Keep it apart from the working screen
 
@@ -137,12 +174,16 @@ This section is a decision of this guide. When a graphic stands among the menus 
 - **A sheet is for something short.** For several steps or a camera, use [a full-screen view](https://developer.apple.com/design/human-interface-guidelines/sheets#Best-practices). [Connect by scanning a code](cases/scan.md) is such a flow: it is the first screen itself, with nothing behind it, and a sheet serves only the side path, such as **Other ways to connect**. When people add a second connection later, the same screen gets a way to close it and leaves out the opening. This is a decision of this guide.
 - **Signing in again stands in the middle,** without a sheet or a card, because the content behind must not show through. This is a decision of this guide. The blur has to hide the content, so the one behind a sheet [is not enough](shape-and-depth.md#blur). [Aesthetics](aesthetics.md#optical-correction) says where the middle is.
 
+<!-- a row -->
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-apart-avoid-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/onboarding-apart-avoid-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-apart-avoid-dark.png">
   <img src="figures/onboarding-apart-avoid.png" width="860" alt="Avoid. A window with a sidebar from All files to Deleted files, a search and an add button. In the middle of these tools stands the welcome: Connect this Mac, a code for the phone, the server files.example and the button Use another server.">
 </picture>
+
+The welcome asks people to connect, and around it stand a sidebar, a search and an add button. One screen has two jobs.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-apart-prefer-narrow-dark.png">
@@ -151,6 +192,8 @@ This section is a decision of this guide. When a graphic stands among the menus 
   <img src="figures/onboarding-apart-prefer.png" width="860" alt="Prefer, the first time. The same welcome alone in the same window: Connect this Mac, the code, the server and the button. No sidebar, search or add button.">
 </picture>
 
+**The first time,** the welcome has the window to itself. The only job of this screen is to connect.
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-apart-later-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/onboarding-apart-later-narrow.png">
@@ -158,7 +201,9 @@ This section is a decision of this guide. When a graphic stands among the menus 
   <img src="figures/onboarding-apart-later.png" width="860" alt="Prefer, every later time. The working window with its sidebar and tools. The pane says only Not connected, one sentence and the button Connect. No welcome and no code.">
 </picture>
 
-Each screen has one job: the welcome connects, and the working window says what is missing.
+**Every later time,** the working window opens. It says in one sentence what is missing, and **Connect** leads there.
+
+<!-- end of the row -->
 
 ## Compose the scene
 
@@ -226,16 +271,23 @@ Two things do not count as a graphic. This is a decision of this guide:
 - Is there [one point of focus](https://m1.material.io/growth-communications/onboarding.html)? Does each graphic leave [what people need](https://developer.apple.com/design/human-interface-guidelines/branding), such as the title and the button, its room?
 - Does something [connect each step with the next one](https://m1.material.io/growth-communications/onboarding.html)?
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-scene-avoid-dark.png">
   <img src="figures/onboarding-scene-avoid.png" width="420" alt="Avoid. A phone screen titled The page you stopped at. Below it a large symbol of an open book on gray, a field with 412 and the button Start at page 412. The picture says nothing about the page.">
-</picture>&ensp;
+</picture>
+
+The open book is only a symbol. It says nothing about the page people stopped at.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-scene-prefer-dark.png">
   <img src="figures/onboarding-scene-prefer.png" width="420" alt="Prefer. The same title, field and button. In place of the symbol stands page 412 of Middlemarch as it is printed, with the heading of chapter 42 and its first lines. The pages before and after it reach past the edges of the screen.">
 </picture>
 
 The page itself is the graphic. People recognize the lines they read last, and a swipe moves to the next page.
+
+<!-- end of the row -->
 
 ## Choose the shape of the steps
 
@@ -269,16 +321,23 @@ The page needs no "Step 2 of 3". It still stands [apart from the working screen]
 - **Do not ask twice.** What people entered earlier in the flow [is filled in or can be selected](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html).
 - **Say at once what is wrong,** [next to the field](https://developer.apple.com/design/human-interface-guidelines/writing), and how to correct it.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-question-avoid-dark.png">
   <img src="figures/onboarding-question-avoid.png" width="420" alt="Avoid. A phone screen titled Let’s get to know each other, with This helps us improve your experience. It asks for a name, a role and How did you hear about us? The button is Create space, and none of the three answers is needed for that.">
-</picture>&ensp;
+</picture>
+
+The screen asks for a name, a role and how people heard about it. None of the three answers is needed to create the space.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-question-prefer-dark.png">
   <img src="figures/onboarding-question-prefer.png" width="420" alt="Prefer. The same style with one question: Name of the shared space. Below it stands Everyone you invite sees this name, one field already filled with Quarterly report, and the button Create space.">
 </picture>
 
-A question that says who sees the answer can be answered at once.
+There is one question, and it says who sees the answer. So it can be answered at once.
+
+<!-- end of the row -->
 
 ## When a step fails
 
@@ -310,7 +369,7 @@ Sometimes another person has the code, the key or the right to approve. Whoever 
 
 ## When two devices take part
 
-Plan both screens as one scene, because people look from one to the other. Write them side by side, one row for each moment, as in [Connect by scanning a code](cases/scan.md#what-both-screens-show). This section is a decision of this guide. Check each row:
+Plan both screens as one scene, because people look from one to the other. Show both together for each moment, as in [Connect by scanning a code](cases/scan.md#what-both-screens-show). This section is a decision of this guide. Check each moment:
 
 1. **Only one of them asks at a time.** The other says who has to do what.
 2. **The same thing has the same words.** If the phone waits for a button on the computer, it names the button exactly as it is written there.
@@ -339,12 +398,16 @@ The movements are those of [Spring or curve](motion.md#spring-or-curve).
 - **A sheet you draw yourself** has distances on its four sides that belong together. [Controls](controls.md#sheets-and-menus) has them.
 - **Back shows the earlier answer.** The step looks [as people last saw it](https://design-system.service.gov.uk/patterns/question-pages/).
 
+<!-- a row -->
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-frame-avoid-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/onboarding-frame-avoid-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-frame-avoid-dark.png">
   <img src="figures/onboarding-frame-avoid.png" width="860" alt="Avoid. Three steps side by side: Your book with three books, Your page with a field for the page, Your library with three branches. Each is centered by itself, so the title and the button stand at another height in every step.">
 </picture>
+
+The title and the button stand at another height in every step, so the eye and the thumb have to find them again.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/onboarding-frame-prefer-narrow-dark.png">
@@ -353,7 +416,9 @@ The movements are those of [Spring or curve](motion.md#spring-or-curve).
   <img src="figures/onboarding-frame-prefer.png" width="860" alt="Prefer. The same three steps. The titles share one line, the answers begin on one line, and the button stays at the bottom. Only the words and the answer change.">
 </picture>
 
-When the frame holds still, the eye and the thumb go to the same place in every step.
+The title, the answer and the button keep their places, so the eye and the thumb go to the same place in every step.
+
+<!-- end of the row -->
 
 ## Progress, skipping and leaving
 
@@ -377,16 +442,23 @@ Do not explain [standard controls or the device](https://developer.apple.com/des
 
 *Poor:* five pages, each with another drawing, a feature and **Next**. *Better:* an open list with one row, "Swipe this to finish it."
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-doing-avoid-dark.png">
   <img src="figures/onboarding-doing-avoid.png" width="420" alt="Avoid. A page with a picture of a list that cannot be used, the title Stay on top of your tasks, a sentence about swiping and the button Next.">
-</picture>&ensp;
+</picture>
+
+The list is only a picture. People read about the swipe and press **Next** without having done it once.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/onboarding-doing-prefer-dark.png">
   <img src="figures/onboarding-doing-prefer.png" width="420" alt="Prefer. The real list, titled Today, with one row: Swipe this to finish it. A finger has pulled the row part of the way to the right, and a dark area with a checkmark comes out behind it. Or press the box names a second way.">
 </picture>
 
-The list teaches the swipe, and what people learn is done at the same moment.
+The real list teaches the swipe, and what people learn is done at the same moment.
+
+<!-- end of the row -->
 
 ## Ask for an account and access late
 

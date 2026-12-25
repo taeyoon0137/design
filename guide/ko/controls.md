@@ -59,16 +59,23 @@
 
 웹에서는 비활성화한 버튼에 Tab 키로 갈 수 없고, 버튼의 글도 읽기 어렵습니다. 그래서 웹 프로젝트에서는 [버튼을 비활성화하지 않기로](https://design-system.service.gov.uk/components/button/) 하거나 [양식의 저장 버튼은 활성 상태로 두기로](https://primer.style/product/ui-patterns/saving/) 정할 수 있습니다. 그렇게 정하지 않았다면 웹에서도 위의 규칙을 따릅니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/button-missing-avoid-dark.png">
   <img src="../figures/button-missing-avoid.png" width="420" alt="피할 예. 새 메시지에 제목과 본문은 있지만 To 입력란이 비어 있습니다. 아래쪽 버튼은 꺼져 있고 Send라고 쓰여 있습니다.">
-</picture>&ensp;
+</picture>
+
+버튼이 꺼져 있고 **Send**라고만 쓰여 있습니다. **To** 입력란이 비어 있어서라는 것은 알려 주지 않습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/button-missing-prefer-dark.png">
   <img src="../figures/button-missing-prefer.png" width="420" alt="권장. 같은 메시지입니다. 버튼은 똑같이 꺼져 있지만 Choose a recipient라고 쓰여 있습니다.">
 </picture>
 
-버튼은 둘 다 꺼져 있습니다. 무엇이 빠졌는지는 한쪽만 알려 줍니다.
+버튼은 똑같이 꺼져 있지만, 받는 사람이 빠졌다는 것을 알려 줍니다.
+
+<!-- end of the row -->
 
 ## 고르는 법
 
@@ -110,16 +117,23 @@
 7. **문제가 생겨도 입력한 내용은 모두** [남겨 두세요](https://design-system.service.gov.uk/components/error-message/). [비밀번호는 절대 채워 넣지 않습니다](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices).
 8. **Tab 키를 누르면** [예상한 순서대로](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices) 다음 입력란으로 넘어가야 합니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/field-or-row-avoid-dark.png">
   <img src="../figures/field-or-row-avoid.png" width="420" alt="피할 예. 파일의 세부 정보인 File name, Owner, Changed, Size입니다. 바꿀 수 있는 것은 파일 이름뿐인데 네 항목 모두 같은 회색 채움 위의 행입니다.">
-</picture>&ensp;
+</picture>
+
+바꿀 수 있는 것은 파일 이름뿐인데 네 행이 모두 같은 채움 위에 있습니다. 어느 것을 바꿀 수 있는지 구분되지 않습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/field-or-row-prefer-dark.png">
   <img src="../figures/field-or-row-prefer.png" width="420" alt="권장. 같은 세부 정보입니다. 파일 이름은 입력란에 있습니다. 입력란에는 옅은 채움이 따로 있고 그 위에 항목 이름이 있습니다. Owner, Changed, Size는 채움이 없는 평범한 행입니다.">
 </picture>
 
-바꿀 수 있는 것은 파일 이름뿐입니다. 권장 그림에서는 파일 이름에만 채움이 있어서 눌러 보기 전에 알 수 있습니다.
+파일 이름에만 채움이 있습니다. 그래서 바꿀 수 있다는 것을 눌러 보기 전에 알 수 있습니다.
+
+<!-- end of the row -->
 
 **다른 서비스의 비밀번호나 코드를 요청할 때는** 입력한 값이 어디로 가는지, 그 값으로 무엇을 할 수 있게 되는지, 누가 그 값을 볼 수 없는지를 입력란 위에 쓰세요. 이 지침에서 정한 규칙입니다.
 
@@ -220,16 +234,23 @@
 - **오류는 원인이 없어지면 함께 사라집니다.** "이미 예약된 시간입니다"가 나온 뒤 다른 시간을 고르면 메시지가 사라지고 버튼을 다시 쓸 수 있어야 합니다. 시트를 먼저 닫게 하지 않습니다.
 - **실행 취소를 제공할 때는 마지막 동작의 이름을 적습니다.** 새 동작을 하면 그 동작의 실행 취소로 바뀝니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/answer-in-place-avoid-dark.png">
   <img src="../figures/answer-in-place-avoid.png" width="420" alt="피할 예. 파일 이름을 Reader interviews, round 1.zip으로 바꾼 뒤의 Board 폴더입니다. 행에는 여전히 Reader interviews.zip이라고 쓰여 있고, 아래쪽에 Renamed라는 알림이 떠서 목록의 마지막 파일을 가립니다.">
-</picture>&ensp;
+</picture>
+
+방금 파일 이름을 바꿨는데 행에는 옛 이름이 그대로 있습니다. 알림은 마지막 파일을 가리고, 정말 바뀌었는지는 직접 확인해야 합니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/answer-in-place-prefer-dark.png">
   <img src="../figures/answer-in-place-prefer.png" width="420" alt="권장. 이름을 똑같이 바꾼 뒤의 같은 폴더입니다. 행에 Reader interviews, round 1.zip이라고 쓰여 있고 알림은 없습니다.">
 </picture>
 
-제자리에 나타난 새 이름이 곧 결과를 알려 줍니다. 옛 이름을 둔 채 알림만 띄우면 정말 바뀌었는지 직접 확인해야 합니다.
+파일 이름을 바꾸자마자 행에 새 이름이 나타납니다. 그 이름이 곧 결과를 알려 주므로 알림은 없습니다.
+
+<!-- end of the row -->
 
 ## 플랫폼별 고려 사항
 

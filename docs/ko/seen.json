@@ -58,23 +58,27 @@
  },
  "docs/guide/cases/about.md": {
   "Start": "e3b0c44298",
-  "# Case: Open a text on the same page": "3a67d0bdce",
-  "## What happens": "a2c67d02a9",
-  "## Why it works": "af2f0a8739",
-  "## Details that carry it": "063c8993be",
-  "## Before you use it in a product": "e20ef2be31",
-  "## Take from it": "b2832ce7c5",
-  "## Related": "3b83ba7d9f"
+  "# Case: Open a text on the same page": "7a0f8bd726",
+  "## How the title gives way to the text": "e399df7c75",
+  "## Why it works": "08af561a22",
+  "## What is hard to get right": "1cd0cb3103",
+  "## When something is different": "c877ad2d2c",
+  "## Before you use it in a product": "a88d9e38f9",
+  "## Related": "a91e45c7c7"
  },
  "docs/guide/cases/scan.md": {
   "Start": "e3b0c44298",
-  "# Case: Connect by scanning a code": "25d84b5e21",
-  "## What both screens show": "db3c2d244f",
-  "## What moves, and what helps when it does not work": "85973d2328",
-  "## Why it works": "c68a653e26",
-  "## How it is built": "2e48b25981",
-  "## Before you use it in a product": "aeb6d15db5",
-  "## Take from it": "215e3f22cf",
+  "# Case: Connect by scanning a code": "8268cad5c3",
+  "## What both screens show": "f1638a5c1e",
+  "## Why it works": "d98ed94e91",
+  "## How it is built": "3147d11baf",
+  "### From the symbol to the first page": "c23e81a2ca",
+  "### The frame over the camera": "278f0dde2d",
+  "### From the code to the number": "6087a950eb",
+  "### The two devices and the pace": "16a7403a90",
+  "## When it does not work": "d9a0d2de49",
+  "## Before you use it in a product": "d3bd0f7b6b",
+  "## Take from it": "de4463f103",
   "## Related": "f76cb2f684"
  },
  "docs/guide/color.md": {
@@ -284,7 +288,7 @@
   "## Build one step": "84f385fdfe",
   "## When a step fails": "0c2c319afa",
   "## When someone else has to help": "643f2eb4fa",
-  "## When two devices take part": "ca7f42b462",
+  "## When two devices take part": "6c92d1d92c",
   "## Hold the frame": "e1a233e8ce",
   "## Progress, skipping and leaving": "083be336b1",
   "## Teach one thing by doing": "35a8656267",
@@ -427,208 +431,211 @@
   "## Related": "081b7ab125"
  },
  "docs/figures/accessibility-carrier.md": {
-  "Start": "f193ee2203"
+  "Start": "045baf125e"
  },
  "docs/figures/accessibility-large-text.md": {
-  "Start": "d2611a9243"
+  "Start": "bfccde73e9"
  },
  "docs/figures/answer-in-place.md": {
-  "Start": "927d4c64ab"
+  "Start": "5f0d278565"
  },
  "docs/figures/button-missing.md": {
-  "Start": "c23671289c"
+  "Start": "0ac21007c3"
+ },
+ "docs/figures/case-about-scene.md": {
+  "Start": "75ad720a0c"
  },
  "docs/figures/case-scan-scene.md": {
-  "Start": "9076557c42"
+  "Start": "b35dd4d230"
  },
  "docs/figures/contrast.md": {
-  "Start": "f502647dbc"
+  "Start": "9c01bb4732"
  },
  "docs/figures/conversation-approval.md": {
-  "Start": "a60dfdc4e8"
+  "Start": "b8de5c495a"
  },
  "docs/figures/conversation-field.md": {
-  "Start": "d8f650652a"
+  "Start": "8849aaedbf"
  },
  "docs/figures/conversation-sides.md": {
-  "Start": "e0340e9dd5"
+  "Start": "fda1358137"
  },
  "docs/figures/critique.md": {
-  "Start": "0a93464312"
+  "Start": "3ed3f82648"
  },
  "docs/figures/curve-and-spring.md": {
-  "Start": "e23927d260"
+  "Start": "8bde5927f9"
  },
  "docs/figures/delete-question.md": {
-  "Start": "4b24222b79"
+  "Start": "f982259047"
  },
  "docs/figures/deleted-row.md": {
-  "Start": "e14a89c4ee"
+  "Start": "50aa330894"
  },
  "docs/figures/desktop-quick-search.md": {
-  "Start": "6bc3e739d5"
+  "Start": "56de7cee8f"
  },
  "docs/figures/desktop-window.md": {
   "Start": "4eca18c5f0"
  },
  "docs/figures/devices-ipad-window.md": {
-  "Start": "81d4f71271"
+  "Start": "84cad33147"
  },
  "docs/figures/empty-causes.md": {
-  "Start": "0b0a3cd307"
+  "Start": "57b7a8b5a1"
  },
  "docs/figures/field-or-row.md": {
-  "Start": "dd321aabc6"
+  "Start": "dd2cbd2ab1"
  },
  "docs/figures/film-strip.md": {
-  "Start": "f5b2115e5a"
+  "Start": "f9dbe74e1d"
  },
  "docs/figures/hierarchy-contained.md": {
-  "Start": "eff507f5ab"
+  "Start": "ca2c2db4bc"
  },
  "docs/figures/hierarchy-kind-or-answer.md": {
-  "Start": "3113c21cbc"
+  "Start": "b2c3864aca"
  },
  "docs/figures/hierarchy-quiet-first.md": {
-  "Start": "a1a5e025cc"
+  "Start": "0330fb2dff"
  },
  "docs/figures/icons-color.md": {
-  "Start": "5a7cf5ae17"
+  "Start": "87760660db"
  },
  "docs/figures/icons-line.md": {
-  "Start": "6b923d140d"
+  "Start": "b01be9db85"
  },
  "docs/figures/icons-need.md": {
-  "Start": "30ec74386b"
+  "Start": "d958d87c27"
  },
  "docs/figures/layout-grid-panes.md": {
-  "Start": "fb235a8e41"
+  "Start": "f97969e89e"
  },
  "docs/figures/layout-grid.md": {
-  "Start": "cc663547d6"
+  "Start": "f7bdc43df8"
  },
  "docs/figures/layout-groups-detail.md": {
-  "Start": "5f5f98eb69"
+  "Start": "47874625ea"
  },
  "docs/figures/layout-groups-edit.md": {
-  "Start": "64fbe1a09f"
+  "Start": "e206260bc2"
  },
  "docs/figures/layout-groups-list.md": {
-  "Start": "306db83304"
+  "Start": "5165b34547"
  },
  "docs/figures/layout-no-cut.md": {
-  "Start": "b605c0e1d9"
+  "Start": "8261b2bc02"
  },
  "docs/figures/layout-pane-edge.md": {
-  "Start": "6291f4af4f"
+  "Start": "92a9a41b45"
  },
  "docs/figures/layout-same-data.md": {
-  "Start": "a2b5ad44f0"
+  "Start": "8a8c9b9478"
  },
  "docs/figures/layout-sheet-head.md": {
-  "Start": "a0c870b7ff"
+  "Start": "65f78803ca"
  },
  "docs/figures/layout-time-axis.md": {
-  "Start": "65959e4d68"
+  "Start": "ce27e86f73"
  },
  "docs/figures/layout-top-bar.md": {
-  "Start": "4784a3acd8"
+  "Start": "7fd0275ef5"
  },
  "docs/figures/layout-widths.md": {
-  "Start": "a3254f9687"
+  "Start": "cb745f00b0"
  },
  "docs/figures/nested-corners.md": {
-  "Start": "a9da5e500f"
+  "Start": "a3de48b52b"
  },
  "docs/figures/onboarding-apart.md": {
-  "Start": "dded09fdf2"
+  "Start": "de7fd07501"
  },
  "docs/figures/onboarding-doing.md": {
-  "Start": "7c8f388d8a"
+  "Start": "41a4ab0f1f"
  },
  "docs/figures/onboarding-frame.md": {
-  "Start": "bf6fb50229"
+  "Start": "681b374638"
  },
  "docs/figures/onboarding-from-icon.md": {
-  "Start": "ad634e2e0a"
+  "Start": "86d526576e"
  },
  "docs/figures/onboarding-question.md": {
-  "Start": "4c359b5500"
+  "Start": "e1e36122e7"
  },
  "docs/figures/onboarding-scene.md": {
-  "Start": "d024dfafbf"
+  "Start": "6469be4d62"
  },
  "docs/figures/planning-alternatives.md": {
-  "Start": "3fe57e2d9d"
+  "Start": "139cb9587f"
  },
  "docs/figures/planning-example.md": {
-  "Start": "e2b68e1512"
+  "Start": "a0633928cd"
  },
  "docs/figures/planning-facts.md": {
-  "Start": "3114711a3c"
+  "Start": "b85d504885"
  },
  "docs/figures/planning-path.md": {
-  "Start": "f20ff9a43d"
+  "Start": "15d2bcc2c5"
  },
  "docs/figures/planning-structures.md": {
-  "Start": "8946f5bc51"
+  "Start": "ca9da9c9d3"
  },
  "docs/figures/press-signs.md": {
-  "Start": "c98508599d"
+  "Start": "296ac44f98"
  },
  "docs/figures/restraint.md": {
-  "Start": "d3f7bea0bc"
+  "Start": "dde45fcac1"
  },
  "docs/figures/roles.md": {
-  "Start": "f91db665b3"
+  "Start": "fee6df1f60"
  },
  "docs/figures/same-or-different.md": {
-  "Start": "1f624db888"
+  "Start": "bc84b6a38b"
  },
  "docs/figures/say-it-once.md": {
-  "Start": "3da893a0d4"
+  "Start": "451c613055"
  },
  "docs/figures/screen-corner.md": {
-  "Start": "065877c9b4"
+  "Start": "4b4a316940"
  },
  "docs/figures/search-moments.md": {
-  "Start": "e682fd3513"
+  "Start": "3e59c0e862"
  },
  "docs/figures/search-phone-mac.md": {
-  "Start": "e4794afb5d"
+  "Start": "18fdb7fcd8"
  },
  "docs/figures/shadow.md": {
-  "Start": "d0028d5c4f"
+  "Start": "daac428bf0"
  },
  "docs/figures/square-corner.md": {
-  "Start": "e32672b63d"
+  "Start": "ed2ca11c5a"
  },
  "docs/figures/structure-back-and-close.md": {
-  "Start": "7e30316644"
+  "Start": "db900ccdc5"
  },
  "docs/figures/structure-one-app.md": {
-  "Start": "f9e23e8bf0"
+  "Start": "4d02e2257f"
  },
  "docs/figures/system-tab-bar.md": {
-  "Start": "f96936659c"
+  "Start": "50899e5aa4"
  },
  "docs/figures/tension.md": {
-  "Start": "5f0bb818d7"
+  "Start": "c6d0831649"
  },
  "docs/figures/text-in-focus.md": {
-  "Start": "c2f556406d"
+  "Start": "5bdbe19e6f"
  },
  "docs/figures/transition-surface.md": {
-  "Start": "4b1ef8db68"
+  "Start": "dfe66c23f0"
  },
  "docs/figures/two-shapes.md": {
-  "Start": "68f832581a"
+  "Start": "5650a80dc9"
  },
  "docs/figures/typography-long-names.md": {
-  "Start": "9dd8bad278"
+  "Start": "0e31f9dec0"
  },
  "docs/figures/typography-weight-ko.md": {
-  "Start": "e8d30346f4"
+  "Start": "315745c20d"
  },
  "README.md": {
   "Start": "e3b0c44298",

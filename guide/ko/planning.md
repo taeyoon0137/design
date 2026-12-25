@@ -121,16 +121,23 @@
 
 **항목마다 필요한 정보를 모두 보여 주세요.** [빠진 값이 없어야](https://www.nngroup.com/articles/comparison-tables/) 비교할 수 있으므로 모든 행에 넣습니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-facts-avoid-dark.png">
   <img src="../figures/planning-facts-avoid.png" width="420" alt="피할 예. 제목이 January인 휴대폰 화면에 구독 일곱 개가 있습니다. 행마다 이름과 Monthly 또는 Yearly만 있습니다. 날짜나 금액이 있는 행은 없고 합계도 없습니다.">
-</picture>&ensp;
+</picture>
+
+언제 얼마가 결제되는지 어느 행에도 없습니다. 1월에 얼마를 내는지 알려면 행 일곱 개를 열어 직접 더해야 합니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-facts-prefer-dark.png">
   <img src="../figures/planning-facts-prefer.png" width="420" alt="권장. 제목 $155.47 in January 아래에 같은 구독 일곱 개가 있습니다. 행마다 이름 아래에 다음 결제일이 있고 끝에 금액이 있습니다. Language course에는 Trial ends Jan 4라고 쓰여 있습니다.">
 </picture>
 
-날짜와 금액이 없으면 행 일곱 개를 열어 직접 더해야 합니다. 있으면 숫자 하나만 읽으면 됩니다.
+행마다 날짜와 금액이 있고 제목에 합계가 있습니다. 숫자 하나만 읽으면 1월에 얼마를 내는지 알 수 있습니다.
+
+<!-- end of the row -->
 
 ## 답의 순서 정하기
 
@@ -149,16 +156,23 @@
 
 경로는 의도일 뿐입니다. 사용자가 실제로 보는 곳이라고 보고하지 마세요. 비전 모델의 예측도 실제 시선 추적 결과와 [중간 정도로만 일치했습니다](https://arxiv.org/abs/2604.26352).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-path-avoid-dark.png">
   <img src="../figures/planning-path-avoid.png" width="420" alt="피할 예. 제목이 Change plan인 화면에 가격 $3, $8, $15가 있고 그 아래에 Monthly와 Yearly 중에서 고르는 컨트롤이 있습니다. 번호를 붙인 경로가 1번 가격에서 2번 컨트롤로 내려갔다가 3번에서 다시 가격으로 올라갑니다.">
-</picture>&ensp;
+</picture>
+
+월간과 연간을 바꾸는 컨트롤이 그에 따라 달라지는 가격보다 아래에 있습니다. 그래서 계획한 경로가 컨트롤을 누른 뒤 다시 가격으로 올라가야 합니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-path-prefer-dark.png">
   <img src="../figures/planning-path-prefer.png" width="420" alt="권장. 같은 화면에서 Monthly와 Yearly 중에서 고르는 컨트롤이 가격 위에 있습니다. 번호를 붙인 경로는 1번 컨트롤, 2번 가격, 3번 Continue with 1 TB 버튼으로 내려가기만 합니다.">
 </picture>
 
-가격을 바꾸는 컨트롤이 가격 아래에 있으면 계획한 경로가 다시 위로 올라가야 합니다. 이 경로는 계획일 뿐, 실제로 어디를 보는지 측정한 것이 아닙니다.
+컨트롤이 가격보다 먼저 나오므로 계획한 경로가 버튼까지 내려가기만 합니다. 이 경로는 계획일 뿐, 실제로 어디를 보는지 측정한 것이 아닙니다.
+
+<!-- end of the row -->
 
 ## 동작마다 계획하기
 
@@ -216,12 +230,16 @@
 - **뒤로 가기가 계속 동작하게 하세요.** 데스크톱에서는 [열 번 중 한 번, 휴대폰에서는 다섯 번 중 한 번](https://web.dev/articles/bfcache)꼴로 뒤로 가기나 앞으로 가기로 이동합니다.
 - **두 탭이 서로 무엇을 알려 줄지 정하세요.** 한 사이트의 탭이라도 화면에 보이는 내용은 공유하지 않습니다. 한 탭에서 무언가를 바꾸면 다른 탭에 [알려 줄 수 있습니다](https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API).
 
+<!-- a row -->
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/planning-structures-web-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/planning-structures-web-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-structures-web-dark.png">
   <img src="../figures/planning-structures-web.png" width="860" alt="브라우저. 창 하나에 탭 두 개, Elm Street 12와 Harbor Road 5가 있습니다. 열려 있는 첫 번째 탭에는 월세 $1,450와 다른 정보 다섯 가지, 평면도가 있습니다. 두 번째 탭에는 다른 아파트의 같은 페이지가 있습니다.">
 </picture>
+
+할 일은 두 아파트를 비교하는 것입니다. 아파트마다 탭이 하나씩 있어 두 탭을 오가며 봅니다.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/planning-structures-desktop-narrow-dark.png">
@@ -230,6 +248,8 @@
   <img src="../figures/planning-structures-desktop.png" width="860" alt="데스크톱. 창 두 개가 나란히 있습니다. 첫 번째 창에는 아파트 목록에서 Elm Street 12가 선택돼 있고 그 옆에 정보가 있습니다. 두 번째 창에는 Harbor Road 5의 같은 정보 여섯 가지가 같은 높이에 있습니다.">
 </picture>
 
+아파트마다 창이 하나씩 있습니다. 두 창이 함께 보이므로 오가지 않고도 같은 정보를 비교할 수 있습니다.
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/planning-structures-phone-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/planning-structures-phone-narrow.png">
@@ -237,7 +257,9 @@
   <img src="../figures/planning-structures-phone.png" width="860" alt="휴대폰. 화면 세 개가 겹쳐 있습니다. 맨 아래에 Apartments 목록, 그 위에 Elm Street 12의 정보, 맨 위에 평면도가 있습니다. 위의 두 화면에는 위쪽에 Back 버튼이 있습니다.">
 </picture>
 
-두 아파트를 비교하는 한 가지 일을 세 가지 구조로 풀었습니다. 오가며 보는 탭, 나란히 놓은 창, 한 번에 하나씩 보고 돌아가는 화면입니다.
+한 번에 화면 하나씩 봅니다. 새 화면은 이전 화면 위에 겹쳐 열리고, 뒤로 가면 다시 걷힙니다.
+
+<!-- end of the row -->
 
 ### 한 가지 일에 기기 두 대
 
@@ -298,7 +320,7 @@
   <img src="../figures/planning-example.png" width="860" alt="왼쪽에 글로 쓴 계획이 있습니다. 할 일, 질문 네 개, 순서, 묶음입니다. 질문 세 개에서 휴대폰 화면으로 선이 이어집니다. 이번 달에 얼마를 내는지는 제목 $155.47 in January로, 무엇에 언제 내는지는 이름, 날짜, 금액이 있는 행으로, 곧 결제가 시작되는 것이 있는지는 Trial ends Jan 4로 이어집니다. 네 번째 질문인 마지막으로 언제 썼는지에는 선이 없고, 데이터로는 알 수 없다고 쓰여 있습니다.">
 </picture>
 
-질문 세 개는 화면의 한 곳으로 이어집니다. 네 번째는 데이터에 답이 없으므로, 계획에서 답을 지어내지 않고 없다고 밝힙니다.
+질문 세 개는 저마다 화면의 한 곳으로 이어집니다. 마지막으로 언제 썼는지는 데이터에 없으므로, 계획에서 답을 지어내지 않고 알 수 없다고 밝힙니다.
 
 ## 대안 제시하기
 
@@ -310,21 +332,51 @@
 4. **이미 있는 해결책부터 살펴보고** [새 대안은 무엇이 다른지 밝히세요](https://developer.apple.com/design/human-interface-guidelines/design-principles).
 5. **좋은 부분을 합치세요.** 네 가지 안을 합친 디자인이 [가장 좋은 안 하나보다 쓰기 쉬웠습니다](https://www.nngroup.com/articles/parallel-and-iterative-design/).
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-avoid-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/planning-alternatives-avoid-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-avoid-dark.png">
-  <img src="../figures/planning-alternatives-avoid.png" width="860" alt="피할 예. 파일 앱의 첫 화면 세 개입니다. 모두 제목은 All your files, everywhere이고, 문장도 같으며, 시트에 Create an account와 Sign in 버튼이 있습니다. 위쪽 그림만 폴더, 파일 세 종류, 구름으로 다릅니다.">
-</picture>
+<!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-prefer-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/planning-alternatives-prefer-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-prefer-dark.png">
-  <img src="../figures/planning-alternatives-prefer.png" width="860" alt="권장. 같은 할 일을 위한 첫 화면 세 개입니다. 첫 번째는 제목이 Import files이고 파일이 어디에 있는지 물으며, 누를 수 있는 답 네 개 Computer, Email, Shared folder, New folder가 있습니다. 두 번째는 Mina Seo가 공유한 Documents this week를 열어 파일 세 개를 보여 줍니다. 세 번째는 Mac에 입력할 코드 482 615와 입력하는 방법 세 단계를 보여 줍니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-avoid-folder-dark.png">
+  <img src="../figures/planning-alternatives-avoid-folder.png" width="420" alt="피할 예. 파일 앱의 첫 화면입니다. 폴더 그림 아래의 시트에 제목 All your files, everywhere와 한 문장, Create an account와 Sign in 버튼이 있습니다.">
 </picture>
 
-할 일은 업무 파일을 새 휴대폰으로 가져오는 것입니다. 앞의 세 화면은 한 가지 아이디어에 그림만 바꾼 것입니다. 뒤의 세 화면은 각각 질문, 동료의 폴더, Mac에서 출발합니다.
+할 일은 업무 파일을 새 휴대폰으로 가져오는 것입니다. 이 첫 화면에는 폴더 그림과 제목, 계정 버튼 두 개가 있습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-avoid-kinds-dark.png">
+  <img src="../figures/planning-alternatives-avoid-kinds.png" width="420" alt="피할 예. 제목과 문장, 버튼, 시트가 모두 같은 첫 화면입니다. 위쪽 그림만 파일 세 종류로 바뀌었습니다.">
+</picture>
+
+폴더 대신 파일 세 종류를 그렸습니다. 제목과 문장, 버튼은 그대로이므로 여전히 같은 아이디어입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-avoid-cloud-dark.png">
+  <img src="../figures/planning-alternatives-avoid-cloud.png" width="420" alt="피할 예. 이번에도 제목과 문장, 버튼, 시트가 모두 같은 첫 화면입니다. 위쪽 그림만 구름입니다.">
+</picture>
+
+이번에는 구름이고, 다른 것은 하나도 바뀌지 않았습니다. 그림만 바꿔서는 새로운 대안이 되지 않습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-prefer-question-dark.png">
+  <img src="../figures/planning-alternatives-prefer-question.png" width="420" alt="권장. 제목이 Import files인 첫 화면입니다. 파일이 어디에 있는지 물으며, 누를 수 있는 답 네 개 Computer, Email, Shared folder, New folder가 있습니다.">
+</picture>
+
+파일이 어디에 있는지 묻는 질문에서 출발합니다. 행 하나하나가 누를 수 있는 답입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-prefer-shared-dark.png">
+  <img src="../figures/planning-alternatives-prefer-shared.png" width="420" alt="권장. Mina Seo가 공유한 Documents this week를 여는 첫 화면입니다. 파일 세 개와 Add to my files 버튼이 있습니다.">
+</picture>
+
+동료의 폴더에서 출발합니다. Mina Seo가 공유한 파일 세 개가 첫 화면부터 보입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/planning-alternatives-prefer-device-dark.png">
+  <img src="../figures/planning-alternatives-prefer-device.png" width="420" alt="권장. Mac에 입력할 코드 482 615와 입력하는 방법 세 단계, Send link to Mac 버튼이 있는 첫 화면입니다.">
+</picture>
+
+Mac에서 출발합니다. 휴대폰은 코드와 그 코드를 Mac에 입력하는 세 단계를 보여 줍니다.
+
+<!-- end of the row -->
 
 ## 계획 시험하기
 

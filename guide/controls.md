@@ -59,16 +59,23 @@ Take the first row that fits.
 
 On the web, a button that is off cannot be reached with Tab and is hard to read. So a project for the web may decide to do [without buttons that are off](https://design-system.service.gov.uk/components/button/), or to [keep the save button of a form on](https://primer.style/product/ui-patterns/saving/). Otherwise the rule above holds there too.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/button-missing-avoid-dark.png">
   <img src="figures/button-missing-avoid.png" width="420" alt="Avoid. A new message with a subject and a text, but nobody in the field To. The button at the bottom is off and says Send.">
-</picture>&ensp;
+</picture>
+
+The button is off and says only **Send**. It does not say that nobody is in the field **To**.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/button-missing-prefer-dark.png">
   <img src="figures/button-missing-prefer.png" width="420" alt="Prefer. The same message. The button is just as off and says Choose a recipient.">
 </picture>
 
-Both buttons are off. Only one says what is missing.
+The button is just as off, but it says what is missing: a recipient.
+
+<!-- end of the row -->
 
 ## Choosing
 
@@ -110,16 +117,23 @@ Take the first row that fits.
 7. **Keep every entry** [when something is wrong](https://design-system.service.gov.uk/components/error-message/). Never [fill in a password](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices).
 8. **Tab goes from field to field** [in the order people expect](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/field-or-row-avoid-dark.png">
   <img src="figures/field-or-row-avoid.png" width="420" alt="Avoid. The details of a file: File name, Owner, Changed and Size. All four are rows on the same gray fill, although only the file name can be changed.">
-</picture>&ensp;
+</picture>
+
+Only the file name can be changed, but all four rows stand on the same fill. Nothing shows the difference.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/field-or-row-prefer-dark.png">
   <img src="figures/field-or-row-prefer.png" width="420" alt="Prefer. The same details. The file name stands in a field: a soft fill of its own, with its name above it. Owner, Changed and Size are plain rows without a fill.">
 </picture>
 
-Only the file name can be changed. In Prefer, it alone has a fill, and that says so before anyone tries.
+Only the file name has a fill. That says it can be changed before anyone tries.
+
+<!-- end of the row -->
 
 **When you ask for a password or a code of another service,** say above the field where it goes, what becomes possible with it and who cannot see it. This is a decision of this guide.
 
@@ -220,16 +234,23 @@ Take the first row that fits.
 - **An error goes when its cause goes.** If people choose another time after "This time is taken", the message leaves and the button works again. They do not have to close the sheet first.
 - **An offer to undo names the last action.** A newer action replaces it.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/answer-in-place-avoid-dark.png">
   <img src="figures/answer-in-place-avoid.png" width="420" alt="Avoid. The folder Board after a file was given the name Reader interviews, round 1.zip. Its row still says Reader interviews.zip, and a notice at the bottom says Renamed. It lies over the last file of the list.">
-</picture>&ensp;
+</picture>
+
+A file was just renamed, but its row still shows the old name. The notice lies over the last file and leaves people to check.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/answer-in-place-prefer-dark.png">
   <img src="figures/answer-in-place-prefer.png" width="420" alt="Prefer. The same folder after the same change. The row says Reader interviews, round 1.zip, and there is no notice.">
 </picture>
 
-The new name in its place is the message. A notice beside the old name leaves people to check.
+The row shows the new name as soon as the file is renamed. That is the message, so there is no notice.
+
+<!-- end of the row -->
 
 ## Platform considerations
 

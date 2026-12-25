@@ -92,14 +92,36 @@ iPad는 [손에 들거나 눕혀 놓거나 스탠드에 세워](https://develope
 - **Apple Pencil을 계속 쥐고 쓸 수 있게 하세요.** Apple Pencil로 쓰거나 그리는 앱이라면 [화면에 닿는 순간부터 그려져야](https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble) 하고, 컨트롤도 Apple Pencil에 반응해야 합니다. 왼손으로 쥐든 오른손으로 쥐든 손에 가릴 만한 곳에는 컨트롤을 두지 마세요.
 - **앱만이 아니라 창마다 되살리세요.** 앱 전환기에 있는 앱이 [꼭 실행 중인 것은 아니며](https://developer.apple.com/documentation/swiftui/restoring-your-app-s-state-with-swiftui), 사람들은 앱이 종료된 줄 모릅니다.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/devices-ipad-window-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/devices-ipad-window-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/devices-ipad-window-dark.png">
-  <img src="../figures/devices-ipad-window.png" width="860" alt="iPad의 같은 메시지 앱을 세 가지 너비로 보여 줍니다. 전체 화면: Messages라는 제목의 목록이 있고, 그 옆에 열린 메시지 The draft is ready for you가 있습니다. 넓은 창: 툴바 맨 앞에 창 조절 버튼 세 개가 있고, 제목 Messages는 자리를 내주려고 안쪽으로 옮겨졌습니다. 좁은 창: 메시지만 남았습니다. 창 조절 버튼 옆에 목록으로 돌아가는 Back 버튼이 생겼고, Reply, Move to, Delete는 그대로 있습니다.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/devices-ipad-window-full-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/devices-ipad-window-full-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/devices-ipad-window-full-dark.png">
+  <img src="../figures/devices-ipad-window-full.png" width="860" alt="iPad 전체 화면의 메시지 앱입니다. Messages라는 제목의 목록 옆에 열린 메시지 The draft is ready for you가 있습니다. 제목은 목록의 가장자리에서 시작하고, 창 조절 버튼은 없습니다.">
 </picture>
 
-배치는 너비에 따라 정해집니다. 툴바는 창 조절 버튼에 자리를 내주고, 좁은 창에서는 Back을 눌러 목록으로 돌아갑니다.
+**전체 화면.** 목록과 열린 메시지가 나란히 있고, 제목 Messages는 가장자리에서 시작합니다.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/devices-ipad-window-wide-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/devices-ipad-window-wide-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/devices-ipad-window-wide-dark.png">
+  <img src="../figures/devices-ipad-window-wide.png" width="860" alt="넓은 창으로 연 같은 앱입니다. 목록과 열린 메시지가 그대로 나란히 있습니다. 툴바 맨 앞에 창 조절 버튼 세 개가 있고, 제목 Messages는 자리를 내주려고 안쪽으로 옮겨졌습니다.">
+</picture>
+
+**넓은 창.** 툴바 맨 앞에 창 조절 버튼이 들어와 제목 Messages가 안쪽으로 비켜납니다. 목록과 메시지는 여전히 나란히 들어갑니다.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/devices-ipad-window-small-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/devices-ipad-window-small-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/devices-ipad-window-small-dark.png">
+  <img src="../figures/devices-ipad-window-small.png" width="860" alt="좁은 창으로 연 같은 앱입니다. 열린 메시지만 남았습니다. 창 조절 버튼 옆에 목록으로 돌아가는 Back 버튼이 생겼고, Reply, Move to, Delete는 그대로 있습니다.">
+</picture>
+
+**좁은 창.** 메시지만 남고, 창 조절 버튼 옆에 목록으로 돌아가는 Back 버튼이 생깁니다. Reply, Move to, Delete는 모두 그대로 있습니다.
+
+<!-- end of the row -->
 
 ## iPhone
 

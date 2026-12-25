@@ -41,16 +41,23 @@ Cover the words and ask people what each symbol does. If they have to think, it 
 
 **In a menu, [all items of a group have a symbol or none has](https://developer.apple.com/design/human-interface-guidelines/menus).** Where none clearly fits, use none. This is about symbols that name the items. A symbol for a state or [a warning](hierarchy.md#emphasize-rarely) stands only where it applies.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/icons-need-avoid-dark.png">
   <img src="figures/icons-need-avoid.png" width="420" alt="Avoid. A list of six messages. The same filled envelope stands before every name.">
-</picture>&ensp;
+</picture>
+
+Cover the six envelopes, and nothing is lost. They are the same in every row.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/icons-need-prefer-dark.png">
   <img src="figures/icons-need-prefer.png" width="420" alt="Prefer. The same six messages without the envelopes. Every name starts at the edge, on one line with the title Messages.">
 </picture>
 
-Cover the six envelopes, and nothing is lost. Without them, the names and subjects gain the space.
+Without the envelopes, the names and subjects gain the space and start in line with the title.
+
+<!-- end of the row -->
 
 ## Choose the set and the drawing
 
@@ -106,16 +113,51 @@ Then take the first row that fits. Apart from the second row, the table says how
 - **Soften a color before you remove it.** If a softer tone is not enough, color a smaller part of the symbol. This is a decision of this guide.
 - **Over a photo, a symbol needs the same contrast.** Below clear Liquid Glass on a bright picture, [add a dark layer](https://developer.apple.com/design/human-interface-guidelines/materials).
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-light-dark.png">
-  <img src="figures/icons-color-light.png" width="420" alt="The settings row Notifications three times in the light theme, with a filled bell. In text the bell is as strong as the word, in muted a little weaker, and in control several steps weaker, so the word is read first.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-dark-dark.png">
-  <img src="figures/icons-color-dark.png" width="420" alt="The settings row Notifications three times in the dark theme, with a filled bell. In text the bell is as strong as the word, in muted a little weaker, and in control several steps weaker, so the word is read first.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-light-dark.png">
+  <img src="figures/icons-color-text-light.png" width="420" alt="The settings row Notifications in the light theme, with a filled bell. The bell has the color text and is as strong as the word.">
 </picture>
 
-From top to bottom, the bell takes the colors text, muted and control. In control the word is read first, in light and in dark.
+In the color text, the bell is as strong as the word, so the word is not read first.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-light-dark.png">
+  <img src="figures/icons-color-muted-light.png" width="420" alt="The settings row Notifications in the light theme, with a filled bell. The bell has the color muted and is a little weaker than the word.">
+</picture>
+
+In muted, the bell is only a little weaker than the word.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-light-dark.png">
+  <img src="figures/icons-color-control-light.png" width="420" alt="The settings row Notifications in the light theme, with a filled bell. The bell has the color control and is several steps weaker than the word, so the word is read first.">
+</picture>
+
+In control, the bell is several steps weaker, and the word is read first.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-dark-theme-dark.png">
+  <img src="figures/icons-color-text-dark-theme.png" width="420" alt="The settings row Notifications in the dark theme, with a filled bell. The bell has the color text and is as strong as the word.">
+</picture>
+
+In dark, a bell in text is as strong as the word, too.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-dark-theme-dark.png">
+  <img src="figures/icons-color-muted-dark-theme.png" width="420" alt="The settings row Notifications in the dark theme, with a filled bell. The bell has the color muted and is a little weaker than the word.">
+</picture>
+
+In dark, a bell in muted steps back only a little.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-dark-theme-dark.png">
+  <img src="figures/icons-color-control-dark-theme.png" width="420" alt="The settings row Notifications in the dark theme, with a filled bell. The bell has the color control and is several steps weaker than the word, so the word is read first.">
+</picture>
+
+In dark, too, the word is read first once the bell has the color control.
+
+<!-- end of the row -->
 
 ### Show a state without the fill
 
@@ -134,16 +176,23 @@ Often [the filled form marks what is selected](https://developer.apple.com/desig
 - **Move an uneven drawing to its visual center.** A play triangle or a download arrow can look off when its box is centered. A [very small shift](https://developer.apple.com/design/human-interface-guidelines/icons) is enough.
 - **Turn arrows for back and forward around** in languages that run from right to left. Clocks, checkmarks and logos [stay as they are](https://developer.apple.com/design/human-interface-guidelines/right-to-left).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/icons-line-avoid-dark.png">
   <img src="figures/icons-line-avoid.png" width="420" alt="Avoid. Four places in an app for files: Saved, Documents, Team folders and Offline files. Each symbol is only as wide as its drawing, so the names start at four places. A dashed line marks where the first one starts.">
-</picture>&ensp;
+</picture>
+
+Symbols of different widths push the names out of line. Only Saved starts at the dashed line.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/icons-line-prefer-dark.png">
   <img src="figures/icons-line-prefer.png" width="420" alt="Prefer. The same four rows. The symbols stand in a column of one width, and all four names start on the dashed line.">
 </picture>
 
-Symbols of different widths push the names out of line. One column brings them back.
+With the symbols in one column, all four names start on one line.
+
+<!-- end of the row -->
 
 ## Give it a name
 

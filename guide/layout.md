@@ -51,16 +51,23 @@ Take the row that fits what people want to do:
 
 If two rows fit, [Arrangements](arrangements.md#when-two-arrangements-fit) helps to decide.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-same-data-avoid-dark.png">
   <img src="figures/layout-same-data-avoid.png" width="420" alt="Avoid. Under the title $155.47 in January, seven payments as cards in two columns. Each price follows the name and the date, so a longer name pushes it down: $9.99, $12.00, $16.99, $17.00, $48.00, $36.00 and $15.49 stand at different heights on two sides of the screen.">
-</picture>&ensp;
+</picture>
+
+Seven prices stand in seven places. The highest one has to be searched for.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-same-data-prefer-dark.png">
   <img src="figures/layout-same-data-prefer.png" width="420" alt="Prefer. The same seven payments as rows in the same order, each with its date below the name. All prices end on one line at the right, so Gym with $48.00 is quickly found as the highest.">
 </picture>
 
-Run down the prices for the highest one: the rows give it a single column to stand in, the cards seven places.
+All prices end on one line. One look down it finds the highest.
+
+<!-- end of the row -->
 
 ## Decide the groups
 
@@ -129,43 +136,109 @@ The head is the title of the screen and at most one remark that people need, suc
 - **Weak:** strongly colored symbols, which people see before the titles. Rows of one color [seem to belong together](https://www.nngroup.com/articles/gestalt-similarity/), across both groups.
 - **Better:** the same distances, and the symbols keep their colors in [a softer tone](icons.md#lower-the-color). The two titles now show where a group begins, [large or quiet](hierarchy.md#choose-the-title-of-a-group).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-detail-avoid-dark.png">
-  <img src="figures/layout-groups-detail-avoid.png" width="420" alt="Avoid. A saved account, City Library, sharp and then blurred. User name, password, one-time code, website, the date of the password, passkey and recovery codes follow each other at one distance. Blurred, they are one even column in which nothing holds together.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-detail-prefer-dark.png">
-  <img src="figures/layout-groups-detail-prefer.png" width="420" alt="Prefer. The same account and facts, sharp and then blurred. The address library.example.org stands right below the name, and Changed November 2 in the row of the password. User name, password and one-time code are one block of rows, and the passkey and the recovery codes stand under the titles Other ways to sign in and Account recovery. Blurred, four blocks remain.">
+  <img src="figures/layout-groups-detail-avoid.png" width="420" alt="Avoid. A saved account, City Library. User name, password, one-time code, website, the date of the password, passkey and recovery codes follow each other at one distance.">
 </picture>
 
-Blurred, the even column falls apart into single facts, while the groups are still four blocks without a box around any of them.
+Every fact stands at the same distance from the next, so nothing shows that the date of the change belongs to the password.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-detail-prefer-dark.png">
+  <img src="figures/layout-groups-detail-prefer.png" width="420" alt="Prefer. The same account and facts. The address library.example.org stands right below the name, and Changed November 2 in the row of the password. User name, password and one-time code are one block of rows, and the passkey and the recovery codes stand under the titles Other ways to sign in and Account recovery.">
+</picture>
+
+What belongs together stands close: the address below the name, the date in the row of the password, the passkey and the recovery codes under titles of their own.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-detail-avoid-blurred-dark.png">
+  <img src="figures/layout-groups-detail-avoid-blurred.png" width="420" alt="Avoid. The same screen, blurred. It is one even column in which nothing holds together.">
+</picture>
+
+Blurred, the even column falls apart into single facts. Nothing holds together.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-detail-prefer-blurred-dark.png">
+  <img src="figures/layout-groups-detail-prefer-blurred.png" width="420" alt="Prefer. The grouped screen, blurred. Four blocks remain: the name with its address, the rows for signing in, and one block below each of the two titles.">
+</picture>
+
+Blurred, the groups are still four blocks, without a box around any of them.
+
+<!-- end of the row -->
+
+<!-- a row -->
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-groups-edit-avoid-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/layout-groups-edit-avoid-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-edit-avoid-dark.png">
-  <img src="figures/layout-groups-edit-avoid.png" width="860" alt="Avoid. A wide window for editing City Library, sharp and then blurred. Six equal rows have the names at the left edge and their fields at the right edge, and Add website and Save stand at the bottom of the window. Blurred, two separate columns remain.">
+  <img src="figures/layout-groups-edit-avoid.png" width="860" alt="Avoid. A wide window for editing City Library. Six equal rows have the names at the left edge and their fields at the right edge, and Add website and Save stand at the bottom of the window.">
 </picture>
+
+The names stand at one edge and their fields at the other, in six equal rows. Add website is far from the addresses it adds to.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-groups-edit-prefer-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/layout-groups-edit-prefer-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-edit-prefer-dark.png">
-  <img src="figures/layout-groups-edit-prefer.png" width="860" alt="Prefer. The same six values in a taller window, sharp and then blurred. Each name stands above its field, and the fields stand under the titles Sign-in, Websites and Account recovery. Add website ends the second group, and Save follows the last one. Blurred, three groups remain.">
+  <img src="figures/layout-groups-edit-prefer.png" width="860" alt="Prefer. The same six values in a taller window. Each name stands above its field, and the fields stand under the titles Sign-in, Websites and Account recovery. Add website ends the second group, and Save follows the last one.">
 </picture>
 
-With the names above their fields and a title for each group, the picture shows what belongs together even when no word can be read.
+Each name stands right above its field, and each group has a title. Add website ends the group of the addresses.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-groups-edit-avoid-blurred-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/layout-groups-edit-avoid-blurred-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-edit-avoid-blurred-dark.png">
+  <img src="figures/layout-groups-edit-avoid-blurred.png" width="860" alt="Avoid. The same window, blurred. Two separate columns remain, the names at the left and the fields at the right.">
+</picture>
+
+Blurred, two separate columns remain. Neither the pairs of name and field nor the groups can be seen.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-groups-edit-prefer-blurred-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/layout-groups-edit-prefer-blurred-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-edit-prefer-blurred-dark.png">
+  <img src="figures/layout-groups-edit-prefer-blurred.png" width="860" alt="Prefer. The grouped window, blurred. Three groups remain, each with its title and its two fields.">
+</picture>
+
+Blurred, three groups remain. What belongs together shows even when no word can be read.
+
+<!-- end of the row -->
+
+<!-- a row -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-list-avoid-dark.png">
-  <img src="figures/layout-groups-list-avoid.png" width="420" alt="Avoid. A list of files, sharp and then blurred. Small gray titles name the groups Favorites and Other files. The symbols before the names are strong blue, green and red. Blurred, the colored spots are seen first and join rows of both groups.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-list-prefer-dark.png">
-  <img src="figures/layout-groups-list-prefer.png" width="420" alt="Prefer. The same files at the same distances, sharp and then blurred. The titles are the same, and the symbols keep their blue, green and red in a softer tone. Blurred, the names and the gap between the two groups are left.">
+  <img src="figures/layout-groups-list-avoid.png" width="420" alt="Avoid. A list of files. Small gray titles name the groups Favorites and Other files. The symbols before the names are strong blue, green and red.">
 </picture>
 
-The same titles and distances on both sides. Once the symbols are no stronger than the names, the two groups are seen before the three colors.
+The symbols are stronger than the names and the small titles, so the eye goes to the three colors first.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-list-prefer-dark.png">
+  <img src="figures/layout-groups-list-prefer.png" width="420" alt="Prefer. The same files at the same distances. The titles are the same, and the symbols keep their blue, green and red in a softer tone.">
+</picture>
+
+Titles and distances are the same. The symbols keep their colors in a softer tone and are no stronger than the names.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-list-avoid-blurred-dark.png">
+  <img src="figures/layout-groups-list-avoid-blurred.png" width="420" alt="Avoid. The same list, blurred. The colored spots are seen first and join rows of both groups.">
+</picture>
+
+Blurred, the strong colors are seen first. They join rows of different groups.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-groups-list-prefer-blurred-dark.png">
+  <img src="figures/layout-groups-list-prefer-blurred.png" width="420" alt="Prefer. The list with the softer symbols, blurred. The names and the gap between the two groups are left.">
+</picture>
+
+Blurred, the names and the gap between them are left. The two groups are seen before the colors.
+
+<!-- end of the row -->
 
 ### Look at the groups
 
@@ -248,16 +321,23 @@ The [web files](../DESIGN.md#web-files) show a screen built this way.
 
 **Bad:** in a sheet, the close button and the title share a line, with folders right below. The button is taller, so the first folder stands closer to it than to the title. **Good:** the button has the first line to itself, and the title follows, close to its folders. **Also good,** above nothing but a list: the title starts the line and a small Close button ends it, in the corner. Then no button stands between the title and its rows.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-sheet-head-avoid-dark.png">
   <img src="figures/layout-sheet-head-avoid.png" width="420" alt="Avoid. A sheet called Move to. The close button and the title share the first line, with the folder Board right below. Two bands show the distances: Board is nearer to the button, whose pressable area is outlined, than to the title.">
-</picture>&ensp;
+</picture>
+
+The button is taller than the title beside it, so the first folder stands closer to the button and seems to belong to it.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-sheet-head-prefer-dark.png">
   <img src="figures/layout-sheet-head-prefer.png" width="420" alt="Prefer. The same sheet, a little taller. The close button has the first line to itself, and the title stands below it. Board, Interviews, Budget and Shared with me follow. Two bands beside the title show the distances: Board is nearer to the title than the button is.">
 </picture>
 
-On one line, the first folder seems to belong to the button. With a line of its own, the title is close to its folders.
+The button has a line of its own. The title stands below it, close to the folders it names.
+
+<!-- end of the row -->
 
 ### When space is not enough
 
@@ -316,16 +396,23 @@ On the web, `.choices`, the two buttons of a sheet and a comparison of four stan
 
 **Look at it:** lay four columns over the picture. Every edge of a fill, a picture or a button has to meet the edge of a column. If one does not, find the reason in the list above or move it.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-grid-avoid-dark.png">
   <img src="figures/layout-grid-avoid.png" width="420" alt="Avoid. A sheet called Pick up My Ántonia with four times, a field and the buttons Another day and Pick up, with four equal columns drawn behind its parts. The times end short of the last column, and the gap between the two buttons falls inside the second column. Only the field begins and ends with the columns.">
-</picture>&ensp;
+</picture>
+
+The times end short of the last column, and the gap between the buttons falls inside a column. Each group divides the width in its own way.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-grid-prefer-dark.png">
   <img src="figures/layout-grid-prefer.png" width="420" alt="Prefer. The same sheet on the same four columns. Each time takes one column, each button two and the field all four, so every edge meets the edge of a column and the gap between the buttons continues the gap between 2:30 and 3:00.">
 </picture>
 
-On four shared columns, the gap between the buttons stands right below the gap between the second and the third time.
+Times, field and buttons share four columns. So the gap between the buttons stands right below the gap between 2:30 and 3:00.
+
+<!-- end of the row -->
 
 ### Each pane has its own grid
 
@@ -382,14 +469,36 @@ The middle and the quarters stay where they were when four becomes eight or twel
 
 **Look at it:** open the sidebar and close it, then make the window narrow. Lay the columns over each pane by itself. Does the first column begin below the title? Do words fit in every share?
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-grid-panes-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/layout-grid-panes-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-grid-panes-dark.png">
-  <img src="figures/layout-grid-panes.png" width="860" alt="One app with files on an iPad, three times, with the columns drawn over each pane. Beside an open sidebar the pane has eight columns: four folders in a row, and below them two groups, each four columns wide. With the sidebar closed it has twelve, and three groups stand side by side. With a sidebar, the list and the open file Budget 2027.xlsx, the list and the file have four columns each, and the folders stand two by two. The sidebar never has columns, and the first column always begins below the title of its pane.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-grid-panes-open-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/layout-grid-panes-open-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-grid-panes-open-dark.png">
+  <img src="figures/layout-grid-panes-open.png" width="860" alt="A files app on an iPad with its sidebar open and the columns drawn over the pane beside it. The pane has eight columns: four folders in a row, and below them two groups, each four columns wide. The sidebar has no columns, and the first column begins below the title Files.">
 </picture>
 
-Each pane counts its own columns, so the same content is arranged anew when a sidebar opens or a file stands beside it.
+**Sidebar open.** The pane beside it counts eight columns, so two groups of four stand side by side. The sidebar itself has none.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-grid-panes-closed-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/layout-grid-panes-closed-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-grid-panes-closed-dark.png">
+  <img src="figures/layout-grid-panes-closed.png" width="860" alt="The same app with the sidebar closed. The pane fills the screen and has twelve columns. Three groups, each four columns wide, stand side by side below the four folders, and the first column begins below the title Files.">
+</picture>
+
+**Sidebar closed.** The pane now counts twelve columns, so three groups of four stand side by side.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-grid-panes-three-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/layout-grid-panes-three-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-grid-panes-three-dark.png">
+  <img src="figures/layout-grid-panes-three.png" width="860" alt="The same app with the sidebar, the list and the open file Budget 2027.xlsx. The list and the file have four columns each, and the folders stand two by two. The sidebar has no columns, and in both panes the first column begins below the title.">
+</picture>
+
+**Sidebar, list and open file.** The list and the file count four columns each. With only four, the folders stand two by two.
+
+<!-- end of the row -->
 
 ## Narrow and wide
 
@@ -419,6 +528,8 @@ In a wide window, show [more at once with fewer levels](https://developer.apple.
 
 Leave the rest empty. Do not widen the distances to fill it, and never add a summary, a chart or a picture for the sides. If one column is all there is, let the window [open the first time](https://developer.apple.com/documentation/swiftui/scene/defaultwindowplacement%28_:%29) about as wide as that column and its margins, and let people make it wider. In a browser the window is theirs. This is a decision of this guide.
 
+<!-- a row -->
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-widths-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/layout-widths-narrow.png">
@@ -426,12 +537,16 @@ Leave the rest empty. Do not widen the distances to fill it, and never add a sum
   <img src="figures/layout-widths.png" width="860" alt="A wide window. Six messages stand in a list at the left, each with the sender, the subject and, at the end of the row, the time. The first one, The draft is ready for you from Mina Seo, is marked and open beside the list.">
 </picture>
 
+A wide window has room for the open message beside its list. In the list, the time ends each row.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-widths-phone-dark.png">
   <img src="figures/layout-widths-phone.png" width="420" alt="A phone with enlarged text and the same six messages in the same order. The time stands below the name of the sender and the subject below the time, so no name, time or subject is cut off, and the open message is no longer beside the list.">
 </picture>
 
-A wide window keeps the open message beside its list. On a phone with large text the same facts stand below each other, and none is missing.
+On a phone with large text, sender, time and subject stand below each other. No fact is missing or cut off.
+
+<!-- end of the row -->
 
 ### Pages, windows and stacks
 
@@ -452,16 +567,23 @@ A website, a desktop app and a phone app hold their screens in different ways. [
 
   The fault is there even if nobody sees it yet, because short content does not reach the bar. So look at every edge with the longest content, with the largest text and halfway through a scroll.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-no-cut-avoid-dark.png">
   <img src="figures/layout-no-cut-avoid.png" width="420" alt="Avoid. A list of times with a button that stays at the bottom, halfway through a scroll. Above the button the row 4:00 PM ends in the middle of its letters on empty white, because an area as white as the screen lies behind the button.">
-</picture>&ensp;
+</picture>
+
+4:00 PM ends in the middle of its letters, and nothing there explains why. An area in the color of the screen hides the rest.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-no-cut-prefer-dark.png">
   <img src="figures/layout-no-cut-prefer.png" width="420" alt="Prefer. The same screen at the same place of the scroll. The row 4:00 PM goes behind the dark button itself, and below the button a later row is pale and out of focus before the screen ends.">
 </picture>
 
-Words end behind something people see, or they fade. They never end on empty ground.
+4:00 PM goes behind the button, which people can see. Below the button, a later row fades before the screen ends.
+
+<!-- end of the row -->
 
   **Choose by what stays in place.** Neither way is better everywhere:
 
@@ -480,14 +602,30 @@ Words end behind something people see, or they fade. They never end on empty gro
 
   At rest nothing is behind the pane, so it shows none of this at its side. Check that the words of the pane keep [their contrast](accessibility.md) over everything that can pass behind them. In the web files, `.compare` and `.axis` do it.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/layout-pane-edge-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/layout-pane-edge-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-pane-edge-dark.png">
-  <img src="figures/layout-pane-edge.png" width="860" alt="A table of saved apartments, scrolled sideways, three times. The names of the facts stay at the left and the rents, sizes and floors go behind them. Avoid: the values only get paler, so halves of letters stand beside the names with no edge. Prefer: a gray line at the end of the names, where the values stop. Best: a very pale line, and behind it the values go on, blurred and fainter toward the names.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-pane-edge-avoid-dark.png">
+  <img src="figures/layout-pane-edge-avoid.png" width="420" alt="Avoid. A table of saved apartments, scrolled sideways. The names of the facts stay at the left and the rents, sizes and floors go behind them. The values only get paler, so halves of letters stand beside the names with no edge.">
 </picture>
 
-A line says where the names end. A blur behind it also shows that the values go on.
+The values only get paler as they go behind the names. Halves of letters are left beside them, and no edge shows where the names end.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-pane-edge-prefer-dark.png">
+  <img src="figures/layout-pane-edge-prefer.png" width="420" alt="Prefer. The same table at the same place. A gray line stands at the end of the names, and the values stop there.">
+</picture>
+
+A line says where the names end, and the values stop there.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/layout-pane-edge-best-dark.png">
+  <img src="figures/layout-pane-edge-best.png" width="420" alt="Best. The same table at the same place. A very pale line stands at the end of the names, and behind it the values go on, blurred and fainter toward the names.">
+</picture>
+
+A pale line says where the names end, and the blur behind it shows that the values go on.
+
+<!-- end of the row -->
 
 - **What lies on top covers, and nothing is erased around it.** A line that goes on behind a card reaches the curve of its corner. Wiped out beside the corner, it looks cut off, and the card no longer seems to lie on it. This is a decision of this guide.
 - **Treat an edge only where something stays in front of it.** A block with a fill of its own, such as a block of code, may simply cut its lines at its side, because people see the block end there. A blur or a fade there explains nothing. The head of the block does need it once it stays in place, because the lines go on behind its words. This is a decision of this guide.
@@ -512,16 +650,23 @@ It holds the way back, the title and one or two actions. On Apple platforms, tak
 
 **A bar with a wide control is another case,** such as the main button at the bottom or a search field over a list. Halves of words beside it or through it look like a fault. There, what passes is gone where the control starts. When people ask for less transparency, every bar [gets a full ground](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-top-bar-avoid-dark.png">
   <img src="figures/layout-top-bar-avoid.png" width="420" alt="Avoid. A note called Interviews, scrolled halfway. The back button, the title and the search button stand on a gray strip across the whole width. The text ends where the strip begins.">
-</picture>&ensp;
+</picture>
+
+The bar has a gray ground across the whole width, and the text is cut off where it begins.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/layout-top-bar-prefer-dark.png">
   <img src="figures/layout-top-bar-prefer.png" width="420" alt="Prefer. The same note at the same place. Nothing lies behind the back button, the title and the search button. The lines of the text go on behind them up to the edge of the screen, paler and softer the higher they are, and the title is still the easiest thing to read.">
 </picture>
 
-The bar has no ground. The text goes on behind its title, paler and softer up to the edge.
+The bar has no ground. The text goes on behind the title, paler and softer up to the edge, and the title stays easy to read.
+
+<!-- end of the row -->
 
 ## Platform considerations
 

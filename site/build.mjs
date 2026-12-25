@@ -170,11 +170,10 @@ const edition = (ko, first) => {
           .replace(/<img src="([^"]+)" width="\d+"/, (_, source) => { const [w, h] = box(source); return `<img src="/${path(source)}" width="${width}" height="${Math.round(h * width / w)}" loading="lazy" decoding="async"` })
         return [width, fixed.replace(/>\s+</g, '><')]
       })
-      const wide = shots.some(([width]) => width > 500)
-      // Two pictures that are each higher than a window stand side by side. A press shows them in full width.
-      const tall = wide && shots.length > 1 && shots.some(([, shot]) => { const [, w, h] = shot.match(/<img [^>]*width="(\d+)" height="(\d+)"/); return +h > +w })
-      const large = shot => tall ? `<a class="grow" href="${shot.match(/<img src="([^"]+)"/)[1]}" aria-label="${t('Larger')}: ${shot.match(/alt="([^"]*)"/)[1]}">${shot}</a>` : shot
-      return `<figure class="shots${wide ? ' wide' : ''}${tall ? ' tall' : ''}"><div>${shots.map(([, shot]) => large(shot)).join('')}</div>${after ? `<figcaption>${after}</figcaption>` : ''}</figure>`
+      const wide = shots.some(([width]) => width > 500), words = [].concat(after), own = words.length > 1
+      const slides = shots.map(([, shot], n) => own ? `<figure>${shot}<figcaption>${words[n]}</figcaption></figure>` : shot).join('')
+      if (shots.length === 1) return `<figure class="shots${wide ? ' wide' : ''}">${slides}${words[0] ? `<figcaption>${words[0]}</figcaption>` : ''}</figure>`
+      return `<figure class="shots row${wide ? ' wide' : ''}${shots.length > 2 ? ' many' : ''}"><div tabindex="0" role="group" aria-label="${t('Pictures')}: ${shots.length}">${slides}</div><p class="turn" hidden><button type="button" class="icon" aria-label="${t('Previous picture')}">${symbol('s-back')}</button><button type="button" class="icon" aria-label="${t('Next picture')}">${symbol('s-back')}</button></p>${own || !words[0] ? '' : `<figcaption>${words[0]}</figcaption>`}</figure>`
     }
 
     const marked = new Marked({ gfm: true })
@@ -233,18 +232,22 @@ const edition = (ko, first) => {
     let lead_ = '', open = null
     const parse = token => marked.parser(Object.assign([token], { links: lexed.links }))
     const close = () => { if (section && open) for (const make of demos[`${page.id}#${open}`] ?? []) { parts.push(make()); used.add(`${page.id}#${open}`) } open = null }
+    let row = false
     for (let n = 0; n < lexed.length; n++) {
       const token = lexed[n]
+      if (token.type === 'html' && / row -->/.test(token.raw)) row = token.raw.startsWith('<!-- a')
       if (token.type === 'space' || token.type === 'html' && token.raw.trim().startsWith('<!--')) continue
       if (token.type === 'heading') { close(); const html = parse(token); if (html) { parts.push(html); open = section.id } continue }
       if (token.type === 'paragraph' && !lead_ && !section) { lead_ = marked.parser(Object.assign([token], { links: lexed.links })); continue }
       if (token.type === 'html' && token.raw.includes('<picture>')) {
+        const solid = m => lexed.findIndex((next, k) => k > m && next.type !== 'space'), drawn = m => lexed[m]?.raw.startsWith('<picture>'), told = []
+        const speak = m => { const text = marked.Parser.parseInline(lexed[m].tokens, marked.defaults); say(TEXT, section?.name ?? page.title, at(), plain(text)); return text }
         let raw = token.raw
-        while (lexed.slice(n + 1).find(next => next.type !== 'space')?.raw.startsWith('<picture>')) { n = lexed.findIndex((next, m) => m > n && next.type !== 'space'); raw += lexed[n].raw }
-        const next = lexed.findIndex((next, m) => m > n && next.type !== 'space')
-        let words = ''
-        if (lexed[next]?.type === 'paragraph') { words = marked.Parser.parseInline(lexed[next].tokens, marked.defaults); say(TEXT, section?.name ?? page.title, at(), plain(words)); n = next }
-        for (const [, alt] of raw.matchAll(/alt="([^"]*)"/g)) say(TEXT, section?.name ?? page.title, at(), plain(alt))
+        while (drawn(solid(n))) { n = solid(n); raw += lexed[n].raw }
+        if (lexed[solid(n)]?.type === 'paragraph') { n = solid(n); told.push(speak(n)) }
+        // Between two marks each picture has words of its own.
+        if (row) while (drawn(solid(n))) { n = solid(n); raw += lexed[n].raw; n = solid(n); told.push(speak(n)) }
+        const words = told
         parts.push(picture(raw, words))
         continue
       }

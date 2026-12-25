@@ -51,16 +51,23 @@
 
 표의 두 행이 모두 맞으면 [배치](arrangements.md#두-가지-배치가-모두-맞을-때)를 참고해 정하세요.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-same-data-avoid-dark.png">
   <img src="../figures/layout-same-data-avoid.png" width="420" alt="피할 예. 제목 $155.47 in January 아래에 결제 일곱 건이 두 열의 카드로 있습니다. 금액이 이름과 날짜 다음에 와서 이름이 길수록 아래로 밀립니다. 그래서 $9.99, $12.00, $16.99, $17.00, $48.00, $36.00, $15.49가 화면 양쪽에서 제각각 다른 높이에 있습니다.">
-</picture>&ensp;
+</picture>
+
+금액이 일곱 군데에 흩어져 있어 가장 큰 금액을 하나씩 찾아야 합니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-same-data-prefer-dark.png">
   <img src="../figures/layout-same-data-prefer.png" width="420" alt="권장. 같은 결제 일곱 건이 같은 순서의 행으로 있고, 날짜는 이름 아래에 있습니다. 모든 금액이 오른쪽의 한 선에 맞춰 끝나므로 $48.00인 Gym이 가장 비싸다는 것을 금방 찾을 수 있습니다.">
 </picture>
 
-가장 큰 금액을 찾으며 훑어보세요. 행에서는 금액이 한 열에 모여 있고, 카드에서는 일곱 군데에 흩어져 있습니다.
+금액이 한 선에 모여 있어 훑어 내려가면 가장 큰 금액이 바로 보입니다.
+
+<!-- end of the row -->
 
 ## 묶음 정하기
 
@@ -129,43 +136,109 @@
 - **아쉬운 예:** 아이콘의 색이 강해 제목보다 먼저 눈에 들어옵니다. 색이 같은 행은 묶음이 달라도 [한 묶음처럼 보입니다](https://www.nngroup.com/articles/gestalt-similarity/).
 - **나은 예:** 간격은 같고, 아이콘은 색을 유지하되 [더 부드러운 색조](icons.md#색-낮추기)를 씁니다. 이제 [큰 제목이든 작은 제목이든](hierarchy.md#묶음의-제목-고르기) 두 제목을 보면 묶음이 어디서 시작되는지 알 수 있습니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-detail-avoid-dark.png">
-  <img src="../figures/layout-groups-detail-avoid.png" width="420" alt="피할 예. 저장된 계정 City Library를 또렷하게 한 번, 흐리게 한 번 보여 줍니다. 사용자 이름, 비밀번호, 일회용 코드, 웹사이트, 비밀번호 변경일, 패스키, 복구 코드가 모두 같은 간격으로 이어집니다. 흐리게 보면 고르게 늘어선 한 열일 뿐, 서로 묶여 보이는 것이 없습니다.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-detail-prefer-dark.png">
-  <img src="../figures/layout-groups-detail-prefer.png" width="420" alt="권장. 같은 계정과 정보를 또렷하게 한 번, 흐리게 한 번 보여 줍니다. 주소 library.example.org는 이름 바로 아래에 있고, Changed November 2는 비밀번호 행에 있습니다. 사용자 이름, 비밀번호, 일회용 코드는 행 묶음 하나를 이루고, 패스키와 복구 코드는 각각 제목 Other ways to sign in과 Account recovery 아래에 있습니다. 흐리게 봐도 네 덩어리가 남습니다.">
+  <img src="../figures/layout-groups-detail-avoid.png" width="420" alt="피할 예. 저장된 계정 City Library입니다. 사용자 이름, 비밀번호, 일회용 코드, 웹사이트, 비밀번호 변경일, 패스키, 복구 코드가 모두 같은 간격으로 이어집니다.">
 </picture>
 
-흐리게 보면 간격이 모두 같은 열은 낱낱의 정보로 흩어집니다. 묶음은 상자로 두르지 않아도 여전히 네 덩어리로 보입니다.
+모든 정보가 같은 간격으로 이어집니다. 그래서 변경일이 비밀번호에 딸린 정보라는 것이 보이지 않습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-detail-prefer-dark.png">
+  <img src="../figures/layout-groups-detail-prefer.png" width="420" alt="권장. 같은 계정과 정보입니다. 주소 library.example.org는 이름 바로 아래에 있고, Changed November 2는 비밀번호 행에 있습니다. 사용자 이름, 비밀번호, 일회용 코드는 행 묶음 하나를 이루고, 패스키와 복구 코드는 각각 제목 Other ways to sign in과 Account recovery 아래에 있습니다.">
+</picture>
+
+관련된 것끼리 가까이 있습니다. 주소는 이름 아래에, 변경일은 비밀번호 행에 있고, 패스키와 복구 코드는 각각 제목 아래에 있습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-detail-avoid-blurred-dark.png">
+  <img src="../figures/layout-groups-detail-avoid-blurred.png" width="420" alt="피할 예. 같은 화면을 흐리게 보여 줍니다. 고르게 늘어선 한 열일 뿐, 서로 묶여 보이는 것이 없습니다.">
+</picture>
+
+간격이 모두 같은 화면을 흐리게 보면 정보가 낱낱이 흩어집니다. 묶여 보이는 것이 없습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-detail-prefer-blurred-dark.png">
+  <img src="../figures/layout-groups-detail-prefer-blurred.png" width="420" alt="권장. 묶음을 나눈 화면을 흐리게 보여 줍니다. 이름과 주소, 로그인 정보 행, 두 제목 아래의 묶음까지 네 덩어리가 남습니다.">
+</picture>
+
+묶음을 나눈 화면은 흐리게 봐도 네 덩어리로 보입니다. 상자로 두르지 않아도 그렇습니다.
+
+<!-- end of the row -->
+
+<!-- a row -->
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-avoid-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/layout-groups-edit-avoid-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-avoid-dark.png">
-  <img src="../figures/layout-groups-edit-avoid.png" width="860" alt="피할 예. City Library를 편집하는 넓은 창을 또렷하게 한 번, 흐리게 한 번 보여 줍니다. 똑같은 행 여섯 개에서 이름은 왼쪽 가장자리에, 입력란은 오른쪽 가장자리에 있고, Add website와 Save는 창 아래쪽에 있습니다. 흐리게 보면 서로 떨어진 두 열만 남습니다.">
+  <img src="../figures/layout-groups-edit-avoid.png" width="860" alt="피할 예. City Library를 편집하는 넓은 창입니다. 똑같은 행 여섯 개에서 이름은 왼쪽 가장자리에, 입력란은 오른쪽 가장자리에 있고, Add website와 Save는 창 아래쪽에 있습니다.">
 </picture>
+
+이름과 입력란이 양쪽 가장자리로 떨어져 있고 여섯 행이 모두 똑같습니다. Add website도 주소와 멀리 떨어져 있습니다.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-prefer-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/layout-groups-edit-prefer-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-prefer-dark.png">
-  <img src="../figures/layout-groups-edit-prefer.png" width="860" alt="권장. 같은 값 여섯 개를 더 높은 창에 담아 또렷하게 한 번, 흐리게 한 번 보여 줍니다. 이름은 각 입력란 위에 있고, 입력란은 제목 Sign-in, Websites, Account recovery 아래에 나뉘어 있습니다. Add website는 두 번째 묶음의 끝에 있고 Save는 마지막 묶음 다음에 있습니다. 흐리게 봐도 세 묶음이 남습니다.">
+  <img src="../figures/layout-groups-edit-prefer.png" width="860" alt="권장. 같은 값 여섯 개를 더 높은 창에 담았습니다. 이름은 각 입력란 위에 있고, 입력란은 제목 Sign-in, Websites, Account recovery 아래에 나뉘어 있습니다. Add website는 두 번째 묶음의 끝에 있고 Save는 마지막 묶음 다음에 있습니다.">
 </picture>
 
-이름을 입력란 위에 두고 묶음마다 제목을 달면 글자를 하나도 읽을 수 없어도 무엇이 한 묶음인지 보입니다.
+이름이 입력란 바로 위에 있고 묶음마다 제목이 있습니다. Add website는 주소 묶음의 끝에 있습니다.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-avoid-blurred-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/layout-groups-edit-avoid-blurred-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-avoid-blurred-dark.png">
+  <img src="../figures/layout-groups-edit-avoid-blurred.png" width="860" alt="피할 예. 같은 창을 흐리게 보여 줍니다. 왼쪽의 이름과 오른쪽의 입력란이 서로 떨어진 두 열로만 남습니다.">
+</picture>
+
+이름과 입력란이 떨어진 창을 흐리게 보면 두 열만 남습니다. 어느 이름이 어느 입력란의 것인지도, 무엇이 한 묶음인지도 보이지 않습니다.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-prefer-blurred-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/layout-groups-edit-prefer-blurred-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-edit-prefer-blurred-dark.png">
+  <img src="../figures/layout-groups-edit-prefer-blurred.png" width="860" alt="권장. 묶음을 나눈 창을 흐리게 보여 줍니다. 제목과 입력란 두 개씩으로 이루어진 세 묶음이 남습니다.">
+</picture>
+
+묶음을 나눈 창은 흐리게 봐도 세 묶음이 남습니다. 글자를 하나도 읽을 수 없어도 무엇이 한 묶음인지 보입니다.
+
+<!-- end of the row -->
+
+<!-- a row -->
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-list-avoid-dark.png">
-  <img src="../figures/layout-groups-list-avoid.png" width="420" alt="피할 예. 파일 목록을 또렷하게 한 번, 흐리게 한 번 보여 줍니다. 회색의 작은 제목이 Favorites와 Other files 묶음을 나타냅니다. 이름 앞의 아이콘은 강한 파란색, 초록색, 빨간색입니다. 흐리게 보면 색 얼룩이 가장 먼저 보이고, 서로 다른 묶음의 행이 색으로 이어져 보입니다.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-list-prefer-dark.png">
-  <img src="../figures/layout-groups-list-prefer.png" width="420" alt="권장. 같은 간격의 같은 파일을 또렷하게 한 번, 흐리게 한 번 보여 줍니다. 제목은 같고, 아이콘은 파란색, 초록색, 빨간색을 더 부드러운 톤으로 유지합니다. 흐리게 보면 이름과 두 묶음 사이의 간격이 남습니다.">
+  <img src="../figures/layout-groups-list-avoid.png" width="420" alt="피할 예. 파일 목록입니다. 회색의 작은 제목이 Favorites와 Other files 묶음을 나타냅니다. 이름 앞의 아이콘은 강한 파란색, 초록색, 빨간색입니다.">
 </picture>
 
-제목과 간격은 양쪽이 같습니다. 아이콘이 이름보다 강하지 않으면 세 가지 색보다 두 묶음이 먼저 보입니다.
+아이콘의 색이 파일 이름과 작은 제목보다 강합니다. 그래서 세 가지 색에 먼저 눈이 갑니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-list-prefer-dark.png">
+  <img src="../figures/layout-groups-list-prefer.png" width="420" alt="권장. 같은 간격의 같은 파일입니다. 제목은 같고, 아이콘은 파란색, 초록색, 빨간색을 더 부드러운 톤으로 유지합니다.">
+</picture>
+
+제목과 간격은 그대로입니다. 아이콘은 색을 유지하되 톤을 낮춰 이름보다 강하지 않습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-list-avoid-blurred-dark.png">
+  <img src="../figures/layout-groups-list-avoid-blurred.png" width="420" alt="피할 예. 같은 목록을 흐리게 보여 줍니다. 색 얼룩이 가장 먼저 보이고, 서로 다른 묶음의 행이 색으로 이어져 보입니다.">
+</picture>
+
+색이 강한 목록을 흐리게 보면 색 얼룩이 먼저 보입니다. 묶음이 다른 행도 같은 색끼리 이어져 보입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-groups-list-prefer-blurred-dark.png">
+  <img src="../figures/layout-groups-list-prefer-blurred.png" width="420" alt="권장. 아이콘의 톤을 낮춘 목록을 흐리게 보여 줍니다. 이름과 두 묶음 사이의 간격이 남습니다.">
+</picture>
+
+톤을 낮춘 목록은 흐리게 봐도 이름과 묶음 사이의 간격이 남습니다. 색보다 두 묶음이 먼저 보입니다.
+
+<!-- end of the row -->
 
 ### 묶음을 눈으로 확인하기
 
@@ -248,16 +321,23 @@
 
 **나쁜 예:** 시트에서 닫기 버튼과 제목이 한 줄에 있고 바로 아래에 폴더가 이어집니다. 버튼이 더 높아서 첫 폴더가 제목보다 버튼에 더 가깝습니다. **좋은 예:** 첫 줄에는 버튼만 있고, 그 아래에 제목이 폴더와 가까이 있습니다. **이것도 좋은 예:** 아래에 목록만 있을 때입니다. 제목이 줄의 시작에, 작은 닫기 버튼이 줄 끝의 모서리에 있습니다. 그러면 제목과 행 사이에 버튼이 끼지 않습니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-sheet-head-avoid-dark.png">
   <img src="../figures/layout-sheet-head-avoid.png" width="420" alt="피할 예. Move to라는 시트입니다. 닫기 버튼과 제목이 첫 줄에 함께 있고 바로 아래에 Board 폴더가 있습니다. 띠 두 개가 거리를 나타냅니다. Board는 제목보다 버튼에 더 가깝습니다. 버튼에는 누를 수 있는 영역이 윤곽선으로 표시돼 있습니다.">
-</picture>&ensp;
+</picture>
+
+버튼이 옆의 제목보다 높아서 첫 폴더가 버튼에 더 가깝습니다. 그래서 폴더가 버튼에 딸린 것처럼 보입니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-sheet-head-prefer-dark.png">
   <img src="../figures/layout-sheet-head-prefer.png" width="420" alt="권장. 조금 더 높아진 같은 시트입니다. 첫 줄에는 닫기 버튼만 있고 제목은 그 아래에 있습니다. 이어서 Board, Interviews, Budget, Shared with me가 있습니다. 제목 옆의 띠 두 개가 거리를 나타냅니다. 제목에서 Board까지가 제목에서 버튼까지보다 가깝습니다.">
 </picture>
 
-한 줄에 함께 두면 첫 폴더가 버튼에 딸린 것처럼 보입니다. 제목에 따로 한 줄을 주면 제목이 폴더와 가까워집니다.
+버튼에 따로 한 줄을 줬습니다. 제목은 그 아래에서 폴더와 가까이 있습니다.
+
+<!-- end of the row -->
 
 ### 여백만으로 부족할 때
 
@@ -316,16 +396,23 @@
 
 **눈으로 확인하기:** 캡처한 화면 위에 네 열을 겹쳐 보세요. 채움, 사진, 버튼의 가장자리는 모두 열의 가장자리와 맞아야 합니다. 맞지 않으면 위 목록에서 이유를 찾거나 옮기세요.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-grid-avoid-dark.png">
   <img src="../figures/layout-grid-avoid.png" width="420" alt="피할 예. Pick up My Ántonia라는 시트에 시간 네 개, 입력란, Another day와 Pick up 버튼이 있고, 그 뒤에 너비가 같은 네 열이 그려져 있습니다. 시간은 마지막 열에 못 미쳐 끝나고, 두 버튼 사이의 간격은 둘째 열 안에 있습니다. 시작과 끝이 열에 맞는 것은 입력란뿐입니다.">
-</picture>&ensp;
+</picture>
+
+시간은 마지막 열에 못 미쳐 끝나고, 버튼 사이의 간격은 열 한가운데에 걸립니다. 묶음마다 너비를 제각각 나눴기 때문입니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-grid-prefer-dark.png">
   <img src="../figures/layout-grid-prefer.png" width="420" alt="권장. 같은 네 열 위의 같은 시트입니다. 시간은 한 열씩, 버튼은 두 열씩, 입력란은 네 열을 모두 차지합니다. 그래서 모든 가장자리가 열의 가장자리에 맞고, 버튼 사이의 간격이 2:30과 3:00 사이의 간격과 이어집니다.">
 </picture>
 
-모두 같은 네 열에 맞추면 버튼 사이의 간격이 두 번째와 세 번째 시간 사이의 간격 바로 아래에 옵니다.
+시간, 입력란, 버튼이 같은 네 열을 씁니다. 그래서 버튼 사이의 간격이 2:30과 3:00 사이의 간격 바로 아래에 옵니다.
+
+<!-- end of the row -->
 
 ### 영역마다 그리드를 따로 두기
 
@@ -382,14 +469,36 @@
 
 **눈으로 확인하기:** 사이드바를 열었다 닫고, 창을 좁혀 보세요. 영역마다 열을 따로 겹쳐 봅니다. 첫 열이 제목 바로 아래에서 시작하나요? 모든 몫에 글자가 들어가나요?
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-grid-panes-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/layout-grid-panes-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-grid-panes-dark.png">
-  <img src="../figures/layout-grid-panes.png" width="860" alt="iPad의 파일 앱 하나를 세 번 보여 주며, 영역마다 열을 겹쳐 그렸습니다. 사이드바가 열려 있으면 옆 영역은 8열입니다. 폴더 네 개가 한 줄에 있고, 그 아래에 각각 네 열 너비의 묶음 두 개가 있습니다. 사이드바를 닫으면 12열이 되고 묶음 세 개가 나란히 있습니다. 사이드바, 목록, 열린 파일 Budget 2027.xlsx가 함께 있으면 목록과 파일은 각각 4열이고 폴더는 두 개씩 놓입니다. 사이드바에는 열이 없고, 첫 열은 언제나 그 영역의 제목 아래에서 시작합니다.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-grid-panes-open-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/layout-grid-panes-open-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-grid-panes-open-dark.png">
+  <img src="../figures/layout-grid-panes-open.png" width="860" alt="iPad의 파일 앱입니다. 사이드바가 열려 있고 옆 영역에 열을 겹쳐 그렸습니다. 이 영역은 8열입니다. 폴더 네 개가 한 줄에 있고, 그 아래에 각각 네 열 너비의 묶음 두 개가 있습니다. 사이드바에는 열이 없고, 첫 열은 제목 Files 아래에서 시작합니다.">
 </picture>
 
-열은 영역마다 따로 셉니다. 그래서 사이드바가 열리거나 옆에 파일이 열리면 같은 콘텐츠도 다시 배치됩니다.
+**사이드바를 열었을 때.** 옆 영역은 8열이라 네 열짜리 묶음 두 개가 나란히 놓입니다. 사이드바 자체에는 열이 없습니다.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-grid-panes-closed-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/layout-grid-panes-closed-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-grid-panes-closed-dark.png">
+  <img src="../figures/layout-grid-panes-closed.png" width="860" alt="사이드바를 닫은 같은 앱입니다. 영역이 화면을 가득 채워 12열이 됩니다. 폴더 네 개 아래에 각각 네 열 너비의 묶음 세 개가 나란히 있고, 첫 열은 제목 Files 아래에서 시작합니다.">
+</picture>
+
+**사이드바를 닫았을 때.** 영역이 12열로 늘어나 네 열짜리 묶음 세 개가 나란히 놓입니다.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-grid-panes-three-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/layout-grid-panes-three-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-grid-panes-three-dark.png">
+  <img src="../figures/layout-grid-panes-three.png" width="860" alt="사이드바와 목록, 열린 파일 Budget 2027.xlsx가 함께 있는 같은 앱입니다. 목록과 파일은 각각 4열이고 폴더는 두 개씩 놓입니다. 사이드바에는 열이 없고, 두 영역 모두 첫 열은 제목 아래에서 시작합니다.">
+</picture>
+
+**사이드바, 목록, 열린 파일.** 목록과 파일의 열은 따로 세어 각각 4열입니다. 목록이 4열뿐이라 폴더는 두 개씩 놓입니다.
+
+<!-- end of the row -->
 
 ## 좁은 화면과 넓은 화면
 
@@ -419,6 +528,8 @@
 
 남는 곳은 비워 두세요. 채우려고 간격을 넓히지 말고, 양옆을 채울 요약이나 차트, 사진을 더하지 마세요. 한 열이 전부라면 [처음 열리는 창](https://developer.apple.com/documentation/swiftui/scene/defaultwindowplacement%28_:%29)의 너비를 그 열과 바깥 여백을 더한 정도로 하고, 사람들이 넓힐 수 있게 하세요. 브라우저에서는 창의 크기를 사용자가 정합니다. 이 지침에서 정한 규칙입니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-widths-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="../figures/layout-widths-narrow.png">
@@ -426,12 +537,16 @@
   <img src="../figures/layout-widths.png" width="860" alt="넓은 창입니다. 왼쪽 목록에 메시지 여섯 개가 있고, 메시지마다 보낸 사람과 제목이 있으며 행 끝에 시간이 있습니다. 첫 번째인 Mina Seo의 The draft is ready for you가 선택돼 목록 옆에 열려 있습니다.">
 </picture>
 
+넓은 창에는 열린 메시지를 목록 옆에 둘 자리가 있습니다. 목록에서 시간은 행 끝에 놓입니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-widths-phone-dark.png">
   <img src="../figures/layout-widths-phone.png" width="420" alt="글자를 키운 휴대폰 화면에 같은 메시지 여섯 개가 같은 순서로 있습니다. 시간은 보낸 사람 이름 아래에, 제목은 시간 아래에 있어 이름, 시간, 제목이 하나도 잘리지 않습니다. 열린 메시지는 더 이상 목록 옆에 없습니다.">
 </picture>
 
-넓은 창에서는 열린 메시지가 목록 옆에 있습니다. 글자를 키운 휴대폰에서는 같은 정보가 위아래로 놓이고, 빠지는 것은 없습니다.
+글자를 키운 휴대폰에서는 보낸 사람, 시간, 제목이 위아래로 놓입니다. 빠지거나 잘리는 정보가 없습니다.
+
+<!-- end of the row -->
 
 ### 페이지, 창, 스택
 
@@ -452,16 +567,23 @@
 
   내용이 짧으면 바에 닿지 않아 문제가 보이지 않을 뿐, 문제는 그대로 있습니다. 그러니 가장 긴 내용과 가장 큰 글자로, 스크롤하는 도중에 모든 가장자리를 살펴보세요.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-no-cut-avoid-dark.png">
   <img src="../figures/layout-no-cut-avoid.png" width="420" alt="피할 예. 버튼이 아래쪽에 고정된 시간 목록을 스크롤하는 중입니다. 버튼 뒤에 화면과 똑같은 흰색 영역이 있어서, 버튼 위의 4:00 PM 행이 아무것도 없는 흰 바탕에서 글자 중간이 잘립니다.">
-</picture>&ensp;
+</picture>
+
+4:00 PM이 글자 중간에서 잘리는데 왜 잘렸는지 보이지 않습니다. 화면과 똑같은 색의 영역이 나머지를 가리고 있습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-no-cut-prefer-dark.png">
   <img src="../figures/layout-no-cut-prefer.png" width="420" alt="권장. 같은 위치까지 스크롤한 같은 화면입니다. 4:00 PM 행은 진한 버튼 뒤로 들어가고, 버튼 아래에서는 다음 행이 화면 끝에 이르기 전에 옅어지고 흐려집니다.">
 </picture>
 
-글자는 눈에 보이는 것 뒤로 들어가거나 서서히 사라져야 합니다. 빈 바탕에서 잘리면 안 됩니다.
+4:00 PM이 눈에 보이는 버튼 뒤로 들어갑니다. 버튼 아래에서는 다음 행이 화면 끝에 이르기 전에 서서히 흐려집니다.
+
+<!-- end of the row -->
 
   **제자리에 남는 것에 따라 고르세요.** 어디에서나 더 나은 방법은 없습니다.
 
@@ -480,14 +602,30 @@
 
   스크롤하지 않았을 때는 영역 뒤에 아무것도 없으므로 가장자리에 이런 표현이 하나도 보이지 않습니다. 뒤로 무엇이 지나가도 영역의 글자가 [대비](accessibility.md)를 유지하는지 확인하세요. 웹 파일에서는 `.compare`와 `.axis`에 이렇게 되어 있습니다.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/layout-pane-edge-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/layout-pane-edge-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-pane-edge-dark.png">
-  <img src="../figures/layout-pane-edge.png" width="860" alt="옆으로 스크롤한 저장된 아파트 표를 세 번 보여 줍니다. 항목 이름은 왼쪽에 고정돼 있고 월세, 면적, 층은 그 뒤로 들어갑니다. 피할 예: 값이 옅어지기만 해서, 경계도 없이 이름 옆에 반쪽짜리 글자가 남습니다. 권장: 이름이 끝나는 곳에 회색 선이 있고 값은 거기서 끊깁니다. 가장 좋은 예: 아주 옅은 선이 있고, 그 뒤로 값이 이어지며 이름에 가까울수록 더 흐리고 옅어집니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-pane-edge-avoid-dark.png">
+  <img src="../figures/layout-pane-edge-avoid.png" width="420" alt="피할 예. 옆으로 스크롤한 저장된 아파트 표입니다. 항목 이름은 왼쪽에 고정돼 있고 월세, 면적, 층은 그 뒤로 들어갑니다. 값이 옅어지기만 해서, 경계도 없이 이름 옆에 반쪽짜리 글자가 남습니다.">
 </picture>
 
-선은 이름이 끝나는 곳을 알려 줍니다. 선 뒤에 블러를 더하면 값이 더 이어진다는 것도 알 수 있습니다.
+값이 이름 뒤로 들어가며 옅어지기만 합니다. 이름이 끝나는 경계가 없어 그 옆에 반쪽짜리 글자가 남습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-pane-edge-prefer-dark.png">
+  <img src="../figures/layout-pane-edge-prefer.png" width="420" alt="권장. 같은 위치까지 스크롤한 같은 표입니다. 이름이 끝나는 곳에 회색 선이 있고 값은 거기서 끊깁니다.">
+</picture>
+
+선이 이름이 끝나는 곳을 알려 주고, 값은 그 선에서 끊깁니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-pane-edge-best-dark.png">
+  <img src="../figures/layout-pane-edge-best.png" width="420" alt="가장 좋은 예. 같은 위치까지 스크롤한 같은 표입니다. 이름이 끝나는 곳에 아주 옅은 선이 있고, 그 뒤로 값이 이어지며 이름에 가까울수록 더 흐리고 옅어집니다.">
+</picture>
+
+옅은 선이 이름이 끝나는 곳을 알려 주고, 그 뒤의 블러가 값이 더 이어진다는 것을 보여 줍니다.
+
+<!-- end of the row -->
 
 - **위에 놓인 것은 덮기만 하고, 그 둘레를 지우지 않습니다.** 카드 뒤로 이어지는 선은 카드 모서리의 곡선까지 닿아야 합니다. 모서리 옆에서 선을 지우면 잘린 것처럼 보이고, 카드가 선 위에 놓인 것으로 보이지 않습니다. 이 지침에서 정한 규칙입니다.
 - **가장자리 효과는 앞에 무언가 고정되어 있을 때만 쓰세요.** 코드 블록처럼 채움이 있는 블록은 옆에서 줄이 그대로 잘려도 됩니다. 블록이 거기서 끝나는 것이 보이기 때문입니다. 그 자리의 블러나 페이드는 아무것도 설명하지 않습니다. 블록의 제목 줄이 제자리에 고정되면 그때는 효과가 필요합니다. 코드가 제목 줄의 글자 뒤로 지나가기 때문입니다. 이 지침에서 정한 규칙입니다.
@@ -512,16 +650,23 @@
 
 **너비가 넓은 컨트롤이 있는 바는 다릅니다.** 아래쪽의 주요 버튼이나 목록 위의 검색란이 그렇습니다. 그 옆이나 뒤로 반만 보이는 글자는 오류처럼 보입니다. 여기서는 지나가는 내용이 컨트롤이 시작하는 곳에서 이미 사라져 있어야 합니다. 투명도 줄이기를 켠 사람에게는 모든 바에 [완전한 바탕](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityreducetransparency)을 줍니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-top-bar-avoid-dark.png">
   <img src="../figures/layout-top-bar-avoid.png" width="420" alt="피할 예. 중간까지 스크롤한 메모 Interviews입니다. 뒤로 버튼, 제목, 검색 버튼이 화면 전체 너비의 회색 띠 위에 있습니다. 본문은 띠가 시작하는 곳에서 끊깁니다.">
-</picture>&ensp;
+</picture>
+
+상단 바에 화면 전체 너비의 회색 바탕이 깔려 있어 본문이 그 앞에서 끊깁니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/layout-top-bar-prefer-dark.png">
   <img src="../figures/layout-top-bar-prefer.png" width="420" alt="권장. 같은 위치의 같은 메모입니다. 뒤로 버튼, 제목, 검색 버튼 뒤에 아무것도 깔려 있지 않습니다. 본문은 그 뒤로 화면 가장자리까지 이어지며 위로 갈수록 옅어지고 흐려집니다. 그래도 가장 읽기 쉬운 것은 제목입니다.">
 </picture>
 
-상단 바에 바탕이 없습니다. 본문은 제목 뒤로 이어지며 화면 가장자리로 갈수록 옅어지고 흐려집니다.
+상단 바에 바탕이 없습니다. 본문은 제목 뒤로 이어지며 화면 가장자리로 갈수록 옅어지고 흐려져, 제목은 여전히 읽기 쉽습니다.
+
+<!-- end of the row -->
 
 ## 플랫폼별 고려 사항
 

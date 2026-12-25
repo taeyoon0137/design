@@ -51,16 +51,23 @@ Without another choice, take the first row that fits:
 
 **Buttons side by side share one shape.** This is a decision of this guide. If one of them would be round and the other not, the default decides: the whole row is rounded squares. Send is the exception: it stays round, whatever stands beside it.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/two-shapes-avoid-dark.png">
   <img src="figures/two-shapes-avoid.png" width="420" alt="Avoid. The review of a quarterly report. Every button is a pill: Approve and the filters All, Open and Mine, so a filter has the shape of the main button.">
-</picture>&ensp;
+</picture>
+
+Approve and the filters have the same round shape, so the shape does not tell them apart.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/two-shapes-prefer-dark.png">
   <img src="figures/two-shapes-prefer.png" width="420" alt="Prefer. The same page. Only the filters, the initials of people and the floating plus are fully round. Approve is a rounded square.">
 </picture>
 
 Only what filters, floats or stands for a person is fully round, so its shape says something.
+
+<!-- end of the row -->
 
 ## Corners
 
@@ -80,16 +87,23 @@ For everything else, decide in this order:
 - **What reaches the edge of the screen needs [no round corners](https://fluent2.microsoft.design/shapes) there.** Where the screen itself is round, as on an iPhone, let the system draw the [curve of what touches the edge](https://developer.apple.com/documentation/swiftui/concentricrectangle).
 - **A group with a fill and only one row takes `sm`,** from two rows on `md`. A single row looks too round with the larger corner. This is a decision of this guide.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/nested-corners-avoid-dark.png">
   <img src="figures/nested-corners-avoid.png" width="420" alt="Avoid. A recording, Interviews with Ines, as a dark video inside a gray frame, and below it the corner enlarged four times. Frame and video have the same corner, so the strip between them swells in the corner.">
-</picture>&ensp;
+</picture>
+
+Frame and video have the same corner, so the curves have different centers. The enlarged corner shows how the strip swells there.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/nested-corners-prefer-dark.png">
   <img src="figures/nested-corners-prefer.png" width="420" alt="Prefer. The same recording and corner. The corner of the video is that of the frame minus the gap, and the strip is equally wide all the way around.">
 </picture>
 
-Inner corner = outer corner − gap. Both curves then share one center, and the strip stays even.
+Inner corner = outer corner − gap. Both curves share one center, and the strip stays even.
+
+<!-- end of the row -->
 
 ### At the bottom of the screen
 
@@ -129,25 +143,37 @@ The iPhone SE has a Home button, and iOS 27 runs on it. Go through the four thin
 
 **A shape that follows the corner does need care here.** `ConcentricRectangle` takes a square corner as it is, and a round card becomes a hard box. Give it a smallest radius: `ConcentricRectangle(corners: .concentric(minimum: 20))`, with the radius of your other cards.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/square-corner-round-avoid-dark.png">
   <img src="figures/square-corner-round-avoid.png" width="420" alt="Avoid. The bottom of a chat on an iPhone with round corners. The Message field lines up with the messages above it, and its round ends almost touch the curve of the screen.">
-</picture>&ensp;
+</picture>
+
+The field lines up with the messages, but its round ends almost touch the curve of the screen.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/square-corner-round-prefer-dark.png">
   <img src="figures/square-corner-round-prefer.png" width="420" alt="Prefer. The same chat. The Message field has moved inward and up by the same amount, so the gap stays open in the corner too.">
 </picture>
 
+The field has moved inward and up by the same amount, so the gap stays open in the corner too.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/square-corner-square-avoid-dark.png">
   <img src="figures/square-corner-square-avoid.png" width="420" alt="Avoid. The same chat on an iPhone SE with square corners. A dashed line marks where the messages begin. The Message field begins a little inside it and almost lines up.">
-</picture>&ensp;
+</picture>
+
+A square corner does not ask the field to move inward. Here it begins a little inside the dashed line of the messages and only almost lines up.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/square-corner-square-prefer-dark.png">
   <img src="figures/square-corner-square-prefer.png" width="420" alt="Prefer. The same chat on the iPhone SE. The Message field begins on the dashed line, like the messages, and the gap below it is as wide as the one at the side.">
 </picture>
 
-A round corner asks the field to move inward. A square one does not, so there the field lines up with the messages.
+The field begins on the dashed line, like the messages. The gap below it is as wide as the one at the side.
+
+<!-- end of the row -->
 
 Measure from the edge of the screen, not from the safe area. SwiftUI adds the safe area by itself, so let the bar ignore it at the bottom, but not the keyboard. With the keyboard open, the bottom is measured from the top of the keyboard.
 
@@ -163,16 +189,23 @@ The documentation does not explain these distances. We measured them in iOS 27, 
 
 To check it, run it on a screen with round corners and on an iPhone SE, with the keyboard closed and open. Then draw the circle of each round end into a picture of the screen. Do the centers of bars that take turns fall on one point? Is the gap at the side as wide as the one below? Then change the height of a bar that takes its center from another one. If its gap in the corner does not change, somebody typed the gap and not the center.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/screen-corner-avoid-dark.png">
   <img src="figures/screen-corner-avoid.png" width="420" alt="Avoid. The lower left corner of an iPhone screen, enlarged, twice. Above, the tab bar of the system, with a half circle on its round end and a dashed line above and below its center. Below, a lower search field with the same gap to the edge. The center of its round end lies beside the line, nearer to the corner.">
-</picture>&ensp;
+</picture>
+
+The search field is lower than the tab bar but keeps the same gap to the edge. So the center of its round end leaves the dashed line and moves toward the corner.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/screen-corner-prefer-dark.png">
   <img src="figures/screen-corner-prefer.png" width="420" alt="Prefer. The same corner. The search field stands further from the edge, by the same amount at the side and below. The center of its round end lies between the two parts of the dashed line, exactly where the center of the tab bar is.">
 </picture>
 
-Keep the center of the round end where it is. The lower the bar, the larger the gap becomes.
+The center of the round end stays on the dashed line, where the tab bar has it. The field is lower, so its gap to the edge becomes larger, by the same amount at the side and below.
+
+<!-- end of the row -->
 
 ## Layers
 
@@ -200,16 +233,37 @@ From back to front, a screen of the web files has at most these layers:
 - **The grip is the exception.** What slides on a track has the small shadow `grip`, because it lies close to the track.
 - **In dark, lightness helps the shadow.** Shadows are [harder to see](https://atlassian.design/foundations/elevation) there, so what lies higher [is lighter](https://developer.apple.com/design/human-interface-guidelines/dark-mode).
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/shadow-avoid-dark.png">
-  <img src="figures/shadow-avoid.png" width="420" alt="Avoid. A menu with Rename, Move to, Download and Delete over a list of files, in light and in dark. A gray border and a dark, narrow shadow draw two hard edges around it.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/shadow-prefer-dark.png">
-  <img src="figures/shadow-prefer.png" width="420" alt="Prefer. The same menu in light and in dark. A hairline marks its edge, and the shadow is so wide and faint that it is hardly noticed. In dark the lighter surface sets the menu apart.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/shadow-avoid-light-dark.png">
+  <img src="figures/shadow-avoid-light.png" width="420" alt="Avoid. A menu with Rename, Move to, Download and Delete over a list of files in the light theme. A gray border and a dark, narrow shadow draw two hard edges around it.">
 </picture>
 
-A narrow shadow draws a second edge around the menu. A wide, faint one lifts it and is hardly noticed.
+The menu already has a border, and the narrow shadow draws a second edge around it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/shadow-prefer-light-dark.png">
+  <img src="figures/shadow-prefer-light.png" width="420" alt="Prefer. The same menu in the light theme. A hairline marks its edge, and the shadow is so wide and faint that it is hardly noticed.">
+</picture>
+
+A wide, faint shadow lifts the menu and is hardly noticed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/shadow-avoid-dark-theme-dark.png">
+  <img src="figures/shadow-avoid-dark-theme.png" width="420" alt="Avoid. The same menu in the dark theme. A gray border draws a hard edge around it.">
+</picture>
+
+In dark, the gray border is what stands out, a hard edge around the menu.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/shadow-prefer-dark-theme-dark.png">
+  <img src="figures/shadow-prefer-dark-theme.png" width="420" alt="Prefer. The same menu in the dark theme without the gray border. Its surface is lighter than the list below and sets the menu apart.">
+</picture>
+
+In dark, the lighter surface sets the menu apart. It needs no gray border.
+
+<!-- end of the row -->
 
 ## Blur
 

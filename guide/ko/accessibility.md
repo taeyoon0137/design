@@ -37,16 +37,37 @@
 
 영상에는 [자막](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html)을, 녹음에는 [녹취록](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing)을 넣으세요. 저절로 재생된다면 [그 자리에서 바로 멈출 수 있게](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive) 하세요.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-carrier-avoid-dark.png">
-  <img src="../figures/accessibility-carrier-avoid.png" width="420" alt="피할 예. 파일 세 개가 든 Board 폴더를 컬러와 흑백으로 보여 줍니다. Budget 2027.xlsx 옆에는 초록색 점, 한국어 분기 보고서 옆에는 주황색 점, Reader interviews.zip 옆에는 빨간색 점이 있습니다. 흑백에서는 회색 점 세 개만 남아 어느 파일에 문제가 있는지 알 수 없습니다.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-carrier-prefer-dark.png">
-  <img src="../figures/accessibility-carrier-prefer.png" width="420" alt="권장. 같은 폴더를 컬러와 흑백으로 보여 줍니다. Budget 2027.xlsx 아래 줄에는 Synced today, 9:20 AM이라고 쓰여 있습니다. 한국어 분기 보고서의 행 끝에는 Waiting 태그가, Reader interviews.zip의 행 끝에는 빨간색 Failed 태그가 있습니다. 흑백에서도 모두 읽을 수 있습니다.">
+  <img src="../figures/accessibility-carrier-avoid.png" width="420" alt="피할 예. 파일 세 개가 든 Board 폴더입니다. Budget 2027.xlsx 옆에는 초록색 점, 한국어 분기 보고서 옆에는 주황색 점, Reader interviews.zip 옆에는 빨간색 점이 있습니다.">
 </picture>
 
-색이 없으면 점만으로는 어느 파일이 실패했는지 알 수 없습니다. 글자로는 여전히 알 수 있습니다.
+**색이 보일 때**는 초록색, 주황색, 빨간색 점으로 파일의 상태를 구분합니다. 상태를 알려 주는 것은 이 색뿐입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-carrier-prefer-dark.png">
+  <img src="../figures/accessibility-carrier-prefer.png" width="420" alt="권장. 같은 폴더입니다. Budget 2027.xlsx 아래 줄에는 Synced today, 9:20 AM이라고 쓰여 있습니다. 한국어 분기 보고서의 행 끝에는 Waiting 태그가, Reader interviews.zip의 행 끝에는 빨간색 Failed 태그가 있습니다.">
+</picture>
+
+**색이 보일 때**도 파일의 상태는 글자가 알려 줍니다. **Failed**의 빨간색은 거들 뿐입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-carrier-avoid-gray-dark.png">
+  <img src="../figures/accessibility-carrier-avoid-gray.png" width="420" alt="피할 예. 점이 있는 폴더를 흑백으로 보여 줍니다. 회색 점 세 개만 남아 어느 파일에 문제가 있는지 알 수 없습니다.">
+</picture>
+
+**색이 없으면** 회색 점 세 개만 남아, 어느 파일이 실패했는지 알 수 없습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-carrier-prefer-gray-dark.png">
+  <img src="../figures/accessibility-carrier-prefer-gray.png" width="420" alt="권장. 글자가 있는 폴더를 흑백으로 보여 줍니다. Synced today, Waiting, Failed를 모두 그대로 읽을 수 있습니다.">
+</picture>
+
+**색이 없어도** 글자는 그대로 읽을 수 있어, 어느 파일이 실패했는지 알 수 있습니다.
+
+<!-- end of the row -->
 
 ## 포인터 없이 쓰기
 
@@ -117,16 +138,30 @@
 
 **대비의 기준값은 [색](color.md#대비)에 있습니다.** [라이트와 다크 모드 모두에서](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) 확인하세요.
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-large-text-avoid-dark.png">
-  <img src="../figures/accessibility-large-text-avoid.png" width="420" alt="피할 예. 설정 목록을 기본 크기와 글자 크기 200%로 보여 줍니다. 커진 행에서도 이름과 값이 나란히 있어 양쪽이 모두 잘립니다. Notifications와 Mentions only, Password와 Changed Nov 2가 그렇습니다.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-large-text-prefer-dark.png">
-  <img src="../figures/accessibility-large-text-prefer.png" width="420" alt="권장. 같은 목록을 기본 크기와 글자 크기 200%로 보여 줍니다. 커진 행에서는 값이 이름 아래에 있습니다. Notifications 아래에 Mentions only, Password 아래에 Changed Nov 2가 있습니다. 네 항목 모두 잘리지 않고, 행은 더 높아졌습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-large-text-normal-dark.png">
+  <img src="../figures/accessibility-large-text-normal.png" width="420" alt="기본 크기의 설정 목록입니다. Notifications 옆에 Mentions only, Password 옆에 Changed Nov 2가 있고, 모두 한 줄에 잘리지 않고 들어갑니다.">
 </picture>
 
-200%에서는 값이 이름 아래로 내려가고, 둘 다 잘리지 않습니다.
+이름과 값이 한 줄에 나란히 들어가고, 잘리는 글자가 없습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-large-text-avoid-dark.png">
+  <img src="../figures/accessibility-large-text-avoid.png" width="420" alt="피할 예. 글자 크기가 200%인 같은 목록입니다. 이름과 값이 그대로 나란히 있어 양쪽이 모두 잘립니다. Notifications와 Mentions only, Password와 Changed Nov 2가 그렇습니다.">
+</picture>
+
+**글자 크기가 200%일 때**도 이름과 값을 나란히 두어 양쪽이 모두 잘립니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/accessibility-large-text-prefer-dark.png">
+  <img src="../figures/accessibility-large-text-prefer.png" width="420" alt="권장. 글자 크기가 200%인 같은 목록입니다. 값이 이름 아래에 있습니다. Notifications 아래에 Mentions only, Password 아래에 Changed Nov 2가 있습니다. 네 항목 모두 잘리지 않고, 행은 더 높아졌습니다.">
+</picture>
+
+**글자 크기가 200%일 때**는 값이 이름 아래로 내려갑니다. 행이 높아지고, 둘 다 잘리지 않습니다.
+
+<!-- end of the row -->
 
 ## 따라가기 쉽게 하기
 

@@ -283,14 +283,13 @@
 
     /* ---------- Pictures ---------- */
 
-    // Two high pictures get the whole width and go back. The pressed one keeps its place.
-    addEventListener('click', event => {
-      const one = event.target.closest('.grow'), figure = one?.closest('.shots')
-      if (!one || !wide() || event.metaKey || event.ctrlKey || event.shiftKey) return
-      event.preventDefault()
-      const top = one.getBoundingClientRect().top, change = () => { figure.classList.toggle('on'); scrollBy(0, one.getBoundingClientRect().top - Math.max(top, 24)) }
-      refocus($('div', figure), change)
-    })
+    for (const row of $$('.shots.row')) {
+      const way = $('div', row), turn = $('.turn', row), [back, next] = turn.children
+      const show = () => { const end = way.scrollWidth - way.clientWidth; turn.hidden = end < 2; back.disabled = way.scrollLeft < 2; next.disabled = way.scrollLeft > end - 2; way.style.setProperty('--before', `${Math.min(way.scrollLeft, 56)}px`); way.style.setProperty('--after', `${Math.min(end - way.scrollLeft, 56)}px`) }
+      const go = by => way.scrollBy({ left: by * (way.children[1].offsetLeft - way.children[0].offsetLeft), behavior: calm ? 'auto' : 'smooth' })
+      back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1))
+      way.addEventListener('scroll', show, { passive: true }); new ResizeObserver(show).observe(way)
+    }
 
     /* ---------- Examples ---------- */
 

@@ -92,14 +92,36 @@ People [hold it, lay it down or put it on a stand](https://developer.apple.com/d
 - **Let people stay with Apple Pencil.** If it marks, it [does so from the moment it touches](https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble), and controls respond to it too. Avoid placing them where either hand may cover them.
 - **Restore each window, not only the app.** An app in the switcher [is not necessarily running](https://developer.apple.com/documentation/swiftui/restoring-your-app-s-state-with-swiftui), and people do not know that it was ended.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/devices-ipad-window-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/devices-ipad-window-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/devices-ipad-window-dark.png">
-  <img src="figures/devices-ipad-window.png" width="860" alt="The same app for messages on an iPad in three widths. Full screen: a list titled Messages, and beside it the open message, The draft is ready for you. In a wide window the three window controls stand at the start of the toolbar, and the title Messages has moved inward to make room. In a narrow window only the message is left. Beside the window controls there is now a Back button that leads to the list, and Reply, Move to and Delete are still there.">
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/devices-ipad-window-full-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/devices-ipad-window-full-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/devices-ipad-window-full-dark.png">
+  <img src="figures/devices-ipad-window-full.png" width="860" alt="A messages app on an iPad in full screen. A list titled Messages stands beside the open message, The draft is ready for you. The title begins at the edge of the list, and there are no window controls.">
 </picture>
 
-The width decides the arrangement: the toolbar makes room for the window controls, and in a narrow window Back leads to the list.
+**Full screen.** The list and the open message stand side by side, and the title Messages begins at the edge.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/devices-ipad-window-wide-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/devices-ipad-window-wide-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/devices-ipad-window-wide-dark.png">
+  <img src="figures/devices-ipad-window-wide.png" width="860" alt="The same app in a wide window. The list and the open message still stand side by side. The three window controls stand at the start of the toolbar, and the title Messages has moved inward to make room.">
+</picture>
+
+**Wide window.** The window controls take the start of the toolbar, so the title Messages moves inward. The list and the message still fit side by side.
+
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/devices-ipad-window-small-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/devices-ipad-window-small-narrow.png">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/devices-ipad-window-small-dark.png">
+  <img src="figures/devices-ipad-window-small.png" width="860" alt="The same app in a narrow window. Only the open message is left. Beside the window controls there is now a Back button that leads to the list, and Reply, Move to and Delete are still there.">
+</picture>
+
+**Narrow window.** Only the message is left, and a Back button beside the window controls leads to the list. Reply, Move to and Delete are all still there.
+
+<!-- end of the row -->
 
 ## iPhone
 

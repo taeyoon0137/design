@@ -121,16 +121,23 @@ List the questions people ask before they act, each with the fact that answers i
 
 **Show the needed facts for every item.** Things can only be compared if [none of these values is missing](https://www.nngroup.com/articles/comparison-tables/), so they stand in every row.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/planning-facts-avoid-dark.png">
   <img src="figures/planning-facts-avoid.png" width="420" alt="Avoid. A phone screen titled January with seven subscriptions. Each row shows a name and only Monthly or Yearly. No row has a date or an amount, and there is no total.">
-</picture>&ensp;
+</picture>
+
+No row says when it charges or how much. To know what January costs, people have to open all seven and add up.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/planning-facts-prefer-dark.png">
   <img src="figures/planning-facts-prefer.png" width="420" alt="Prefer. The same seven subscriptions under the title $155.47 in January. Each row shows the date of the next charge below the name and the amount at the end. Language course says Trial ends Jan 4.">
 </picture>
 
-Without the dates and the amounts, people open seven rows and add up. With them, they read one number.
+Every row has its date and its amount, and the title has the total. One number says what January costs.
+
+<!-- end of the row -->
 
 ## Put the answers in order
 
@@ -149,16 +156,23 @@ Without the dates and the amounts, people open seven rows and add up. With them,
 
 The path is an intention. Do not report it as where people look: even vision models [agreed only moderately](https://arxiv.org/abs/2604.26352) with real eye tracking.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/planning-path-avoid-dark.png">
   <img src="figures/planning-path-avoid.png" width="420" alt="Avoid. A page titled Change plan with three prices, $3, $8 and $15, and Monthly or Yearly below them. A numbered path runs from the prices, 1, down to Monthly or Yearly, 2, and back up to the prices, 3.">
-</picture>&ensp;
+</picture>
+
+The switch between monthly and yearly stands below the prices it changes. After pressing it, the planned path has to go back up to them.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/planning-path-prefer-dark.png">
   <img src="figures/planning-path-prefer.png" width="420" alt="Prefer. The same page with Monthly or Yearly above the prices. The numbered path only runs down: Monthly or Yearly, 1, the prices, 2, and the button Continue with 1 TB, 3.">
 </picture>
 
-When the switch stands below the prices it changes, the planned path has to go back up. It is a plan, not a measurement of where people look.
+The switch comes before the prices, so the planned path only runs down to the button. It is a plan, not a measurement of where people look.
+
+<!-- end of the row -->
 
 ## Plan each action
 
@@ -216,12 +230,16 @@ On the web, plan two more things:
 - **Keep Back working.** About [one navigation in ten on desktop and one in five on phones](https://web.dev/articles/bfcache) goes back or forward.
 - **Decide what two tabs tell each other.** Tabs of one site do not share what they show. If people change something in one, the others can [be told](https://developer.mozilla.org/en-US/docs/Web/API/Broadcast_Channel_API).
 
+<!-- a row -->
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/planning-structures-web-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/planning-structures-web-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/planning-structures-web-dark.png">
   <img src="figures/planning-structures-web.png" width="860" alt="Browser. One window with two tabs, Elm Street 12 and Harbor Road 5. The first is open and shows its rent of $1,450, five more facts and a floor plan. The second tab holds the same kind of page for the other apartment.">
 </picture>
+
+The job is to compare two apartments. Each has a tab of its own, and people switch between the two.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/planning-structures-desktop-narrow-dark.png">
@@ -230,6 +248,8 @@ On the web, plan two more things:
   <img src="figures/planning-structures-desktop.png" width="860" alt="Desktop. Two windows side by side. The first has the list of apartments with Elm Street 12 chosen and its facts beside it. The second window shows the same six facts for Harbor Road 5, at the same height.">
 </picture>
 
+Each apartment has a window of its own. Both stay in sight, so the same facts can be compared without switching.
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/planning-structures-phone-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/planning-structures-phone-narrow.png">
@@ -237,7 +257,9 @@ On the web, plan two more things:
   <img src="figures/planning-structures-phone.png" width="860" alt="Phone. Three screens lie on each other: the list Apartments, on it Elm Street 12 with its facts, and on top its floor plan. The two upper screens have a Back button at the top.">
 </picture>
 
-One job, comparing two apartments, in three structures: tabs to switch between, windows beside each other, and one screen at a time with a way back.
+People see one screen at a time. Each new one lies on the screen it came from, and Back takes it off again.
+
+<!-- end of the row -->
 
 ### Two devices in one job
 
@@ -298,7 +320,7 @@ A screen for subscriptions paid by card.
   <img src="figures/planning-example.png" width="860" alt="On the left the plan in words: the job, four questions, the order and the groups. Lines lead from three questions to a phone screen: what will I pay this month to the title $155.47 in January, for what and when to the rows with name, date and amount, and is one about to begin charging to Trial ends Jan 4. The fourth question, when did I last use it, has no line and says that the data does not tell.">
 </picture>
 
-Three questions lead to a place on the screen. The fourth has no answer in the data, so the plan says that instead of inventing one.
+Three questions lead to a place on the screen. When people last used it is not in the data, so the plan says that instead of inventing an answer.
 
 ## Offer alternatives
 
@@ -310,21 +332,51 @@ Alternatives are for a choice that is still open. They help because they [explor
 4. **Look at existing solutions first,** and [say what sets yours apart](https://developer.apple.com/design/human-interface-guidelines/design-principles).
 5. **Join the best parts.** A design merged from four was [more usable than the best single one](https://www.nngroup.com/articles/parallel-and-iterative-design/).
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/planning-alternatives-avoid-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/planning-alternatives-avoid-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/planning-alternatives-avoid-dark.png">
-  <img src="figures/planning-alternatives-avoid.png" width="860" alt="Avoid. Three first screens for an app for files. All have the title All your files, everywhere, the same sentence and the buttons Create an account and Sign in on a sheet. Only the picture above differs: a folder, three kinds of file, a cloud.">
-</picture>
+<!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/planning-alternatives-prefer-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/planning-alternatives-prefer-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/planning-alternatives-prefer-dark.png">
-  <img src="figures/planning-alternatives-prefer.png" width="860" alt="Prefer. Three first screens for the same job. The first is titled Import files and asks where they are, with four answers to press: Computer, Email, Shared folder and New folder. The second opens Documents this week, shared by Mina Seo, with its three files. The third shows the code 482 615 for the Mac and three steps to enter it there.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/planning-alternatives-avoid-folder-dark.png">
+  <img src="figures/planning-alternatives-avoid-folder.png" width="420" alt="Avoid. The first screen of an app for files. A folder is drawn above the title All your files, everywhere, a sentence and the buttons Create an account and Sign in on a sheet.">
 </picture>
 
-The job is to get someone’s work files onto a new phone. The first three are one idea with three pictures. In the other three, a question, a colleague’s folder and the Mac each lead.
+The job is to get someone’s work files onto a new phone. This first screen has a folder, a title and two buttons for an account.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/planning-alternatives-avoid-kinds-dark.png">
+  <img src="figures/planning-alternatives-avoid-kinds.png" width="420" alt="Avoid. The same first screen with the same title, sentence and buttons on the same sheet. Only the picture above has changed, to three kinds of file.">
+</picture>
+
+Three kinds of file have replaced the folder. The title, the sentence and the buttons are the same, so it is still the same idea.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/planning-alternatives-avoid-cloud-dark.png">
+  <img src="figures/planning-alternatives-avoid-cloud.png" width="420" alt="Avoid. The same first screen once more, with the same title, sentence and buttons on the same sheet. Now the picture above is a cloud.">
+</picture>
+
+Now it is a cloud, and nothing else has changed. A new picture alone does not make another alternative.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/planning-alternatives-prefer-question-dark.png">
+  <img src="figures/planning-alternatives-prefer-question.png" width="420" alt="Prefer. A first screen titled Import files that asks where they are, with four answers to press: Computer, Email, Shared folder and New folder.">
+</picture>
+
+A question leads: where are the files? Each row is an answer that people can press.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/planning-alternatives-prefer-shared-dark.png">
+  <img src="figures/planning-alternatives-prefer-shared.png" width="420" alt="Prefer. A first screen that opens Documents this week, shared by Mina Seo, with its three files and the button Add to my files.">
+</picture>
+
+A colleague’s folder leads. The three files that Mina Seo shared are there from the first screen.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/planning-alternatives-prefer-device-dark.png">
+  <img src="figures/planning-alternatives-prefer-device.png" width="420" alt="Prefer. A first screen with the code 482 615 for the Mac, three steps to enter it there and the button Send link to Mac.">
+</picture>
+
+The Mac leads. The phone shows a code and the three steps to enter it there.
+
+<!-- end of the row -->
 
 ## Test the plan
 

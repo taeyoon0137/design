@@ -26,16 +26,23 @@
 
 **글자가 커져도 순서를 지키세요.** 글자를 키워도 [위계는 그대로](https://developer.apple.com/design/human-interface-guidelines/typography)이고, 가장 중요한 것은 위쪽에 남습니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/hierarchy-kind-or-answer-avoid-dark.png">
   <img src="../figures/hierarchy-kind-or-answer-avoid.png" width="420" alt="피할 예. 도서관의 My Ántonia 화면입니다. 강조된 말은 Status, Branch, Shelf이고, 그 아래에 On the shelf, Central, 813 CAT이 회색으로 있습니다.">
-</picture>&ensp;
+</picture>
+
+강조된 Status, Branch, Shelf는 정보의 종류를 나타내는 이름일 뿐입니다. 정작 답은 그 아래에 회색으로 있습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/hierarchy-kind-or-answer-prefer-dark.png">
   <img src="../figures/hierarchy-kind-or-answer-prefer.png" width="420" alt="권장. 같은 화면입니다. 강조된 제목 하나가 On the shelf in Central이라고 알려 주고, 그 아래에 Shelf 813 CAT이 있습니다.">
 </picture>
 
-Status, Branch, Shelf는 정보의 종류를 나타내는 이름일 뿐입니다. On the shelf in Central은 책이 있다는 것과 어디에 있는지를 알려 줍니다.
+On the shelf in Central은 책이 있다는 것과 어디에 있는지를 바로 알려 줍니다.
+
+<!-- end of the row -->
 
 ## 위계 단계 정하기
 
@@ -112,14 +119,30 @@ Status, Branch, Shelf는 정보의 종류를 나타내는 이름일 뿐입니다
 
 여러 값 중 하나를 고르는 화면이라면 고른 값이 그 묶음의 제목이 될 수 있습니다. 날짜가 늘어선 행 위의 `12월 23일 수요일`이 그런 예입니다. 이때는 제목에 달도 들어갑니다. 날짜를 고르는 구역과 시간을 고르는 구역은 그대로 나누어 둡니다.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/hierarchy-contained-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/hierarchy-contained-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/hierarchy-contained-dark.png">
-  <img src="../figures/hierarchy-contained.png" width="860" alt="도서관 행사 목록을 세 번 보여 줍니다. 피할 예: 모든 행에 이름과 Wed, December 23, 2:30 PM 같은 전체 날짜가 똑같은 검은색으로 있습니다. 권장: December와 January는 제목이 되고, 날짜는 왼쪽에 한 번만 있으며 그 아래에 요일이 있습니다. 행사마다 시간만 적혀 있고, 모두 검은색입니다. 가장 좋은 예: 위치는 같지만 이름과 날짜 숫자만 검은색입니다. 달은 회색이고, 요일과 시간은 더 옅은 회색입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/hierarchy-contained-avoid-dark.png">
+  <img src="../figures/hierarchy-contained-avoid.png" width="420" alt="피할 예. 도서관 행사 목록입니다. 모든 행에 이름과 Wed, December 23, 2:30 PM 같은 전체 날짜가 똑같은 검은색으로 있습니다.">
 </picture>
 
-위치는 무엇이 한 묶음인지 보여 줍니다. 여기에 회색을 더하면 읽는 순서가 드러납니다. 이름과 날짜가 먼저이고, 달과 요일, 시간은 그다음입니다.
+달과 날짜가 행마다 되풀이되고 글자색도 모두 같습니다. 다른 점을 찾으려면 같은 말을 자꾸 읽어야 합니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/hierarchy-contained-prefer-dark.png">
+  <img src="../figures/hierarchy-contained-prefer.png" width="420" alt="권장. 같은 행사입니다. December와 January는 제목이 되고, 날짜는 왼쪽에 한 번만 있으며 그 아래에 요일이 있습니다. 행사마다 시간만 적혀 있고, 모두 검은색입니다.">
+</picture>
+
+위치만 보아도 무엇이 한 묶음인지 알 수 있습니다. 달과 날짜는 한 번만 나오고 행사에는 시간만 붙습니다. 다만 글자색이 모두 같아 무엇부터 읽을지는 드러나지 않습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/hierarchy-contained-best-dark.png">
+  <img src="../figures/hierarchy-contained-best.png" width="420" alt="가장 좋은 예. 같은 행사가 같은 위치에 있지만 이름과 날짜 숫자만 검은색입니다. 달은 회색이고, 요일과 시간은 더 옅은 회색입니다.">
+</picture>
+
+회색을 더하면 읽는 순서까지 드러납니다. 이름과 날짜가 먼저 보이고, 달과 요일, 시간은 그다음에 보입니다.
+
+<!-- end of the row -->
 
 ## 회색으로 먼저 위계 만들기
 
@@ -173,16 +196,23 @@ Status, Branch, Shelf는 정보의 종류를 나타내는 이름일 뿐입니다
 
 옅은 글도 [읽을 수 있어야](color.md#대비) 합니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/hierarchy-quiet-first-avoid-dark.png">
   <img src="../figures/hierarchy-quiet-first-avoid.png" width="420" alt="피할 예. 12월 예산입니다. $120 left가 다른 글자보다 훨씬 크지만 Groceries, Home, Eating out, Subscriptions, Transport라는 이름도 강하게 보입니다.">
-</picture>&ensp;
+</picture>
+
+숫자를 키웠지만 강한 이름 다섯 개가 여전히 눈길을 끕니다. 크기만으로는 이름이 차분해지지 않습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/hierarchy-quiet-first-prefer-dark.png">
   <img src="../figures/hierarchy-quiet-first-prefer.png" width="420" alt="권장. 같은 예산입니다. $120 left는 보통 제목 크기이고, 이름 다섯 개는 레귤러 굵기에 muted 색입니다. 금액이 가장 먼저 보입니다.">
 </picture>
 
-숫자를 키워도 강한 이름 다섯 개가 차분해지지는 않습니다. 이름이 뒤로 물러나면 숫자는 보통 크기로도 가장 먼저 보입니다.
+이름이 뒤로 물러나니 숫자가 보통 크기로도 가장 먼저 보입니다.
+
+<!-- end of the row -->
 
 ## 숫자와 단위
 

@@ -6,67 +6,97 @@ A model for a quiet page with one more thing to say: the text comes into focus i
 
 The home page of an app shows its symbol, one line and very little else. **About** opens three paragraphs about the app. No page loads and nothing slides in.
 
-That this case is a model is a decision of this guide. The times were measured on the page. Why it works is our reading of it, not a finding. Where a document says the same, it is linked.
+## How the title gives way to the text
+
+The pictures retell the change with a diary app. The times were measured on the page of the case.
+
+<!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/text-in-focus-avoid-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/text-in-focus-avoid-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/text-in-focus-avoid-dark.png">
-  <img src="../figures/text-in-focus-avoid.png" width="860" alt="Avoid. A page with the title One line a day changes to its About text in three moments. At 150 ms the title and all three paragraphs lie over each other, both half visible.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/case-about-scene-start-dark.png">
+  <img src="../figures/case-about-scene-start.png" width="420" alt="The home page of Daybook before the press. The name is at the top left, About at the top right, the title One line a day. stands alone near the middle, and Made in Harbor Street is at the foot.">
 </picture>
+
+**Before.** One line stands alone, a little above the middle. The text will come to the same place.
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/text-in-focus-prefer-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/text-in-focus-prefer-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/text-in-focus-prefer-dark.png">
-  <img src="../figures/text-in-focus-prefer.png" width="860" alt="Prefer. The same page. At 150 ms the title is on its way out of focus. At 700 ms the first paragraph is sharp, the second one is coming into focus and the third one is only a trace. At the end all three are sharp. The name, the button and the foot stand still throughout, and only the button changes from About to Close.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/case-about-scene-title-leaves-dark.png">
+  <img src="../figures/case-about-scene-title-leaves.png" width="420" alt="150 ms after About is pressed. The whole title is pale and too blurred to read, and no text is there yet. The word Close is getting sharp in the place of About.">
 </picture>
 
-What leaves goes as a whole. What comes gets sharp in the order people read it, so the first words are there while the last ones are still on their way.
+**The title leaves.** It goes out of focus as a whole, in 0.3 s. Nobody reads what goes, so it needs no order. The word on the button rolls over to **Close**.
 
-## What happens
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/case-about-scene-text-arrives-dark.png">
+  <img src="../figures/case-about-scene-text-arrives.png" width="420" alt="700 ms after the press. The title is gone. The first sentence is sharp, the lines after it are more and more blurred, and only a trace of the third paragraph can be seen.">
+</picture>
 
-| Moment | The title | The text | The button |
-| --- | --- | --- | --- |
-| **About** is pressed | Goes out of focus as a whole, in 0.3 s | Not there yet | The word rolls over to **Close** |
-| After 0.2 s | Too blurred and pale to read | The first word begins to get sharp | **Close** |
-| Up to about 1.5 s | Gone | Word after word follows, 9 ms apart, 0.55 s for each | **Close** |
-| At rest | Gone | One ordinary text | **Close** |
-| **Close** is pressed | Comes back into focus at once | Goes as a whole, in 0.3 s | Rolls back to **About** |
+**The text arrives.** It begins after 0.2 s, when the title can no longer be read. The words follow 9 ms apart, 0.55 s for each, and this order leads the eye to the beginning.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/case-about-scene-at-rest-dark.png">
+  <img src="../figures/case-about-scene-at-rest.png" width="420" alt="The change is over. All three paragraphs are sharp, and each begins with a strong sentence. The name, Close and the foot stand where they were at the start.">
+</picture>
+
+**At rest.** After about 1.5 s it is one ordinary text, and nothing moves. The name, the button and the foot have kept their places, so people know that they are on the same page.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/case-about-scene-way-back-dark.png">
+  <img src="../figures/case-about-scene-way-back.png" width="420" alt="200 ms after Close is pressed. The title is almost sharp again, and all three paragraphs have become an equally pale trace behind it. The button says About.">
+</picture>
+
+**The way back.** **Close** stands where **About** was, right under the pointer. The text goes as a whole, in 0.3 s, and the title comes back into focus at once.
+
+<!-- end of the row -->
 
 ## Why it works
 
-1. **One rule for the whole page.** What is not there yet, or no longer, is out of focus. The title, the bar, the text and the word on the button all follow it, from the first second on.
-2. **It arrives in the order of reading.** The first words are sharp while the last ones are only a trace. The order leads the eye to the beginning, and nobody has to wait: the words come many times faster than [people read](https://gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf).
-3. **It leaves as a whole.** Nobody reads what goes, so it needs no order and less time.
-4. **There is never a mess, and never a hole.** The text begins while the title can no longer be read. A plain cross-fade shows two texts over each other in the middle.
-5. **The rest stands still.** The name, the button and the foot do not move, so people know that they are on the same page. Controls stay [in predictable places](https://developer.apple.com/design/human-interface-guidelines/design-principles).
-6. **The way back lies under the pointer.** **Close** stands where **About** was. Escape and a click beside the text close it, too.
-7. **The strong sentences are enough.** Each paragraph begins with one, in `text`. Who reads only these three knows what the app is. The rest is `muted`, still [easy to read](../color.md#contrast).
-8. **It is quiet.** The page has one symbol, one line and one text. The richness lies in how they come and go, and afterwards nothing moves.
+That this case is a model is a decision of this guide. The reasons are our reading of it, not a finding. Where a document says the same, it is linked.
 
-## Details that carry it
+<!-- a row -->
 
-- **The text stands a little above the middle,** by the same share as the title before it. [Aesthetics](../aesthetics.md#optical-correction) says why.
-- **The lines are short,** so three paragraphs look like something people can read now. [Typography](../typography.md) has the width.
-- **On a low window the text scrolls** and gets paler toward the bar and the foot, so [nothing is cut off suddenly](../layout.md).
-- **It can turn around.** A second press in the middle goes on from what is on the screen.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/text-in-focus-avoid-dark.png">
+  <img src="../figures/text-in-focus-avoid.png" width="420" alt="Avoid. The page changes from its title to its About text with a plain cross-fade. At 150 ms the title One line a day. and all three paragraphs lie over each other, both half visible.">
+</picture>
+
+In a plain cross-fade, the title and the text lie over each other halfway. For a moment, neither can be read easily.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/text-in-focus-prefer-dark.png">
+  <img src="../figures/text-in-focus-prefer.png" width="420" alt="Prefer. The same page at 700 ms. The title is gone. The first paragraph is getting sharp from its first words on, the second one is blurred and the third one is only a trace.">
+</picture>
+
+The title is gone before the text can be seen. The first words are sharp while the last ones are only a trace, so people can already begin to read.
+
+<!-- end of the row -->
+
+- **One rule holds for the whole page.** What is not there yet, or no longer, is out of focus. The title, the bar, the text and the word on the button all follow it. The richness lies in this one way to come and go, so the page itself can stay quiet.
+- **Nobody has to wait.** The words come many times faster than [people read](https://gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf), so people can begin before the movement is over.
+- **People always know the way back.** Controls stay [in predictable places](https://developer.apple.com/design/human-interface-guidelines/design-principles). Escape and a click beside the text close it, too.
+- **The strong sentences are enough.** Each paragraph begins with one, in `text`. Who reads only these three knows what the app is. The rest is `muted`, still [easy to read](../color.md#contrast).
+
+## What is hard to get right
+
+- **The moment when the text begins.** Too early, and it lies over the title. Too late, and the page is empty for a moment. [Motion](../motion.md#let-a-text-come-into-focus) has the rule and the functions that keep it.
+- **The height of the text.** It stands above the middle by the same share as the title before it. [Aesthetics](../aesthetics.md#optical-correction) says why.
+- **The length of the lines.** Short lines make three paragraphs look like something people can read now. [Typography](../typography.md) has the width.
+- **The text for screen readers.** Words in pieces can be [read badly or not at all](https://adrianroselli.com/2026/02/you-know-what-just-dont-split-words-into-letters.html). When the movement is over, the text has to be one text again.
+
+## When something is different
+
+- **The window is low:** the text scrolls. It gets paler toward the bar and the foot, so [nothing is cut off suddenly](../layout.md).
+- **Someone presses again in the middle:** the change turns around and goes on from what is on the screen.
+- **Someone has reduced motion:** the title and the text fade from one to the other in 0.15 s, ease-out, [without the blur](https://developer.apple.com/design/human-interface-guidelines/accessibility) and without an order.
 
 ## Before you use it in a product
 
-- **Is it opened seldom, and read from the beginning?** An About text, a first greeting, a note after an update. In apps, [avoid adding motion](https://developer.apple.com/design/human-interface-guidelines/motion) to what people do often. For lists, settings, values and search results, the text is simply there.
+- **Is it opened seldom, and read from the beginning?** An About text, a first greeting and a note after an update are. In apps, [avoid adding motion](https://developer.apple.com/design/human-interface-guidelines/motion) to what people do often. For lists, settings, values and search results, the text is simply there.
 - **Does it need an address?** People may want to send a link to a longer text, or [expect Back to close it](https://baymard.com/blog/back-button-expectations). Then give it one.
-- **Reduced motion.** Fade from one to the other in 0.15 s, ease-out, [without the blur](https://developer.apple.com/design/human-interface-guidelines/accessibility) and without an order.
-- **Screen readers.** Words in pieces can be [read badly or not at all](https://adrianroselli.com/2026/02/you-know-what-just-dont-split-words-into-letters.html). When the movement is over, the text has to be one text again.
-
-## Take from it
-
-- What on this page can stay exactly where it is?
-- Which words should be sharp first?
-- Can people begin to read before the movement is over?
-- Does what comes and what goes follow the same rule everywhere in the product?
+- **What can stay exactly where it is?** Decide this first, and then which words should be sharp first.
+- **Does the rest of the product follow the same rule?** What comes and what goes should look alike everywhere.
 
 ## Related
 
-- [Motion](../motion.md#let-a-text-come-into-focus): the rule, and how to build it
+- [Motion](../motion.md#let-a-text-come-into-focus): when a text may come into focus, and how to build it
 - [Shape and depth](../shape-and-depth.md#blur): the other uses of blur

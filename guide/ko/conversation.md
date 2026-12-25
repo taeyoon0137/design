@@ -47,16 +47,23 @@
 - **위치와 채움은 소리로 들리지 않습니다.** 메시지마다 접근성 이름에 "나"나 "준"처럼 말한 사람을 넣으세요.
 - **이름의 머리글자도 글자입니다.** 플랫폼의 [가장 작은 글자 크기](https://developer.apple.com/design/human-interface-guidelines/typography)보다 작게 쓰지 마세요. 작은 자리에 두 사람의 얼굴을 넣어야 한다면 마지막으로 말한 사람만 보여 주거나 그룹 아이콘을 쓰세요. 이 대안은 이 지침에서 정한 규칙입니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-sides-avoid-dark.png">
   <img src="../figures/conversation-sides-avoid.png" width="420" alt="피할 예. 토요일 자리를 예약하는 대화입니다. 양쪽 말이 모두 회색 말풍선에 있고, 메시지 네 개마다 이름, 시간, 머리글자가 든 원이 붙어 있습니다.">
-</picture>&ensp;
+</picture>
+
+모든 메시지에 말풍선, 이름, 시간, 머리글자가 든 원이 있어 질문과 답변이 비슷해 보입니다. 이 표시들은 누가 말하는지를 되풀이할 뿐입니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-sides-prefer-dark.png">
   <img src="../figures/conversation-sides-prefer.png" width="420" alt="권장. 같은 대화입니다. 질문 두 개는 오른쪽의 회색 말풍선에 있고, 답변은 말풍선 없이 왼쪽 여백에서 시작하는 글입니다. 이름, 사진, 시간은 없습니다.">
 </picture>
 
-위치와 채움만으로 누가 말하는지 알 수 있습니다. 다른 표시를 없애면 자신이 한 질문 두 개가 바로 눈에 띄고, 답변은 한 편의 글처럼 읽힙니다.
+위치와 채움만으로 누가 말하는지 알 수 있습니다. 자신이 한 질문 두 개가 바로 눈에 띄고, 답변은 한 편의 글처럼 읽힙니다.
+
+<!-- end of the row -->
 
 ## 대화에 리듬 만들기
 
@@ -167,14 +174,37 @@
 
 **쓰던 글은 대화마다 보관하세요.** 앱을 닫은 뒤에도 남아 있어야 합니다. 이 지침에서 정한 규칙입니다.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/conversation-field-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/conversation-field-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-field-dark.png">
-  <img src="../figures/conversation-field.png" width="860" alt="한 대화의 끝부분을 네 가지 상태로 보여 줍니다. 비어 있을 때: 한 줄 높이의 입력란에 회색 보내기 버튼이 있습니다. 한 줄: 높이는 같고 보내기 버튼이 진해졌습니다. 다섯 줄: 입력란이 위로 커졌고 대화도 함께 위로 올라갔습니다. 답변이 나오는 동안: 다시 한 줄이고 보내기가 중지로 바뀌었습니다. 둥근 버튼은 네 상태 모두 같은 자리에 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-field-empty-dark.png">
+  <img src="../figures/conversation-field-empty.png" width="420" alt="비어 있을 때. 대화의 끝부분 아래에 한 줄 높이의 입력란이 있고, 그 오른쪽 끝에 둥근 회색 보내기 버튼이 있습니다.">
 </picture>
 
-입력란의 높이와 버튼 안의 아이콘만 바뀝니다. 버튼은 움직이지 않습니다.
+**비어 있을 때.** 입력란은 한 줄 높이입니다. 보낼 내용이 없으므로 보내기 버튼은 회색입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-field-one-dark.png">
+  <img src="../figures/conversation-field-one.png" width="420" alt="한 줄. 입력란에 Is the window table free?가 있고 높이는 같습니다. 보내기 버튼은 같은 자리에서 진해졌습니다.">
+</picture>
+
+**한 줄을 썼을 때.** 높이는 그대로이고 보내기 버튼만 진해집니다. 이제 누를 수 있다는 뜻입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-field-five-dark.png">
+  <img src="../figures/conversation-field-five.png" width="420" alt="다섯 줄. 입력란이 위로 커졌고 대화도 함께 위로 올라갔습니다. 보내기 버튼은 같은 자리에 있습니다.">
+</picture>
+
+**다섯 줄을 썼을 때.** 입력란은 위로 커지고 대화도 함께 올라갑니다. 버튼은 움직이지 않습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-field-answer-dark.png">
+  <img src="../figures/conversation-field-answer.png" width="420" alt="답변이 나오는 동안. 질문 아래에 고리 모양 표시와 Reading the menu가 있습니다. 입력란은 다시 한 줄이고, 같은 자리에서 보내기가 중지로 바뀌었습니다.">
+</picture>
+
+**답변이 나오는 동안.** 같은 자리에서 보내기가 중지로 바뀝니다. 바뀌는 것은 버튼 안의 아이콘뿐입니다.
+
+<!-- end of the row -->
 
 ## 승인 요청하기
 
@@ -205,16 +235,23 @@
 
 **좋은 예:** 제목은 주소이고, 문장 하나, 확인할 항목 네 개, 답 세 개가 있습니다. **나쁜 예:** `The assistant needs your permission to continue`와 **OK**, **Cancel**만 있습니다. 무엇을 승인하는지 아무도 알 수 없습니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-approval-avoid-dark.png">
   <img src="../figures/conversation-approval-avoid.png" width="420" alt="피할 예. 대화 위에 대화상자가 떠 있습니다. Permission required. The assistant needs your permission to continue. 버튼은 Cancel과 OK입니다. 무엇을 누구에게 보내는지는 어디에도 없습니다.">
-</picture>&ensp;
+</picture>
+
+OK를 눌러도 무엇에 동의하는지 알 수 없습니다. 무엇을 누구에게 보내는지 대화상자에 나와 있지 않습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/conversation-approval-prefer-dark.png">
   <img src="../figures/conversation-approval-prefer.png" width="420" alt="권장. 입력란 자리에 카드가 있습니다. 맨 위에는 Assistant, Send a form, 제목은 Send to booking.example.com입니다. 이어서 It asks for four seats. You can cancel until Thursday.라고 쓰여 있습니다. 그 아래에 이름, 날짜, 시간, 좌석 수가 있고, 선택지는 Always allow for this site, Allow once, Deny입니다.">
 </picture>
 
-누가 요청하는지, 어디로 가는지, 무엇을 보내는지, 언제까지 되돌릴 수 있는지가 보여야 동의할 수 있습니다.
+누가 요청하는지, 어디로 가는지, 무엇을 보내는지, 언제까지 되돌릴 수 있는지가 카드에 모두 보입니다. 보여야 동의할 수 있습니다.
+
+<!-- end of the row -->
 
 ## 문제가 생겼을 때
 
