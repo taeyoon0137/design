@@ -45,7 +45,7 @@
 - **모두 들어가지 않으면 다음 대상이 가장자리에서 잘려 보이게 하세요.** [더 있다는 것](https://www.nngroup.com/articles/mobile-tables/)이 보여야 합니다. 컴포넌트에서는 `div.scroll`이 이 일을 합니다.
 - **값은 짧게 쓰고** 열마다 [같은 방식으로 정렬하세요](https://www.nngroup.com/articles/comparison-tables/). 완전한 문장은 쓰지 마세요. 숫자는 두 줄로 나누지 말고 단위를 바로 옆에 붙여 두세요. 숫자가 반만 보이면 다른 숫자가 되기 때문입니다. 들어가지 않으면 더 짧게 쓰거나 열을 줄이세요. 이 지침에서 정한 규칙입니다.
 - **행과 행을 구분하세요.** [선이나 여백](https://www.nngroup.com/articles/comparison-tables/)을 쓰세요. 컴포넌트에서는 두 정보 사이에 4단계의 선을 긋습니다.
-- **모든 대상에 같은 정보를 넣으세요.** 값이 [빠졌거나 비교할 수 없으면](https://www.nngroup.com/articles/comparison-tables/) 표가 별로 쓸모없습니다. 빠진 값이 있으면 [그 자리에](https://analysisfunction.civilservice.gov.uk/policy-store/releasing-statistics-in-spreadsheets/) `muted`로 [글을 써서](writing.md#numbers-times-and-states) 알리세요.
+- **모든 대상에 같은 정보를 넣으세요.** 값이 [빠졌거나 비교할 수 없으면](https://www.nngroup.com/articles/comparison-tables/) 표가 거의 쓸모없습니다. 빠진 값이 있으면 [그 자리에](https://analysisfunction.civilservice.gov.uk/policy-store/releasing-statistics-in-spreadsheets/) `muted`로 [글을 써서](writing.md#numbers-times-and-states) 알리세요.
 
 비교 대상을 행으로 놓는다면 첫 번째 열에는 [사용자가 아는 이름](https://www.nngroup.com/articles/data-tables/)을 넣고 그 열을 제자리에 고정하세요. 다른 열은 중요한 순서로 놓고, 관련된 열끼리 붙여 두세요. 열 이름을 누르면 [그 열을 기준으로 정렬하고](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables), 숫자는 [끝을 맞춥니다](https://design-system.service.gov.uk/components/table/). 처음에는 행 사이에 선을 넣지 마세요. 마지막 열까지 읽다가 눈이 다른 행으로 넘어간다면 먼저 표를 좁히세요. 그래도 넘어간다면 [행마다 번갈아 칠한 색](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables)이나 옅은 선 가운데 하나만 쓰세요. 이 순서는 이 지침에서 정한 규칙입니다.
 

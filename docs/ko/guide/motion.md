@@ -91,7 +91,7 @@
 
 ### 눌려 들어가는 정도
 
-**컨트롤의 종류가 아니라 크기에 따라 정합니다.** 모든 것에 같은 비율을 쓰면 양쪽 끝에서 어긋나 보입니다. 작은 아이콘은 거의 움직이지 않고, 화면만큼 넓은 버튼은 가장자리가 출렁입니다. 모든 것에 같은 거리를 쓰는 것도 맞지 않습니다. 같은 3px이 아이콘에는 크고 카드에는 티도 나지 않습니다. 비슷하게 보이는 값은 둘 사이에 있습니다. 큰 것일수록 가장자리가 더 움직이지만, 크기에 견주면 덜 움직입니다.
+**컨트롤의 종류가 아니라 크기에 따라 정합니다.** 모든 것에 같은 비율을 쓰면 양쪽 끝에서 어긋나 보입니다. 작은 아이콘은 거의 움직이지 않고, 화면만큼 넓은 버튼은 가장자리가 출렁입니다. 모든 것에 같은 거리를 쓰는 것도 맞지 않습니다. 같은 3px이 아이콘에는 크고 카드에서는 거의 드러나지 않습니다. 비슷하게 보이는 값은 둘 사이에 있습니다. 큰 것일수록 가장자리가 더 움직이지만, 크기에 견주면 덜 움직입니다.
 
 그러니 가장자리가 움직이는 거리를 긴 변의 제곱근에 비례해 늘리세요.
 
@@ -368,7 +368,7 @@ Apple 플랫폼에서는 시스템의 바가 이렇게 합니다. 웹 파일에�
 
 - **자리를 미리 잡아 두세요.** 이전 글과 새 글은 둘 가운데 긴 쪽에 맞춘 한 자리를 함께 씁니다. 버튼은 작업하는 동안 너비를 유지합니다. 실패한 이유는 [버튼이나 해당 항목 가까이에](controls.md#feedback) 나타납니다. [첫 실행](onboarding.md#when-a-step-fails)처럼 단계 전체가 실패했을 때만 제목 자리에 들어갑니다.
 - **넓은 것일수록 바뀔 때 덜 줄어듭니다.** 아이콘 하나는 뚜렷하게, 짧은 단어는 조금 줄어들고, 한 줄 전체는 전혀 줄어들지 않습니다. 줄이면 양쪽 끝이 이동하기 때문입니다.
-- **볼 수 있었던 변화만 움직이세요.** 화면이 열릴 때부터 있는 것은 처음부터 그 자리에 있습니다.
+- **볼 수 있었던 변화에만 움직임을 넣으세요.** 화면이 열릴 때부터 있는 것은 처음부터 그 자리에 있습니다.
 - **가운데에 한 줄만 있던 곳에 둘째 줄이 들어오면,** 첫 줄은 같은 움직임으로 함께 올라가고 두 줄이 가운데에 놓입니다.
 
 <!-- figure: same-or-different -->
@@ -404,7 +404,7 @@ Apple 플랫폼에서는 시스템의 바가 이렇게 합니다. 웹 파일에�
 
 - **하나를 이어 가세요.** 사진, 카드, 제목처럼 두 화면에 모두 있는 것이 [변화를 이어 줍니다](https://carbondesignsystem.com/elements/motion/choreography/). 두 화면의 관계가 뚜렷하지 않으면 [페이드로 바꾸세요](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md). 첫 실행에서 어떻게 쓰는지는 [온보딩](onboarding.md#carry-it-from-step-to-step)에 있습니다.
 - **면은 이어 가고 내용은 바꾸세요.** 카드나 버튼이 커져 화면이 될 때 [면은 그대로 이어지고](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md), 이전 내용은 페이드로 사라지고 새 내용은 페이드로 나타납니다.
-- **그대로인 것은 가만히 두세요.** 컨트롤은 [예측할 수 있는 자리](https://developer.apple.com/design/human-interface-guidelines/design-principles)에 두세요. 밀려 나갔다가 곧바로 다시 밀려 들어오는 머리글은 [어색해 보이므로](https://developer.chrome.com/docs/web-platform/view-transitions/same-document) [머리글은 나머지와 따로 움직이세요](https://developer.chrome.com/docs/web-platform/view-transitions/same-document).
+- **자리가 바뀌지 않는 것은 가만히 두세요.** 컨트롤은 [예측할 수 있는 자리](https://developer.apple.com/design/human-interface-guidelines/design-principles)에 두세요. 밀려 나갔다가 곧바로 다시 밀려 들어오는 머리글은 [어색해 보이므로](https://developer.chrome.com/docs/web-platform/view-transitions/same-document) [머리글은 나머지와 따로 움직이세요](https://developer.chrome.com/docs/web-platform/view-transitions/same-document).
 - **전환을 기다리지 마세요.** [언제든 다음 전환을 받을](https://developer.apple.com/videos/play/wwdc2024/10145/) 준비를 하세요. 움직임이 끝날 때까지 누르기나 작업을 붙잡아 두지 마세요.
 - **무거운 작업은 움직이지 않는 화면 뒤에서 하세요.** 큰 화면을 만들거나 카메라를 켜면 모든 움직임이 잠깐 멈출 수 있습니다. 이전 화면의 마지막 줄을 그대로 두고, 그 뒤에서 새 화면을 만든 다음에 그 줄을 내보내세요. 그렇다고 시간을 더 들이지는 마세요. 실시간 영상은 페이지의 색 속으로 사라지게 한 뒤에 끄세요. 저절로 재생되는 장면에서 프레임이 늦게 나오면 앞으로 건너뛰지 말고 마지막으로 보인 모습에서 이어 가세요. 이 지침에서 정한 규칙입니다.
 
@@ -457,7 +457,7 @@ Apple 플랫폼에서는 시스템의 바가 이렇게 합니다. 웹 파일에�
 - **둘 가운데 하나만 보입니다.** 그림이 이동하는 동안 도착할 자리의 컨트롤은 보이지 않지만 이미 누를 수 있습니다. 그림이 도착하면 컨트롤이 나타납니다. 뒤쪽 그림에도 같은 것이 있으면 그쪽이 먼저 사라집니다. 이 지침에서 정한 규칙입니다.
 - **모서리도 함께 바꾸세요.** 모양은 [크기와 함께](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) 같은 움직임으로 바뀝니다.
 - **움직임이 끝나기 전에도 작동합니다.** 진짜 컨트롤이 처음부터 아래에 있으므로 그림이 날아가는 동안에도 [누를 수 있습니다](https://developer.apple.com/design/human-interface-guidelines/motion).
-- **심벌이 나뉘어 화면의 각 부분이 될 수 있습니다.** 화면에 필요한 만큼의 단순한 조각이 심벌에 이미 있고, 한 번만 재생되는 장면일 때만 쓰세요. 각 조각과 그 도착점은 방향, 길이, 너비, 휘어진 정도를 가진 막대처럼 하나의 도형으로 그리세요. 그러면 도중에 바꿔치기하는 것이 없습니다. 조각은 저마다 가리키는 방향으로 출발해 곡선 하나를 그리며 날아갑니다. [예측할 수 있는](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) 경로가 눈으로 좇기 쉽기 때문입니다. 도착점은 실제 레이아웃에서 읽으세요. 그러지 않으면 글자를 키웠을 때 어긋납니다. 심벌을 억지로 맞춰야 한다면 [통째로 움직이세요](onboarding.md#start-at-the-icon). 이 지침에서 정한 규칙입니다.
+- **심벌이 나뉘어 화면의 각 부분이 될 수 있습니다.** 화면에 필요한 만큼의 단순한 조각이 심벌에 이미 있고, 한 번만 재생되는 장면일 때만 쓰세요. 각 조각과 그 도착점은 방향, 길이, 너비, 휘어진 정도를 가진 막대처럼 하나의 도형으로 그리세요. 그러면 도중에 다른 도형으로 바꾸는 것이 없습니다. 조각은 저마다 가리키는 방향으로 출발해 곡선 하나를 그리며 날아갑니다. [예측할 수 있는](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) 경로가 눈으로 좇기 쉽기 때문입니다. 도착점은 실제 레이아웃에서 읽으세요. 그러지 않으면 글자를 키웠을 때 어긋납니다. 심벌을 억지로 맞춰야 한다면 [통째로 움직이세요](onboarding.md#start-at-the-icon). 이 지침에서 정한 규칙입니다.
 - **고른 것만 움직이는 방법을 고려하세요.** 그림이 여럿 있었다면 나머지는 제자리에서 페이드되어도 됩니다. 실시간 현황의 [목록도 마찬가지입니다](https://developer.apple.com/design/human-interface-guidelines/live-activities).
 
 ### 두 기기에 걸친 움직임

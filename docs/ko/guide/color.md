@@ -6,7 +6,7 @@
 
 ## 모범 사례
 
-**절제는 색을 없애는 것이 아닙니다.** 아껴 쓴 색은 [상태를 보여 주고](https://developer.apple.com/design/human-interface-guidelines/color) 화면을 이해하도록 돕습니다. 색이 하는 일이 있는 곳에는 남겨 두세요.
+**절제는 색을 없애는 것이 아닙니다.** 절제해서 쓴 색은 [상태를 보여 주고](https://developer.apple.com/design/human-interface-guidelines/color) 화면을 이해하도록 돕습니다. 색이 하는 일이 있는 곳에는 남겨 두세요.
 
 - 긴 목록에서 어떤 종류인지 알아보게 합니다. 이때는 항상 형태나 글자를 함께 씁니다. [96명이 참여한 실험](https://www.nngroup.com/articles/visual-indicators-differentiators/)에서 색과 아이콘을 함께 쓰면 글자만 있을 때보다 약 37% 빨리 찾았습니다.
 - 상태나 곧 확인해야 할 것을 알립니다.
@@ -100,7 +100,7 @@
 
 **`alert`는 오류와 삭제, 그리고 이미 잘못된 것에 씁니다.** 늦었거나 실패한 배송이 그 예입니다. 지연될 것 같은 배송처럼 앞으로 잘못될 수 있는 것은 회색으로 둡니다. 웹 파일에서는 [시간 축](arrangements.md#time-on-an-axis)의 현재 시각 선도 이 색으로 그립니다. 이 지침에서 정한 규칙입니다. 선명한 빨간색은 [경고와 오류에만 쓰는 것이 가장 좋습니다](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/). 데이터를 삭제하는 버튼은 [빨간색](https://developer.apple.com/design/human-interface-guidelines/buttons)이고, [오류와 오류가 난 입력란](https://design-system.service.gov.uk/components/error-message/)도 그렇습니다. 한도를 벗어난 값은 [글로도](accessibility.md#put-every-fact-into-words-or-structure) 알려 줍니다.
 
-**상태는 태그로 보여 주세요.** 기한이 지났거나, 늦어질 것 같거나, 실패했다는 사실을 알면 도움이 될 때 [태그](https://design-system.service.gov.uk/components/tag/)를 붙입니다. 태그는 [상태를 꾸며 주는 말이지 버튼이 아닙니다](https://design-system.service.gov.uk/components/tag/). 처음에는 꼭 필요한 상태만 둡니다. 태그가 없는 것이 무슨 뜻인지 알 수 있어서 하나로 충분할 때도 있습니다. 태그는 [버튼처럼 보이면 안 되므로](https://design-system.service.gov.uk/components/tag/) 어떤 버튼보다도 낮게 만듭니다. 높이 24 px의 작은 `chosen` 채움에 굵은 `caption` 글자를 씁니다. 이미 잘못된 것에는 같은 색조의 옅은 채움에 `alert` 글자를 씁니다. 웹 파일에서는 `.tag`와 `.tag.alert`입니다. 행 안에서 놓이는 자리는 [레이아웃](layout.md#pairs-on-one-line)에 있습니다.
+**상태는 태그로 보여 주세요.** 기한이 지났거나, 늦어질 것 같거나, 실패했다는 사실을 알면 도움이 될 때 [태그](https://design-system.service.gov.uk/components/tag/)를 붙입니다. 태그는 [상태를 나타내는 말이지 버튼이 아닙니다](https://design-system.service.gov.uk/components/tag/). 처음에는 꼭 필요한 상태만 둡니다. 태그가 없는 것이 무슨 뜻인지 알 수 있어서 하나로 충분할 때도 있습니다. 태그는 [버튼처럼 보이면 안 되므로](https://design-system.service.gov.uk/components/tag/) 어떤 버튼보다도 낮게 만듭니다. 높이 24 px의 작은 `chosen` 채움에 굵은 `caption` 글자를 씁니다. 이미 잘못된 것에는 같은 색조의 옅은 채움에 `alert` 글자를 씁니다. 웹 파일에서는 `.tag`와 `.tag.alert`입니다. 행 안에서 놓이는 자리는 [레이아웃](layout.md#pairs-on-one-line)에 있습니다.
 
 - **바탕은 글자와 색조가 같습니다.** 일반 태그는 `chosen`에 `text`를 씁니다. 경고 태그는 옅은 `alert`에 `alert`를 씁니다. 회색에 빨간 글자를 쓰면 서로 다른 두 가지 표시로 보이기 때문입니다. 이 지침에서 정한 규칙입니다.
 - **버튼으로 보이면 안 됩니다.** [세 가지 특징](controls.md#a-tag-is-not-a-button)으로 둘을 구별합니다.

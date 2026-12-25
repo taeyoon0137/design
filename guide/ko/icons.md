@@ -10,7 +10,7 @@
 
 ## 모범 사례
 
-**아이콘은 도움이 되는 곳에만 쓰고, 그렇지 않으면 빼세요.** 메뉴에서는 가장 자주 쓰는 동작, 장소, 사물에만 [목적에 맞게 아껴 쓰세요](https://developer.apple.com/design/human-interface-guidelines/menus). [불필요한 아이콘](https://atlassian.design/foundations/iconography)은 어디에서든 빼세요. 아껴 쓰라는 말은 쓰지 말라는 뜻이 아닙니다. 누구나 아는 아이콘은 [흔한 동작의 글자](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx)를 대신할 수 있습니다.
+**아이콘은 도움이 되는 곳에만 쓰고, 그렇지 않으면 빼세요.** 메뉴에서는 가장 자주 쓰는 동작, 장소, 사물에만 [목적에 맞게 절제해서 쓰세요](https://developer.apple.com/design/human-interface-guidelines/menus). [불필요한 아이콘](https://atlassian.design/foundations/iconography)은 어디에서든 빼세요. 절제해서 쓰라는 말은 쓰지 말라는 뜻이 아닙니다. 누구나 아는 아이콘은 [흔한 동작의 글자](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx)를 대신할 수 있습니다.
 
 **글자가 먼저 읽히게 하세요.** 아이콘은 옆에 있는 글자보다 눈에 더 띕니다. 둘이 균형을 이룰 때까지 아이콘의 색을 몇 단계 낮추세요. 회색은 더 옅게 하고, [하는 일이 있는 색](color.md#모범-사례)은 부드럽게 하되 남겨 두세요. 이 지침에서 정한 규칙입니다.
 
@@ -39,7 +39,7 @@
 | 사람, 메시지, 노래처럼 종류가 같은 행 | 없음, 또는 해당 항목의 실제 사진이나 그림 | 행마다 같은 아이콘은 [알려 주는 것이 없습니다](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx) |
 | 상태 | 글자. 옆에 아이콘을 두어도 됨 | 바로 조치하지 않아도 되는 상태라면 [글자만으로](https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators) 충분합니다 |
 
-**메뉴에서는 [한 묶음의 항목에 아이콘을 모두 넣거나 모두 빼세요](https://developer.apple.com/design/human-interface-guidelines/menus).** 분명하게 맞는 아이콘이 없는 항목이 있으면 아무 항목에도 넣지 마세요. 이는 항목의 이름을 나타내는 아이콘에 관한 규칙입니다. 상태나 [경고](hierarchy.md#강조-아껴-쓰기)를 나타내는 아이콘은 해당하는 항목에만 두세요.
+**메뉴에서는 [한 묶음의 항목에 아이콘을 모두 넣거나 모두 빼세요](https://developer.apple.com/design/human-interface-guidelines/menus).** 분명하게 맞는 아이콘이 없는 항목이 있으면 아무 항목에도 넣지 마세요. 이는 항목의 이름을 나타내는 아이콘에 관한 규칙입니다. 상태나 [경고](hierarchy.md#강조-절제하기)를 나타내는 아이콘은 해당하는 항목에만 두세요.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-need-avoid-dark.png">

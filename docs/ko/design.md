@@ -33,7 +33,7 @@
 | 여백과 리듬 | 세어 보지 않아도 묶음이 나뉘어 보이고, 같은 것끼리는 간격도 같습니다 | [레이아웃](guide/layout.md#group-with-space), [심미성](guide/aesthetics.md#rhythm) |
 | 정렬 | 모든 요소가 몇 안 되는 선에 맞춰 시작하고, 선에서 살짝 어긋난 것이 없습니다 | [레이아웃](guide/layout.md#align) |
 | 글의 양 | 빼도 되는 문장이 없고, 빠진 문장도 없습니다 | [글쓰기](guide/writing.md#say-it-once) |
-| 연속성 | 남아 있는 것은 제자리를 지키거나 새 자리까지 이어서 움직입니다. 튀거나 깜박이거나 갑자기 끊기는 것이 없습니다 | [모션](guide/motion.md#from-one-screen-to-the-next), [레이아웃](guide/layout.md#scroll) |
+| 연속성 | 남아 있는 것은 제자리를 지키거나 새 자리까지 이어서 움직입니다. 건너뛰거나 깜박이거나 갑자기 끊기는 것이 없습니다 | [모션](guide/motion.md#from-one-screen-to-the-next), [레이아웃](guide/layout.md#scroll) |
 | 눌렀을 때의 반응 | 누를 수 있는 것은 누르는 즉시 눌려 들어가고, 누르고 있는 동안 그대로 있습니다 | [모션](guide/motion.md#answer-the-press) |
 | 상태 | 비었을 때, 불러올 때, 실패했을 때, 내용이 아주 길 때도 첫 시안만큼 완성돼 보입니다 | [화면 설계](guide/planning.md#plan-the-states) |
 | 군더더기 없음 | 선, 상자, 아이콘, 색마다 맡은 일이 있습니다 | [심미성](guide/aesthetics.md#restraint) |
@@ -180,7 +180,7 @@
 ## 확인하고 보고하기
 
 1. **요청과 비교하세요.** [계획](guide/planning.md#specifications)의 `Request`, `Data`, `Failures`를 다시 쓰되, 이번에는 휴대폰과 넓은 창에서 찍은 화면과 직접 눌러 본 결과만 보고 쓰세요.
-2. **측정하세요.** 웹 페이지는 `node check.mjs page.html`을 돌리기 전에는 끝난 것이 아닙니다(Node.js 22와 Chrome, Edge나 Chromium 필요). 나온 문제는 모두 고치거나 왜 그대로가 맞는지 적으세요. 휴대폰 화면을 직접 캡처할 때는 너비만 맞추지 말고 터치도 에뮬레이션하세요. 마우스로 인식되면 웹 파일이 더 작은 크기를 씁니다. 네이티브 앱은 시뮬레이터나 기기에서 화면을 찍고 뷰 트리로 계산합니다. 누르는 동작과 전환은 모두 녹화해 `node film.mjs recording.mov`로 [프레임을 살펴보세요](guide/motion.md#watch-it-move)(Node.js 22와 `ffmpeg` 필요).
+2. **측정하세요.** 웹 페이지는 `node check.mjs page.html`을 실행하기 전에는 끝난 것이 아닙니다(Node.js 22와 Chrome, Edge나 Chromium 필요). 나온 문제는 모두 고치거나 왜 그대로가 맞는지 적으세요. 휴대폰 화면을 직접 캡처할 때는 너비만 맞추지 말고 터치도 에뮬레이션하세요. 마우스로 인식되면 웹 파일이 더 작은 크기를 씁니다. 네이티브 앱은 시뮬레이터나 기기에서 화면을 찍고 뷰 트리로 계산합니다. 누르는 동작과 전환은 모두 녹화해 `node film.mjs recording.mov`로 [프레임을 살펴보세요](guide/motion.md#watch-it-move)(Node.js 22와 `ffmpeg` 필요).
 3. **눈으로 보세요.** [심미성](guide/aesthetics.md#critique-your-own-work)에 나온 대로 화면마다 한 번에 한 가지씩 물으며 봅니다. 다음은 늘 물어보세요.
    - 흐리게 봤을 때 묶음의 수와 순서가 계획과 같은가요?
    - 아이콘보다 글자가 먼저 읽히나요?

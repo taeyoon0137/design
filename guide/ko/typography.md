@@ -16,7 +16,7 @@
 
 **행간은 읽는 방식에 맞추세요.** 폭이 넓거나 긴 글에는 읽던 줄을 놓치지 않도록 [행간을 넓게](https://developer.apple.com/design/human-interface-guidelines/typography) 주고, 목록의 행처럼 높이가 부족한 곳에는 좁게 줍니다.
 
-**자간은 건드리지 마세요.** 시스템 서체는 [크기마다 자간을 알아서 조절하고](https://developer.apple.com/design/human-interface-guidelines/typography), 알맞은 값은 [서체마다 다릅니다](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing). 원칙적으로 `letter-spacing`, `tracking`, `kerning`을 지정하지 않습니다. 이 지침에서 정한 규칙입니다.
+**자간은 조정하지 마세요.** 시스템 서체는 [크기마다 자간을 자동으로 조절하고](https://developer.apple.com/design/human-interface-guidelines/typography), 알맞은 값은 [서체마다 다릅니다](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing). 원칙적으로 `letter-spacing`, `tracking`, `kerning`을 지정하지 않습니다. 이 지침에서 정한 규칙입니다.
 
 **글이 커지고 줄이 바뀔 수 있게 하세요.** 글은 [두 배로 키워도](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) 문제가 없어야 하고, 번역문은 원문보다 [길 때가 많습니다](https://www.w3.org/International/articles/article-text-size). 행은 글에 맞춰 [높이가 늘어나게](https://developer.apple.com/design/human-interface-guidelines/layout) 합니다.
 
@@ -54,7 +54,7 @@
 
 - **`read`는 터치와 마우스에서 모두 17 px이고,** `body`보다 행간이 넓습니다. 이 지침에서 정한 규칙입니다. 읽는 글은 [적어도 16px](https://designsystem.digital.gov/components/typography/)이어야 하고, 길수록 행간을 넓혀야 합니다.
 - **`label`과 `body`는 크기가 같고** 행간만 다릅니다. 세 줄부터는 [좁은 행간을 피해야](https://developer.apple.com/design/human-interface-guidelines/typography) 하므로, 더 긴 글에는 `body`를 씁니다.
-- **`caption`은 덧붙이는 글에만 쓰세요.** [큰 글이 먼저 눈에 띄므로](https://www.nngroup.com/articles/principles-visual-design/) 가장 작은 역할은 덜 중요한 글에 어울립니다. `caption` 옆에 놓인 [경고](hierarchy.md#강조-아껴-쓰기)는 예외이고, 시간 축의 글도 예외입니다. 시간 축의 항목은 이어지는 시간만큼만 길어서, 작은 역할을 써야 글이 더 많이 들어갑니다. 이 글은 다른 내용만큼 중요하므로 색은 `text`를 유지합니다.
+- **`caption`은 덧붙이는 글에만 쓰세요.** [큰 글이 먼저 눈에 띄므로](https://www.nngroup.com/articles/principles-visual-design/) 가장 작은 역할은 덜 중요한 글에 어울립니다. `caption` 옆에 놓인 [경고](hierarchy.md#강조-절제하기)는 예외이고, 시간 축의 글도 예외입니다. 시간 축의 항목은 이어지는 시간만큼만 길어서, 작은 역할을 써야 글이 더 많이 들어갑니다. 이 글은 다른 내용만큼 중요하므로 색은 `text`를 유지합니다.
 - **`caption`이 가장 작은 역할입니다.** 앱에서는 [iOS에서 11포인트, Mac에서 10포인트](https://developer.apple.com/design/human-interface-guidelines/typography)보다 작게 쓰지 마세요.
 
 코드, 명령어, 키에는 따로 정한 역할이 없습니다. 주변 글의 역할을 그대로 따르고 플랫폼의 [고정폭 서체](#코드는-조금-작게)를 씁니다.
@@ -78,7 +78,7 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 
 ## 굵기
 
-일반적으로 쓰는 굵기는 세 가지입니다. 레귤러는 내용에, 강한 굵기(600)는 [눈에 띄어도 되는 몇 군데](hierarchy.md#강조-아껴-쓰기)에, 볼드(700)는 `title`에만 씁니다. 네 번째인 미디엄(500)은 [묶음의 작은 제목](hierarchy.md#묶음의-제목-고르기)에만 쓰며 토큰이 없습니다. `font-weight: 500`으로 쓰고, SwiftUI에서는 `.fontWeight(.medium)`으로 씁니다. 굵은 글자는 [아껴 써야](https://atlassian.design/foundations/typography) 효과가 유지되고, [단계를 하나 더](https://developer.apple.com/design/human-interface-guidelines/typography) 만들 수 있습니다.
+일반적으로 쓰는 굵기는 세 가지입니다. 레귤러는 내용에, 강한 굵기(600)는 [눈에 띄어도 되는 몇 군데](hierarchy.md#강조-절제하기)에, 볼드(700)는 `title`에만 씁니다. 네 번째인 미디엄(500)은 [묶음의 작은 제목](hierarchy.md#묶음의-제목-고르기)에만 쓰며 토큰이 없습니다. `font-weight: 500`으로 쓰고, SwiftUI에서는 `.fontWeight(.medium)`으로 씁니다. 굵은 글자는 [필요한 곳에만 써야](https://atlassian.design/foundations/typography) 효과가 유지되고, [단계를 하나 더](https://developer.apple.com/design/human-interface-guidelines/typography) 만들 수 있습니다.
 
 **얼마나 굵게 할지는 선택입니다.** 아래 내용은 기본값입니다. 프로젝트에서 더 가벼운 제목처럼 다른 성격을 골랐다면 모든 화면에서 그대로 따르고, 이를 문제로 지적하지 않습니다. 무엇을 고르든 지킬 것이 있습니다. 화면을 흐리게 해서 보아도 제목과 이름이 먼저 보여야 하고, 서로 거의 구별되지 않는 굵기만으로 위계 단계를 나누면 안 됩니다. 이 지침에서 정한 규칙입니다.
 
@@ -122,9 +122,9 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 **줄이 어디서 바뀔지 정하세요.**
 
 - 국문은 어절 사이에서도, 어절 안에서도 [줄을 바꿀 수 있습니다](https://www.w3.org/TR/klreq/). 웹 파일은 `word-break: keep-all`로 어절 사이에서 줄을 바꾸고, 긴 주소나 파일 이름은 `overflow-wrap: anywhere`로 중간에서 바꿉니다.
-- 제목은 `text-wrap: balance`로 줄 길이를 고르게 하고, 문장에는 `text-wrap: pretty`를 쓰세요. [둘은 그 용도로 만든 값](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style)입니다.
+- 제목은 `text-wrap: balance`로 줄 길이를 비슷하게 맞추고, 문장에는 `text-wrap: pretty`를 쓰세요. [둘은 그 용도로 만든 값](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style)입니다.
 - 숫자와 단위는 [줄이 나뉘지 않는 공백](https://developers.google.com/style/units-of-measure)으로 한 줄에 묶으세요. 국문에서도 [둘을 다른 줄로 나누지 않습니다](https://www.w3.org/TR/klreq/).
-- 글은 시작 쪽에 맞추고 양쪽 정렬은 하지 마세요. [고르지 않은 공백](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)이 읽기를 방해합니다.
+- 글은 시작 쪽에 맞추고 양쪽 정렬은 하지 마세요. [너비가 일정하지 않은 공백](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)이 읽기를 방해합니다.
 
 **글을 줄이기 전에 줄부터 바꾸세요.** [글을 줄여 보여 주는 일은 되도록 적어야](https://developer.apple.com/design/human-interface-guidelines/typography) 합니다. 스크롤되는 화면이라 아래에 자리가 있다면 더욱 그렇습니다.
 
