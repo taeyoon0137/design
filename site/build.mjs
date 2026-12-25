@@ -455,7 +455,7 @@ const edition = (ko, first) => {
   <main class="home" id="reading" tabindex="-1">
   <div class="layers">
   <div class="layer">
-  <header>${ko ? `<div class="detail"><h1 class="motto">이유 있는 디자인</h1><p>${escape(summary.replace(/ 디자인 지침입니다\.$/, ' 지침'))}</p></div>` : `<h1>${escape(summary).replace(/\S+-\S+/g, '<span class="whole">$&</span>')}</h1>`}${field}</header>
+  <header><h1>${t('Clean, restrained personal design guidelines tailored to each platform')}</h1>${field}</header>
   ${chooser}
   </div>
   <section class="layer told" id="told" aria-label="${t('About')}" tabindex="-1" inert>${told}</section>

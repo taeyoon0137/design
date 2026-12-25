@@ -36,10 +36,7 @@ body:has(> .home) { --page: 68rem }
 .home header { align-self: start }
 .home header > .find { margin-block-start: var(--design-gap-item) }
 .home > .layers > .layer:first-child > :not(header), .home:not(:has(> .layers)) > :is(.names, .results) { margin-block-start: var(--design-space-6) !important }
-.whole { white-space: nowrap }
 .home h1 { max-width: 21em; text-wrap: balance }
-.home .motto { font-size: 2.5rem; /* twice a heading */ letter-spacing: -.02em }
-.home .motto + p { padding-block-start: var(--design-space-2); color: var(--design-muted); font: var(--design-type-read) }
 .home .names { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(9.5rem, (100% - 3 * var(--design-gap-column)) / 4 - .5px)), 1fr)); gap: max(var(--design-gap-part), var(--design-space-8)) var(--design-gap-column) }
 .home .names[hidden] { display: none }
 .home .names section { --between: var(--design-space-5) }
