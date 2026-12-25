@@ -51,16 +51,23 @@
 
 **나란히 놓인 버튼은 형태가 같습니다.** 이 지침에서 정한 규칙입니다. 하나는 둥글고 하나는 둥글지 않게 될 때는 기본값에 따라 줄 전체를 둥근 사각형으로 만듭니다. 보내기 버튼은 예외이며, 옆에 무엇이 있든 둥글게 둡니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/two-shapes-avoid-dark.png">
   <img src="../figures/two-shapes-avoid.png" width="420" alt="피할 예. 분기 보고서를 검토하는 화면입니다. Approve와 필터 All, Open, Mine까지 모든 버튼이 완전히 둥근 모양이라 필터의 형태가 주요 버튼과 같습니다.">
-</picture>&ensp;
+</picture>
+
+Approve와 필터가 똑같이 둥글어서 형태만으로는 둘을 구별할 수 없습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/two-shapes-prefer-dark.png">
   <img src="../figures/two-shapes-prefer.png" width="420" alt="권장. 같은 화면입니다. 필터, 사람의 머리글자, 떠 있는 더하기 버튼만 완전히 둥근 모양입니다. Approve는 둥근 사각형입니다.">
 </picture>
 
 필터이거나, 떠 있거나, 사람을 나타내는 것만 완전히 둥급니다. 그래서 형태만 보고도 무엇인지 알 수 있습니다.
+
+<!-- end of the row -->
 
 ## 모서리
 
@@ -80,16 +87,23 @@
 - **화면 가장자리에 닿는 것은 닿는 쪽에 [둥근 모서리가 필요 없습니다](https://fluent2.microsoft.design/shapes).** iPhone처럼 화면의 모서리가 둥글면 [가장자리에 닿는 것의 곡선](https://developer.apple.com/documentation/swiftui/concentricrectangle)은 시스템이 그리게 합니다.
 - **채움이 있는 묶음은 한 행뿐이면 `sm`을,** 두 행부터는 `md`를 씁니다. 한 행에 큰 모서리를 쓰면 너무 둥글어 보입니다. 이 지침에서 정한 규칙입니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/nested-corners-avoid-dark.png">
   <img src="../figures/nested-corners-avoid.png" width="420" alt="피할 예. 녹화 영상 Interviews with Ines가 회색 틀 안에 어두운 화면으로 있고, 그 아래에 모서리를 네 배로 확대했습니다. 틀과 영상의 모서리가 같아서 둘 사이의 띠가 모서리에서 두꺼워집니다.">
-</picture>&ensp;
+</picture>
+
+틀과 영상의 모서리 값이 같아 두 곡선의 중심이 어긋납니다. 확대한 모서리를 보면 띠가 그곳에서 두꺼워집니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/nested-corners-prefer-dark.png">
   <img src="../figures/nested-corners-prefer.png" width="420" alt="권장. 같은 영상과 같은 모서리입니다. 영상의 모서리가 틀의 모서리에서 간격을 뺀 값이라 띠의 두께가 어디서나 같습니다.">
 </picture>
 
-안쪽 모서리 = 바깥쪽 모서리 − 간격. 그러면 두 곡선의 중심이 같아지고 띠의 두께가 일정합니다.
+안쪽 모서리 = 바깥쪽 모서리 − 간격. 두 곡선의 중심이 같아 띠의 두께가 일정합니다.
+
+<!-- end of the row -->
 
 ### 화면 아래쪽
 
@@ -129,25 +143,37 @@ iPhone SE에는 홈 버튼이 있고 iOS 27이 실행됩니다. 앞의 네 가�
 
 **화면 모서리를 따라가는 도형은 각진 화면에서 따로 살펴야 합니다.** `ConcentricRectangle`은 각진 모서리도 그대로 따르므로 둥글던 카드가 딱딱한 상자가 됩니다. `ConcentricRectangle(corners: .concentric(minimum: 20))`처럼 최소 반지름을 지정하고, 값은 다른 카드의 반지름과 같게 합니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/square-corner-round-avoid-dark.png">
   <img src="../figures/square-corner-round-avoid.png" width="420" alt="피할 예. 화면 모서리가 둥근 iPhone의 대화 아래쪽입니다. Message 입력란이 위의 메시지와 같은 선에 맞춰져 있고, 둥근 끝이 화면의 곡선에 거의 닿습니다.">
-</picture>&ensp;
+</picture>
+
+입력란이 메시지와 같은 선에 맞춰져 있지만, 둥근 끝이 화면의 곡선에 거의 닿습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/square-corner-round-prefer-dark.png">
   <img src="../figures/square-corner-round-prefer.png" width="420" alt="권장. 같은 대화입니다. Message 입력란이 안쪽과 위로 같은 만큼 옮겨져 모서리에서도 간격이 넉넉합니다.">
 </picture>
 
+입력란을 안쪽과 위로 같은 만큼 옮겨 모서리에서도 간격이 넉넉합니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/square-corner-square-avoid-dark.png">
   <img src="../figures/square-corner-square-avoid.png" width="420" alt="피할 예. 화면 모서리가 각진 iPhone SE의 같은 대화입니다. 점선은 메시지가 시작하는 위치입니다. Message 입력란이 점선보다 조금 안쪽에서 시작해 맞을 듯 말 듯 어긋납니다.">
-</picture>&ensp;
+</picture>
+
+화면 모서리가 각지면 입력란을 안쪽으로 옮길 까닭이 없습니다. 여기서는 메시지가 시작하는 점선보다 조금 안쪽에서 시작해 맞을 듯 말 듯 어긋납니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/square-corner-square-prefer-dark.png">
   <img src="../figures/square-corner-square-prefer.png" width="420" alt="권장. iPhone SE의 같은 대화입니다. Message 입력란이 메시지처럼 점선에서 시작하고, 아래 간격이 옆 간격과 같습니다.">
 </picture>
 
-화면 모서리가 둥글면 입력란을 안쪽으로 옮겨야 합니다. 각진 모서리에서는 그럴 필요가 없으므로 메시지와 같은 선에 맞춥니다.
+입력란이 메시지처럼 점선에서 시작합니다. 아래 간격도 옆 간격과 같습니다.
+
+<!-- end of the row -->
 
 거리는 안전 영역이 아니라 화면 가장자리에서 잽니다. SwiftUI는 안전 영역을 자동으로 더하므로, 바가 아래쪽 안전 영역은 무시하고 키보드는 무시하지 않게 합니다. 키보드가 열려 있으면 아래쪽 거리는 키보드 위쪽 끝에서 잽니다.
 
@@ -163,16 +189,23 @@ iPhone SE에는 홈 버튼이 있고 iOS 27이 실행됩니다. 앞의 네 가�
 
 확인하려면 모서리가 둥근 화면과 iPhone SE에서 키보드를 닫고 열며 실행해 보세요. 그런 다음 화면을 캡처한 이미지에 둥근 끝마다 원을 그립니다. 번갈아 나타나는 바들의 중심이 한 점에 모이나요? 옆 간격이 아래 간격과 같은가요? 이어서 다른 바에서 중심을 가져온 바의 높이를 바꿔 봅니다. 모서리 쪽 간격이 그대로라면 중심이 아니라 간격을 숫자로 적어 넣은 것입니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/screen-corner-avoid-dark.png">
   <img src="../figures/screen-corner-avoid.png" width="420" alt="피할 예. iPhone 화면의 왼쪽 아래 모서리를 확대해 두 번 보여 줍니다. 위에는 시스템의 탭 바가 있고, 둥근 끝에 반원이, 그 중심의 위아래에 점선이 그려져 있습니다. 아래에는 가장자리와의 간격은 같지만 높이가 더 낮은 검색란이 있습니다. 둥근 끝의 중심이 점선에서 벗어나 모서리에 더 가깝습니다.">
-</picture>&ensp;
+</picture>
+
+검색란은 탭 바보다 높이가 낮은데 가장자리와의 간격은 같습니다. 그래서 둥근 끝의 중심이 점선에서 벗어나 모서리 쪽으로 치우칩니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/screen-corner-prefer-dark.png">
   <img src="../figures/screen-corner-prefer.png" width="420" alt="권장. 같은 모서리입니다. 검색란이 옆과 아래에서 같은 만큼 가장자리와 더 떨어져 있습니다. 둥근 끝의 중심이 점선의 두 부분 사이, 곧 탭 바의 중심과 똑같은 자리에 있습니다.">
 </picture>
 
-둥근 끝의 중심은 제자리에 두세요. 바의 높이가 낮을수록 간격은 넓어집니다.
+둥근 끝의 중심이 탭 바와 똑같이 점선 위에 있습니다. 검색란의 높이가 낮은 만큼 가장자리와의 간격이 옆과 아래에서 똑같이 넓어집니다.
+
+<!-- end of the row -->
 
 ## 레이어
 
@@ -200,16 +233,37 @@ iPhone SE에는 홈 버튼이 있고 iOS 27이 실행됩니다. 앞의 네 가�
 - **손잡이는 예외입니다.** 트랙 위에서 움직이는 손잡이는 트랙에 가까이 붙어 있으므로 작은 그림자 `grip`을 씁니다.
 - **다크 모드에서는 밝기가 그림자를 돕습니다.** 다크 모드에서는 그림자가 [잘 보이지 않으므로](https://atlassian.design/foundations/elevation) 위에 있는 것일수록 [더 밝습니다](https://developer.apple.com/design/human-interface-guidelines/dark-mode).
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/shadow-avoid-dark.png">
-  <img src="../figures/shadow-avoid.png" width="420" alt="피할 예. 파일 목록 위에 뜬 Rename, Move to, Download, Delete 메뉴를 라이트와 다크로 보여 줍니다. 회색 테두리와 짙고 좁은 그림자가 메뉴 둘레에 딱딱한 가장자리를 두 겹으로 만듭니다.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/shadow-prefer-dark.png">
-  <img src="../figures/shadow-prefer.png" width="420" alt="권장. 같은 메뉴를 라이트와 다크로 보여 줍니다. 가는 선이 가장자리를 나타내고, 그림자는 아주 넓고 옅어서 거의 눈에 띄지 않습니다. 다크에서는 더 밝은 면이 메뉴를 구분해 줍니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/shadow-avoid-light-dark.png">
+  <img src="../figures/shadow-avoid-light.png" width="420" alt="피할 예. 라이트 테마의 파일 목록 위에 Rename, Move to, Download, Delete 메뉴가 떠 있습니다. 회색 테두리와 짙고 좁은 그림자가 메뉴 둘레에 딱딱한 가장자리를 두 겹으로 만듭니다.">
 </picture>
 
-좁은 그림자는 메뉴 둘레에 가장자리를 하나 더 만듭니다. 넓고 옅은 그림자는 거의 눈에 띄지 않으면서 메뉴를 띄워 줍니다.
+테두리가 이미 있는데 좁은 그림자가 가장자리를 하나 더 만듭니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/shadow-prefer-light-dark.png">
+  <img src="../figures/shadow-prefer-light.png" width="420" alt="권장. 라이트 테마의 같은 메뉴입니다. 가는 선이 가장자리를 나타내고, 그림자는 아주 넓고 옅어서 거의 눈에 띄지 않습니다.">
+</picture>
+
+넓고 옅은 그림자는 거의 눈에 띄지 않으면서 메뉴를 띄워 줍니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/shadow-avoid-dark-theme-dark.png">
+  <img src="../figures/shadow-avoid-dark-theme.png" width="420" alt="피할 예. 다크 테마의 같은 메뉴입니다. 회색 테두리가 메뉴 둘레에 딱딱한 가장자리를 만듭니다.">
+</picture>
+
+다크에서는 회색 테두리가 도드라져 메뉴 둘레가 딱딱해 보입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/shadow-prefer-dark-theme-dark.png">
+  <img src="../figures/shadow-prefer-dark-theme.png" width="420" alt="권장. 다크 테마의 같은 메뉴이며 회색 테두리가 없습니다. 아래 목록보다 밝은 면이 메뉴를 구분해 줍니다.">
+</picture>
+
+다크에서는 더 밝은 면이 메뉴를 구분해 줍니다. 회색 테두리가 필요 없습니다.
+
+<!-- end of the row -->
 
 ## 블러
 

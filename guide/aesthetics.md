@@ -20,16 +20,23 @@ A screen can answer every question and still look careless. People [judge the ca
 
 **Correct by eye last, and by little.** Start from the tokens, then make [minor changes](https://atlassian.design/foundations/spacing) where they do not look right. [Try, compare and discard](https://developer.apple.com/design/human-interface-guidelines/design-principles) what does not work.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/restraint-avoid-dark.png">
   <img src="figures/restraint-avoid.png" width="420" alt="Avoid. A reading list of four books, each on a card with a shadow. Large bright tags say Novel, Memoir or Story, and the dates are strong, so names, tags and dates all ask to be read first.">
-</picture>&ensp;
+</picture>
+
+Cards, loud tags and strong dates compete with the names of the books. Everything asks to be read first.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/restraint-prefer-dark.png">
   <img src="figures/restraint-prefer.png" width="420" alt="Prefer. The same four books as rows set apart by space alone. The kind is the first word of the gray line below each name and keeps its color, blue for Novel, orange for Memoir and green for Story. The names are read first.">
 </picture>
 
 Without the cards and the loud tags, the names come first. Every fact is still there, and each kind keeps its color.
+
+<!-- end of the row -->
 
 ## Restraint
 
@@ -85,16 +92,23 @@ Empty space [has a purpose](https://www.nngroup.com/articles/aesthetic-minimalis
 - **Start text at one leading edge.** Most websites benefit from [text aligned at the start](https://designsystem.digital.gov/components/typography/) throughout. Centered text has its place too.
 - **Give a quiet screen contrast.** If everything has [the same importance](https://atlassian.design/foundations/spacing), people do not know where to look. Rank [with gray first](hierarchy.md#rank-with-gray-first), then with size and space.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/tension-avoid-dark.png">
   <img src="figures/tension-avoid.png" width="420" alt="Avoid. A week of listening. December 14–20, 6 h 40 min and the four shows have one text size and the same gaps between them, so nothing leads.">
-</picture>&ensp;
+</picture>
+
+The week, the total and the shows have one text size and the same gaps, so nothing leads.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/tension-prefer-dark.png">
   <img src="figures/tension-prefer.png" width="420" alt="Prefer. The same week. 6 h 40 min is the largest text, the week stands close above it in small gray text, and the list of four shows follows after one wide gap.">
 </picture>
 
 One large number, with its week small above it, and one wide gap give the quiet screen a point.
+
+<!-- end of the row -->
 
 ## One family
 
@@ -164,16 +178,23 @@ Then correct the cause and leave what was not wrong as it is, which is a decisio
 
 Do not replace this with a score. In one study, a calculated symmetry followed people's ratings, but [a calculated balance did not](https://doi.org/10.14236/ewic/HCI2016.25).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/critique-avoid-dark.png">
-  <img src="figures/critique-avoid.png" width="420" alt="Avoid. A podcast episode, Why harbors move, with three numbered faults. 1: the gap between the title and Small Maps, Dec 18 is almost as wide as the one before the player. 2: the play symbol is centered by its box, so it looks too far left in its button. 3: the gray group of settings has a line around its fill.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/critique-prefer-dark.png">
-  <img src="figures/critique-prefer.png" width="420" alt="Prefer. The same page with the same three places corrected. 1: the show stands close to its title, and the player follows after a clearly wider gap. 2: the play symbol looks centered. 3: the group of settings has only its fill.">
+  <img src="figures/critique-avoid.png" width="420" alt="Avoid. A podcast episode, Why harbors move, with three faults. The gap between the title and Small Maps, Dec 18 is almost as wide as the one before the player. The play symbol is centered by its box, so it looks too far left in its button. The gray group of settings has a line around its fill.">
 </picture>
 
-“It looks unfinished” becomes three causes: 1 two gaps that are almost equal, 2 a play symbol that looks off center, 3 an edge drawn twice. Each needs one correction.
+“It looks unfinished” has three causes here: the gaps above and below Small Maps are almost equal, the play symbol looks off center, and the settings have a line around their fill.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/critique-prefer-dark.png">
+  <img src="figures/critique-prefer.png" width="420" alt="Prefer. The same page with the same three places corrected. The show stands close to its title, and the player follows after a clearly wider gap. The play symbol looks centered. The group of settings has only its fill.">
+</picture>
+
+Each cause needed one correction. Small Maps stands closer to its title than to the player, the play symbol looks centered, and the settings have only their fill.
+
+<!-- end of the row -->
 
 ## Platform considerations
 

@@ -26,16 +26,23 @@ The [plan](planning.md) names the first, second and third answer. This chapter t
 
 **Keep the order when the text grows.** With larger text, the [ranks stay](https://developer.apple.com/design/human-interface-guidelines/typography) and the most important things stay near the top.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/hierarchy-kind-or-answer-avoid-dark.png">
   <img src="figures/hierarchy-kind-or-answer-avoid.png" width="420" alt="Avoid. A library page for My Ántonia. The strong words are Status, Branch and Shelf. Below them stand On the shelf, Central and 813 CAT in gray.">
-</picture>&ensp;
+</picture>
+
+The strong words Status, Branch and Shelf only name three kinds of facts. The answers stand below them in gray.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/hierarchy-kind-or-answer-prefer-dark.png">
   <img src="figures/hierarchy-kind-or-answer-prefer.png" width="420" alt="Prefer. The same page. One strong title says On the shelf in Central, and below it stands Shelf 813 CAT.">
 </picture>
 
-Status, Branch and Shelf name three kinds of facts. On the shelf in Central says that the book is there, and where.
+On the shelf in Central says that the book is there, and where.
+
+<!-- end of the row -->
 
 ## Decide the ranks
 
@@ -112,14 +119,30 @@ A month contains days, and a day contains times. So a month, a day and a time do
 
 If people choose one of the values, the chosen one can be the title of its group, as in `Wednesday, December 23` above a row of days. It then holds the month. Choosing a day and choosing a time stay two parts.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/hierarchy-contained-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/hierarchy-contained-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/hierarchy-contained-dark.png">
-  <img src="figures/hierarchy-contained.png" width="860" alt="A list of events at a library, three times. Avoid: every row has the name and the whole date, such as Wed, December 23, 2:30 PM, in the same black. Prefer: December and January are titles, the day stands once at the left with its weekday below, and each event says only its time. Everything is black. Best: the same places, but only the names and the numbers of the days are black. The months are gray, and the weekdays and times are a paler gray.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/hierarchy-contained-avoid-dark.png">
+  <img src="figures/hierarchy-contained-avoid.png" width="420" alt="Avoid. A list of events at a library. Every row has the name and the whole date, such as Wed, December 23, 2:30 PM, in the same black.">
 </picture>
 
-Place shows what belongs together. Gray then shows what to read first: the name and the day, and only then the month, the weekday and the time.
+Every row repeats the month and the day, and all words have the same color. To find what differs, people read the same words again and again.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/hierarchy-contained-prefer-dark.png">
+  <img src="figures/hierarchy-contained-prefer.png" width="420" alt="Prefer. The same events. December and January are titles, the day stands once at the left with its weekday below, and each event says only its time. Everything is black.">
+</picture>
+
+Place shows what belongs together: the month and the day are said once, and each event adds only its time. But everything has the same color, so nothing says what to read first.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/hierarchy-contained-best-dark.png">
+  <img src="figures/hierarchy-contained-best.png" width="420" alt="Best. The same events in the same places, but only the names and the numbers of the days are black. The months are gray, and the weekdays and times are a paler gray.">
+</picture>
+
+Gray adds the order of reading. The name and the day come first, and only then the month, the weekday and the time.
+
+<!-- end of the row -->
 
 ## Rank with gray first
 
@@ -173,16 +196,23 @@ Then give every other text its look. The parts use the roles like this:
 
 Pale text still has to be [readable](color.md#contrast).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/hierarchy-quiet-first-avoid-dark.png">
   <img src="figures/hierarchy-quiet-first-avoid.png" width="420" alt="Avoid. A December budget. $120 left is much larger than any other text, but the names Groceries, Home, Eating out, Subscriptions and Transport are strong as well.">
-</picture>&ensp;
+</picture>
+
+The number has grown, but five strong names still compete with it. Size alone does not quiet them.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/hierarchy-quiet-first-prefer-dark.png">
   <img src="figures/hierarchy-quiet-first-prefer.png" width="420" alt="Prefer. The same budget. $120 left has the normal size of a title, and the five names are regular and muted. The number leads.">
 </picture>
 
-Making the number larger does not quiet five strong names. Once they step back, it leads at its normal size.
+The names step back, and the number leads at its normal size.
+
+<!-- end of the row -->
 
 ## Numbers and their units
 

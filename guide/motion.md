@@ -43,16 +43,93 @@ Switching tabs, opening a screen, raising a sheet, opening a menu, turning a swi
 
 **See it in the tab bar of iOS.** In an empty app on iOS 27, the mark lifts off the bar as soon as a finger rests on it. It follows the finger, enlarges the symbol it passes and settles where the finger lets go. A copy made from watching a quick tap would only move a gray shape, and only after the finger has let go. It would lose what answers the finger. So study a component with a slow press and a drag, not only with a tap.
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-avoid-dark.png">
-  <img src="figures/system-tab-bar-avoid.png" width="420" alt="Avoid. Six moments of a copied tab bar with Files, Reviews and Messages. While a finger rests on Files, is dragged and is held over Messages, nothing changes. Only after it lets go does a gray shape slide across the bar, while the two screens above fade into each other.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-prefer-dark.png">
-  <img src="figures/system-tab-bar-prefer.png" width="420" alt="Prefer. The same six moments of the tab bar of iOS. As soon as the finger rests on Files, the mark lifts off the bar and enlarges the symbol. It follows the finger between Files and Reviews and on to Messages. When the finger lets go, the screen above has already changed, without a fade, and the mark settles back into the bar.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-rest-avoid-dark.png">
+  <img src="figures/system-tab-bar-rest-avoid.png" width="420" alt="Avoid. A copied tab bar with Files, Reviews and Messages. Files is chosen and stands on a gray shape.">
 </picture>
 
-The bar of the system answers the finger the whole way. The copy only plays a movement when it is over. The pictures are about the bar. What the screens above it do is said [below](#from-one-tab-to-another).
+**At rest.** Files is chosen and stands on a gray shape. Nothing tells yet how the bar answers a finger.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-rest-prefer-dark.png">
+  <img src="figures/system-tab-bar-rest-prefer.png" width="420" alt="Prefer. The tab bar of iOS with Files, Reviews and Messages. Files is chosen and marked.">
+</picture>
+
+**At rest.** Files is chosen, and its mark lies in the bar. It will move as soon as a finger touches it.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-press-avoid-dark.png">
+  <img src="figures/system-tab-bar-press-avoid.png" width="420" alt="Avoid. A finger rests on Files in the copied tab bar. The bar looks the same as before the touch.">
+</picture>
+
+**A finger rests on Files.** Nothing changes, so the bar does not show that it felt the touch.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-press-prefer-dark.png">
+  <img src="figures/system-tab-bar-press-prefer.png" width="420" alt="Prefer. A finger rests on Files in the tab bar of iOS. The mark has lifted off the bar and enlarges the symbol.">
+</picture>
+
+**A finger rests on Files.** The mark lifts off the bar at once and enlarges the symbol, so people see that the bar felt the touch.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-drag-avoid-dark.png">
+  <img src="figures/system-tab-bar-drag-avoid.png" width="420" alt="Avoid. The finger has been dragged between Files and Reviews in the copied tab bar. The gray shape still lies under Files.">
+</picture>
+
+**Dragged between two tabs.** The finger has moved, but the gray shape still lies under Files.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-drag-prefer-dark.png">
+  <img src="figures/system-tab-bar-drag-prefer.png" width="420" alt="Prefer. The finger has been dragged between Files and Reviews in the tab bar of iOS. The raised mark is below the finger, between the two tabs.">
+</picture>
+
+**Dragged between two tabs.** The mark follows the finger, even halfway between Files and Reviews.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-hold-avoid-dark.png">
+  <img src="figures/system-tab-bar-hold-avoid.png" width="420" alt="Avoid. The finger is held over Messages in the copied tab bar. The gray shape still lies under Files.">
+</picture>
+
+**Held over the last tab.** The finger is on Messages, and the bar still marks Files.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-hold-prefer-dark.png">
+  <img src="figures/system-tab-bar-hold-prefer.png" width="420" alt="Prefer. The finger is held over Messages in the tab bar of iOS. The raised mark lies over Messages and enlarges its symbol.">
+</picture>
+
+**Held over the last tab.** The mark has come along to Messages and enlarges it, so people see what they get before they let go.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-release-avoid-dark.png">
+  <img src="figures/system-tab-bar-release-avoid.png" width="420" alt="Avoid. The finger has let go of the copied tab bar. The gray shape is sliding across the bar and lies under Reviews, while the two screens above fade into each other and their words overlap.">
+</picture>
+
+**Let go.** Only now does the gray shape slide across the bar, while the two screens above fade into each other. What the screens above a tab bar do is said [below](#from-one-tab-to-another).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-release-prefer-dark.png">
+  <img src="figures/system-tab-bar-release-prefer.png" width="420" alt="Prefer. The finger has let go of the tab bar of iOS. The mark on Messages is settling back into the bar, and the screen above has already changed to a message.">
+</picture>
+
+**Let go.** The screen above has already changed, without a fade, and the mark settles back into the bar.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-end-avoid-dark.png">
+  <img src="figures/system-tab-bar-end-avoid.png" width="420" alt="Avoid. The copied tab bar at rest again. The gray shape lies under Messages, and the screen above shows a message.">
+</picture>
+
+**At rest again.** Messages is chosen, but the bar played its movement only after the finger was gone.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/system-tab-bar-end-prefer-dark.png">
+  <img src="figures/system-tab-bar-end-prefer.png" width="420" alt="Prefer. The tab bar of iOS at rest again. The mark lies in the bar under Messages, and the screen above shows a message.">
+</picture>
+
+**At rest again.** The mark lies in the bar under Messages. The bar answered the finger the whole way.
+
+<!-- end of the row -->
 
 So go through these in order, and stop at the first that does the job:
 
@@ -137,23 +214,44 @@ The surface can show it in three ways: its size, a dimmer and its opacity. Choos
 - **In a card with a button inside, only the one under the finger answers.** The other did not get the press.
 - **A tap that people feel does not replace it.** An ordinary press [needs none of its own](#let-people-feel-it).
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/press-signs-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/press-signs-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-dark.png">
-  <img src="figures/press-signs.png" width="860" alt="Five controls, each at rest, held and coming back. Held, the gray button is smaller and its fill stands out more, the main button is smaller and its fill stands out less, and the card with a picture of the week goes down as a whole. Behind the symbol a fill appears. In the row only the fill changes and the words stay where they are. Coming back, each is on its way to how it was.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-buttons-dark.png">
+  <img src="figures/press-signs-buttons.png" width="420" alt="A gray button and the main button, each at rest, held and coming back. Held, both are smaller. The fill of the gray button stands out more, and the fill of the main button stands out less. Coming back, each is on its way to how it was.">
 </picture>
+
+Both buttons get smaller under the finger. The gray fill stands out more and the dark one less, so the press can be seen on each.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-card-dark.png">
+  <img src="figures/press-signs-card.png" width="420" alt="A card with a picture of the week and the total 6 h 40 min, at rest, held and coming back. Held, the card goes down as a whole: the bars and the total get smaller with it, and its fill stands out more. Coming back, it is on its way to how it was.">
+</picture>
+
+The card goes down as one piece. The bars and the total get smaller together with the surface they are on.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-bare-dark.png">
+  <img src="figures/press-signs-bare.png" width="420" alt="A symbol and a row, each at rest, held and coming back. At rest neither has a fill. Held, a fill appears behind the symbol. In the row only the fill changes, and the words stay where they are. Coming back, each is on its way to how it was.">
+</picture>
+
+Neither has a surface until it is pressed, so a fill appears. The words of the row stay where they are.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-opacity-avoid-dark.png">
   <img src="figures/press-signs-opacity-avoid.png" width="420" alt="Avoid. A gray Comment button at rest, held and coming back. Held, it only loses a little opacity. Its word is slightly weaker, but the ground shows through a fill of nearly the same color, so the surface looks the same all three times.">
-</picture>&ensp;
+</picture>
+
+Only the opacity changes. The gray button is nearly the color of the ground, so it seems not to have noticed the press.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/press-signs-opacity-prefer-dark.png">
   <img src="figures/press-signs-opacity-prefer.png" width="420" alt="Prefer. The same Comment button. Held, it is smaller and its fill stands out more, and coming back it is between the two.">
 </picture>
 
-Each control goes down in the way it is made. With opacity alone, a gray button that is nearly the color of the ground seems not to have noticed the press.
+The same gray button gets smaller and its fill stands out more, so the press is seen at once.
+
+<!-- end of the row -->
 
 ### Keep a quick tap visible
 
@@ -240,14 +338,44 @@ The rule for the scale, the 0.1 s and the choice of signs are decisions of this 
 
 Report a movement with its strip or its recording, never with a picture of the end. On the web, hold a press with the mouse button down: a touch that a script sends may not show the pressed look. You can also pause `document.getAnimations()` and set `currentTime` to look at single moments.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/film-strip-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/film-strip-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-dark.png">
-  <img src="figures/film-strip.png" width="860" alt="Three strips of the same change, from the list Up next to the episode Onions, slowly, at 0, 50, 100 and 150 ms and at the end. The first and the last frames are the same in all three. Prefer: in the first strip the episode slides in over the list. Avoid: in the second it is there at 50 ms with nothing in between, and in the third both screens are gone at 100 ms.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-start-dark.png">
+  <img src="figures/film-strip-start.png" width="420" alt="The first frame, before the change, the same in all three strips. The list Up next with The draft nobody read and Onions, slowly.">
 </picture>
 
-The first and the last pictures are the same. Only the frames between them show which change people can follow.
+**0 ms.** The list before the change. All three changes start from this picture.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-prefer-dark.png">
+  <img src="figures/film-strip-prefer.png" width="420" alt="Prefer, it slides. At 50, 100 and 150 ms the episode Onions, slowly comes in from the right over the list Up next, which moves away to the left. In each frame a larger part of the episode is there.">
+</picture>
+
+The episode comes in over the list, a little further in each frame. People can follow where it comes from and where the list goes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-avoid-jumps-dark.png">
+  <img src="figures/film-strip-avoid-jumps.png" width="420" alt="Avoid, it jumps. The episode Onions, slowly is already complete at 50 ms, and the frames at 100 and 150 ms look the same.">
+</picture>
+
+At 50 ms the episode is already there, and nothing changes after that. No frame shows how the list became the episode.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-avoid-empty-dark.png">
+  <img src="figures/film-strip-avoid-empty.png" width="420" alt="Avoid, it goes through nothing. At 50 ms the list Up next is half gone, at 100 ms the screen is empty, and at 150 ms the episode Onions, slowly is half there.">
+</picture>
+
+At 100 ms both screens are gone. The list has left before the episode comes, so nothing leads from one to the other.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/film-strip-end-dark.png">
+  <img src="figures/film-strip-end.png" width="420" alt="The last frame, the same in all three strips. The episode Onions, slowly, with Kitchen Chemistry, 18 min and the button Play.">
+</picture>
+
+**End.** All three changes also end alike. The first and the last picture alone cannot tell which one people can follow.
+
+<!-- end of the row -->
 
 ## Spring or curve
 
@@ -286,16 +414,23 @@ These cases are easy to get wrong. The sheet, the menu and the switch are ones y
 | A setting is turned on | `move` for the knob, `fade` for the track | [One movement for the shape and another for the color](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md), because color should not swing past |
 | A price changes with the chosen size | It counts on | It is still the price, and [the count shows that it changed](https://developer.apple.com/design/human-interface-guidelines/live-activities) |
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/curve-and-spring-avoid-dark.png">
   <img src="figures/curve-and-spring-avoid.png" width="420" alt="Avoid. The place of a sheet over time. It opens, is caught at 200 ms, is pulled down and let go at 460 ms. There the line bends: the curve leave starts from rest, so the sheet nearly stops before it goes on. A dotted line shows where the hand was going.">
-</picture>&ensp;
+</picture>
+
+Where the hand lets go, the line bends. The curve starts again from rest, so the sheet nearly stops before it goes on.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/curve-and-spring-prefer-dark.png">
   <img src="figures/curve-and-spring-prefer.png" width="420" alt="Prefer. The same sheet, caught and let go at the same moments. The line leaves the hand along the dotted one, without a bend, because the spring starts with the speed of the hand, and the sheet is out of sight sooner.">
 </picture>
 
-Where the hand lets go, the curve starts again from rest. The spring goes on as fast as the hand.
+The line goes on along the dotted one, without a bend. The spring starts as fast as the hand was, so the sheet is also out of sight sooner.
+
+<!-- end of the row -->
 
 ### Acceleration
 
@@ -351,16 +486,51 @@ These five questions describe one interaction. For the hand-over, name [each ele
 | Delete an album | The button shrinks | The album fades while the others close the gap, [as feedback for the deletion](https://developer.apple.com/design/human-interface-guidelines/collections) | An offer to undo | Undo: the gap opens and the album comes back [into sight](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo) in it |
 | Save a document | The button shrinks | A spinner in [the button itself](https://developer.apple.com/design/human-interface-guidelines/buttons) | The document is saved | Failure: the reason stands [close to the problem](https://developer.apple.com/design/human-interface-guidelines/writing) |
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-avoid-dark.png">
-  <img src="figures/deleted-row-avoid.png" width="420" alt="Avoid. A list of episodes at 0, 50, 100 and 200 ms and at the end. At 50 ms Onions, slowly is already gone and the rows below stand in new places. Nothing shows which row went.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-prefer-dark.png">
-  <img src="figures/deleted-row-prefer.png" width="420" alt="Prefer. The same list at the same moments. Onions, slowly goes out of focus while its place closes, and How three villages agreed on where the river ends moves up below The draft nobody read. The end is the same.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-start-dark.png">
+  <img src="figures/deleted-row-start.png" width="420" alt="A list of episodes before the deletion: The draft nobody read, Onions, slowly, and How three villages agreed on where the river ends, and why one of them left. Each has its length and a button to remove it.">
 </picture>
 
-Without the steps between, people have to compare two lists to find out what is gone.
+**0 ms.** The list before Onions, slowly is removed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-avoid-50ms-dark.png">
+  <img src="figures/deleted-row-avoid-50ms.png" width="420" alt="Avoid. At 50 ms Onions, slowly is already gone and the rows below stand in new places. Nothing shows which row went.">
+</picture>
+
+**50 ms.** The row is already gone and the others stand in new places. To find out what is missing, people have to compare two lists.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-prefer-50ms-dark.png">
+  <img src="figures/deleted-row-prefer-50ms.png" width="420" alt="Prefer. At 50 ms Onions, slowly begins to go out of focus, and the row below it has moved up a little.">
+</picture>
+
+**50 ms.** Onions, slowly starts to go out of focus, so people see which row is leaving.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-prefer-100ms-dark.png">
+  <img src="figures/deleted-row-prefer-100ms.png" width="420" alt="Prefer. At 100 ms only a blurred trace of Onions, slowly is left. Its place is closing, and How three villages agreed on where the river ends moves up below The draft nobody read.">
+</picture>
+
+**100 ms.** Only a trace of the row is left. Its place closes while the rows below move up.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-prefer-200ms-dark.png">
+  <img src="figures/deleted-row-prefer-200ms.png" width="420" alt="Prefer. At 200 ms Onions, slowly is gone, and How three villages agreed on where the river ends has almost arrived below The draft nobody read.">
+</picture>
+
+**200 ms.** The row is gone and the others have almost arrived. People saw them move, so they know that these are the same rows.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/deleted-row-end-dark.png">
+  <img src="figures/deleted-row-end.png" width="420" alt="The list at the end: The draft nobody read, How three villages agreed on where the river ends, and why one of them left, and Wednesday, December 23.">
+</picture>
+
+**End.** The list ends the same with or without the steps between. Only those steps tell what is gone.
+
+<!-- end of the row -->
 
 ### When the device does the work
 
@@ -423,16 +593,37 @@ The kind of impact in each row is a decision of this guide.
 - **Animate only a change that people could have seen.** What is there when a screen opens simply stands there.
 - **If a second line joins one that stood alone in the middle,** the first moves up in the same movement, until both together have the middle.
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-avoid-dark.png">
-  <img src="figures/same-or-different-avoid.png" width="420" alt="Avoid. A control with 2 weeks ago and Last week above the week December 14–20 and its large total. At 80 ms the mark of the choice is on both words, half there on each.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-prefer-dark.png">
-  <img src="figures/same-or-different-prefer.png" width="420" alt="Prefer. The same control. At 80 ms one mark is on its way from Last week to 2 weeks ago. In both, the line December 14–20 goes out of focus and comes back as December 7–13, and the total counts from 6 h 40 min to 5 h 12 min.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-start-dark.png">
+  <img src="figures/same-or-different-start.png" width="420" alt="A control with 2 weeks ago and Last week. The mark is on Last week. Below it stand December 14–20 and the large total 6 h 40 min.">
 </picture>
 
-The mark is still the same mark, so it travels. The week is another week, so its dates are replaced through a blur.
+**0 ms.** Last week is chosen, and 2 weeks ago is about to be pressed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-avoid-80ms-dark.png">
+  <img src="figures/same-or-different-avoid-80ms.png" width="420" alt="Avoid. At 80 ms the mark of the choice is on both words, half there on each. Below, the line with the dates is out of focus and the total is counting.">
+</picture>
+
+**80 ms.** The mark is half there on both words, so for a moment two weeks seem to be chosen.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-prefer-80ms-dark.png">
+  <img src="figures/same-or-different-prefer-80ms.png" width="420" alt="Prefer. At 80 ms one mark is on its way from Last week to 2 weeks ago. Below, the line with the dates is out of focus and the total is counting.">
+</picture>
+
+**80 ms.** It is still the same mark, so it travels. The week is another week, so its dates are replaced through a blur.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/same-or-different-end-dark.png">
+  <img src="figures/same-or-different-end.png" width="420" alt="The mark is on 2 weeks ago. Below it stand December 7–13 and the total 5 h 12 min.">
+</picture>
+
+**End.** The dates are sharp again and the total has counted down to 5 h 12 min.
+
+<!-- end of the row -->
 
 ### Let a text come into focus
 
@@ -508,16 +699,37 @@ These cases are easy to get wrong:
 | Work goes on after the press | Let people leave, and finish it in the background | People expect a task they started [to go on without them](https://developer.apple.com/design/human-interface-guidelines/multitasking) |
 | The connection fails while there is older content | The older content stays, with a quiet label | [An alert](https://developer.apple.com/design/human-interface-guidelines/alerts) would only interrupt |
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-avoid-dark.png">
-  <img src="figures/transition-surface-avoid.png" width="420" alt="Avoid. The button Add a date opens a panel. At 80 ms the whole panel lies half transparent over the list of branches and over the button, whose words still show through beside Add December 23. The days leave out Fridays and Sundays, when the library is closed.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-prefer-dark.png">
-  <img src="figures/transition-surface-prefer.png" width="420" alt="Prefer. At 80 ms the button itself has grown to about two thirds of the width and height of the panel. Its old words are leaving, and the title and the days come into focus inside it. The end is the same.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-start-dark.png">
+  <img src="figures/transition-surface-start.png" width="420" alt="The page of the book My Ántonia with three branches of the library, and below them the button Add a date.">
 </picture>
 
-The surface goes on and its content is replaced, so people see that the panel is what the button became.
+**0 ms.** The button Add a date stands below the list of branches.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-avoid-80ms-dark.png">
+  <img src="figures/transition-surface-avoid-80ms.png" width="420" alt="Avoid. At 80 ms the whole panel lies half transparent over the list of branches and over the button, whose words still show through beside Add December 23.">
+</picture>
+
+**80 ms.** The whole panel lies half transparent over the list and the button. Their words show through each other, and nothing says that the panel came from the button.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-prefer-80ms-dark.png">
+  <img src="figures/transition-surface-prefer-80ms.png" width="420" alt="Prefer. At 80 ms the button itself has grown to about two thirds of the width and height of the panel. Its old words are leaving, and the title and the days come into focus inside it.">
+</picture>
+
+**80 ms.** The button itself grows and only its content is replaced, so people see that the panel is what the button became.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/transition-surface-end-dark.png">
+  <img src="figures/transition-surface-end.png" width="420" alt="The open panel with the title Wednesday, December 23, seven days and the button Add December 23. The days leave out Fridays and Sundays, when the library is closed.">
+</picture>
+
+**End.** The panel is open and shows only the days on which the library is open. It looks the same either way.
+
+<!-- end of the row -->
 
 ### Between a picture and a control
 

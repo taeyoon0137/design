@@ -37,16 +37,37 @@ For each needed fact of the plan, find what carries it now, and add what the las
 
 Films have [captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html), and recordings have [a transcript](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing). If one starts by itself, people can [stop it right there](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-avoid-dark.png">
-  <img src="figures/accessibility-carrier-avoid.png" width="420" alt="Avoid. A folder named Board with three files, once in color and once in gray. A green dot stands beside Budget 2027.xlsx, an orange one beside the Korean quarterly report and a red one beside Reader interviews.zip. In gray, three gray dots are left, and nothing says which file has a problem.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-prefer-dark.png">
-  <img src="figures/accessibility-carrier-prefer.png" width="420" alt="Prefer. The same folder in color and in gray. The line below Budget 2027.xlsx says Synced today, 9:20 AM. The Korean quarterly report has a tag Waiting at the end of its row, and Reader interviews.zip a red tag Failed. In gray, all of it can still be read.">
+  <img src="figures/accessibility-carrier-avoid.png" width="420" alt="Avoid. A folder named Board with three files. A green dot stands beside Budget 2027.xlsx, an orange one beside the Korean quarterly report and a red one beside Reader interviews.zip.">
 </picture>
 
-Without color, the dots no longer say which file failed. The words still do.
+**In color,** the dots are green, orange and red. That color alone says how each file is doing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-prefer-dark.png">
+  <img src="figures/accessibility-carrier-prefer.png" width="420" alt="Prefer. The same folder. The line below Budget 2027.xlsx says Synced today, 9:20 AM. The Korean quarterly report has a tag Waiting at the end of its row, and Reader interviews.zip a red tag Failed.">
+</picture>
+
+**In color,** words say how each file is doing. The red of **Failed** only adds to them.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-avoid-gray-dark.png">
+  <img src="figures/accessibility-carrier-avoid-gray.png" width="420" alt="Avoid. The folder with the dots, shown in gray. Three gray dots are left, and nothing says which file has a problem.">
+</picture>
+
+**Without color,** three gray dots are left. They no longer say which file failed.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-prefer-gray-dark.png">
+  <img src="figures/accessibility-carrier-prefer-gray.png" width="420" alt="Prefer. The folder with the words, shown in gray. Synced today, Waiting and Failed can all still be read.">
+</picture>
+
+**Without color,** the words can still be read, so it is clear which file failed.
+
+<!-- end of the row -->
 
 ## Work without a pointer
 
@@ -117,16 +138,30 @@ What people see is a [notice](controls.md#feedback) or the thing itself. What th
 
 **[Color](color.md#contrast) has the numbers for contrast.** Check them [in light and in dark mode](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision).
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-large-text-avoid-dark.png">
-  <img src="figures/accessibility-large-text-avoid.png" width="420" alt="Avoid. A settings list at normal size and with text at 200%. The large rows keep the name and the value side by side, and both sides of each row are cut off: Notifications beside Mentions only, and Password beside Changed Nov 2.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-large-text-prefer-dark.png">
-  <img src="figures/accessibility-large-text-prefer.png" width="420" alt="Prefer. The same list at normal size and with text at 200%. In the large rows the value stands below the name: Notifications, Mentions only, and Password, Changed Nov 2. All four are complete and the rows are taller.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-large-text-normal-dark.png">
+  <img src="figures/accessibility-large-text-normal.png" width="420" alt="A settings list at normal size. Notifications stands beside Mentions only, and Password beside Changed Nov 2, each complete in one line.">
 </picture>
 
-At 200%, the value moves below the name, and neither is shortened.
+The name and the value fit side by side, and nothing is cut off.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-large-text-avoid-dark.png">
+  <img src="figures/accessibility-large-text-avoid.png" width="420" alt="Avoid. The same list with text at 200%. The rows keep the name and the value side by side, and both sides of each row are cut off: Notifications beside Mentions only, and Password beside Changed Nov 2.">
+</picture>
+
+**With text at 200%,** the name and the value stay side by side, and both are cut off.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-large-text-prefer-dark.png">
+  <img src="figures/accessibility-large-text-prefer.png" width="420" alt="Prefer. The same list with text at 200%. The value stands below the name: Notifications, Mentions only, and Password, Changed Nov 2. All four are complete and the rows are taller.">
+</picture>
+
+**With text at 200%,** the value moves below the name. The rows grow, and neither is shortened.
+
+<!-- end of the row -->
 
 ## Keep it easy to follow
 

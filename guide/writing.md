@@ -54,16 +54,23 @@ A title is often followed by a line that says the same in other words, because t
 
 An empty place is a question of [layout](layout.md), not of words. [Hierarchy](hierarchy.md#let-each-title-do-a-job) says which titles a screen needs at all.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/say-it-once-avoid-dark.png">
   <img src="figures/say-it-once-avoid.png" width="420" alt="Avoid. A screen titled Bookings. Below the title stands Your 3 bookings at a glance, then a haircut, a dentist and a dinner, each with its day and time.">
-</picture>&ensp;
+</picture>
+
+The title says what these are, and the rows show how many. The line between them adds nothing.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/say-it-once-prefer-dark.png">
   <img src="figures/say-it-once-prefer.png" width="420" alt="Prefer. The same title and the same three rows, without the line between them.">
 </picture>
 
-The title says what they are, and the rows show how many. The line between them adds nothing.
+The rows follow the title directly. Without the line, nothing is missing.
+
+<!-- end of the row -->
 
 ## Introduce the product
 
@@ -128,16 +135,23 @@ Check [every word](#replace-words-nobody-uses) for its exact meaning: `goes easy
 
 *Poor:* [`Are you sure?`](https://www.nngroup.com/articles/confirmation-dialog/) with **Yes** and **No**.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/delete-question-avoid-dark.png">
   <img src="figures/delete-question-avoid.png" width="420" alt="Avoid. A dialog over the settings for data asks Are you sure? The buttons say No and Yes.">
-</picture>&ensp;
+</picture>
+
+Cover everything but the buttons. **No** and **Yes** do not say what people agree to.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/delete-question-prefer-dark.png">
   <img src="figures/delete-question-prefer.png" width="420" alt="Prefer. A dialog in the same place is titled Delete all records and says: 128 expenses will be gone. This cannot be undone. The buttons say Cancel and Delete.">
 </picture>
 
-Cover everything but the buttons. Only Cancel and Delete can still be answered.
+Cover everything but the buttons. **Cancel** and **Delete** can still be answered.
+
+<!-- end of the row -->
 
 ## Words that are not yours
 
@@ -158,21 +172,51 @@ An empty screen says [why it is empty and what people can do](https://www.carbon
 
 A short name can stand above the sentence, and the button stands with them. In SwiftUI, the [view for missing content](https://developer.apple.com/documentation/swiftui/contentunavailableview) is built this way: `No Mail`, then a sentence. The sentence says what the name does not: `저장한 장소 없음`, then `지도에서 별을 누르면 저장돼요.` Put [nothing important](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices) there, because it disappears.
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/empty-causes-avoid-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/empty-causes-avoid-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-avoid-dark.png">
-  <img src="figures/empty-causes-avoid.png" width="860" alt="Avoid. The list Want to read, empty for three causes: nothing was added yet, a search for Middelmarch found nothing, and the list failed to load. All three say only No results.">
-</picture>
+<!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/empty-causes-prefer-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/empty-causes-prefer-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-prefer-dark.png">
-  <img src="figures/empty-causes-prefer.png" width="860" alt="Prefer. The same three lists. The new one says: Books you save appear here, with the button Add book. The search says: No book matches “Middelmarch”, with Clear search. The failed one says: The list could not be loaded, with Try again.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-first-avoid-dark.png">
+  <img src="figures/empty-causes-first-avoid.png" width="420" alt="Avoid. The list Want to read is new, and nothing was added yet. It says only No results.">
 </picture>
 
-Three causes, three ways to go on.
+**Nothing added yet.** The words **No results** do not say what belongs here or how to begin.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-first-prefer-dark.png">
+  <img src="figures/empty-causes-first-prefer.png" width="420" alt="Prefer. The same new list says: Books you save appear here, with the button Add book.">
+</picture>
+
+**Nothing added yet.** The sentence says what appears here, and **Add book** begins the list.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-search-avoid-dark.png">
+  <img src="figures/empty-causes-search-avoid.png" width="420" alt="Avoid. A search for Middelmarch in the list Want to read found nothing. The list says only No results.">
+</picture>
+
+**A search without a match.** The screen says **No results** and offers no way on.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-search-prefer-dark.png">
+  <img src="figures/empty-causes-search-prefer.png" width="420" alt="Prefer. The same search says: No book matches “Middelmarch”, with the button Clear search.">
+</picture>
+
+**A search without a match.** The sentence names what was searched for, and **Clear search** takes the search away.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-failed-avoid-dark.png">
+  <img src="figures/empty-causes-failed-avoid.png" width="420" alt="Avoid. The list Want to read failed to load. It says only No results.">
+</picture>
+
+**A list that did not load.** With **No results**, nobody can tell that something went wrong.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/empty-causes-failed-prefer-dark.png">
+  <img src="figures/empty-causes-failed-prefer.png" width="420" alt="Prefer. The same list says: The list could not be loaded, with the button Try again.">
+</picture>
+
+**A list that did not load.** The sentence says what went wrong, and **Try again** is the way on.
+
+<!-- end of the row -->
 
 ## Errors
 

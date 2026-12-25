@@ -184,16 +184,31 @@ li.rule::after, li > .rule::after { inset-inline-start: calc(-1 * var(--design-s
 /* ---------- Pictures ---------- */
 
 .shots { max-width: 860px }
-.shots > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); align-items: start; gap: var(--design-space-5) var(--design-space-4) }
-.shots:not(.wide) > div:has(> :only-child) { grid-template-columns: minmax(0, 420px) }
-.shots.wide > div { grid-template-columns: minmax(0, 1fr) }
-@media (width >= 56rem) { .shots.tall:not(.on) > div { grid-template-columns: repeat(2, minmax(0, 1fr)) } }
-.grow { display: block; cursor: zoom-in } .on .grow { cursor: zoom-out }
-.grow img { transition: scale var(--design-motion-press) } .grow:active img { scale: var(--design-scale-press-wide) }
-.shots picture, .shots img { display: block }
-.shots img { width: 100%; height: auto; border-radius: var(--design-radius-md); background: var(--design-gray-3); color: var(--design-muted); font: var(--design-type-caption) }
-.shots:not(.wide) img { max-width: 420px }
-@media (width < 600px) { .shots.wide img { width: 100% } }
+.shots:not(.wide) > picture { max-width: 420px }
+.shots picture { display: block; overflow: clip; border-radius: var(--design-radius-md); background: var(--design-gray-3) }
+.shots img { display: block; width: 100%; height: auto; color: var(--design-muted); font: var(--design-type-caption) }
+
+/* Several pictures lie in a row, each with its own words below it. The edge of the next one shows that the row goes on. */
+.shots.row > div { --one: calc((100% - var(--design-space-4)) / 2); --tails: .5em; padding-block-end: var(--tails); margin-block-end: calc(-1 * var(--tails)); display: flex; align-items: start; gap: var(--design-space-4); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter, 0px); scrollbar-width: none }
+.shots.row > div > * { flex: 0 0 var(--one); min-width: 0; scroll-snap-align: start }
+.shots.row > div > figure { display: grid; gap: var(--design-gap-detail) }
+.shots.row figcaption { color: var(--design-muted); font: var(--design-type-body); text-wrap: pretty }
+.shots.row figcaption > strong { color: var(--design-text); font-weight: var(--design-font-weight-strong) }
+.shots.row.many > div { --one: calc((100% - 2 * var(--design-space-4)) / 2.2) }
+.shots.row.wide > div { --one: 90% }
+.shots.row.wide > div > figure:has(img[width="420"]) { flex-basis: 44% } /* a phone beside a wide window keeps its scale */
+.turn { display: flex; justify-content: end; max-width: none; margin: var(--design-space-2) calc((var(--design-size-symbol) * .64 - var(--design-size-control)) / 2) 0 0 }
+.turn[hidden] { display: none }
+.turn > :last-child > svg { rotate: 180deg }
+@media (hover: none) { .turn { display: none } } /* a finger moves the row itself */
+/* On the empty page a picture gets paler toward the end instead of being cut. On a phone the edge of the screen cuts it. */
+@media (width >= 56rem) { .shots.row > div { mask-image: linear-gradient(to right, transparent, #000 var(--before, 0px), #000 calc(100% - var(--after, 0px)), transparent) } }
+@media (width < 56rem) {
+  .shots.row > div { --gutter: var(--edge); margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge) }
+  .shots.row > div, .shots.row.many > div, .shots.row.wide > div { --one: min(88%, 420px) }
+}
+/* On a phone the ground beside the screens gives way, so what they show stays as large as before. */
+@media (width < 600px) { .shots img { width: 112%; max-width: none; margin-inline: -6% } }
 
 /* ---------- Tables of words ---------- */
 

@@ -6,67 +6,97 @@
 
 어느 앱의 홈페이지에는 앱 심벌과 문장 한 줄이 있고, 그 밖에는 거의 아무것도 없습니다. **About**을 누르면 앱을 소개하는 세 문단이 열립니다. 새 페이지를 불러오지도, 화면이 밀려 들어오지도 않습니다.
 
-이 사례를 본보기로 삼은 것은 이 지침의 결정입니다. 시간은 페이지에서 직접 쟀습니다. 효과가 있는 이유는 조사로 밝힌 사실이 아니라 이 지침의 해석입니다. 같은 내용을 다룬 문서가 있으면 링크를 달았습니다.
+## 제목이 글로 바뀌는 과정
+
+그림은 같은 변화를 일기 앱의 화면으로 옮긴 것입니다. 시간은 사례의 페이지에서 직접 쟀습니다.
+
+<!-- a row -->
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../figures/text-in-focus-avoid-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../../figures/text-in-focus-avoid-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../../figures/text-in-focus-avoid-dark.png">
-  <img src="../../figures/text-in-focus-avoid.png" width="860" alt="피할 예. 제목이 One line a day인 화면이 About 글로 바뀌는 세 장면입니다. 150ms에 제목과 문단 세 개가 겹쳐 있고, 양쪽 모두 반쯤 보입니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../../figures/case-about-scene-start-dark.png">
+  <img src="../../figures/case-about-scene-start.png" width="420" alt="버튼을 누르기 전의 Daybook 홈페이지입니다. 왼쪽 위에 이름, 오른쪽 위에 About이 있습니다. 가운데쯤에는 제목 One line a day.만 있고, 맨 아래에 Made in Harbor Street가 있습니다.">
 </picture>
+
+**누르기 전.** 문장 한 줄이 한가운데보다 조금 위에 홀로 있습니다. 글도 바로 이 자리에 나타납니다.
 
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../../figures/text-in-focus-prefer-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../../figures/text-in-focus-prefer-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../../figures/text-in-focus-prefer-dark.png">
-  <img src="../../figures/text-in-focus-prefer.png" width="860" alt="권장. 같은 화면입니다. 150ms에 제목이 흐려지는 중입니다. 700ms에 첫 문단은 또렷하고, 둘째 문단은 또렷해지는 중이며, 셋째 문단은 흔적만 보입니다. 끝 장면에서는 세 문단이 모두 또렷합니다. 이름, 버튼, 맨 아랫부분은 내내 제자리에 있고, 버튼의 글자만 About에서 Close로 바뀝니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../../figures/case-about-scene-title-leaves-dark.png">
+  <img src="../../figures/case-about-scene-title-leaves.png" width="420" alt="About을 누르고 150ms가 지났습니다. 제목 전체가 읽을 수 없을 만큼 흐리고 옅으며, 글은 아직 없습니다. About이 있던 자리에서 Close라는 글자가 또렷해지는 중입니다.">
 </picture>
 
-나가는 것은 한꺼번에 나갑니다. 들어오는 것은 읽는 순서대로 또렷해지므로, 마지막 글자가 아직 나타나는 동안에도 첫 글자는 읽을 수 있습니다.
+**제목이 사라질 때.** 0.3초 동안 전체가 한꺼번에 흐려집니다. 사라지는 글은 아무도 읽지 않으므로 순서가 필요 없습니다. 버튼의 글자는 구르듯 넘어가며 **Close**로 바뀝니다.
 
-## 일어나는 일
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../figures/case-about-scene-text-arrives-dark.png">
+  <img src="../../figures/case-about-scene-text-arrives.png" width="420" alt="누르고 700ms가 지났습니다. 제목은 사라졌습니다. 첫 문장은 또렷하고 그 아래로 갈수록 흐려지며, 셋째 문단은 흔적만 보입니다.">
+</picture>
 
-| 시점 | 제목 | 글 | 버튼 |
-| --- | --- | --- | --- |
-| **About**을 누를 때 | 0.3초 동안 전체가 한꺼번에 흐려집니다 | 아직 없습니다 | 글자가 구르듯 넘어가며 **Close**로 바뀝니다 |
-| 0.2초 뒤 | 흐리고 옅어서 읽을 수 없습니다 | 첫 단어가 또렷해지기 시작합니다 | **Close** |
-| 약 1.5초까지 | 사라졌습니다 | 단어가 9ms 간격으로 하나씩 뒤따르고, 단어마다 0.55초가 걸립니다 | **Close** |
-| 멈춘 뒤 | 사라졌습니다 | 평범한 글 하나입니다 | **Close** |
-| **Close**를 누를 때 | 바로 다시 또렷해집니다 | 0.3초 동안 전체가 한꺼번에 사라집니다 | 글자가 구르듯 넘어가며 **About**으로 돌아갑니다 |
+**글이 나타날 때.** 제목을 더 읽을 수 없게 되는 0.2초 뒤에 시작합니다. 단어가 9ms 간격으로 뒤따르고 단어마다 0.55초가 걸립니다. 이 순서가 시선을 글의 첫머리로 이끕니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../figures/case-about-scene-at-rest-dark.png">
+  <img src="../../figures/case-about-scene-at-rest.png" width="420" alt="변화가 끝난 모습입니다. 세 문단이 모두 또렷하고, 문단마다 진한 문장으로 시작합니다. 이름과 Close, 맨 아랫부분은 처음과 같은 자리에 있습니다.">
+</picture>
+
+**멈춘 뒤.** 약 1.5초가 지나면 평범한 글 하나가 되고 아무것도 움직이지 않습니다. 이름과 버튼, 페이지 아래쪽이 제자리에 있어 같은 페이지에 있다는 것을 알 수 있습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../figures/case-about-scene-way-back-dark.png">
+  <img src="../../figures/case-about-scene-way-back.png" width="420" alt="Close를 누르고 200ms가 지났습니다. 제목은 거의 다시 또렷해졌고, 세 문단은 그 뒤에서 모두 똑같이 옅은 흔적만 남았습니다. 버튼의 글자는 About입니다.">
+</picture>
+
+**돌아갈 때.** **Close**는 **About**이 있던 자리, 포인터 바로 아래에 있습니다. 글은 0.3초 동안 한꺼번에 사라지고 제목은 바로 다시 또렷해집니다.
+
+<!-- end of the row -->
 
 ## 효과가 있는 이유
 
-1. **페이지 전체에 규칙이 하나뿐입니다.** 아직 나타나지 않은 것과 이미 사라진 것은 흐립니다. 제목, 바, 글, 버튼의 글자가 처음부터 모두 이 규칙을 따릅니다.
-2. **글이 읽는 순서대로 나타납니다.** 첫 단어들이 또렷할 때 마지막 단어들은 아직 흔적만 보입니다. 이 순서가 시선을 글의 첫머리로 이끕니다. 단어는 [사람이 읽는 속도](https://gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf)보다 몇 배나 빨리 나타나므로 기다릴 일도 없습니다.
-3. **사라질 때는 한꺼번에 사라집니다.** 사라지는 글은 아무도 읽지 않으므로 순서가 필요 없고 시간도 덜 걸립니다.
-4. **어지럽게 겹치는 순간도, 텅 비는 순간도 없습니다.** 글은 제목을 더 읽을 수 없을 때 나타나기 시작합니다. 단순한 크로스페이드라면 중간에 두 글이 겹쳐 보입니다.
-5. **나머지는 그대로 있습니다.** 이름, 버튼, 페이지 아래쪽이 움직이지 않으므로 같은 페이지에 있다는 것을 알 수 있습니다. 컨트롤도 [예상할 수 있는 자리](https://developer.apple.com/design/human-interface-guidelines/design-principles)에 그대로 있습니다.
-6. **돌아가는 버튼이 포인터 바로 아래에 있습니다.** **Close**는 **About**이 있던 자리에 나타납니다. Esc 키를 누르거나 글 바깥을 클릭해도 닫힙니다.
-7. **진한 문장만 읽어도 충분합니다.** 문단마다 `text` 색의 진한 문장으로 시작합니다. 이 세 문장만 읽어도 어떤 앱인지 알 수 있습니다. 나머지는 `muted` 색이지만 여전히 [읽기 쉽습니다](../color.md#대비).
-8. **조용합니다.** 페이지에는 심벌 하나, 문장 한 줄, 글 하나가 있습니다. 풍부한 느낌은 이것들이 나타나고 사라지는 방식에서 나오고, 그 뒤로는 아무것도 움직이지 않습니다.
+이 사례를 본보기로 삼은 것은 이 지침의 결정입니다. 아래의 이유는 조사로 밝힌 사실이 아니라 이 지침의 해석입니다. 같은 내용을 다룬 문서가 있으면 링크를 달았습니다.
 
-## 완성도를 높이는 세부
+<!-- a row -->
 
-- **글은 한가운데보다 조금 위에 있습니다.** 앞서 있던 제목과 같은 비율만큼 올라가 있습니다. 이유는 [심미성](../aesthetics.md#시각-보정)에서 설명합니다.
-- **줄이 짧습니다.** 그래서 세 문단이 지금 바로 읽을 만한 분량으로 보입니다. 줄의 너비는 [타이포그래피](../typography.md)에 있습니다.
-- **창의 높이가 낮으면 글이 스크롤됩니다.** 바와 페이지 아래쪽에 가까워질수록 옅어지므로 [갑자기 잘리는 곳이 없습니다](../layout.md).
-- **도중에 되돌릴 수 있습니다.** 중간에 다시 누르면 그 순간 화면에 보이는 상태에서 이어집니다.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../figures/text-in-focus-avoid-dark.png">
+  <img src="../../figures/text-in-focus-avoid.png" width="420" alt="피할 예. 단순한 크로스페이드로 제목이 About 글로 바뀝니다. 150ms에 제목 One line a day.와 세 문단이 겹쳐 있고, 양쪽 모두 반쯤 보입니다.">
+</picture>
+
+단순한 크로스페이드에서는 중간에 제목과 글이 겹칩니다. 그 순간에는 어느 쪽도 읽기 어렵습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../../figures/text-in-focus-prefer-dark.png">
+  <img src="../../figures/text-in-focus-prefer.png" width="420" alt="권장. 같은 페이지의 700ms 모습입니다. 제목은 사라졌습니다. 첫 문단은 첫 단어부터 또렷해지고 있고, 둘째 문단은 흐리며, 셋째 문단은 흔적만 보입니다.">
+</picture>
+
+글이 보이기 전에 제목이 먼저 사라집니다. 마지막 단어가 아직 흔적일 때 첫 단어는 또렷해서 바로 읽기 시작할 수 있습니다.
+
+<!-- end of the row -->
+
+- **페이지 전체에 규칙이 하나뿐입니다.** 아직 나타나지 않은 것과 이미 사라진 것은 흐립니다. 제목, 바, 글, 버튼의 글자가 모두 이 규칙을 따릅니다. 풍부한 느낌은 이렇게 나타나고 사라지는 방식에서 나오므로 페이지 자체는 조용해도 됩니다.
+- **기다릴 필요가 없습니다.** 단어는 [사람이 읽는 속도](https://gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf)보다 몇 배나 빨리 나타납니다. 그래서 움직임이 끝나기 전에 읽기 시작할 수 있습니다.
+- **돌아가는 방법을 늘 알 수 있습니다.** 컨트롤이 [예상할 수 있는 자리](https://developer.apple.com/design/human-interface-guidelines/design-principles)에 그대로 있습니다. Esc 키를 누르거나 글 바깥을 클릭해도 닫힙니다.
+- **진한 문장만 읽어도 충분합니다.** 문단마다 `text` 색의 진한 문장으로 시작합니다. 이 세 문장만 읽어도 어떤 앱인지 알 수 있습니다. 나머지는 `muted` 색이지만 여전히 [읽기 쉽습니다](../color.md#대비).
+
+## 만들 때 어려운 곳
+
+- **글이 나타나기 시작하는 순간.** 너무 이르면 제목과 겹치고, 너무 늦으면 페이지가 잠시 텅 빕니다. 이 순간을 맞추는 규칙과 함수는 [모션](../motion.md#글이-차례로-또렷해지게-하기)에 있습니다.
+- **글의 높이.** 앞서 있던 제목과 같은 비율만큼 한가운데보다 위에 있습니다. 이유는 [심미성](../aesthetics.md#시각-보정)에서 설명합니다.
+- **줄의 길이.** 줄이 짧으면 세 문단이 지금 바로 읽을 만한 분량으로 보입니다. 알맞은 너비는 [타이포그래피](../typography.md)에 있습니다.
+- **화면 읽기 프로그램이 읽을 글.** 단어를 조각으로 나누면 [잘못 읽거나 아예 읽지 못할 수 있습니다](https://adrianroselli.com/2026/02/you-know-what-just-dont-split-words-into-letters.html). 움직임이 끝나면 다시 하나의 글이 되어야 합니다.
+
+## 상황이 다를 때
+
+- **창의 높이가 낮을 때:** 글이 스크롤됩니다. 바와 페이지 아래쪽에 가까워질수록 옅어지므로 [갑자기 잘리는 곳이 없습니다](../layout.md).
+- **도중에 다시 눌렀을 때:** 그 순간 화면에 보이는 상태에서 방향을 바꿔 이어집니다.
+- **동작 줄이기를 켰을 때:** 제목과 글이 0.15초, ease-out 동안 페이드로 서로 바뀝니다. [블러](https://developer.apple.com/design/human-interface-guidelines/accessibility)는 빼고, 단어를 차례로 나타내지도 않습니다.
 
 ## 제품에 쓰기 전에
 
 - **가끔 열고 처음부터 읽는 글인가요?** 소개 글, 첫 인사, 업데이트 뒤의 안내가 그렇습니다. 앱에서는 사람들이 자주 하는 일에 [모션을 더하지 마세요](https://developer.apple.com/design/human-interface-guidelines/motion). 목록, 설정, 값, 검색 결과의 글은 움직임 없이 바로 보여 주세요.
 - **주소가 필요한가요?** 글이 길면 링크를 보내고 싶을 수 있고, [뒤로 버튼을 누르면 닫힐 것으로 예상](https://baymard.com/blog/back-button-expectations)할 수도 있습니다. 그렇다면 주소를 붙이세요.
-- **동작 줄이기.** 제목과 글을 0.15초, ease-out 동안 페이드로 서로 바꾸세요. [블러](https://developer.apple.com/design/human-interface-guidelines/accessibility)는 빼고, 단어를 차례로 나타내지도 마세요.
-- **화면 읽기 프로그램.** 단어를 조각으로 나누면 [잘못 읽거나 아예 읽지 못할 수 있습니다](https://adrianroselli.com/2026/02/you-know-what-just-dont-split-words-into-letters.html). 움직임이 끝나면 다시 하나의 글이 되어야 합니다.
-
-## 적용할 때 물어볼 것
-
-- 이 페이지에서 제자리에 그대로 둘 수 있는 것은 무엇인가요?
-- 어느 단어가 먼저 또렷해져야 하나요?
-- 움직임이 끝나기 전에 읽기 시작할 수 있나요?
-- 나타나는 것과 사라지는 것이 제품 어디에서나 같은 규칙을 따르나요?
+- **제자리에 그대로 둘 수 있는 것은 무엇인가요?** 이것부터 정하고, 그다음에 어느 단어가 먼저 또렷해져야 하는지 정하세요.
+- **제품의 다른 곳도 같은 규칙을 따르나요?** 나타나고 사라지는 모습은 어디에서나 같아야 합니다.
 
 ## 관련 문서
 
-- [모션](../motion.md#글이-차례로-또렷해지게-하기): 규칙과 만드는 방법
+- [모션](../motion.md#글이-차례로-또렷해지게-하기): 글을 또렷해지게 해도 되는 때와 만드는 방법
 - [형태와 깊이](../shape-and-depth.md#블러): 블러의 다른 쓰임

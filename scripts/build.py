@@ -728,7 +728,8 @@ def picture(match, page):
     name, _, words = match[2].partition("|")
     drawn = root / ("docs/ko/figures" if ".ko." in page or "/ko/" in page else "docs/figures") / f"{name.strip()}.md"  # both sides, both themes and the words for each, written when the pictures were taken
     if match[1] == "figure" and drawn.is_file():
-        return drawn.read_text(encoding="utf-8").strip().replace("../figures/", posixpath.relpath("guide/figures", posixpath.dirname(page) or ".") + "/") + "\n\n"
+        shown = drawn.read_text(encoding="utf-8").strip().replace("../figures/", posixpath.relpath("guide/figures", posixpath.dirname(page) or ".") + "/") + "\n\n"
+        return "<!-- a row -->\n\n" + shown + "<!-- end of the row -->\n\n" if re.search(r"</picture>\n\n(?!<picture>)[^\n]+\n\n<picture>", shown) else shown  # each picture with its own words: the website shows them in one row
     words = re.sub(r"\s*\|\s*", "; ", words.strip()).replace("[", "(").replace("]", ")")
     for end in ("mp4",) if match[1] == "video" else ("png", "svg"):
         if (figures / f"{name.strip()}.{end}").is_file():
@@ -751,7 +752,7 @@ def finish(page, source):
     pieces = re.split(r"(^```.*?^```$)", text, flags=re.M | re.S)
     for index in range(0, len(pieces), 2):
         piece = re.sub(r"^<!-- (figure|video): (.*?) -->\n", lambda match: picture(match, page), pieces[index], flags=re.M)
-        piece = re.sub(r"^<!--.*?-->\n|[ \t]*<!--.*?-->", "", piece, flags=re.M | re.S)
+        piece = re.sub(r"^<!--(?! (?:a|end of the) row ).*?-->\n|[ \t]*<!--(?! (?:a|end of the) row ).*?-->", "", piece, flags=re.M | re.S)
         piece = re.sub(r"\n{3,}", "\n\n", piece)
         pieces[index] = re.sub(r"\{\{(.*?)\}\}", fill, piece)
         if re.search(r"\{\{|\}\}", re.sub(r"\{\{.*?\}\}", "", pieces[index])):

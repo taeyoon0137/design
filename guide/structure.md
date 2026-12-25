@@ -23,28 +23,36 @@ The rules here come from the documents they link to. How people open a device, h
 
 An iPad has [windows that people resize](https://developer.apple.com/design/human-interface-guidelines/windows#iPadOS), and in a narrow one columns [collapse into one stack](https://developer.apple.com/documentation/swiftui/navigationsplitview).
 
+<!-- a row -->
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/structure-back-and-close-web-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/structure-back-and-close-web-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/structure-back-and-close-web-dark.png">
-  <img src="figures/structure-back-and-close-web.png" width="860" alt="Browser. Two tabs, each with a line of pages of its own. The tab Lemon curd holds Recipes, Lemon cake and Lemon curd. Back, number 1, leads from Lemon curd to Lemon cake. Close, number 2, marks the outline around that whole tab. The other tab holds Recipes and Carrot cake.">
+  <img src="figures/structure-back-and-close-web.png" width="860" alt="Browser. Two tabs, each with a line of pages of its own. The tab Lemon curd holds Recipes, Lemon cake and Lemon curd. A line named Back leads from Lemon curd to Lemon cake. Close is the name of a broken outline around that whole tab. The other tab holds Recipes and Carrot cake.">
 </picture>
+
+Back goes to the page before it in the same tab. Close ends the tab with its whole line of pages, and the other tab stays.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/structure-back-and-close-desktop-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/structure-back-and-close-desktop-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/structure-back-and-close-desktop-dark.png">
-  <img src="figures/structure-back-and-close-desktop.png" width="860" alt="Desktop. Two windows of one app. The first shows the list Recipes with Lemon cake chosen and that recipe beside it, so there is nothing to go back to. Number 1 stands at the list. The second window shows Lemon curd. Close, number 2, marks the outline around this window only.">
+  <img src="figures/structure-back-and-close-desktop.png" width="860" alt="Desktop. Two windows of one app. The first shows the list Recipes with Lemon cake chosen and that recipe beside it, so there is nothing to go back to. The second window shows Lemon curd. A broken outline named Close goes around this window only.">
 </picture>
+
+There is nothing to go back to, because the list is still there beside the recipe. Close ends one window, and the other stays as it is.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/structure-back-and-close-phone-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/structure-back-and-close-phone-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/structure-back-and-close-phone-dark.png">
-  <img src="figures/structure-back-and-close-phone.png" width="860" alt="Phone. Three screens lie on each other: Recipes, on it Lemon cake, on top Lemon curd. The two upper ones have a Back button. Back, number 1, leads from Lemon curd to Lemon cake below it. No Close is drawn, because there is none.">
+  <img src="figures/structure-back-and-close-phone.png" width="860" alt="Phone. Three screens lie on each other: Recipes, on it Lemon cake, on top Lemon curd. The two upper ones have a Back button. A line named Back leads from Lemon curd to Lemon cake below it. No Close is drawn, because there is none.">
 </picture>
 
-Back and Close act on different things: a line of pages in one tab, one window, or a stack of screens.
+Back takes off the top screen, and the one below is as people left it. There is no Close: people leave the app, and the stack stays.
+
+<!-- end of the row -->
 
 ## Best practices
 
@@ -101,12 +109,16 @@ An app for collecting recipes. It is an example made for this guide. Each cell a
 
 On an iPad, the list and the recipe stand side by side in a wide window. In a narrow one, they [collapse into one stack](https://developer.apple.com/documentation/swiftui/navigationsplitview), as on iPhone.
 
+<!-- a row -->
+
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/structure-one-app-web-narrow-dark.png">
   <source media="(max-width: 600px)" srcset="figures/structure-one-app-web-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/structure-one-app-web-dark.png">
   <img src="figures/structure-one-app-web.png" width="860" alt="Web. A browser with two tabs, Lemon cake, Recipes and Carrot cake, Recipes. The title of each begins with the name of the dish. The first is open with its ingredients and its method.">
 </picture>
+
+People compare two recipes, so each can be open in a tab of its own. The dish comes first in each title, which tells the tabs apart.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/structure-one-app-mac-narrow-dark.png">
@@ -115,12 +127,18 @@ On an iPad, the list and the recipe stand side by side in a wide window. In a na
   <img src="figures/structure-one-app-mac.png" width="860" alt="Mac. Two windows side by side, titled Lemon cake and Carrot cake. The same five kinds of ingredients stand at the same height in both, so 4 eggs and 3 eggs can be compared.">
 </picture>
 
+Both recipes are open at once, each in a window with its name. The same kinds of ingredients come in the same order, so 4 eggs and 3 eggs can be compared.
+
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/structure-one-app-phone-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/structure-one-app-phone-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/structure-one-app-phone-dark.png">
-  <img src="figures/structure-one-app-phone.png" width="420" alt="iPhone. One screen titled Compare cakes with a column for Lemon cake and one for Carrot cake. The time stands large below each name, then servings, eggs, fat and flavor beside each other.">
+  <img src="figures/structure-one-app-phone.png" width="860" alt="iPhone. One screen titled Compare cakes with a column for Lemon cake and one for Carrot cake. The time stands large below each name, then servings, eggs, fat and flavor beside each other.">
 </picture>
 
-People compare the same two recipes. Tabs and windows let them open both, and on a phone the app puts both on one screen.
+On a phone, the app itself puts both recipes on one screen. Time, servings, eggs, fat and flavor stand beside each other.
+
+<!-- end of the row -->
 
 ## Check
 

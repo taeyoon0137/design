@@ -260,7 +260,7 @@ Sometimes another person has the code, the key or the right to approve. Whoever 
 
 ## When two devices take part
 
-Plan both screens as one scene, because people look from one to the other. Write them side by side, one row for each moment, as in [Connect by scanning a code](cases/scan.md#what-both-screens-show). This section is a decision of this guide. Check each row:
+Plan both screens as one scene, because people look from one to the other. Show both together for each moment, as in [Connect by scanning a code](cases/scan.md#what-both-screens-show). This section is a decision of this guide. Check each moment:
 
 1. **Only one of them asks at a time.** The other says who has to do what.
 2. **The same thing has the same words.** If the phone waits for a button on the computer, it names the button exactly as it is written there.

@@ -55,14 +55,37 @@
 - **결과는 이동하지 않습니다.** 행은 제자리에서 바뀌며, 따로 움직임을 넣지 않습니다. 글자는 빠르게 입력하므로 한 글자마다 움직임을 넣으면 [자주 하는 일](https://developer.apple.com/design/human-interface-guidelines/motion)에 모션이 끼어듭니다.
 - **최근 검색어는 다른 사람이 볼 수도 있습니다.** [지우는 방법](https://developer.apple.com/design/human-interface-guidelines/searching#Best-practices)을 마련하고, 사적인 주제를 다루는 곳에서는 아예 보여 주지 마세요.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/search-moments-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="../figures/search-moments-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-dark.png">
-  <img src="../figures/search-moments.png" width="860" alt="한 휴대폰 화면의 네 장면이며, 모두 입력란이 키보드 위에 있습니다. 입력하기 전: Recently opened와 레시피 네 개가 있습니다. lem을 입력한 뒤: Lemon cake, Lemon curd, Clementine jam이 있고 글자 l, e, m은 진하고 나머지는 회색입니다. lemo를 입력한 뒤: Lemon cake와 Lemon curd가 같은 자리에 있고 그 아래에 고리 모양 표시와 Searching이 있습니다. 모두 응답한 뒤: No recipe with lemongrass와 Add lemongrass 버튼이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-before-dark.png">
+  <img src="../figures/search-moments-before.png" width="420" alt="입력하기 전. 휴대폰 화면이며 입력란이 키보드 바로 위에 있습니다. 위쪽에는 Recently opened와 레시피 네 개가 있습니다.">
 </picture>
 
-여전히 맞는 행은 제자리에 있습니다. ‘No recipe’는 검색하는 곳이 모두 응답한 뒤에만 나옵니다.
+**입력하기 전.** 화면을 비워 두지 않고 최근에 연 레시피를 보여 줍니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-lem-dark.png">
+  <img src="../figures/search-moments-lem.png" width="420" alt="lem을 입력한 뒤. Lemon cake, Lemon curd, Clementine jam이 있고 글자 l, e, m은 진하고 나머지는 회색입니다. 입력란은 키보드 위에 있습니다.">
+</picture>
+
+**‘lem’을 입력한 뒤.** 레시피 세 개가 맞습니다. 찾은 글자만 진하고 나머지는 회색이라 왜 나온 결과인지 알 수 있습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-lemo-dark.png">
+  <img src="../figures/search-moments-lemo.png" width="420" alt="lemo를 입력한 뒤. Lemon cake와 Lemon curd가 같은 자리에 있고 그 아래에 고리 모양 표시와 Searching이 있습니다.">
+</picture>
+
+**‘lemo’를 입력하고 아직 검색 중일 때.** 여전히 맞는 레시피 두 개는 제자리에 있습니다. 그 아래의 고리 모양 표시는 결과가 더 나올 수 있음을 알립니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/search-moments-nothing-dark.png">
+  <img src="../figures/search-moments-nothing.png" width="420" alt="검색하는 곳이 모두 응답한 뒤. 입력란에 lemongrass가 있습니다. 위쪽에는 No recipe with lemongrass와 Add lemongrass 버튼이 있습니다.">
+</picture>
+
+**검색하는 곳이 모두 응답한 뒤.** 이제야 ‘No recipe’라고 알리고, 없는 것을 추가할 수 있는 버튼을 함께 보여 줍니다.
+
+<!-- end of the row -->
 
 ## 결과의 순서 정하기
 
@@ -117,10 +140,16 @@
 - **키보드를 연결하지 않은 iPad에서는** 검색 화면에서 키보드를 저절로 열지 마세요. [내용을 가립니다](https://developer.apple.com/design/human-interface-guidelines/search-fields#iPadOS-macOS).
 - **iPad의 좁은 창에서는** 입력란이 [검색하는 목록 위로](https://developer.apple.com/design/human-interface-guidelines/search-fields#iPadOS-macOS) 옮겨 갑니다.
 
+<!-- a row -->
+
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/search-phone-mac-phone-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="../figures/search-phone-mac-phone-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="../figures/search-phone-mac-phone-dark.png">
-  <img src="../figures/search-phone-mac-phone.png" width="420" alt="휴대폰. 키보드 위의 입력란에 lem이 있습니다. 화면 위쪽부터 두 줄짜리 결과 세 개가 있습니다. Lemon cake, 1 h 10 min. Lemon curd, 25 min. Clementine jam, 50 min.">
+  <img src="../figures/search-phone-mac-phone.png" width="860" alt="휴대폰. 키보드 위의 입력란에 lem이 있습니다. 화면 위쪽부터 두 줄짜리 결과 세 개가 있습니다. Lemon cake, 1 h 10 min. Lemon curd, 25 min. Clementine jam, 50 min.">
 </picture>
+
+결과마다 이름 아래에 시간이 있어 두 줄입니다. 입력란은 키보드 바로 위에 있습니다.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="../figures/search-phone-mac-mac-narrow-dark.png">
@@ -129,7 +158,9 @@
   <img src="../figures/search-phone-mac-mac.png" width="860" alt="Mac. 툴바 오른쪽 끝의 입력란에 lem이 있습니다. 사이드바 옆 목록에 같은 결과 세 개가 한 줄씩 있고 시간은 줄 끝에 있습니다. Lemon cake가 선택돼 있고 그 레시피가 목록 옆에 열려 있습니다.">
 </picture>
 
-내용과 순서, 진하게 표시한 글자는 같습니다. 배치만 다릅니다.
+내용과 순서, 진하게 표시한 글자는 휴대폰과 같고 배치만 다릅니다. 결과는 한 줄씩 있고, 선택한 레시피가 목록 옆에 열려 있습니다.
+
+<!-- end of the row -->
 
 ## 키보드와 화면 읽기 프로그램
 

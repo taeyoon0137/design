@@ -20,16 +20,23 @@
 
 **눈으로 하는 보정은 마지막에, 조금만 하세요.** 토큰에서 시작하고, 어색해 보이는 곳만 [조금 고치세요](https://atlassian.design/foundations/spacing). [해 보고, 비교하고, 효과가 없으면 버리세요](https://developer.apple.com/design/human-interface-guidelines/design-principles).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/restraint-avoid-dark.png">
   <img src="../figures/restraint-avoid.png" width="420" alt="피할 예. 책 네 권의 독서 목록이며 책마다 그림자가 있는 카드에 담겨 있습니다. Novel, Memoir, Story라고 쓴 크고 밝은 태그가 있고 날짜도 강해서, 이름, 태그, 날짜가 서로 먼저 읽히려고 다툽니다.">
-</picture>&ensp;
+</picture>
+
+카드와 요란한 태그, 굵은 날짜가 책 이름과 다툽니다. 모두 먼저 읽어 달라고 하는 셈입니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/restraint-prefer-dark.png">
   <img src="../figures/restraint-prefer.png" width="420" alt="권장. 같은 책 네 권을 여백만으로 나눈 행입니다. 종류는 이름 아래 회색 줄의 첫 단어로 들어가고 색은 그대로입니다. Novel은 파란색, Memoir는 주황색, Story는 초록색입니다. 이름이 가장 먼저 읽힙니다.">
 </picture>
 
-카드와 요란한 태그가 없으면 이름이 가장 먼저 보입니다. 정보는 모두 남아 있고 종류마다 색도 그대로입니다.
+카드와 요란한 태그가 없으니 이름이 가장 먼저 보입니다. 정보는 모두 남아 있고 종류마다 색도 그대로입니다.
+
+<!-- end of the row -->
 
 ## 절제
 
@@ -85,16 +92,23 @@
 - **글이 시작하는 가장자리를 하나로 맞추세요.** 웹사이트는 대부분 모든 글을 [시작 쪽에 맞추는](https://designsystem.digital.gov/components/typography/) 편이 좋습니다. 가운데 정렬이 어울리는 곳도 있습니다.
 - **차분한 화면에는 강약을 주세요.** 모두 [똑같이 중요해 보이면](https://atlassian.design/foundations/spacing) 어디를 봐야 할지 알 수 없습니다. [먼저 회색으로](hierarchy.md#회색으로-먼저-위계-만들기) 위계를 나누고, 그다음에 크기와 여백을 씁니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/tension-avoid-dark.png">
   <img src="../figures/tension-avoid.png" width="420" alt="피할 예. 한 주의 청취 기록입니다. December 14–20, 6 h 40 min, 프로그램 네 개의 글자 크기와 간격이 모두 같아 먼저 눈에 띄는 것이 없습니다.">
-</picture>&ensp;
+</picture>
+
+기간, 합계, 프로그램의 글자 크기와 간격이 모두 같아 먼저 눈에 띄는 것이 없습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/tension-prefer-dark.png">
   <img src="../figures/tension-prefer.png" width="420" alt="권장. 같은 주의 기록입니다. 6 h 40 min이 가장 크고, 바로 위에 기간이 작은 회색 글자로 있으며, 프로그램 네 개의 목록은 넓은 간격을 하나 두고 이어집니다.">
 </picture>
 
 큰 숫자 하나, 그 위의 작은 기간, 넓은 간격 하나로 차분한 화면에 중심이 생깁니다.
+
+<!-- end of the row -->
 
 ## 하나로 어울리게 하기
 
@@ -164,16 +178,23 @@
 
 이 과정을 점수로 대신하지 마세요. 한 연구에서 계산한 대칭 점수는 사람들의 평가와 맞았지만, [계산한 균형 점수는 맞지 않았습니다](https://doi.org/10.14236/ewic/HCI2016.25).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/critique-avoid-dark.png">
-  <img src="../figures/critique-avoid.png" width="420" alt="피할 예. 팟캐스트 에피소드 Why harbors move의 화면이며, 문제 세 곳에 번호가 있습니다. 1: 제목과 Small Maps, Dec 18 사이의 간격이 플레이어 앞의 간격과 거의 같습니다. 2: 재생 아이콘을 상자 기준으로 가운데에 맞춰 버튼 안에서 왼쪽으로 치우쳐 보입니다. 3: 설정 묶음의 회색 채움 둘레에 선이 또 있습니다.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/critique-prefer-dark.png">
-  <img src="../figures/critique-prefer.png" width="420" alt="권장. 같은 화면에서 세 곳을 고쳤습니다. 1: 프로그램 이름이 제목에 가까이 붙고, 플레이어는 뚜렷하게 더 넓은 간격을 두고 이어집니다. 2: 재생 아이콘이 가운데에 있는 것처럼 보입니다. 3: 설정 묶음에는 채움만 있습니다.">
+  <img src="../figures/critique-avoid.png" width="420" alt="피할 예. 팟캐스트 에피소드 Why harbors move의 화면이며 문제가 세 곳 있습니다. 제목과 Small Maps, Dec 18 사이의 간격이 플레이어 앞의 간격과 거의 같습니다. 재생 아이콘을 상자 기준으로 가운데에 맞춰 버튼 안에서 왼쪽으로 치우쳐 보입니다. 설정 묶음의 회색 채움 둘레에 선이 또 있습니다.">
 </picture>
 
-‘덜 된 것 같다’는 느낌은 세 가지 원인으로 나뉩니다. 1 거의 같은 두 간격, 2 가운데에서 벗어나 보이는 재생 아이콘, 3 두 번 그린 가장자리입니다. 하나씩만 고치면 됩니다.
+‘덜 된 것 같다’는 느낌의 원인은 세 가지입니다. Small Maps 위아래의 간격이 거의 같고, 재생 아이콘이 가운데에서 벗어나 보이며, 설정 묶음에는 채움이 있는데도 테두리를 또 그렸습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/critique-prefer-dark.png">
+  <img src="../figures/critique-prefer.png" width="420" alt="권장. 같은 화면에서 세 곳을 고쳤습니다. 프로그램 이름이 제목에 가까이 붙고, 플레이어는 뚜렷하게 더 넓은 간격을 두고 이어집니다. 재생 아이콘이 가운데에 있는 것처럼 보입니다. 설정 묶음에는 채움만 있습니다.">
+</picture>
+
+원인마다 하나씩만 고쳤습니다. Small Maps는 플레이어보다 제목에 가깝고, 재생 아이콘은 가운데에 있어 보이며, 설정 묶음에는 채움만 남았습니다.
+
+<!-- end of the row -->
 
 ## 플랫폼별 고려 사항
 

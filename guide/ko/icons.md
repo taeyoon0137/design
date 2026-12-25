@@ -41,16 +41,23 @@
 
 **메뉴에서는 [한 묶음의 항목에 아이콘을 모두 넣거나 모두 빼세요](https://developer.apple.com/design/human-interface-guidelines/menus).** 분명하게 맞는 아이콘이 없는 항목이 있으면 아무 항목에도 넣지 마세요. 이는 항목의 이름을 나타내는 아이콘에 관한 규칙입니다. 상태나 [경고](hierarchy.md#강조-절제하기)를 나타내는 아이콘은 해당하는 항목에만 두세요.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-need-avoid-dark.png">
   <img src="../figures/icons-need-avoid.png" width="420" alt="피할 예. 메시지 여섯 개의 목록입니다. 이름마다 앞에 속이 찬 똑같은 봉투 아이콘이 있습니다.">
-</picture>&ensp;
+</picture>
+
+봉투 여섯 개를 가려도 잃는 정보가 없습니다. 어느 행에서나 똑같은 아이콘입니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-need-prefer-dark.png">
   <img src="../figures/icons-need-prefer.png" width="420" alt="권장. 봉투 아이콘을 없앤 같은 메시지 여섯 개입니다. 모든 이름이 제목 Messages와 같은 선에 맞춰 가장자리에서 시작합니다.">
 </picture>
 
-봉투 여섯 개를 가려도 잃는 정보가 없습니다. 봉투를 없애면 그만큼 이름과 제목이 들어갈 자리가 넓어집니다.
+봉투를 없앤 만큼 이름과 메시지 제목이 들어갈 자리가 넓어지고, Messages와 시작하는 선도 맞습니다.
+
+<!-- end of the row -->
 
 ## 세트와 그림 고르기
 
@@ -106,16 +113,51 @@ Apple 플랫폼에서는 아이콘에 옆 글자와 같은 텍스트 스타일�
 - **색은 없애기 전에 부드럽게 하세요.** 더 부드러운 색으로도 부족하면 아이콘의 더 작은 부분에만 색을 넣으세요. 이 지침에서 정한 규칙입니다.
 - **사진 위의 아이콘에도 같은 대비가 필요합니다.** 밝은 사진 위의 투명한 Liquid Glass 아래에는 [어두운 레이어를 더하세요](https://developer.apple.com/design/human-interface-guidelines/materials).
 
+<!-- a row -->
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-light-dark.png">
-  <img src="../figures/icons-color-light.png" width="420" alt="라이트 테마의 Notifications 설정 행을 속이 찬 종 아이콘과 함께 세 번 보여 줍니다. text 색의 종은 글자만큼 강하고, muted 색은 조금 약하며, control 색은 몇 단계 더 약해서 글자가 먼저 읽힙니다.">
-</picture>&ensp;
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-dark-dark.png">
-  <img src="../figures/icons-color-dark.png" width="420" alt="다크 테마의 Notifications 설정 행을 속이 찬 종 아이콘과 함께 세 번 보여 줍니다. text 색의 종은 글자만큼 강하고, muted 색은 조금 약하며, control 색은 몇 단계 더 약해서 글자가 먼저 읽힙니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-text-light-dark.png">
+  <img src="../figures/icons-color-text-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 Notifications 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
 </picture>
 
-위에서부터 종에 text, muted, control 색을 썼습니다. control 색을 쓰면 라이트와 다크 모두에서 글자가 먼저 읽힙니다.
+text 색의 종은 글자만큼 강해서 글자가 먼저 읽히지 않습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-muted-light-dark.png">
+  <img src="../figures/icons-color-muted-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 Notifications 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
+</picture>
+
+muted 색의 종은 글자보다 조금 약할 뿐입니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-control-light-dark.png">
+  <img src="../figures/icons-color-control-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 Notifications 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
+</picture>
+
+control 색의 종은 몇 단계 더 약해서 글자가 먼저 읽힙니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-text-dark-theme-dark.png">
+  <img src="../figures/icons-color-text-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 Notifications 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
+</picture>
+
+다크에서도 text 색의 종은 글자만큼 강합니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-muted-dark-theme-dark.png">
+  <img src="../figures/icons-color-muted-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 Notifications 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
+</picture>
+
+다크에서도 muted 색의 종은 조금만 물러납니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-color-control-dark-theme-dark.png">
+  <img src="../figures/icons-color-control-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 Notifications 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
+</picture>
+
+다크에서도 종에 control 색을 쓰면 글자가 먼저 읽힙니다.
+
+<!-- end of the row -->
 
 ### 채움 없이 상태 보여 주기
 
@@ -134,16 +176,23 @@ Apple 플랫폼에서는 아이콘에 옆 글자와 같은 텍스트 스타일�
 - **치우친 그림은 눈으로 보기에 가운데인 자리로 옮기세요.** 재생 삼각형이나 다운로드 화살표는 상자를 가운데에 두어도 어긋나 보일 수 있습니다. [아주 조금만 옮기면](https://developer.apple.com/design/human-interface-guidelines/icons) 됩니다.
 - **오른쪽에서 왼쪽으로 쓰는 언어에서는** 뒤로와 앞으로 화살표의 좌우를 뒤집으세요. 시계, 체크 표시, 로고는 [그대로 두세요](https://developer.apple.com/design/human-interface-guidelines/right-to-left).
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-line-avoid-dark.png">
   <img src="../figures/icons-line-avoid.png" width="420" alt="피할 예. 파일 앱의 네 항목 Saved, Documents, Team folders, Offline files입니다. 아이콘이 차지하는 너비가 그림마다 달라서 이름이 시작하는 위치도 네 가지입니다. 점선은 첫 번째 이름이 시작하는 위치를 나타냅니다.">
-</picture>&ensp;
+</picture>
+
+아이콘의 너비가 제각각이라 이름의 줄이 어긋납니다. 점선에서 시작하는 것은 Saved뿐입니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/icons-line-prefer-dark.png">
   <img src="../figures/icons-line-prefer.png" width="420" alt="권장. 같은 네 행입니다. 아이콘이 너비가 일정한 열에 있어서 이름 네 개가 모두 점선에서 시작합니다.">
 </picture>
 
-아이콘의 너비가 제각각이면 이름의 줄이 어긋납니다. 아이콘을 한 열에 두면 줄이 다시 맞습니다.
+아이콘을 너비가 일정한 열에 두니 이름 네 개가 모두 한 선에서 시작합니다.
+
+<!-- end of the row -->
 
 ## 이름 붙이기
 

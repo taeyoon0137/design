@@ -90,16 +90,23 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 
 **이탤릭체나 대문자로 위계 단계를 나타내지 마세요.** 한글 서체에는 [이탤릭체가 거의 없고](https://developer.mozilla.org/en-US/docs/Web/CSS/font-synthesis), 브라우저가 억지로 기울인 글자는 읽기에 방해가 될 수 있습니다. [모두 대문자로 쓰는 것](https://fluent2.microsoft.design/typography)도 피합니다.
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/typography-weight-ko-korean-dark.png">
   <img src="../figures/typography-weight-ko-korean.png" width="420" alt="국문 제목 ‘이번 주 문서’가 레귤러 굵기의 행 두 개 위에 세 번 있습니다. 500은 400보다 아주 조금만 굵고, 600은 행과 뚜렷하게 구별됩니다.">
-</picture>&ensp;
+</picture>
+
+국문은 500과 400을 구별하기 어렵습니다. 600이 되어야 제목이 행과 뚜렷하게 구별됩니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/typography-weight-ko-english-dark.png">
   <img src="../figures/typography-weight-ko-english.png" width="420" alt="영문 제목 ‘Documents this week’가 레귤러 굵기의 행 두 개 위에 세 번 있습니다. 500부터 이미 400보다 굵고 넓으며, 600은 행과 뚜렷하게 구별됩니다.">
 </picture>
 
-국문은 영문보다 500과 400을 구별하기 어렵습니다. 600에서는 국문과 영문 모두 제목이 뚜렷하게 구별됩니다.
+영문은 500부터 이미 400보다 굵고 넓습니다. 600에서는 제목이 뚜렷하게 구별됩니다.
+
+<!-- end of the row -->
 
 ## 행간
 
@@ -135,16 +142,23 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 | 촘촘한 표처럼 한 줄만 쓸 수 있는 글 | 줄임표로 끝내고, 전체 글을 [열어 보거나](https://developer.apple.com/design/human-interface-guidelines/typography) [툴팁으로 볼 수 있게](https://developer.apple.com/design/human-interface-guidelines/entering-data) 합니다 |
 | 그런 자리에 놓인 파일 이름이나 경로 | [가운데를 줄입니다](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables). 앞과 끝이 남아 있어야 서로 구별할 수 있습니다 |
 
+<!-- a row -->
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/typography-long-names-avoid-dark.png">
   <img src="../figures/typography-long-names-avoid.png" width="420" alt="피할 예. 최근 파일이 한 줄씩 있는 표입니다. 이름 세 개가 끝에서 잘려 모두 Quarterly report for the로 보이므로 서로 구별할 수 없습니다.">
-</picture>&ensp;
+</picture>
+
+이 세 파일은 끝부분으로 구별되는데, 바로 그 끝이 잘렸습니다.
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/typography-long-names-prefer-dark.png">
   <img src="../figures/typography-long-names-prefer.png" width="420" alt="권장. 같은 표입니다. 이름 세 개의 가운데를 줄여 각각 draft.pdf, Korean.pdf, appendix.pdf로 끝납니다.">
 </picture>
 
-이 세 파일은 끝부분으로 구별됩니다. 그러므로 줄일 곳은 가운데입니다.
+줄일 곳은 가운데입니다. 이름이 draft.pdf, Korean.pdf, appendix.pdf로 끝나 서로 구별됩니다.
+
+<!-- end of the row -->
 
 **쓸모 있는 글은 복사할 수 있게 하세요.** 오류 메시지, 주소, 주문 번호는 [선택할 수 있어야](https://developer.apple.com/design/human-interface-guidelines/labels) 합니다.
 

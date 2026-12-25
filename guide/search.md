@@ -55,14 +55,37 @@ Give people [one clearly identified place](https://developer.apple.com/design/hu
 - **Results do not travel.** The rows change in place, without a movement of your own. People type quickly, and a movement for each letter would run [in something they do often](https://developer.apple.com/design/human-interface-guidelines/motion).
 - **Recent searches can be seen by others.** Offer [a way to clear them](https://developer.apple.com/design/human-interface-guidelines/searching#Best-practices), and leave them out where the subject is private.
 
+<!-- a row -->
+
 <picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/search-moments-narrow-dark.png">
-  <source media="(max-width: 600px)" srcset="figures/search-moments-narrow.png">
-  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-dark.png">
-  <img src="figures/search-moments.png" width="860" alt="One phone screen in four moments, each with the field above the keyboard. Before typing: Recently opened, with four recipes. After lem: Lemon cake, Lemon curd and Clementine jam, with the letters l, e and m dark and the rest gray. After lemo: Lemon cake and Lemon curd in the same places, and below them a ring with the word Searching. Everything has answered: No recipe with lemongrass, and the button Add lemongrass.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-before-dark.png">
+  <img src="figures/search-moments-before.png" width="420" alt="Before typing. A phone with the field directly above the keyboard. At the top Recently opened, with four recipes.">
 </picture>
 
-Rows that still match stay where they are. “No recipe” comes only when every source has answered.
+**Before typing.** The screen is not empty: it shows the recipes opened recently.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-lem-dark.png">
+  <img src="figures/search-moments-lem.png" width="420" alt="After lem. Lemon cake, Lemon curd and Clementine jam, with the letters l, e and m dark and the rest gray. The field stands above the keyboard.">
+</picture>
+
+**After “lem”.** Three recipes match. The found letters are dark and the rest gray, so people see why each one is there.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-lemo-dark.png">
+  <img src="figures/search-moments-lemo.png" width="420" alt="After lemo. Lemon cake and Lemon curd in the same places, and below them a ring with the word Searching.">
+</picture>
+
+**After “lemo”, still searching.** The two recipes that still match stay where they are. The ring below them says that more may come.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="figures/search-moments-nothing-dark.png">
+  <img src="figures/search-moments-nothing.png" width="420" alt="Every source has answered. The field holds lemongrass. At the top stand No recipe with lemongrass and the button Add lemongrass.">
+</picture>
+
+**Every source has answered.** Only now does the screen say “No recipe”, and it offers to add what is missing.
+
+<!-- end of the row -->
 
 ## Order the results
 
@@ -117,10 +140,16 @@ A row answers one question: *Is this the one I mean?*
 - **On an iPad without a keyboard attached,** do not open the keyboard by yourself in a search area. It [would cover the view](https://developer.apple.com/design/human-interface-guidelines/search-fields#iPadOS-macOS).
 - **In a narrow window on an iPad,** the field moves [above the list it searches](https://developer.apple.com/design/human-interface-guidelines/search-fields#iPadOS-macOS).
 
+<!-- a row -->
+
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/search-phone-mac-phone-narrow-dark.png">
+  <source media="(max-width: 600px)" srcset="figures/search-phone-mac-phone-narrow.png">
   <source media="(prefers-color-scheme: dark)" srcset="figures/search-phone-mac-phone-dark.png">
-  <img src="figures/search-phone-mac-phone.png" width="420" alt="Phone. The field above the keyboard holds lem. From the top of the screen stand three results of two lines: Lemon cake, 1 h 10 min. Lemon curd, 25 min. Clementine jam, 50 min.">
+  <img src="figures/search-phone-mac-phone.png" width="860" alt="Phone. The field above the keyboard holds lem. From the top of the screen stand three results of two lines: Lemon cake, 1 h 10 min. Lemon curd, 25 min. Clementine jam, 50 min.">
 </picture>
+
+Each result has two lines, with the time below the name. The field stands directly above the keyboard.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/search-phone-mac-mac-narrow-dark.png">
@@ -129,7 +158,9 @@ A row answers one question: *Is this the one I mean?*
   <img src="figures/search-phone-mac-mac.png" width="860" alt="Mac. The field at the trailing end of the toolbar holds lem. The list beside the sidebar has the same three results in one line each, with the time at the end. Lemon cake is chosen, and its recipe is open beside the list.">
 </picture>
 
-The words, the order and the found letters are the same. Only the arrangement differs.
+The words, the order and the found letters are the same as on the phone. Only the arrangement differs: each result fits in one line, and the chosen recipe is open beside the list.
+
+<!-- end of the row -->
 
 ## Keyboard and screen reader
 
