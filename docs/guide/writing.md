@@ -56,23 +56,17 @@ An empty place is a question of [layout](layout.md), not of words. [Hierarchy](h
 
 ## Introduce the product
 
-The title of a front page, the line in a store and the description of a repository have the same job: someone who has never heard of the product now knows what it is. A title is one line in one piece. It may be long, if every part of it is a fact. A slogan leaves the job to the next line, and a title cut into two sentences reads like the start of a manual. Speak of the product, not of yourself: no `I` and no `my`. A description below the title or in a store has room for whole sentences. These are decisions of this guide.
+The title of a front page and the description of a repository tell someone who has never heard of the product what it is.
 
-1. **Say what it is and what it does.** [Begin with that](https://www.ycombinator.com/blog/how-to-pitch-your-company/), not with the problem or the reason it was made.
-2. **Put a fact where the praise would stand.** [Definite and concrete words](https://www.gutenberg.org/files/37134/37134-h/37134-h.htm) hold attention. Name what is in it, what people do with it or what it leaves out.
-3. **Say the opposite.** If [nobody would claim that](https://www.nngroup.com/articles/tagline-blues-whats-the-site-about/) of their own product, the sentence says nothing. No one offers a cluttered, unnatural app.
-4. **Say it once.** Two words for [the same impression](https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/writing-guidelines/clear-titles/), such as `clean` and `uncluttered`, take the place of a fact.
-5. **Cover the name.** If the sentence [fits another product as well](https://www.nngroup.com/articles/tagline-blues-whats-the-site-about/), go back to step 2.
-6. **Send only the sentence to someone,** and ask them to [tell you what the product is](https://www.ycombinator.com/blog/how-to-pitch-your-company/). Change what they had to ask about.
+- **[Begin with what it is and what it does](https://www.ycombinator.com/blog/how-to-pitch-your-company/),** not with the reason it was made.
+- **Put a fact in the place of praise.** Turn the sentence into its opposite. If [nobody would say that](https://www.nngroup.com/articles/tagline-blues-whats-the-site-about/) of their own product, the sentence says nothing.
 
-| *Poor* | Why | *Better* |
-| --- | --- | --- |
-| `A simple, beautiful way to cook better every day` | Praise that fits any cooking app | `Choose the week's meals and get one shopping list.` |
-| `The smart notes app built to unlock your ideas` | It says why it was made, not what it does | `Notes that stay on your Mac as plain text files.` |
+| *Poor* | *Better* |
+| --- | --- |
+| `A simple, beautiful way to cook better every day` | `Choose the week's meals and get one shopping list` |
+| `The smart notes app built to unlock your ideas` | `Notes that stay on your Mac as plain text files` |
 
-Sentences in use that do the job: [`ripgrep recursively searches directories for a regex pattern while respecting your gitignore`](https://github.com/BurntSushi/ripgrep), and [`Design your service using GOV.UK styles, components and patterns`](https://design-system.service.gov.uk/). Neither has a word of praise.
-
-Every language gets its own sentence with the same meaning, not a translation. [Korean](#introduce-it-in-korean) needs another build.
+Write the Korean [as Korean](#introduce-it-in-korean), not as a translation of the English.
 
 ## Names and explanations
 
@@ -255,22 +249,12 @@ A text can keep every rule above and still sound odd, because it was thought in 
 
 ### Introduce it in Korean
 
-An English phrase names the thing first: `a guide for …`. In Korean everything that describes it stands in front, and the thing comes last. A translated phrase makes people hold all of it until the final word. So think of the answer to `이게 뭐예요?` and write that down.
+In Korean, everything that describes a thing stands in front of it. A translated phrase piles up there, and people learn what it is only at the last word.
 
-| Check | *Poor* | *Better* | From |
-| --- | --- | --- | --- |
-| One layer in front of a noun, never a description inside a description | `바쁜 직장인이 건강한 식단을 챙기기 위해 만든 간편한 식단 관리 앱` | `먹은 음식을 사진으로 남기면 하루 영양을 계산해 줍니다.` | [Stacked modifiers are hard to read](https://www.korean.go.kr/nkview/nklife/2012_1/22_0106.pdf) |
-| A verb in place of nouns tied together | `효과적인 읽기의 방법` | `효과적으로 읽는 방법` | [National Institute of Korean Language](https://www.korean.go.kr/nkview/nklife/2012_1/22_0108.pdf) |
-| A verb at the end of a description, once the phrase is long | `가족이 함께 일정을 공유하고 관리할 수 있는 캘린더 서비스` | `가족의 일정을 한 달력에 모아 보여 줍니다.` | [Too many endings in a noun weaken a text](https://sgsg.hankyung.com/tag/20230829104512053) |
-| No description without an exact meaning | `스마트한 가계부` | `카드 문자를 읽어 지출을 적는 가계부` | [Ministry of Government Legislation](https://opinion.lawmaking.go.kr/file/static/pdf/CF1704) |
-
-- **A title ends in the noun that says what it is,** without `-입니다`. One description leads to it, with at most two verbs joined by `-고`: `먹은 음식을 기록하고 영양을 계산하는 앱`. Another in use: [`어느 플랫폼에서든 사용할 수 있는 system-ui 대체 글꼴`](https://github.com/orioncactus/pretendard).
-- **Take `-을 위한` and `-기 위해` apart.** Who does what? If the verb says more, write the verb: not `기록을 위한 앱` but `기록하는 앱`.
-- **If you stop for breath, take something out of a title.** Only in a description, make two sentences: the first says what it is, the second how it differs.
-
-Read two sentences in use aloud: [`한글라이즈는 외래어를 한글로 변환하는 도구입니다.`](https://github.com/hangulize/hangulize) and [`프로그래밍 문제를 풀고 온라인으로 채점받을 수 있는 곳입니다.`](https://www.acmicpc.net) Both unfold from the front, and nobody has to go back.
-
-These three rules, and the order of the words above, are decisions of this guide.
+| Check | *Poor* | *Better* |
+| --- | --- | --- |
+| [No description inside a description](https://www.korean.go.kr/nkview/nklife/2012_1/22_0106.pdf) | `바쁜 직장인이 건강한 식단을 챙기기 위해 만든 간편한 식단 관리 앱` | `먹은 음식을 기록하고 영양을 계산하는 앱` |
+| [A verb in place of nouns tied together](https://www.korean.go.kr/nkview/nklife/2012_1/22_0108.pdf) | `효과적인 읽기의 방법` | `효과적으로 읽는 방법` |
 
 ### Spaces and particles
 
@@ -341,7 +325,6 @@ Do these in order.
 8. Read everything aloud, in each language. In Korean, did you [look up every name](#replace-words-nobody-uses), and does one message keep one ending, apart from a request in `-세요`? Try names with and without a final consonant.
 9. Set the longest language and the largest text. Is anything cut off?
 10. Turn on the screen reader. Is any word left in another language, or without a meaning of its own?
-11. Read only the sentence that [introduces the product](#introduce-the-product). Would a stranger know what it is, with its name covered?
 
 ## Related
 
