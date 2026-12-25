@@ -14,7 +14,7 @@ The names in `code` are values from the [table](#specifications) or functions of
 
 **Use the movement of the system first.** If the system already has a movement or a transition for a change, use it and build none beside it. [Let the system move it](#let-the-system-move-it) says why and what to do when it is missing. The values and tables of this chapter are for parts that you build yourself.
 
-**Give every movement a purpose.** [Never add motion for its own sake](https://developer.apple.com/design/human-interface-guidelines/motion). It may answer a press, show a change of state, show where something is, or hint at a gesture. These are [the uses](https://www.nngroup.com/articles/animation-purpose-ux/) that help people. If it does none of them, leave it out.
+**Give every movement a purpose.** [Never add motion for its own sake](https://developer.apple.com/design/human-interface-guidelines/motion). It may answer a press, show a change of state, show where something is, or hint at a gesture. These are [the uses](https://www.nngroup.com/articles/animation-purpose-ux/) that help people. If it does none of them, leave it out. [Decide whether to move it](#decide-whether-to-move-it) helps you judge.
 
 **Answer within 100 ms.** Up to about 0.1 second, a reaction [feels immediate](https://www.nngroup.com/articles/response-times-3-important-limits/). In an experiment, buttons that lit up after 150 ms [were rated worse](https://eprints.gla.ac.uk/104653) than after 100 ms. It used small lights, not app screens. Give every custom button [a pressed state](https://developer.apple.com/design/human-interface-guidelines/buttons), because without one it can feel as if it did not respond. [Every tap and press](https://developer.apple.com/videos/play/wwdc2018/803/) gets an instant response. [Answer the press](#answer-the-press) says how.
 
@@ -31,6 +31,22 @@ The names in `code` are values from the [table](#specifications) or functions of
 **Never let motion be the only sign.** Not everyone can see it or wants it, so [say the important things in another way too](https://developer.apple.com/design/human-interface-guidelines/motion). Some changes can also be [felt](#let-people-feel-it).
 
 **Give the same meaning the same movement.** One kind of change [moves alike everywhere](https://carbondesignsystem.com/elements/motion/choreography/), so people have to learn it only once.
+
+## Decide whether to move it
+
+Begin with no movement, and add one only where something is missing. Look at the finished screen without it, then answer these questions. Keep the movement only if every answer is yes. This order is a decision of this guide.
+
+1. **Do people miss something without it?** Say in one sentence what: that the press arrived, what changed, where it went or what they can do. "It looks smoother" and "the browser can do it" are no reasons. [Excessive motion distracts](https://developer.apple.com/design/human-interface-guidelines/motion).
+2. **Do they need it at this moment?** Someone who opens a page wants to read it. If its title already says where they are, a title that flies there from the list tells them nothing new.
+3. **Is it still good the hundredth time?** Go through ten pages in a row, or do the same thing ten times. In apps, [avoid extra motion](https://developer.apple.com/design/human-interface-guidelines/motion) for what happens often. If you notice the movement before the content, it is too much.
+4. **Can people read and press at once?** Never hide something that is ready only to let it arrive, and never let it push away what is already there. A text that moves suddenly [makes people lose their place or press the wrong thing](https://web.dev/articles/cls).
+5. **Is there always something to see?** Leave a trace of the old content, too blurred to read, until the new one lies over it. If the old one fades out completely first, the empty ground between them flashes.
+
+A no does not mean that the change has to be abrupt. First make it quieter: move nothing, and [replace what differs through a blur](#several-movements-at-once) in its place. Leave the movement out altogether only if nothing is missing then either.
+
+Ask the same about movements that are already there, all of them together, because each one may be fine alone and the screen still restless.
+
+**Between the pages of a website, change only the text.** The old text goes out of focus, and the new one comes into focus over it, title and all, as [between a row and its detail beside the list](#choose-the-transition). A list beside it stands still, and no title or name travels. Two texts meet [only while neither can be read](#let-a-text-come-into-focus). In the browser, [a view transition between two pages](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) does this. Let the old page blur without fading, so that no empty ground shows, and give the list a name of its own. On the first visit nothing moves: what is there when a page opens [simply stands there](#several-movements-at-once), and no heading comes later than the rest. This is a decision of this guide.
 
 ## Let the system move it
 
@@ -794,7 +810,7 @@ When [two devices take part](onboarding.md#when-two-devices-take-part) in one st
 
 **visionOS.** When a part changes because people look at it, keep [at least one of its main views unchanged](https://developer.apple.com/design/human-interface-guidelines/eyes), so that they can follow the change.
 
-**Web.** What has a counterpart in the web files uses it: `follow()`, `refocus()`, `refocus.place()`, `room()`, `choose()`, `drag(sheet)`. In a narrow window, `follow()` carries the name of a row to the title of its item and back. The rest of the item moves with its title, so the title never passes over it, and a press on the way turns it around. `refocus.stay()` takes a change back halfway. `room()` opens and closes a row and keeps its speed when it is turned around. For a picture that travels, `document.startViewTransition()` is an extra: without it, the screen simply changes. It has [limits](https://www.w3.org/TR/css-view-transitions-1/) that decide where it fits:
+**Web.** What has a counterpart in the web files uses it: `follow()`, `refocus()`, `refocus.place()`, `room()`, `choose()`, `drag(sheet)`. In a narrow window, `follow()` carries the name of a row to the title of its item and back. The rest of the item moves with its title, so the title never passes over it, and a press on the way turns it around. `refocus.stay()` takes a change back halfway. `room()` opens and closes a row and keeps its speed when it is turned around. All of these are for changes inside one page. Between two pages, [only the text changes](#decide-whether-to-move-it). For a picture that travels, `document.startViewTransition()` is an extra: without it, the screen simply changes. It has [limits](https://www.w3.org/TR/css-view-transitions-1/) that decide where it fits:
 
 - It cannot turn around. A second one skips the first to its end. So it does not suit what people drag or repeat quickly.
 - The page stands still while the new screen is prepared. [Load the data](https://developer.chrome.com/docs/web-platform/view-transitions/same-document) before you start it.
@@ -849,17 +865,19 @@ These are the values of the web files. Read as the time people perceive, they li
 
 Answer these from [a recording and its frames](#watch-it-move), never from pictures of the screens before and after.
 
-1. Does the system have a movement for this change? If so, is it [the one people see](#let-the-system-move-it), with nothing on top? Compare with the same component in an empty screen.
-2. Hold down each thing that can be pressed, then tap it quickly, also inside a list that scrolls. Does [each go down both times](#answer-the-press), [within 100 ms](https://www.nngroup.com/articles/response-times-3-important-limits/), in light and in dark? Does it stay down as long as you hold it, and come up without acting when you slide away?
-3. Is the result clear [without the movement](https://developer.apple.com/design/human-interface-guidelines/motion)?
-4. Press twice quickly, and close it while it opens. Does it [go on from where it was](https://developer.apple.com/videos/play/wwdc2018/803/) and end in the right state?
-5. If it can be dragged: does it [go on at the speed of the hand](https://developer.apple.com/videos/play/wwdc2023/10158/)?
-6. With [reduced motion](#reduced-motion), is every result still there, without travel?
-7. Does it [leave the way it came](https://developer.apple.com/videos/play/wwdc2018/803/)?
-8. Halfway between two screens, does what is on both of them [continue](https://carbondesignsystem.com/elements/motion/choreography/)?
-9. Go back while it still moves. Does it [turn around from there](https://developer.apple.com/videos/play/wwdc2024/10145/), to the same place, with scroll position, choice and text intact?
-10. Load slowly, then fail. Is there [something to see at once](https://developer.apple.com/design/human-interface-guidelines/loading), and a way on?
-11. If a scene goes on by itself, can a slow reader [finish each line](#pace-a-scene-that-plays-once), in every language?
+1. Take each movement out. Is [something missing](#decide-whether-to-move-it)? If not, leave it out. If the change is now abrupt, replace what differs through a blur.
+2. Load the first page anew, then open ten pages in a row, in light and in dark. Does everything stand in its place [from the first picture on](#decide-whether-to-move-it), and does the page change softly, without an empty one in between?
+3. Does the system have a movement for this change? If so, is it [the one people see](#let-the-system-move-it), with nothing on top? Compare with the same component in an empty screen.
+4. Hold down each thing that can be pressed, then tap it quickly, also inside a list that scrolls. Does [each go down both times](#answer-the-press), [within 100 ms](https://www.nngroup.com/articles/response-times-3-important-limits/), in light and in dark? Does it stay down as long as you hold it, and come up without acting when you slide away?
+5. Is the result clear [without the movement](https://developer.apple.com/design/human-interface-guidelines/motion)?
+6. Press twice quickly, and close it while it opens. Does it [go on from where it was](https://developer.apple.com/videos/play/wwdc2018/803/) and end in the right state?
+7. If it can be dragged: does it [go on at the speed of the hand](https://developer.apple.com/videos/play/wwdc2023/10158/)?
+8. With [reduced motion](#reduced-motion), is every result still there, without travel?
+9. Does it [leave the way it came](https://developer.apple.com/videos/play/wwdc2018/803/)?
+10. Halfway between two screens, does what is on both of them [continue](https://carbondesignsystem.com/elements/motion/choreography/)?
+11. Go back while it still moves. Does it [turn around from there](https://developer.apple.com/videos/play/wwdc2024/10145/), to the same place, with scroll position, choice and text intact?
+12. Load slowly, then fail. Is there [something to see at once](https://developer.apple.com/design/human-interface-guidelines/loading), and a way on?
+13. If a scene goes on by itself, can a slow reader [finish each line](#pace-a-scene-that-plays-once), in every language?
 
 ## Related
 

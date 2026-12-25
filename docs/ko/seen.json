@@ -4,7 +4,7 @@
   "# Design": "bd89d0190d",
   "## Level and choice": "9c27af25b0",
   "## Which source wins": "c9229a03ff",
-  "## Work in this order": "8bc73e50bd",
+  "## Work in this order": "4ea0ac5a1c",
   "## Samples": "b4d79df901",
   "## Which chapter to read": "4c0b1bec59",
   "## If you read nothing else": "625f93521d",
@@ -235,7 +235,8 @@
  "docs/guide/motion.md": {
   "Start": "e3b0c44298",
   "# Motion": "87141e060a",
-  "## Best practices": "ab6aba0e75",
+  "## Best practices": "56107e2864",
+  "## Decide whether to move it": "89215fe28e",
   "## Let the system move it": "68d9483b4d",
   "## Answer the press": "59b66a74c6",
   "### What a press imitates": "99f2ea5635",
@@ -261,11 +262,11 @@
   "### Across two devices": "d3883d5fce",
   "### The way back": "ada8b2e02d",
   "### From one tab to another": "5bb3d3e28d",
-  "### On each platform": "9241100c31",
+  "### On each platform": "9c83ff3843",
   "## Reduced motion": "f39e24fbf2",
   "## Platform considerations": "e189d2b18d",
   "## Specifications": "c0fe7e49ec",
-  "## Check": "a11da890b0",
+  "## Check": "e88efd7c4a",
   "## Related": "f04280e2a1"
  },
  "docs/guide/onboarding.md": {

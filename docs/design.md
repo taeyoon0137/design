@@ -62,7 +62,7 @@ The [accessibility settings](guide/accessibility.md) of a person always apply. I
 4. **Rank:** what leads, what is content, what steps back. [Hierarchy](guide/hierarchy.md)
 5. **Style** with [tokens](#tokens) only: [type](guide/typography.md), [color](guide/color.md), [corners and layers](guide/shape-and-depth.md), [icons](guide/icons.md).
 6. **Build the controls** with all their states and words. Take the project's, then the platform's, then those of this guide. [Controls](guide/controls.md), [Writing](guide/writing.md)
-7. **Move:** answer each press, and give each movement a purpose. Where the system has a movement, such as for bars, screens and sheets, [use that one](guide/motion.md#let-the-system-move-it) and build none. Between two tabs, every app has [the same change](guide/motion.md#from-one-tab-to-another). [Motion](guide/motion.md)
+7. **Move:** answer each press, and add a movement only where people [would miss something](guide/motion.md#decide-whether-to-move-it) without it. Where the system has a movement, such as for bars, screens and sheets, [use that one](guide/motion.md#let-the-system-move-it) and build none. Between two tabs, every app has [the same change](guide/motion.md#from-one-tab-to-another). [Motion](guide/motion.md)
 8. **[Check](#check-and-report)** and compare with the sample.
 
 ## Samples
