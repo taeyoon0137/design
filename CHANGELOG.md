@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.2.0
+
+- The writing chapter now says how to write the one sentence that introduces a product, in English and in Korean.
+
 ## v1.1.1
 
 - Code on the site takes its colors from two Xcode themes: Spartan in light and Classic (Dark) in dark.
