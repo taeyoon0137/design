@@ -367,10 +367,10 @@ const edition = (ko, first) => {
   <meta property="og:type" content="${type}">
   <meta property="og:url" content="${site}${url}">
   <meta property="og:site_name" content="Design">
-  <meta property="og:image" content="${site}/og.png">
+  <meta property="og:image" content="${site}/${ko ? 'og.ko.png' : 'og.png'}?v=${stamp(readFileSync(join(here, ko ? 'og.ko.png' : 'og.png')))}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${t('Two versions of one list of payments, marked Avoid and Prefer')}">
+  <meta property="og:image:alt" content="taeyoon0137/design. ${t('Clean, restrained personal design guidelines tailored to each platform')}">
   <meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/icon.svg" type="image/svg+xml">
@@ -505,7 +505,7 @@ const english = edition(false), korean = edition(true, english), { files, handed
 for (const [name, text] of Object.entries(out_)) { mkdirSync(dirname(join(out, name)), { recursive: true }); writeFileSync(join(out, name), text) }
 for (const [path, text] of Object.entries(files)) { mkdirSync(dirname(join(out, path)), { recursive: true }); writeFileSync(join(out, path), text) }
 for (const name of handed) if (!files[`/dist/${name}`]) cpSync(join(root, 'dist', name), join(out, 'dist', name))
-for (const name of ['og.png', 'icon.svg', 'apple-touch-icon.png', 'favicon.ico']) cpSync(join(here, name), join(out, name))
+for (const name of ['og.png', 'og.ko.png', 'icon.svg', 'apple-touch-icon.png', 'favicon.ico']) cpSync(join(here, name), join(out, name))
 
 
 // The Markdown files as they are, with the pictures and the samples beside them, so every relative link in them works.
@@ -542,4 +542,7 @@ for (const [language, { order, chapters, index, inside }] of [['English', englis
 console.log(`${links.length} links`)
 for (const text of notes) console.log(`Note: ${text}`)
 for (const text of new Set(broken)) console.log(`Broken: ${text}`)
-if (broken.length && process.argv.includes('--strict')) process.exit(1)
+// The pictures beside a shared link show the title of the first page.
+const shown = JSON.parse(readFileSync(join(here, 'share.json'), 'utf8')), stale = [['en', 'index.html'], ['ko', 'ko/index.html']].filter(([lang, page]) => !readFileSync(join(out, page), 'utf8').includes(`<h1>${shown[lang]}</h1>`))
+if (stale.length) console.error('The title of the first page has changed. Draw og.png and og.ko.png again with node share.mjs')
+if ((broken.length || stale.length) && process.argv.includes('--strict')) process.exit(1)
