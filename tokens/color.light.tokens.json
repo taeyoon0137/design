@@ -34,7 +34,7 @@
       "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
     },
     "shade": {
-      "$value": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.12, "hex": "#1e1e1e" },
+      "$value": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.08, "hex": "#1e1e1e" },
       "$description": "Covers the screen behind a sheet or dialog",
       "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into sheets and alerts" } }
     },

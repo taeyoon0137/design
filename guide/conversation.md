@@ -151,7 +151,7 @@ That the limit follows from what stays in sight is a decision of this guide.
 | --- | --- |
 | Nothing is written | Send, off, without the dark fill |
 | Something is written | Send, dark |
-| An answer is on its way, and the field is empty | Stop, with a filled square as its symbol |
+| An answer is on its way, and the field is empty | Stop, dark, with a filled square as its symbol. It is the main thing people can do now |
 | An answer is on its way, and people have written something | Send in the usual place, Stop beside it. If the product cannot take a message now, Stop stays alone, and the field keeps the text |
 
 The table is a decision of this guide. Faults follow from the shared place, so take care of each:
@@ -178,7 +178,7 @@ Only the height of the field and the symbol in its button change. The button its
 
 ## Ask for an approval
 
-When work cannot go on without a yes, the question takes the place of the field. People answer where they write, and nobody can miss it. The [three answers and their order](controls.md#buttons) are decided. This is the order of what stands above them, a decision of this guide:
+When work cannot go on without a yes, the question takes the place of the field. People answer where they write, and nobody can miss it. [Controls](controls.md#buttons) has the three answers, their order and how to choose the filled one. This is the order of what stands above them, a decision of this guide:
 
 1. **Who asks,** and for what kind of thing: a `caption` in `muted`, with a symbol of one color. `Assistant · Send a form`
 2. **What will happen, and to what.** A `heading`, the largest text on the card. Take the thing people recognize, such as the address, the file or the amount. `Send to booking.example.com`. Not `Permission required`.
