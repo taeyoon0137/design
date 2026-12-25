@@ -75,6 +75,20 @@ const refocus = (element, change) => {
 // The change is called off before anyone has seen it. What is on its way out comes back from where it is.
 refocus.stay = element => { element.run = null; element.classList.remove('away') }
 
+// The page of one tab becomes the page of another. It also moves a little along the bar, from the side where the chosen tab stands. was and now are the two tabs.
+refocus.place = (page, change, was, now) => {
+  const [from, to] = [was, now].map(tab => tab.getBoundingClientRect()), x = to.x - from.x, y = to.y - from.y, across = Math.abs(x) >= Math.abs(y)
+  page.style.setProperty('--to-x', across ? Math.sign(x) : 0)
+  page.style.setProperty('--to-y', across ? 0 : Math.sign(y))
+  page.classList.add('place')
+  refocus(page, () => {
+    change()
+    page.classList.add('comes') // the new page stands on the other side before it is seen
+    page.offsetWidth
+    page.classList.remove('comes')
+  })
+}
+
 // A text comes into focus word by word, in the order people read it. The first words are sharp at once, so nobody waits for the last ones. Afterwards it is one text again, for a selection and a screen reader.
 const read = (element, delay = 0) => {
   if (reduced()) { element.animate({ opacity: [0, 1] }, { duration: 150, delay, easing: 'ease-out', fill: 'backwards' }); return } // as a whole and without the blur

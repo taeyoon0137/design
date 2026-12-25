@@ -2,10 +2,15 @@
   "name": "design-site",
   "private": true,
   "type": "module",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "build": "node build.mjs",
     "check": "node build.mjs --strict"
   },
-  "dependencies": { "marked": "18.4.4" }
+  "dependencies": {
+    "marked": "18.4.4",
+    "shiki": "4.8.2"
+  }
 }

@@ -6,6 +6,8 @@
   const pace = name => { const [time, ...curve] = getComputedStyle(root).getPropertyValue(`--design-motion-${name}`).trim().split(/\s(?=linear|cubic|ease)/); return { duration: parseFloat(time) * (/^[\d.]+s/.test(time) ? 1000 : 1), easing: curve.join(' ') || 'ease-out' } }
   const once = key => { try { const been = sessionStorage.getItem(key); sessionStorage.setItem(key, 'true'); return !been } catch { return false } }
 
+  const front = path => /^\/(ko\/?)?$/.test(path), language = path => /^\/ko(\/|$)/.test(path) // the first page of each language
+
   /* ---------- From one page to the next ---------- */
 
   // The names of the chapters that are in sight travel between the first page and the list beside the text.
@@ -18,26 +20,26 @@
   // In a narrow window the pressed name becomes the title of its chapter, and returns to its place.
   const open = (from, to) => {
     const [was, is] = [from, to].map(url => new URL(url)), home = $('main.home')
-    if (was.origin !== is.origin || (was.pathname === '/') === (is.pathname === '/')) return ''
-    const path = was.pathname === '/' ? is.pathname : was.pathname
+    if (was.origin !== is.origin || front(was.pathname) === front(is.pathname)) return ''
+    const path = front(was.pathname) ? is.pathname : was.pathname
     const word = home ? $$(`a[href="${CSS.escape(path)}"] > span`, home).find(word => seen(word)) : [$('.read h1 .titled'), $('.read > .top b span')].find(word => seen(word) && getComputedStyle(word.closest('b, h1')).opacity > .5)
     name(word, 'title', '')
-    return was.pathname === '/' ? 'row' : 'back'
+    return front(was.pathname) ? 'row' : 'back'
   }
   const turn = (from, to) => {
     unname()
-    if (!from || !to) return ''
+    if (!from || !to || language(new URL(from).pathname) !== language(new URL(to).pathname)) return ''
     if (!wide()) return open(from, to)
-    const rows = chapters(), book = row => row.getAttribute('href'), known = path => path === '/' || rows.some(row => book(row) === path) || path === location.pathname
+    const rows = chapters(), book = row => row.getAttribute('href'), known = path => front(path) || rows.some(row => book(row) === path) || path === location.pathname
     const [was, is] = [from, to].map(url => new URL(url)), here = location.pathname
     if (was.origin !== is.origin || was.pathname === is.pathname || !known(was.pathname) || !known(is.pathname)) return ''
     const top = $('.chapters > .head')?.offsetHeight ?? 0
     // A name below the window travels too, because it comes in or leaves there. One under the field stays with the list.
     for (const row of rows) { const box = row.getBoundingClientRect(); if (box.height && box.top >= top - 8 && box.top < innerHeight * 3) name(row, `c${book(row).replaceAll('/', '-')}`, 'same') }
     const word = $('.site > .name, .chapters .head > .name')
-    if (was.pathname === '/' || is.pathname === '/') name(word, 'word', 'same')
+    if (front(was.pathname) || front(is.pathname)) name(word, 'word', 'same')
     if (here === is.pathname && seen($('.read h1 .titled'))) name($('.read h1 .titled'), 'title', '')
-    return was.pathname === '/' ? 'open' : is.pathname === '/' ? 'home' : 'chapter'
+    return front(was.pathname) ? 'open' : front(is.pathname) ? 'home' : 'chapter'
   }
   addEventListener('pageswap', event => {
     event.viewTransition?.ready.catch(() => {}) // the next page can do without it
@@ -78,9 +80,9 @@
   /* ---------- The first page, the first time ---------- */
 
   const came = performance.getEntriesByType('navigation')[0]?.type
-  const arriving = location.pathname === '/' && !location.hash && came !== 'back_forward' && !document.hidden && !reduced() && once('seen')
+  const arriving = front(location.pathname) && !location.hash && came !== 'back_forward' && !document.hidden && !reduced() && once('seen')
   if (arriving) root.classList.add('arriving')
-  if (location.pathname !== '/') once('seen') // who has been inside does not need it any more
+  if (!front(location.pathname)) once('seen') // who has been inside does not need it any more
 
   addEventListener('DOMContentLoaded', () => {
     if (arriving) {
@@ -109,7 +111,7 @@
       for (const type of ['pointerdown', 'keydown', 'wheel', 'touchmove']) addEventListener(type, end, { capture: true, passive: true })
     }
 
-    if ($('main.home') && location.pathname !== '/' && !$('.samples') && came !== 'back_forward') read($('h1').parentElement) // a page that is not there
+    if ($('main.home') && !front(location.pathname) && !$('.samples') && came !== 'back_forward') read($('h1').parentElement) // a page that is not there
 
     /* ---------- The list beside the text ---------- */
 

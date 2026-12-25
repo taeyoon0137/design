@@ -1,0 +1,679 @@
+{
+ "docs/design.md": {
+  "Start": "e3b0c44298",
+  "# Design": "bd89d0190d",
+  "## Level and choice": "9c27af25b0",
+  "## Which source wins": "c9229a03ff",
+  "## Work in this order": "8bc73e50bd",
+  "## Samples": "b4d79df901",
+  "## Which chapter to read": "4c0b1bec59",
+  "## If you read nothing else": "625f93521d",
+  "## Tokens": "e7a5bb3584",
+  "### On each platform": "69390acae0",
+  "## Web files": "2420983bb1",
+  "## Check and report": "7522a67d3f",
+  "### Beside a finished sample": "fbc35a9424"
+ },
+ "docs/guide/accessibility.md": {
+  "Start": "e3b0c44298",
+  "# Accessibility": "7146e7bab6",
+  "## Best practices": "e1b23f2636",
+  "## Put every fact into words or structure": "6281e63018",
+  "## Work without a pointer": "7ad3a21602",
+  "### Where focus goes": "ff44c3b3c9",
+  "## Name what people hear": "698fa429bf",
+  "## Say what changed": "4672080b23",
+  "## Let people change the look": "7af957ad4f",
+  "## Keep it easy to follow": "87737fe515",
+  "## Platform considerations": "cb66bbdc68",
+  "## Specifications": "1f6ee13577",
+  "## Check": "11050bed0b",
+  "## Related": "38cd5527b3"
+ },
+ "docs/guide/aesthetics.md": {
+  "Start": "e3b0c44298",
+  "# Aesthetics": "4daee6c8c9",
+  "## Best practices": "d1737a5fbd",
+  "## Restraint": "134a874356",
+  "## Proportion": "350ac9aff4",
+  "## Rhythm": "81e06a537c",
+  "## Empty space": "9ddb7b3d44",
+  "## Balance and tension": "f76ea5fded",
+  "## One family": "d6014519a9",
+  "## Optical correction": "4df100445b",
+  "## Finish": "658eafcb63",
+  "## Critique your own work": "e861b0d305",
+  "## Platform considerations": "0232f282d4",
+  "## Check": "8f63d4ceb5",
+  "## Related": "50264afc9d"
+ },
+ "docs/guide/arrangements.md": {
+  "Start": "e3b0c44298",
+  "# Arrangements": "0037879140",
+  "## When two arrangements fit": "bf50d2acca",
+  "## Time on an axis": "4a485f7374",
+  "## Things side by side": "bf4bfe8d3e",
+  "## Check": "bba1a27a67",
+  "## Related": "0be578d7d7"
+ },
+ "docs/guide/cases/about.md": {
+  "Start": "e3b0c44298",
+  "# Case: Open a text on the same page": "3a67d0bdce",
+  "## What happens": "a2c67d02a9",
+  "## Why it works": "af2f0a8739",
+  "## Details that carry it": "063c8993be",
+  "## Before you use it in a product": "e20ef2be31",
+  "## Take from it": "b2832ce7c5",
+  "## Related": "3b83ba7d9f"
+ },
+ "docs/guide/cases/scan.md": {
+  "Start": "e3b0c44298",
+  "# Case: Connect by scanning a code": "25d84b5e21",
+  "## What both screens show": "db3c2d244f",
+  "## What moves, and what helps when it does not work": "85973d2328",
+  "## Why it works": "c68a653e26",
+  "## How it is built": "2e48b25981",
+  "## Before you use it in a product": "aeb6d15db5",
+  "## Take from it": "215e3f22cf",
+  "## Related": "f76cb2f684"
+ },
+ "docs/guide/color.md": {
+  "Start": "e3b0c44298",
+  "# Color": "4bd0e633df",
+  "## Best practices": "6e593793e5",
+  "## Choose a gray": "21f91c2faa",
+  "## Two palettes of gray": "3d2e1d322a",
+  "## The dark button": "332f42a6f5",
+  "## Color with a meaning": "c1b9bba7bf",
+  "## Dark mode": "973168c47e",
+  "## Contrast": "a746878e22",
+  "## Platform considerations": "f183112784",
+  "## Specifications": "fe4321d3fa",
+  "### The steps": "21f39b20d2",
+  "## Check": "074c2a5a1b",
+  "## Related": "bbc27efcb0"
+ },
+ "docs/guide/controls.md": {
+  "Start": "e3b0c44298",
+  "# Controls": "9b40055b30",
+  "## Best practices": "23f2667647",
+  "## Buttons": "759991584a",
+  "### When the button cannot work yet": "a8aa847c7f",
+  "## Choosing": "ccdb39923d",
+  "## Fields": "331340fc12",
+  "### A field is a surface": "c10bdce2a5",
+  "## States": "42cae08626",
+  "### A tag is not a button": "4293873a72",
+  "## Sheets and menus": "4c9aa4721c",
+  "## Deleting and undoing": "59e1c808da",
+  "## Feedback": "eee5c6378b",
+  "## Platform considerations": "e0f21a58d0",
+  "## Specifications": "43fc0c4477",
+  "## Check": "bef38a549e",
+  "## Related": "d3eb9cc87c"
+ },
+ "docs/guide/conversation.md": {
+  "Start": "e3b0c44298",
+  "# Conversation": "0f06df79e5",
+  "## Best practices": "aedad6b521",
+  "## Decide in this order": "337bd8d159",
+  "## Show who is speaking": "eabdd1d3da",
+  "## Give it a rhythm": "640816799e",
+  "## While it works": "efa032310b",
+  "## Below the answer": "e3f9a79185",
+  "### Before the first message": "b44415a1d2",
+  "## The place to write": "20fbac8099",
+  "## Ask for an approval": "fc3de6d504",
+  "## When something goes wrong": "990e23cb36",
+  "## New messages and the scroll": "096a8cef1b",
+  "## Platform considerations": "574c42d887",
+  "## Specifications": "1fc2d7ca08",
+  "## Check": "a720a86e6a",
+  "## Related": "a45555bde3"
+ },
+ "docs/guide/desktop.md": {
+  "Start": "e3b0c44298",
+  "# Desktop": "607ba3385d",
+  "## Work it out in this order": "f1a8f767f8",
+  "## The sidebar": "f83ee5860d",
+  "## The title and the toolbar": "48c4349997",
+  "## A list beside what is open": "a56fd67b99",
+  "### The accent color": "21c787ed9b",
+  "## The pointer": "66cccf441f",
+  "## Menus and shortcuts": "f68fe911b9",
+  "## Settings": "70d715bb19",
+  "## A quick search over the window": "bdc4ad566f",
+  "## The first size of a window": "8838af394e",
+  "## Platform considerations": "eabf503007",
+  "## Check": "94ee809eaa",
+  "## Related": "2ca15fbaad"
+ },
+ "docs/guide/devices.md": {
+  "Start": "e3b0c44298",
+  "# Devices": "1b7daf9468",
+  "## Best practices": "10e0663f32",
+  "## Start with the press": "f02709f347",
+  "## Answer these before the layout": "c7cba7da6f",
+  "## Mac": "a00b50e8a0",
+  "## iPad": "9e9ffa1387",
+  "## iPhone": "7a5be7b857",
+  "## Android": "abc254d5fb",
+  "## Apple Watch": "3e12de934c",
+  "## Apple Vision Pro": "81c65f547b",
+  "## Apple TV and CarPlay": "694726eb32",
+  "## Where the sources are silent": "87671b83f3",
+  "## Check": "68b5a79be3",
+  "## Related": "5bffe463cf"
+ },
+ "docs/guide/hierarchy.md": {
+  "Start": "e3b0c44298",
+  "# Hierarchy": "504d1833a2",
+  "## Best practices": "7499fb8a97",
+  "## Decide the ranks": "f82bf52773",
+  "## Let each title do a job": "2902d392ad",
+  "### Choose the title of a group": "d2bc99f8c2",
+  "## Rank facts that contain each other": "37b6d10672",
+  "## Rank with gray first": "aa0297cb2c",
+  "## Give each rank its look": "7cbceec277",
+  "## Emphasize rarely": "d4327b9bac",
+  "## Numbers and their units": "bafddb81e5",
+  "## Balance symbols and words": "a8de9de6fa",
+  "## Example: a book in a library": "394d7e566c",
+  "## Check": "fdb388add2",
+  "## Related": "5f936ba9b5"
+ },
+ "docs/guide/icons.md": {
+  "Start": "e3b0c44298",
+  "# Icons": "7b2ae5dd1e",
+  "## Best practices": "f9e59f8c58",
+  "## Decide whether you need one": "71feacf82b",
+  "## Choose the set and the drawing": "3c79b4f7cf",
+  "### Companies and agents": "5fb71c35e2",
+  "## Balance the size": "2b744798f7",
+  "## Lower the color": "6c71ac94a8",
+  "### Show a state without the fill": "e0677ab63e",
+  "## Line it up": "e9f4070876",
+  "## Give it a name": "9b4e22b9c7",
+  "## Platform considerations": "4fbd96f7fb",
+  "## Specifications": "a7f2a487f6",
+  "## Check": "4f0771199a",
+  "## Related": "f4851e4bbf"
+ },
+ "docs/guide/layout.md": {
+  "Start": "e3b0c44298",
+  "# Layout": "a22b0dd0c2",
+  "## Best practices": "670094abde",
+  "## Choose an arrangement": "3244990d72",
+  "## Decide the groups": "6613313ecc",
+  "### Let every sign say the same": "c62c28dde7",
+  "### Keep the head short": "62f0bcf8bf",
+  "### Pairs on one line": "39ef85a3ff",
+  "### Three screens": "424cc2a4b1",
+  "### Look at the groups": "bd030181ce",
+  "## Group with space": "b447266f41",
+  "### Fixed answers": "b0a8f71a5a",
+  "### Working or reading": "204887d8e9",
+  "### One owner for each distance": "29359617ea",
+  "### Measure what people see": "6bdf65510e",
+  "### When space is not enough": "ad2166b81d",
+  "## Align": "cfbb19572a",
+  "## Put it on a grid": "00dcd03bdc",
+  "### Each pane has its own grid": "9f2c913814",
+  "## Narrow and wide": "884ced60f0",
+  "### Pages, windows and stacks": "a888a65888",
+  "## Scroll": "43cdb8ff9d",
+  "### The bar at the top": "6616cf7f39",
+  "## Platform considerations": "b570964e39",
+  "## Specifications": "9f9363c890",
+  "## Check": "77c2faf993",
+  "## Related": "804c1a6a6e"
+ },
+ "docs/guide/motion.md": {
+  "Start": "e3b0c44298",
+  "# Motion": "87141e060a",
+  "## Best practices": "ab6aba0e75",
+  "## Let the system move it": "68d9483b4d",
+  "## Answer the press": "59b66a74c6",
+  "### What a press imitates": "99f2ea5635",
+  "### How far it goes in": "4612c94f3a",
+  "### Choose the sign": "2b1cf7b09b",
+  "### Keep a quick tap visible": "cd3ede45d2",
+  "### Where to get it": "7692d989da",
+  "## Watch it move": "4b0b58024a",
+  "## Spring or curve": "7382694179",
+  "### Acceleration": "73d71b02b8",
+  "### Bounce": "9870b94e5e",
+  "## Design one interaction": "ecbb608678",
+  "### When the device does the work": "b787f9d63a",
+  "### Follow the scroll or play": "50095786cd",
+  "### Let people feel it": "1c45e0d8fe",
+  "## Several movements at once": "49958a2659",
+  "### Let a text come into focus": "d5f2fcf6f7",
+  "### Pace a scene that plays once": "e028c738b2",
+  "## From one screen to the next": "de9d6e9663",
+  "### What holds the screens": "73641ff5c5",
+  "### Choose the transition": "573913b284",
+  "### Between a picture and a control": "6f827b8707",
+  "### Across two devices": "d3883d5fce",
+  "### The way back": "ada8b2e02d",
+  "### From one tab to another": "5bb3d3e28d",
+  "### On each platform": "9241100c31",
+  "## Reduced motion": "f39e24fbf2",
+  "## Platform considerations": "e189d2b18d",
+  "## Specifications": "c0fe7e49ec",
+  "## Check": "a11da890b0",
+  "## Related": "f04280e2a1"
+ },
+ "docs/guide/onboarding.md": {
+  "Start": "e3b0c44298",
+  "# Onboarding": "5de35d46cc",
+  "## Best practices": "7b0cb8c1c8",
+  "## Decide whether you need it": "20d2293bdc",
+  "## Start at the icon": "7024339129",
+  "## Keep it apart from the working screen": "03e5698d4f",
+  "### A sheet or the middle": "e759b196a6",
+  "## Compose the scene": "ca3d991137",
+  "### Choose the picture": "c52947b1a7",
+  "### Choose by situation": "40ba21bf22",
+  "### Keep it restrained": "20fcf98a88",
+  "### Carry it from step to step": "dd109b4c52",
+  "### When there is no graphic": "e57ee8de40",
+  "### What makes it look cheap": "52d9c4be7b",
+  "### Test the scene": "77c3f86799",
+  "## Choose the shape of the steps": "8609debbbd",
+  "## Build one step": "84f385fdfe",
+  "## When a step fails": "0c2c319afa",
+  "## When someone else has to help": "643f2eb4fa",
+  "## When two devices take part": "ca7f42b462",
+  "## Hold the frame": "e1a233e8ce",
+  "## Progress, skipping and leaving": "083be336b1",
+  "## Teach one thing by doing": "35a8656267",
+  "## Ask for an account and access late": "2c9e8fd9ff",
+  "## Fill the first screen": "f987b4b870",
+  "## Leave out": "8887d1b862",
+  "## Example": "4e91542a21",
+  "## Platform considerations": "d7b1059b46",
+  "## Specifications": "0cd9eda403",
+  "## Check": "55d6dc82de",
+  "## Related": "3706eec7ad"
+ },
+ "docs/guide/planning.md": {
+  "Start": "e3b0c44298",
+  "# Planning": "817d929452",
+  "## Best practices": "08e2f5a735",
+  "## Find the job": "85b7e8d779",
+  "## Follow the thought": "8d5490693b",
+  "### The moment they arrive": "77df96b247",
+  "### From the first thought to the decision": "b1114d9ec4",
+  "### Weigh presses against information": "8800dba940",
+  "### Example: when to pick up a book": "aa7be39abe",
+  "## Turn questions into facts": "4fab4d613b",
+  "## Put the answers in order": "87670ca5d6",
+  "## Plan each action": "c60ff86024",
+  "## Plan the states": "191e41fbf6",
+  "## Connect several screens": "75a11da44c",
+  "### Know what holds a screen": "84660dc7e9",
+  "### Two devices in one job": "20a52a5009",
+  "### Choose the top level": "11975e04c6",
+  "### Connect the steps": "fab8dec99e",
+  "## Example": "c621951a4c",
+  "## Offer alternatives": "ea6fd75c74",
+  "## Test the plan": "460ec95ed1",
+  "## Platform considerations": "63d89acf25",
+  "## Specifications": "a18a051ae0",
+  "## Check": "a6075cab8d",
+  "## Related": "b6d3075bc1"
+ },
+ "docs/guide/search.md": {
+  "Start": "e3b0c44298",
+  "# Search": "7f68d1440e",
+  "## Work it out in this order": "04e6cb1aa9",
+  "## Choose the place": "c18aad0f7f",
+  "## The moments of a search": "fc9d88bd29",
+  "## Order the results": "cb689dbfff",
+  "## Show why a result is there": "8f859c0dce",
+  "## When nothing matches": "32c96b8988",
+  "## Phone and Mac": "7583eaaddd",
+  "## Keyboard and screen reader": "a5b6825228",
+  "## Platform considerations": "4d7e4764c6",
+  "## Check": "2b98046416",
+  "## Related": "6683199fef"
+ },
+ "docs/guide/shape-and-depth.md": {
+  "Start": "e3b0c44298",
+  "# Shape and depth": "f4d298f893",
+  "## Best practices": "e3a1a1a71c",
+  "## Rounded square or fully round": "e3dbab71af",
+  "## Corners": "de080a8a6f",
+  "### At the bottom of the screen": "7acc984dd3",
+  "#### A screen with square corners": "d3ff04954a",
+  "## Layers": "8b18fbfa9b",
+  "## Shadows": "b2ee1b3f43",
+  "## Blur": "bef11b7de1",
+  "## Platform considerations": "3ad00acbaf",
+  "## Specifications": "fbd14bb1f0",
+  "## Check": "0b0b5ddc68",
+  "## Related": "54a2042c2b"
+ },
+ "docs/guide/structure.md": {
+  "Start": "e3b0c44298",
+  "# Structure": "722fd14cfb",
+  "## How the structures differ": "687014f812",
+  "## Best practices": "250d6080d2",
+  "### On the web": "28c644185e",
+  "### In a desktop app": "f1b69fb755",
+  "### In a mobile app": "7acf7e3a4c",
+  "## Example: one app in three structures": "ed9de794b5",
+  "## Check": "dfe1338945",
+  "## Related": "f4d61d2159"
+ },
+ "docs/guide/typography.md": {
+  "Start": "e3b0c44298",
+  "# Typography": "9c46ad6c8c",
+  "## Best practices": "edcbf30344",
+  "## Typeface": "6ce667424c",
+  "## Choose the role": "7b1156065b",
+  "### Set code a little smaller": "90c394dd63",
+  "## Weight": "459b09682f",
+  "## Line height": "e52f733117",
+  "## Line length and wrapping": "f7ea71917d",
+  "## Numbers": "666f17ce1e",
+  "## Korean and Latin together": "e8bfd8f985",
+  "## If a project brings its own font": "27614ca7f1",
+  "## Platform considerations": "cacc452d26",
+  "## Specifications": "6273026107",
+  "## Check": "80679927fe",
+  "## Related": "9a57351ea8"
+ },
+ "docs/guide/web-files.md": {
+  "Start": "e3b0c44298",
+  "# Web files in full": "dd1d032309",
+  "## A screen": "791f9fa1b5",
+  "## A sheet": "6d6bafc73f",
+  "## A conversation": "e4bbcd6b53",
+  "## Rows": "ebedf1479e",
+  "## Find the class": "9ab0586971",
+  "## The grays": "f58dcf8085",
+  "## Related": "69fabb645a"
+ },
+ "docs/guide/writing.md": {
+  "Start": "e3b0c44298",
+  "# Writing": "12fe68a098",
+  "## Best practices": "a7b594ff55",
+  "## One voice, a tone for each moment": "376aab32a9",
+  "## Say it once": "d0c7ce84c9",
+  "## Names and explanations": "fe1f2160f5",
+  "## Buttons": "119a83f7c8",
+  "## Questions before a deletion": "f5e0686881",
+  "## Words that are not yours": "066df1cce8",
+  "## Empty screens": "e2a3be927c",
+  "## Errors": "72e944f186",
+  "## Notifications": "062689896f",
+  "## Onboarding and access": "da82868e68",
+  "## Numbers, times and states": "74863c00fc",
+  "## Korean": "d45bfd78a1",
+  "### Choose the ending once": "e778ff2821",
+  "### Write it as people say it": "f50c487711",
+  "### Replace words nobody uses": "386ce08fbb",
+  "### Spaces and particles": "c3694d564e",
+  "### Numbers, dates and money in Korean": "e024f8d71f",
+  "## Work the product does by itself": "66ac738dba",
+  "## Words that are heard": "eec932dd48",
+  "## Translation": "c2568e1b40",
+  "## Platform considerations": "544fc1b0a2",
+  "## Check": "574b4c5238",
+  "## Related": "081b7ab125"
+ },
+ "docs/figures/accessibility-carrier.md": {
+  "Start": "f193ee2203"
+ },
+ "docs/figures/accessibility-large-text.md": {
+  "Start": "d2611a9243"
+ },
+ "docs/figures/answer-in-place.md": {
+  "Start": "927d4c64ab"
+ },
+ "docs/figures/button-missing.md": {
+  "Start": "c23671289c"
+ },
+ "docs/figures/case-scan-scene.md": {
+  "Start": "9076557c42"
+ },
+ "docs/figures/contrast.md": {
+  "Start": "f502647dbc"
+ },
+ "docs/figures/conversation-approval.md": {
+  "Start": "a60dfdc4e8"
+ },
+ "docs/figures/conversation-field.md": {
+  "Start": "d8f650652a"
+ },
+ "docs/figures/conversation-sides.md": {
+  "Start": "e0340e9dd5"
+ },
+ "docs/figures/critique.md": {
+  "Start": "0a93464312"
+ },
+ "docs/figures/curve-and-spring.md": {
+  "Start": "e23927d260"
+ },
+ "docs/figures/delete-question.md": {
+  "Start": "4b24222b79"
+ },
+ "docs/figures/deleted-row.md": {
+  "Start": "e14a89c4ee"
+ },
+ "docs/figures/desktop-quick-search.md": {
+  "Start": "6bc3e739d5"
+ },
+ "docs/figures/desktop-window.md": {
+  "Start": "4eca18c5f0"
+ },
+ "docs/figures/devices-ipad-window.md": {
+  "Start": "81d4f71271"
+ },
+ "docs/figures/empty-causes.md": {
+  "Start": "0b0a3cd307"
+ },
+ "docs/figures/field-or-row.md": {
+  "Start": "dd321aabc6"
+ },
+ "docs/figures/film-strip.md": {
+  "Start": "f5b2115e5a"
+ },
+ "docs/figures/hierarchy-contained.md": {
+  "Start": "eff507f5ab"
+ },
+ "docs/figures/hierarchy-kind-or-answer.md": {
+  "Start": "3113c21cbc"
+ },
+ "docs/figures/hierarchy-quiet-first.md": {
+  "Start": "a1a5e025cc"
+ },
+ "docs/figures/icons-color.md": {
+  "Start": "5a7cf5ae17"
+ },
+ "docs/figures/icons-line.md": {
+  "Start": "6b923d140d"
+ },
+ "docs/figures/icons-need.md": {
+  "Start": "30ec74386b"
+ },
+ "docs/figures/layout-grid-panes.md": {
+  "Start": "fb235a8e41"
+ },
+ "docs/figures/layout-grid.md": {
+  "Start": "cc663547d6"
+ },
+ "docs/figures/layout-groups-detail.md": {
+  "Start": "5f5f98eb69"
+ },
+ "docs/figures/layout-groups-edit.md": {
+  "Start": "64fbe1a09f"
+ },
+ "docs/figures/layout-groups-list.md": {
+  "Start": "306db83304"
+ },
+ "docs/figures/layout-no-cut.md": {
+  "Start": "b605c0e1d9"
+ },
+ "docs/figures/layout-pane-edge.md": {
+  "Start": "6291f4af4f"
+ },
+ "docs/figures/layout-same-data.md": {
+  "Start": "a2b5ad44f0"
+ },
+ "docs/figures/layout-sheet-head.md": {
+  "Start": "a0c870b7ff"
+ },
+ "docs/figures/layout-time-axis.md": {
+  "Start": "65959e4d68"
+ },
+ "docs/figures/layout-top-bar.md": {
+  "Start": "4784a3acd8"
+ },
+ "docs/figures/layout-widths.md": {
+  "Start": "a3254f9687"
+ },
+ "docs/figures/nested-corners.md": {
+  "Start": "a9da5e500f"
+ },
+ "docs/figures/onboarding-apart.md": {
+  "Start": "dded09fdf2"
+ },
+ "docs/figures/onboarding-doing.md": {
+  "Start": "7c8f388d8a"
+ },
+ "docs/figures/onboarding-frame.md": {
+  "Start": "bf6fb50229"
+ },
+ "docs/figures/onboarding-from-icon.md": {
+  "Start": "ad634e2e0a"
+ },
+ "docs/figures/onboarding-question.md": {
+  "Start": "4c359b5500"
+ },
+ "docs/figures/onboarding-scene.md": {
+  "Start": "d024dfafbf"
+ },
+ "docs/figures/planning-alternatives.md": {
+  "Start": "3fe57e2d9d"
+ },
+ "docs/figures/planning-example.md": {
+  "Start": "e2b68e1512"
+ },
+ "docs/figures/planning-facts.md": {
+  "Start": "3114711a3c"
+ },
+ "docs/figures/planning-path.md": {
+  "Start": "f20ff9a43d"
+ },
+ "docs/figures/planning-structures.md": {
+  "Start": "8946f5bc51"
+ },
+ "docs/figures/press-signs.md": {
+  "Start": "c98508599d"
+ },
+ "docs/figures/restraint.md": {
+  "Start": "d3f7bea0bc"
+ },
+ "docs/figures/roles.md": {
+  "Start": "f91db665b3"
+ },
+ "docs/figures/same-or-different.md": {
+  "Start": "1f624db888"
+ },
+ "docs/figures/say-it-once.md": {
+  "Start": "3da893a0d4"
+ },
+ "docs/figures/screen-corner.md": {
+  "Start": "065877c9b4"
+ },
+ "docs/figures/search-moments.md": {
+  "Start": "e682fd3513"
+ },
+ "docs/figures/search-phone-mac.md": {
+  "Start": "e4794afb5d"
+ },
+ "docs/figures/shadow.md": {
+  "Start": "d0028d5c4f"
+ },
+ "docs/figures/square-corner.md": {
+  "Start": "e32672b63d"
+ },
+ "docs/figures/structure-back-and-close.md": {
+  "Start": "7e30316644"
+ },
+ "docs/figures/structure-one-app.md": {
+  "Start": "f9e23e8bf0"
+ },
+ "docs/figures/system-tab-bar.md": {
+  "Start": "f96936659c"
+ },
+ "docs/figures/tension.md": {
+  "Start": "5f0bb818d7"
+ },
+ "docs/figures/text-in-focus.md": {
+  "Start": "c2f556406d"
+ },
+ "docs/figures/transition-surface.md": {
+  "Start": "4b1ef8db68"
+ },
+ "docs/figures/two-shapes.md": {
+  "Start": "68f832581a"
+ },
+ "docs/figures/typography-long-names.md": {
+  "Start": "9dd8bad278"
+ },
+ "docs/figures/typography-weight-ko.md": {
+  "Start": "e8d30346f4"
+ },
+ "README.md": {
+  "Start": "e3b0c44298",
+  "# Design": "60a28fefb6",
+  "## Use it with an agent": "0abdb4eeb7",
+  "## Get started": "7f6ad4e409",
+  "## Design principles": "4da2d55d8a",
+  "## Use it in another repository": "f8d266d7b5",
+  "## References": "d6aef19f39",
+  "## License": "563c413135"
+ },
+ "docs/adoption.md": {
+  "Start": "e3b0c44298",
+  "# Adopt the guide in another repository": "1dca1a14ed",
+  "## The first time": "5e96dcbbe5",
+  "## shadcn/ui": "a19e0d7d13",
+  "## Find and take an update": "311d7df54c",
+  "## Send feedback": "a9d726ad50"
+ },
+ "docs/agents.md": {
+  "Start": "e3b0c44298",
+  "# Agents": "0526550a06",
+  "## Add the skill": "eb806db2bc",
+  "## Ask for a screen": "c11c7f6bdc",
+  "## Keep it in the project": "49352ad656",
+  "## Use it without a skill": "43382139dc",
+  "## Look at the result": "2ee305b2a8"
+ },
+ "docs/measuring.md": {
+  "Start": "e3b0c44298",
+  "# Where the checks come from": "7267b10b04",
+  "## Why measure before looking": "2088568391",
+  "## Which questions a picture can answer": "41810ed0a0",
+  "## Limits": "75a11da44c",
+  "### Grouping and rank": "6b088fe9f4",
+  "### Edges and corners": "f8fb5d2278",
+  "### Reading and pressing": "8a6d8dd970",
+  "## What is measured but not judged": "2a7be3041c",
+  "## Sizes and movement": "65d7fd0cd3",
+  "## Planning": "aba3cd8d2b",
+  "## Choices": "408ad5accb"
+ },
+ "docs/workflow.md": {
+  "Start": "e3b0c44298",
+  "# Repository workflow": "75a11da44c",
+  "## Branches and review": "faead1cbbc",
+  "## Verify": "f990531101",
+  "## Release": "309a3305d2"
+ }
+}
