@@ -839,16 +839,18 @@ main:has(> .top) :not(.scroll) > .compare { clip-path: inset(0 -100vmax -100vmax
 /* The title and the way back stay at the top. Content fades out under them instead of meeting a line. */
 .top { position: sticky; z-index: 2; top: 0; display: grid; grid-template-columns: minmax(44px, 1fr) minmax(0, auto) minmax(44px, 1fr); align-items: center; gap: 8px; min-height: 56px; margin-inline: calc(-1 * var(--reach)); padding-inline: 0 }
 main > .top, .split > :last-child > .top { margin-block: calc(-1 * var(--ends)) calc(var(--design-gap-group) - var(--apart)) } /* it takes the place of the end of the screen, and what stands below is no part of it */
-/* The title in the bar appears when the large one has gone under it. */
+/* The title in the bar appears when the large one has gone under it. moves.js says so with data-passed, and the title then plays to its end by itself, because one that hangs on the scroll is over before anyone sees it when people scroll fast. Without the script it is simply there. */
 .top:has(+ :is(h1, header)) > b { opacity: 0 }
 @supports (timeline-scope: --title) {
   :has(> .top + :is(h1, header)) { timeline-scope: --under-title }
   .top + h1, .top + header h1 { view-timeline: --under-title; view-timeline-inset: 56px 0px }
-  .top:has(+ :is(h1, header)) > b { animation: title-in linear both; animation-timeline: --under-title; animation-range: exit 40% exit 100% }
+  .top:has(+ :is(h1, header)) > b { animation: title-appear linear both; animation-timeline: --under-title; animation-range: exit 90% exit 100% }
 }
+.top[data-passed] > b { animation: none; transition: opacity var(--design-motion-enter), translate var(--design-motion-enter), filter var(--design-motion-enter) }
+.top[data-passed="false"] > b:not(:focus-within) { opacity: 0; translate: 0 12px; filter: blur(var(--design-blur-change)); pointer-events: none; transition: opacity var(--design-motion-fade), translate var(--design-motion-leave), filter var(--design-motion-leave) }
+.top[data-passed="true"] > b, .top[data-passed] > b:focus-within { opacity: 1 }
 @keyframes title-appear { from { opacity: 0 } to { opacity: 1 } }
 @media (prefers-contrast: more), (forced-colors: active) { body { --pane-line: var(--design-line) } }
-@keyframes title-in { from { opacity: 0; translate: 0 12px; filter: blur(var(--design-blur-change)) } to { opacity: 1 } }
 /* What passes under a bar goes out of focus on its way, the more the nearer it is to the edge, so no letter stays half readable. */
 .top::before, .top::after, .bar::before, .bar::after { content: ""; position: absolute; z-index: -1; pointer-events: none }
 .bar::before { -webkit-backdrop-filter: blur(calc(var(--design-blur-under) / 4)); backdrop-filter: blur(calc(var(--design-blur-under) / 4)) }
@@ -1060,9 +1062,10 @@ dialog h2[tabindex="-1"] { outline: 0 } /* it has the focus when the sheet opens
 [popover]:popover-open { opacity: 1; scale: 1; filter: none; transition: opacity var(--design-motion-fade), scale var(--design-motion-enter), filter var(--design-motion-enter), overlay var(--out) allow-discrete, display var(--out) allow-discrete }
 @starting-style { [popover]:popover-open { opacity: 0; scale: .8; filter: blur(var(--design-blur-change)) } }
 .top > [popover] { inset-inline: auto max(8px, anchor(end)); transform-origin: 100% 0 }
-[popover] > button { --tall: var(--control); display: block; width: 100%; padding-inline: 14px; border-radius: var(--design-radius-sm); background: none; text-align: start }
-@media (hover: hover) { [popover] > button:not(:disabled):hover { background-color: var(--design-hover) } }
-[popover] > button:not(:disabled):active { --s: var(--sized, var(--design-scale-press-wide)); background-color: var(--design-chosen) }
+[popover] > :is(button, a) { --tall: var(--control); display: block; width: 100%; padding-inline: 14px; border-radius: var(--design-radius-sm); background: none; text-align: start }
+[popover] > a { display: flex; align-items: center; min-height: var(--design-size-control); color: inherit; font: var(--design-type-label); text-decoration: none }
+@media (hover: hover) { [popover] > :is(a, button:not(:disabled)):hover { background-color: var(--design-hover) } }
+[popover] > :is(a, button:not(:disabled)):active { --s: var(--sized, var(--design-scale-press-wide)); background-color: var(--design-chosen) }
 [popover] > button:disabled, :is(h1, h2, h3) > button:disabled, .figure > :first-child > button:disabled { color: var(--design-disabled) } /* on no fill */
 [popover] > .delete:not(:disabled):active { background-color: var(--design-fill) }
 /* The chosen one of several has a checkmark, and the others leave room for it. */
@@ -1291,7 +1294,7 @@ main:has(> .start:not([hidden])) { display: flex; flex-direction: column }
   .side, body:has(> .side) { transition: none }
   .refocus.away { opacity: 0 } /* without the blur the trace could be read */
   .arrive { animation: appear var(--design-motion-fade) }
-  .top:has(+ :is(h1, header)) > b { animation-name: title-appear }
+  .top[data-passed] > b, .top[data-passed="false"] > b:not(:focus-within) { translate: 0; filter: none; transition: opacity var(--design-motion-fade) }
   .swap > :first-child, .swap > :last-child { scale: 1; transition: opacity var(--design-motion-fade) }
   button[aria-busy="true"]::after, .work li[aria-current="step"]::before, .work[aria-busy="true"] > summary::before { animation: pulse 1.6s ease-in-out infinite }
   .work::details-content { transition: opacity var(--design-motion-fade) }

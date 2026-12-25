@@ -262,7 +262,7 @@ const send = words => {
     const row = Object.assign(document.createElement('a'), { href: `#${now.id}`, ariaCurrent: 'true', innerHTML: '<span></span>' })
     row.firstChild.textContent = byId('title').textContent
     byId('today').prepend(row)
-    history.replaceState(null, '', row.href)
+    history.replaceState(history.state, '', row.href)
   }
   // The field goes down to its place in one movement.
   if (began && !reduced()) {
@@ -328,7 +328,7 @@ byId('fresh').addEventListener('click', () => {
   if (!now.fresh) {
     const next = { id: `new-${talks.size}`, title: '새 대화', draft: '', parts: [], fresh: true }
     talks.set(next.id, next)
-    history.pushState(null, '', `#${next.id}`)
+    history.pushState({ steps: history.state?.steps >= 0 ? history.state.steps + 1 : -1 }, '', `#${next.id}`)
     open(next)
   }
   text.focus({ preventScroll: true })

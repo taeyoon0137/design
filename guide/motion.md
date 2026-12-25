@@ -371,6 +371,22 @@ Some steps succeed without a press, through a camera, a sensor or a connection. 
 - **Follow a trembling hand with a short spring without a bounce.**
 - **Offer the same step by hand,** in the same place, after several seconds without success. Offer it at once where the device cannot do it or a screen reader is on.
 
+### Follow the scroll or play
+
+Something that changes while people scroll can hang on the scroll position, or start at one point and then play by itself. Which one fits is a decision of this guide:
+
+- **Let it follow the scroll if it has a meaning halfway.** The text behind a bar gets paler the further it has gone under it, and that is right at every place where people stop.
+- **Let it play if it has only two states.** A title is in the bar or it is not. Tied to the scroll, a quick swipe takes it through its whole change within one frame, and it seems to jump in without any movement. With a slow finger it stops half blurred. So the scroll only decides when, and the title then takes its own time.
+
+For one that plays:
+
+1. **Choose the point by what people see.** The small title comes when the large one has gone behind the middle of the bar, so the same words are never readable twice, and there is hardly a moment without a title.
+2. **Come with `enter`, leave with `leave`.** Leaving is quicker, because the large title is already back.
+3. **Let it turn around on its way.** People scroll up and down across the point. It goes on from where it is and never starts again.
+4. **Do not play what was never away.** If a page opens further down, as after Back, the title is there from the start.
+
+On Apple platforms, the bar of the system does this. In the web files, `moves.js` does it for every `.top` above an `h1`. To check it, swipe as fast as you can from the top, then creep across the point with a slow finger.
+
 ### Let people feel it
 
 Choose a haptic by what happened. The system's have [meanings that people know](https://developer.apple.com/design/human-interface-guidelines/playing-haptics), so do not use one for something else.
