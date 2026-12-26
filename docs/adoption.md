@@ -2,15 +2,16 @@
 
 A personal project or an open-source library takes only the parts it needs. It is enough to refer to the guide. The CSS and the tools are optional.
 
-The guide has a start, [DESIGN.md](../DESIGN.md), and chapters by subject in [guide/](../guide). The start holds the order of work, the table that says which chapter to read for a task, the short rules and the final check. Reasons, sources and exceptions are in the chapters. The start links to them by relative paths, so take both from the same tag and keep the folders as they are.
+The guide has an entry, [DESIGN.md](../DESIGN.md), and two forms. The entry holds the order of work, the rules for every screen and the final check, and says which card to open. The [skill](../skills/design/SKILL.md) gives agents the order of work, cards for each task and [review instructions](../skills/design/review.md). [guide/](../guide) has the chapters with reasons, sources and pictures, for people. The entry links to them by relative paths, so take all of them from the same tag and keep the folders as they are.
 
 When you copy the guide or the CSS and pass it on, keep the [MIT notice](../LICENSE) of the same tag with it.
 
 ## The first time
 
-1. Choose a tag among the [releases](https://github.com/taeyoon0137/design/releases), and read its `DESIGN.md` and the chapters you need. In the design document of the other repository, write down the address and the tag, what the guide applies to, and the rules you do not follow, with the reason. Put [this text](agents.md#keep-it-in-the-project) in its `AGENTS.md`.
-2. To work offline, unpack `guide.zip` from the release into `docs/upstream/design/`. It holds `DESIGN.md`, `guide/`, their Korean editions and `LICENSE`, and the links between the files work as they are. Keep the changes of your project apart, in its own `DESIGN.md`.
-3. On the web, take `tokens.css` from the same release and override it in a separate style file. If the project has no components yet, take `controls.css` and `moves.js` too. `check.mjs` also works for screens that do not use these components, and the plan of a screen applies to apps that do not use the web files. A component library offers the loading of global tokens as an explicit entry point, so that its host can choose.
+1. Choose a tag among the [releases](https://github.com/taeyoon0137/design/releases), and read its `DESIGN.md` and the chapters you need. In the design document of the other repository, write down the address and the tag, what the guide applies to, and the rules you do not follow, with the reason. If you only link to the guide, give the agent the address of that tag’s `DESIGN.md`.
+2. To work offline, unpack `guide.zip` from the release into `docs/upstream/design/`. It holds `DESIGN.md`, `skills/`, `guide/`, the Korean edition and `LICENSE`, with relative links intact. Keep exceptions in the project’s own `DESIGN.md`.
+3. For a project skill, unpack the same release’s `skill.tar.gz` in `.agents/skills` for Codex or `.claude/skills` for Claude Code. Only after checking that `design/SKILL.md` and `user-perspective/SKILL.md` exist there, add the [matching instructions](agents.md#keep-it-in-the-project) to `AGENTS.md` or `CLAUDE.md`. The copy under `docs/upstream/` has a different path.
+4. On the web, take `tokens.css` from the same release and override it in a separate style file. If the project has no components yet, take `controls.css` and `moves.js` too. `check.mjs` also works for screens that do not use these components, and the plan of a screen applies to apps that do not use the web files. A component library offers the loading of global tokens as an explicit entry point, so that its host can choose.
 
 ## shadcn/ui
 
@@ -46,7 +47,8 @@ printf '%s %s\n' "$tag" "$tmp"
 ```
 
 - Compare the old and the new tag with GitHub Compare. With a local copy, unpack the new one with `unzip -q "$tmp/guide.zip" -d "$tmp/guide"` and compare all chapters at once with `git diff --no-index docs/upstream/design "$tmp/guide"`. Exit code 1 is normal when there are differences.
-- Coming from a tag where the guide was one file, change links to the old section titles of `DESIGN.md` into [the names of the chapters](../DESIGN.md#which-chapter-to-read). Replace a local copy as a whole folder, not one file of it.
+- Coming from a tag where the guide was one file, change links to the old section titles of `DESIGN.md` into [the names of the chapters](../guide). Replace a local copy as a whole folder, not one file of it.
+- Update both skill folders together, including `rules/` and `review.md`. If you had just one file, [install the folder](agents.md#add-the-skill) from the chosen release and replace the [project instructions for the skill](agents.md#keep-it-in-the-project). The chapters in `guide/` stay where they were.
 - For each changed rule, decide to adopt it, to wait or to keep a local exception. If you edited the old copy directly, first extract what differs from the shared text. The focus color of a host, for example, stays in its own CSS.
 - Once you know what to adopt, review the copy of the text, the files in use, the tag you refer to and the notes on exceptions as one change. If you only link to the guide, change just the link and those notes.
 - Check a light and a dark screen, a small window and keyboard focus. If something breaks, go back to the previous tag and files together. If you cannot get the latest version, use the copy you have and say what you could not check.

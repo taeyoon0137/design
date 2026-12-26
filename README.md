@@ -10,19 +10,21 @@ A lightweight design guide for personal projects and open-source libraries. Firs
 
 ## Use it with an agent
 
-[How to use it with agents](docs/agents.md) has the commands that install the skill, the words that call it and the text that keeps it in a project. The skill reads DESIGN.md and the chapters a task needs by itself, so you do not have to copy the guide. If the project has a local copy or names a tag, that version comes first.
+[Agents](docs/agents.md) has the commands that install the skill, the words that call it and the text that keeps it in a project. The [skill](skills/design) is one folder with the order of work, cards for each task and [review instructions](skills/design/review.md). If the project has a local copy or names a tag, that version comes first.
 
 ## Get started
 
-- **Agents** start design work at [DESIGN.md](DESIGN.md). It has the order of work and the short rules, and [a table of chapters](DESIGN.md#which-chapter-to-read) says which ones fit the task. Nobody has to read them all. To change this repository, read [AGENTS.md](AGENTS.md) first. In another repository, you can add [a reference](docs/agents.md#keep-it-in-the-project).
+- **Agents** with the skill start at [SKILL.md](skills/design/SKILL.md). Without it start at [DESIGN.md](DESIGN.md). It has the rules for every screen, [the order of work](DESIGN.md#work-in-this-order) and [cards by task](DESIGN.md#which-card-to-open). To change this repository, read [AGENTS.md](AGENTS.md) first. In another repository, you can add [a reference](docs/agents.md#keep-it-in-the-project).
+- **People** read [the chapters](guide), with reasons, sources and pictures. Each is about one subject, and nobody has to read them all.
 - **The preview** opens from a copy of the repository: run `python3 scripts/build.py`, then open [preview/index.html](preview/index.html) in a browser. You can try the conversation, expenses, booking and settings screens in the light and the dark theme.
-- **The source of the values** is in [tokens/](tokens), in the [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/) format. [design.resolver.json](tokens/design.resolver.json) brings the files together and separates the colors of the two themes, the sizes for touch and mouse, the spacing of reading screens and the colors for increased contrast. The tables and values in the guide and the CSS are made from these files. On platforms other than the web, read [the tokens in DESIGN.md](DESIGN.md#tokens) or use `tokens.json` from a release. It holds every value fully calculated.
-- **The guide as one download** is `guide.zip` in the [latest release](https://github.com/taeyoon0137/design/releases/latest). It holds DESIGN.md and all chapters in the same folders, so the links open without the internet.
+- **The source of the values** is in [tokens/](tokens), in the [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/) format. [design.resolver.json](tokens/design.resolver.json) brings the files together and separates the colors of the two themes, the sizes for touch and mouse, the spacing of reading screens and the colors for increased contrast. The tables and values in the guide and the CSS are made from these files. On platforms other than the web, read [Tokens on each platform](guide/platforms.md) or use `tokens.json` from a release. It holds every value fully calculated.
+- **The guide as one download** is `guide.zip` in the [latest release](https://github.com/taeyoon0137/design/releases/latest). It holds DESIGN.md, the skill and all chapters in the same folders, so relative chapter links work offline. Links from the skill to GitHub need a connection.
 - **The web files** come from the [latest release](https://github.com/taeyoon0137/design/releases/latest), or `python3 scripts/build.py` makes them in `dist/`. `tokens.css` has the values, `controls.css` the finished components and `moves.js` the motion that needs a script. `check.mjs` opens your screen in a browser and measures spacing, alignment, hierarchy and contrast. `film.mjs` finds the moments when the screen changes in a recording and [shows the frames side by side](guide/motion.md#watch-it-move). If you referred to the old CSS in the root folder or to `src/style/`, use `tokens.css` instead.
 
 ## Design principles
 
-- Planning a screen and styling it are separate steps. Put the job, the needed facts, the order, the groups, the behavior and the states into words before you give them a look.
+- [Follow the clues available to the person](guide/user-perspective.md). Decide what they should be able to tell before acting.
+- Before styling a screen, put the job, the needed facts, the order, the groups, the behavior and the states into words. Try the same facts with a different reason to visit. Change what comes first only when the product can tell the visits apart.
 - The experience starts when someone opens the app, not at the first screen, and lasts until they have left and come back. The parts of the operating system and the shape of the device belong to the design.
 - A web page, a window on a desktop and the stacked screens of a phone differ in structure. First decide what Back and Close do.
 - The platform's own controls and the shared components of the project come first.
@@ -30,24 +32,25 @@ A lightweight design guide for personal projects and open-source libraries. Firs
 - Things that are used together look like one group. What counts is whether the eye sees a group, not whether there is a box.
 - Spacing comes from relations, not from values. Once you know what two neighbors are to each other, the distance is decided. The distance outside is wider than the one inside.
 - Hierarchy comes first. Titles are strong and carry the main point rather than the name of a category. A title alone does not make a group.
-- Color is chosen for its use and with restraint, which is not none. A color that tells a kind, a state or what can be pressed stays, in a small area and a soft tone. There is only one dark button.
+- Color is chosen for its use and with restraint, which is not none. A color that tells a kind, a state or what can be pressed stays, in a small area and a soft tone. Use at most one dark button for the likely safe next step. Use none when each row has its own.
 - Text styles are chosen by role. Emphasis is rare, line height is a percentage of the text size, and letter spacing stays as the font sets it.
 - The typefaces are SF Pro and Apple SD Gothic Neo, the system fonts of Apple devices. They are well drawn and neutral, but hard to use on other operating systems. Pretendard only stands in for them there. The font files are not included. The guide links to [the official repository](https://github.com/orioncactus/pretendard).
 - A rounded square is the default, and only a few things are fully round. Corners inside each other look as if they share a center.
 - Filled icons come first, in a paler color, so that the words are read before them. Their size never shows rank.
 - Shadows are wide and faint, and only for what floats above other content.
 - A press is answered at once, and motion shows where a thing comes from and where it goes. When one thing replaces another in the same place, it goes out of focus and comes back into focus.
+- Accessibility work such as enlarged text comes at the very end, once everything else on the screen is perfect.
 - Onboarding is separate from the working screens and has no pictures without a meaning. If you offer several designs, each has a different idea.
 
 If this summary differs from the guide, follow [DESIGN.md](DESIGN.md) and the chapters.
 
 ## Use it in another repository
 
-Link to [the design guide](https://github.com/taeyoon0137/design/blob/main/DESIGN.md) from your planning documents. To stay on one version, put a link with the release tag in the `AGENTS.md` of the project. The text to add and how to update are in [Adoption and updates](docs/adoption.md).
+Link to [the design guide](https://github.com/taeyoon0137/design/blob/main/DESIGN.md) from your planning documents. To stay on one version, put a link with the release tag in the project instructions (`AGENTS.md` or `CLAUDE.md`). The text to add and how to update are in [Adopt the guide in another repository](docs/adoption.md).
 
 On the web, copy the files of the release you want into the project and note the source and the tag. You copy them once and install no package.
 
-For a new screen, add both CSS files and `moves.js`. Write the [plan of the screen](guide/planning.md#specifications) first, then look up the class for each planned part in the [full table of the web files](guide/web-files.md#find-the-class). Choose the nearest screen from the samples. Take its order, spacing, amount of text and states, and replace the words, the facts and the groups with those of your plan. When it is built, compare it with the plan and check it with `node check.mjs page.html`. That needs Node.js 22 or later and an installed Chrome, Edge or Chromium. `controls.css` changes the look of buttons, fields, lists and dialogs on the whole page. All its rules are inside `@layer`, so the CSS of your project always wins.
+For a screen using the guide’s controls, add both CSS files and `moves.js`. Write the [plan of the screen](guide/planning.md#specifications) first, then look up the class for each planned part in the [full table of the web files](guide/web-files.md#find-the-class). Compare each state with the plan, inspect the whole picture beside the earlier one and correct confirmed faults. Run `node check.mjs page.html` at the end to include the 200% text check. That needs Node.js 22 or later and an installed Chrome, Edge or Chromium. `controls.css` changes the look of buttons, fields, lists and dialogs on the whole page. All its rules are inside `@layer`, so the CSS of your project always wins.
 
 If the project already has components, add only `tokens.css` and connect the variables. The example below works when your CSS file and `tokens.css` are in the same folder.
 

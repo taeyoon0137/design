@@ -1,59 +1,43 @@
 # Working on Design
 
-This repository is a small design guide, its design tokens, finished controls for the web and a preview, for personal projects and open-source libraries. Keep it small. Keep CLAUDE.md as a relative symlink to AGENTS.md.
+This repository is a small design guide, its design tokens, finished controls for the web, for personal projects and open-source libraries. Keep it small. Keep CLAUDE.md as a relative symlink to AGENTS.md, here and in tokens/.
 
-## Before editing
+## Start with the request
 
-- Read the request. Inspect the current branch, staged and unstaged changes and untracked files. Preserve unrelated work.
-- Read [the workflow](docs/workflow.md) before branch, commit, PR or release operations. Publish only within the user's authorization.
-- Read [DESIGN.md](DESIGN.md) before design work, with the chapters it names for the task, and [the adoption guide](docs/adoption.md) before downstream integration or feedback.
+- For a question, list or status, answer from the relevant evidence. A screen name or a pending item starts no visual work. For guide text check the source, translation, generated files and links. Plans and documents alone start no app, preview build, capture or visual review.
+- Before editing, check the branch, staged and unstaged changes and untracked files. Preserve unrelated work. Find the row in [Where things go](docs/editing.md#where-things-go) and check every dependency it names.
+- Before editing docs/, follow [the editing guide](docs/editing.md) for the affected sources, links and translations. Before changing the agent entry, compare docs/skill.md with docs/design.md and docs/ko/design.md. Check [the evidence](docs/editing.md#why-the-files-for-agents-are-built-this-way) before changing how agents read the guide.
+- Before a token change read [tokens/AGENTS.md](tokens/AGENTS.md). For downstream integration or feedback read [adoption](docs/adoption.md). Before branch, commit, PR or release operations read [the workflow](docs/workflow.md). Publish only as authorized.
 
-## Where things go
+For a feature that changes what people can see or do, settle the user’s goal and how to recognize failure before splitting up UI code. Use [user-perspective](skills/user-perspective/SKILL.md) when the need is unclear. Pass the decision into the steps below once.
 
-| Change | Edit | Keep in step |
-| --- | --- | --- |
-| Design rule | The chapter in docs/guide/ that owns the subject. The chapters are the only source of the rules | Its Korean in docs/ko/, its short form in docs/design.md, the summary in README.md and README.ko.md, and preview/ where the rule is visible |
-| Order of work, which chapter to read, short forms | docs/design.md, the entry | The chapters it links to |
-| Picture or film in the guide | Its source in figures/, taken with [the tools there](figures/README.md) into guide/figures/, named like the comment that asks for it. The same picture with Korean words has the same name in guide/ko/figures/. Two sides or themes also have docs/figures/name.md | The words for people who cannot see it, in that file or in the comment |
-| Korean text | The same file under docs/ko/, or README.ko.md. The English one decides | [The section below](#two-languages), and the terms in docs/ko/terms.md |
-| Token name or value | tokens/ | preview/ and the CSS examples in README.md and docs/adoption.md, in both languages, when a name changes. The Korean of a new `$description` in docs/ko/words.json. State the migration in the changeset. |
-| How tokens become CSS, DESIGN.md and guide/ | scripts/build.py | The sections below |
-| How a control looks or moves on the web | src/controls.css, src/moves.js | The guide decides. The examples and the table in docs/guide/web-files.md, and preview/ |
-| How a page is measured | src/check.mjs | Check and report in docs/design.md, the chapter that states the limit, and the sources in docs/measuring.md |
-| Demonstration screens | preview/ | People and agents copy them, so they use only what the web files offer |
-| The website | site/, made from DESIGN.md, guide/, preview/ and dist/, in both languages. Never copy a rule into it. Its own words are in site/build.mjs and site/site.js, and their Korean in site/ko.json and site/site.js | [The workflow](docs/workflow.md#release), which says how it is published |
-| How people use the guide with an agent | docs/agents.md, also a page of the website | The [consumer skill](skills/design/SKILL.md) |
-| How other projects adopt the guide | docs/adoption.md | The [consumer skill](skills/design/SKILL.md), which links here instead of copying the rules |
+## When making or checking a screen
 
-DESIGN.md, DESIGN.ko.md, the chapters in guide/ and dist/ are generated. Never edit them. Only guide/figures/ and guide/ko/figures/ are not made by the build, but from the sources in figures/. After a change to tokens/, docs/ or src/, run `python3 scripts/build.py` and commit DESIGN.md, DESIGN.ko.md and guide/ with it, but never dist/. Keep product exceptions in the consuming project. Use public, synthetic examples.
+- Apply this to the website, figures and screens others will copy. Before drawing, read [Judge a screen](docs/editing.md#judge-a-screen), including the reference and reset rules. Follow [DESIGN.md](DESIGN.md) step by step. [The skill](skills/design/SKILL.md) contains the same steps, common rules and card index. Read shared text once.
+- Read each applicable card in full at its step. Check related cases, exceptions and final checks. Recheck coverage after edits. Before the first visual check read [the review instructions](skills/design/review.md). Inspect each new picture in full before opening another. Reuse it across all three passes. Keep every required comparison. Only the owner judges quality.
 
-## Changing a token
+## Guard the standards
 
-- The files follow [DTCG 2025.10](https://www.designtokens.org/tr/2025.10/). tokens/design.resolver.json lists them. Five choices change values: `theme` (light, dark), `gray` (blue, neutral), `pointer` (touch, cursor), `screen` (working, reading) and `contrast` (normal, more). The two files of a theme or a pointer hold the same names. The files for more contrast and for reading hold only what may change.
-- A token becomes the CSS variable of the same path: `space.1` is `--design-space-1`. Colors drop the first word: `color.canvas` is `--design-canvas`. The `response` and `damping` of a spring become one variable. `measure` is a number that becomes `em`, a unit the format does not have. `size.symbol` becomes `rem`, so a symbol grows with the text beside it. Text sizes, line heights and letter spacing get no variable, because screens use the roles in `type`.
-- `$value` holds what every tool can read. What the format has no place for goes under `$extensions`: a line height is managed as `percent` 150 next to the `$value` 1.5. Change both. The build fails when they differ or leave their `range`.
-- The two palettes of gray are tokens/gray.blue.tokens.json and tokens/gray.neutral.tokens.json, with 20 steps for each theme. A solid gray in the other files points to a step, such as `{gray.light.6}`, never to a value. Take one of the everyday steps, and another only where these miss a contrast. Write a see-through gray without a hue: scripts/build.py gives it the hue that the palette has at the lightness people see. If you change a step, keep the green of both palettes the same, and draw the whole row again to see whether the distances still look even. White and black get no hue. A see-through gray gets a form for each ground, such as `--design-fill-on-surface`. Where more contrast makes it solid, the build gives every form that solid color. In src/controls.css, a picture that needs a gray writes `{control}` for the token.
-- `$description` is printed as the "Use for" column of the tables in the chapters.
+- Before using agents read [Work with other agents](docs/editing.md#work-with-other-agents). No fault-finding agents. Isolate each test agent, use only owner-approved examples and wait for the owner to see each round before the next.
+- **Other repositories are only read.** Their code and names never enter this one, which is public.
+- **No standard of the owner is dropped.** Text may be cut only after each standard in it has another place: the code to copy, a check by a tool, a question for the one who looks, or a rule. Say in the report which place each one got.
+- **What you learn goes into this file or into docs/.** Never into the memory of one tool, which the others cannot read.
 
-## Writing rules in docs/design.md and docs/guide/
+## Write a rule for agents
 
-docs/design.md becomes DESIGN.md, the entry. Every page in docs/guide/ becomes the page of the same name in guide/, and its Korean one the page of the same name in guide/ko/. A release packs them into guide.zip with their folders.
+A rule has three parts: why people need it, what to do, and how to see in the picture that it is done. If two agents could understand it differently, rewrite it. *Give it room* can mean anything. *The gap between two blocks is wider than every gap inside them* cannot.
 
-- Link the way the finished files lie: `guide/layout.md#align` from the entry, `color.md` or `../DESIGN.md#web-files` from a chapter. Every page has to be reached from the entry. Link to a file outside the guide by its address on GitHub, because people also get the guide without the repository.
-- Notes for writers are HTML comments. The build leaves them out, except in code. `<!-- pending: … -->` marks an open question. `<!-- figure: name | what it shows -->` on a line of its own becomes guide/figures/name.png or name.svg as soon as that file exists, and `<!-- video: … -->` becomes a link to name.mp4.
+Decide how the guide is split and delivered from what others measured, not from a guess. The sources stand in [how the guide is written](docs/editing.md#why-the-files-for-agents-are-built-this-way).
 
-Write `{{radius.sm}}` for the value of a token, `{{font.line-height.body.range}}` for a `range` or `apple` under its `$extensions`, `{{space}}` for all values of a group and `{{table color}}` for a table (color, type, size, gap, inset, radius, motion, blur, or rest for what the start of DESIGN.md cannot hold). A value that differs with a mouse or in dark is printed as "14 px (10 px with a mouse)". Do not type a value that a token holds. DESIGN.md holds every token, for every platform: at its start in the [DESIGN.md format](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md), and in a table under Tokens what that format has no key for. The web files and tokens.json in dist/ are made from the same tokens.
+## Never edit what the build makes
 
-DESIGN.md must make sense when read alone, including by a smaller model, and a chapter must make sense after DESIGN.md. Keep the table that says which chapter to read exact, down to the section, so that nobody has to read more than the task needs. State one action per rule. A rule comes only from a document or from a decision by the owner of this guide. Link it to the document, and say no more than the document says, or mark it as a decision of this guide. If it has neither source, leave it out. Add the reason when it is not obvious, and give a concrete value or example instead of words such as "appropriate". Add a rule only for a problem that has come up more than once. Remove or merge a rule before adding one that overlaps it.
+DESIGN.md, DESIGN.ko.md, guide/, skills/ and dist/ are generated. Only the figures in guide/figures/ and guide/ko/figures/ come from figures/ instead. After a change to tokens/, docs/ or src/, run `python3 scripts/build.py` and commit DESIGN.md, DESIGN.ko.md, guide/ and skills/ with it, but never dist/.
+
+Keep product exceptions in the consuming project. Use public, synthetic examples.
 
 ## Two languages
 
-English is the source. Every rule, page, picture text and README also exists in Korean, and a change to one is finished only when the other says the same. Write the English first, then the Korean in the same commit.
-
-- docs/ko/ has the same files as docs/, with the same sections in the same order, and in each section the same links, tokens, pictures, lists, tables and number of rules. The build compares them. `python3 scripts/build.py` only reports what is behind, and `--check` fails.
-- The Korean of docs/design.md and docs/guide/ keeps the links of the English source, such as `color.md#the-steps`. The build turns them into the Korean page and its Korean section. README.ko.md and docs/ko/adoption.md, agents.md, measuring.md and workflow.md are read as they are, so they hold the real links.
-- docs/ko/seen.json holds a hash of the English section each Korean one was written from. When you have brought the Korean in line, run `python3 scripts/build.py --translated docs/guide/color.md`, and never before you have read both.
-- Write Korean as if it had been written first in Korean. Follow [the terms and sentences](docs/ko/terms.md) and the Korean part of docs/guide/writing.md. AGENTS.md, the skill, the changelog and code are only in English.
+Everything people read exists in English and in Korean, and a change is finished only when both say the same. English is the source. AGENTS.md, docs/editing.md, docs/rules/, docs/skill.md, the changelog and code are only in English.
 
 ## Before finishing
 

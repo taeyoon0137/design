@@ -1,18 +1,27 @@
 {
  "docs/design.md": {
   "Start": "e3b0c44298",
-  "# Design": "bd89d0190d",
-  "## Level and choice": "9c27af25b0",
-  "## Which source wins": "c9229a03ff",
-  "## Work in this order": "4ea0ac5a1c",
-  "## Samples": "b4d79df901",
-  "## Which chapter to read": "4c0b1bec59",
-  "## If you read nothing else": "625f93521d",
-  "## Tokens": "e7a5bb3584",
-  "### On each platform": "69390acae0",
-  "## Web files": "2420983bb1",
-  "## Check and report": "fd6fa9fb0f",
-  "### Beside a finished sample": "fbc35a9424"
+  "# Design": "a2da79e0bd",
+  "## Work in this order": "bd31530401",
+  "### Cards for screens and components": "78b4e186b4",
+  "### Returning to work": "2b314c317e",
+  "### Questions": "0d1071ff76",
+  "### Reviews": "1bedc715a0",
+  "## How to read this guide": "b0df5c504b",
+  "## Which card to open": "fad31c6b91",
+  "## Rules for every screen": "8b8b07fd5a",
+  "## Which source wins": "f2fa52f46f",
+  "## Level and choice": "24cb43fd6f",
+  "## Samples": "5b86b81c3b",
+  "## Tokens": "d7fd0165e0",
+  "### On each platform": "cd331451ae",
+  "## Web files": "fe673038fd",
+  "## Check and report": "75a11da44c",
+  "### Measure": "29da262327",
+  "### Look at it": "dabf46f542",
+  "### Try each path": "d6dd9ce10d",
+  "### Beside a finished sample": "50bf9228c4",
+  "### Report": "85f7d21678"
  },
  "docs/guide/accessibility.md": {
   "Start": "e3b0c44298",
@@ -329,6 +338,16 @@
   "## Check": "a6075cab8d",
   "## Related": "b6d3075bc1"
  },
+ "docs/guide/platforms.md": {
+  "Start": "e3b0c44298",
+  "# Tokens on each platform": "1d69146903",
+  "## Read the tokens": "fe34847279",
+  "### The neutral grays": "123808b61c",
+  "### More contrast": "6041218588",
+  "### The steps": "cc59e85938",
+  "### Springs, dimmers and blurs": "c64011e16f",
+  "## Use them": "8f30008ae3"
+ },
  "docs/guide/search.md": {
   "Start": "e3b0c44298",
   "# Search": "7f68d1440e",
@@ -389,6 +408,13 @@
   "## Specifications": "6273026107",
   "## Check": "80679927fe",
   "## Related": "9a57351ea8"
+ },
+ "docs/guide/user-perspective.md": {
+  "Start": "e3b0c44298",
+  "# The user's point of view": "9793169fcf",
+  "## Start from evidence": "d08e3adc61",
+  "## Follow the clues": "527b5e2202",
+  "## Choose before building": "bdf2437faf"
  },
  "docs/guide/web-files.md": {
   "Start": "e3b0c44298",
@@ -641,29 +667,31 @@
  "README.md": {
   "Start": "e3b0c44298",
   "# Design": "60a28fefb6",
-  "## Use it with an agent": "0abdb4eeb7",
-  "## Get started": "7f6ad4e409",
-  "## Design principles": "4da2d55d8a",
-  "## Use it in another repository": "f8d266d7b5",
+  "## Use it with an agent": "0c328b1242",
+  "## Get started": "895f751be9",
+  "## Design principles": "b005fc406f",
+  "## Use it in another repository": "180fd65160",
   "## References": "d6aef19f39",
   "## License": "563c413135"
  },
  "docs/adoption.md": {
   "Start": "e3b0c44298",
-  "# Adopt the guide in another repository": "1dca1a14ed",
-  "## The first time": "5e96dcbbe5",
+  "# Adopt the guide in another repository": "7d4c0eff41",
+  "## The first time": "4aae59a283",
   "## shadcn/ui": "a19e0d7d13",
-  "## Find and take an update": "311d7df54c",
+  "## Find and take an update": "2f27a6f79a",
   "## Send feedback": "a9d726ad50"
  },
  "docs/agents.md": {
   "Start": "e3b0c44298",
-  "# Agents": "0526550a06",
-  "## Add the skill": "eb806db2bc",
-  "## Ask for a screen": "c11c7f6bdc",
-  "## Keep it in the project": "49352ad656",
-  "## Use it without a skill": "43382139dc",
-  "## Look at the result": "2ee305b2a8"
+  "# Agents": "ec46c14510",
+  "## Add the skill": "52d9372494",
+  "## Look up one rule with MCP or the CLI": "380406f441",
+  "## Ask for a screen": "0efd3df526",
+  "## Keep it in the project": "ba4b8f991c",
+  "## What the agent reads": "eb0cf9eaeb",
+  "## Use it without a skill": "cf138090cf",
+  "## Look at the result": "bfeb920ba9"
  },
  "docs/measuring.md": {
   "Start": "e3b0c44298",
@@ -682,8 +710,8 @@
  "docs/workflow.md": {
   "Start": "e3b0c44298",
   "# Repository workflow": "75a11da44c",
-  "## Branches and review": "faead1cbbc",
-  "## Verify": "f990531101",
-  "## Release": "309a3305d2"
+  "## Branches and review": "8b17c6d11a",
+  "## Verify": "e3c6768e40",
+  "## Release": "dd12517fef"
  }
 }
