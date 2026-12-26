@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.6.0
+
+- Install the whole skill folder and update the path in your project instructions. Screens now use `review.md` for pictures and checks. A question can go straight to the relevant cards. When work resumes, check the last decision, its exception and the next untested case.
+- Look up complete design cards, both editions of the guide, tokens and implementation examples through the same offline MCP server or command line. Existing skill installations continue to work. Use the matching design.pyz for the new tools.
+- The design skill and DESIGN.md now share the same rules for every screen. Install the updated skill folder and copy the project instructions from the Agents page to use one entry for each task.
+- The design skill now starts with the reason people open a screen. Its six steps cover planning, using the cards for each decision, checking behavior and comparing whole pictures. Accessibility work such as enlarged text is now the last step, once everything else is perfect. Look up cards by task. Both language editions now link directly to the same English cards. After a break, check the request, cards and changes. Reopen pictures only as needed. [Install the full skill again](https://github.com/taeyoon0137/design/blob/main/docs/agents.md#add-the-skill) and replace the project instructions. The new lines send the agent from SKILL.md on to the cards that could change its answer. The cards use whole sentences that say who does what and where.
+- Keep lists and documentation separate from screen work. Use existing evidence for reviews, group related app edits in one build and reopen pictures only when the check needs them. Update project instructions from the Agents page when adopting the skill.
+- A new chapter, Tokens on each platform, holds what DESIGN.md said about SwiftUI, Compose, the neutral grays and more contrast. The front matter of DESIGN.md keeps the colors of the light and the dark theme. Links to its sections "On each platform" and "If you read nothing else" now lead to `guide/platforms.md` and to "Rules for every screen". The other chapters keep their names and sections.
+- Use the new user-perspective skill on its own or from the design guide before choosing a screen layout. The skill archive now contains both folders. Keep a project’s pinned copies together when updating.
+
 ## v1.5.3
 
 - The pictures beside a shared link use the font of the site and its present title, and Korean pages have a Korean one.
