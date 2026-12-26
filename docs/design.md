@@ -1,206 +1,232 @@
 # Design
 
-A design guide for the screens of personal projects and open-source libraries. Start here, for an app or a web page: this file says what to read, which sample to copy, in which order to work and when a screen is done.
-
-Its screens answer people's question first, behave like their operating system and look as quiet as possible.
+For apps and sites in personal projects and open-source libraries. Answer the first question, follow the operating system and keep the screen as quiet as possible.
 
 <!-- about:
 This guide says how the screens of personal projects and open-source libraries are planned, arranged, written and moved. Every rule names its source, or says that it is a decision of this guide.
 
 It begins with what people want to know and ends with a screen that is checked in a picture. It explains why a value is what it is, so the next screen can find its own.
 
-It is written for people and for coding agents. Both read the same text, use the same tokens and check with the same steps.
+It is written for people and for coding agents. People read the chapters, with reasons, sources and pictures. Agents read the same rules on cards, one for each thing on a screen. Both use the same tokens and check with the same steps.
 -->
 
-## Level and choice
-
-A **choice** gives a product its character, and more than one answer is right. The **level** is what every screen reaches, whatever was chosen. There is [no one right way to apply principles](https://developer.apple.com/design/human-interface-guidelines/design-principles), but every detail [shows how much you care](https://developer.apple.com/design/human-interface-guidelines/design-principles#Craft). Where the line runs is a decision of this guide.
-
-**Choices.** Take the project's, or the default, decide once and write it down. From then on, every screen keeps to it.
-
-| Choice | Default | Whatever you choose |
-| --- | --- | --- |
-| Corners of buttons | [Rounded square](guide/shape-and-depth.md#rounded-square-or-fully-round) | One job has one shape, and corners inside each other [fit](guide/shape-and-depth.md#corners) |
-| Set of grays | [Faintly blue](guide/color.md#two-palettes-of-gray), or neutral | One set for the whole product, with [enough contrast](guide/color.md#contrast) |
-| Endings of Korean sentences | [Two, by what the sentence does](guide/writing.md#choose-the-ending-once), or one | The hardest message still sounds true |
-| Character of the weights | [Bold title, few strong words](guide/typography.md#weight) | Blurred, the title and the names still come first |
-
-**Level.** Each line has to be true of every screen:
-
-| | You can see that | More |
-| --- | --- | --- |
-| Reading order | The eye meets the answer first, then what explains it, then the next step | [Hierarchy](guide/hierarchy.md#decide-the-ranks) |
-| Space and rhythm | Groups stand apart without counting, and equal things have equal gaps | [Layout](guide/layout.md#group-with-space), [Aesthetics](guide/aesthetics.md#rhythm) |
-| Alignment | Everything starts on few lines, and nothing almost meets one | [Layout](guide/layout.md#align) |
-| Amount of text | No sentence can go without a loss, and none is missing | [Writing](guide/writing.md#say-it-once) |
-| Continuity | What stays keeps its place or travels. Nothing jumps, blinks or is cut off abruptly | [Motion](guide/motion.md#from-one-screen-to-the-next), [Layout](guide/layout.md#scroll) |
-| Answer to a press | Everything that can be pressed goes down at once and stays down while it is held | [Motion](guide/motion.md#answer-the-press) |
-| States | Empty, loading, failed and very long content look as finished as the first picture | [Planning](guide/planning.md#plan-the-states) |
-| Nothing left over | Each line, box, symbol and color has a job | [Aesthetics](guide/aesthetics.md#restraint) |
-| Finish | It holds in dark, with enlarged text, in a narrow and in a wide window | [Aesthetics](guide/aesthetics.md#finish), [Accessibility](guide/accessibility.md#check) |
-
-So never report another choice as a flaw, and never excuse a missing level as a choice.
-
-## Which source wins
-
-1. The request for this task.
-2. The project's own design document, shared components and recorded exceptions.
-3. For behavior and what the system draws itself: the platform, as in Apple's [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines).
-4. For everything else, above all looks: this guide.
-
-The [accessibility settings](guide/accessibility.md) of a person always apply. If a rule makes a screen harder to use, [use comes first](https://developer.apple.com/design/human-interface-guidelines/design-principles#Delight), and your report says so.
-
-**Where a rule comes from.** It links to a document, or it is marked as *a decision of this guide*, made by its owner. Other sentences explain or give an example. *Required* marks WCAG or a platform, *Consider* what a document only suggests. Keep a rule even where you would choose otherwise.
-
-**If no rule fits,** look in the platform's guidelines and name the page you followed. Do not make up a rule. What you still have to decide without a source is an assumption of your plan, so [mark it as one](guide/planning.md#best-practices).
+**For screen work, read the matching [cards](#which-card-to-open).** Start with [questions](#questions), [reviews](#reviews) or [resuming](#returning-to-work) as needed. Lists and docs alone need no screen work. Planning alone needs no build or capture.
 
 ## Work in this order
 
-1. **Plan** in words, before any code. Give every sentence of the request and every needed value a place, and every failure a message. [Planning](guide/planning.md), with [Devices](guide/devices.md#answer-these-before-the-layout) and [Structure](guide/structure.md)
-2. **Copy.** Open the [sample](#samples) nearest to the job before you draw anything.
-3. **Arrange:** take the arrangement and the groups from your plan, then name what every two neighbors are to each other. [Layout](guide/layout.md)
-4. **Rank:** what leads, what is content, what steps back. [Hierarchy](guide/hierarchy.md)
-5. **Style** with [tokens](#tokens) only: [type](guide/typography.md), [color](guide/color.md), [corners and layers](guide/shape-and-depth.md), [icons](guide/icons.md).
-6. **Build the controls** with all their states and words. Take the project's, then the platform's, then those of this guide. [Controls](guide/controls.md), [Writing](guide/writing.md)
-7. **Move:** answer each press, and add a movement only where people [would miss something](guide/motion.md#decide-whether-to-move-it) without it. Where the system has a movement, such as for bars, screens and sheets, [use that one](guide/motion.md#let-the-system-move-it) and build none. Between two tabs, every app has [the same change](guide/motion.md#from-one-tab-to-another). [Motion](guide/motion.md)
-8. **[Check](#check-and-report)** and compare with the sample.
+1. **Before reading code, describe the usual visit in 2–3 sentences.** Where are people? What just happened? What are their hands doing? Give the first question, leading answer and next press. Mark additions “assumed” and gaps “unknown”. Use **user-perspective** for unclear needs.
+
+2. **Trace the way in and back.** Find the names, layouts and parts in use. Before editing, reuse matching [whole screens](#check-and-report) or capture missing states.
+
+3. **Plan paths with plan and its matches.** Before controls, trace each request, place, press, result, failure and return. Plan a test per outcome. Would another visit change the first answer? Compare open layouts with **better**. Choose before UI edits or handoff. Name a visible failure.
+
+4. **Build one path at a time with the requested content.** Check the full relevant section at each decision. Use a value only where its reason holds. Record why the rule or its closest exception applies. Link each rule to its part, test or picture.
+
+5. **[Check the whole screen](#check-and-report) after each visible change.** Refresh changed web states. Group related app edits in one build. Try the paths and show pictures side by side. Plans and passing checks cannot prove quality.
+
+6. **Adapt for accessibility last, once everything else is perfect.** Layout changes can undo this work. In earlier steps defer only rules specific to assistive technology or accessibility settings such as large text. Log each with its source. Open **accessibility**, reread and apply every deferred rule. Repeat every path and picture comparison with enlarged text. Verify the usual view is unchanged.
+
+Keep the plan and links to the request, files and pictures in the work log. After each path and before stopping, record the goal, decision, reason, exception, evidence and open cases. Give the next test with its starting state, action and expected result.
+
+### Cards for screens and components
+
+- Before planning or reviewing read **plan**, **page**, **words** and **states**. Include the device cards, **app-tokens** for apps, **web** for sites and **korean** for Korean.
+- Before each decision read every match for that decision, even if only the situation fits. Search the cards if unsure. After edits scan the [table](#which-card-to-open) again for controls, actions, failures and settings. Read new matches.
+- Open **better** for each picture review. Open **accessibility** only in step 6. Run the final checks in every chapter used.
+
+Use native buttons and labels from the start. Check contrast, target size, keyboard use, alternatives to gestures and focus after closing.
+
+### Returning to work
+
+Resume only requested work. Check the request, guide, log and changes. Match cards, reasons and exceptions again. Keep holds. Reopen a picture only for a missing check, comparison or doubt. Continue at the first unverified decision in scope. Without a log, start at step 1.
+
+For example, “Check the time” loses the reason. Write “They chose 5 PM. Change the day to one where 5 PM is full. Keep the new day, clear the time and ask for another. Repeat with an untouched default. Only that may switch automatically.”
+
+### Questions
+
+For a question alone, use the [table](#which-card-to-open) to read just the cards that could change the answer. Include **accessibility** now for focus, gestures, assistive technology or accessibility settings.
+
+Check the whole rule. Say what to change, remove or keep and why. Give exact limits in device units and applicable exceptions. If a fact is missing, distinguish the cases. Separate advice from observed behavior. For gaps consult this version’s chapter, then platform guidance. Cite the page or say what is missing. Never invent a rule.
+
+### Reviews
+
+For review alone, [inspect existing pictures](#check-and-report) along the path. Skip builds, new captures and edits. Explain difficulties and fixes. Separate observations, inferences and untested cases.
+
+## How to read this guide
+
+The [skill](skills/design/SKILL.md) has steps, English cards and [review](skills/design/review.md). Chapters give reasons, sources and pictures. Start with [people](guide/user-perspective.md) and [their job](guide/planning.md#find-the-job).
+
+With this page alone, try `skills/design/rules/list.md` in place of `DESIGN.md` in its URL. Change [versions](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md#find-and-take-an-update) only on request. Report missing access.
+
+## Which card to open
+
+Read matches in full with a tool, one at a time. Reuse current text in view. Check to the last link. Fetch gaps.
+
+| What people see or do | Read |
+| --- | --- |
+| User needs, assumptions, effort and consequences | [user-perspective](skills/design/rules/user-perspective.md) |
+| First answer, shared edges, widths and gaps between groups | [page](skills/design/rules/page.md) |
+| Labels, commands, names, dates, amounts and capitals | [words](skills/design/rules/words.md) |
+| Feedback after a press, waits, approval, empty results, errors and offline use | [states](skills/design/rules/states.md) |
+| Focus, keys, gestures, screen reader names and language, larger text, contrast, less motion or transparency | [accessibility](skills/design/rules/accessibility.md) |
+| New or changed task, priorities, commitments, costs and deadlines | [plan](skills/design/rules/plan.md) |
+| Rows, differences, repeated facts and what goes at the end | [list](skills/design/rules/list.md) |
+| One item or receipt, missing values and nearby buttons | [details](skills/design/rules/details.md) |
+| Tables, grids, charts, comparisons and sideways scrolling | [compare](skills/design/rules/compare.md) |
+| Panes, dashboards and forms as windows grow or shrink | [wide](skills/design/rules/wide.md) |
+| Free time on calendars and timetables | [schedule](skills/design/rules/schedule.md) |
+| Booking a time or duration | [schedule](skills/design/rules/schedule.md), [choose](skills/design/rules/choose.md) |
+| Dates, times, filters, options and defaults | [choose](skills/design/rules/choose.md) |
+| Keeping one choice when another changes | [choose](skills/design/rules/choose.md), [plan](skills/design/rules/plan.md) |
+| A changed day or an unavailable choice affects what people can press | [choose](skills/design/rules/choose.md), [states](skills/design/rules/states.md), [buttons](skills/design/rules/buttons.md) |
+| Forms, repeated entry, validation, file attachments, paste and drop | [form](skills/design/rules/form.md) |
+| Settings, switches, dependent options, when edits apply and who may edit | [settings](skills/design/rules/settings.md) |
+| Buttons and links, emphasis, disabled or busy states, double taps | [buttons](skills/design/rules/buttons.md) |
+| Dropdowns, disabled commands, long press, context menus and More | [menu](skills/design/rules/menu.md) |
+| Bottom sheets, choice panels, headers, dialogs and popovers that block work or lose edits | [sheet](skills/design/rules/sheet.md) |
+| Delete, confirm, undo, stop work, cancel or resume a subscription or membership | [delete](skills/design/rules/delete.md) |
+| Search order, missing or late results | [search](skills/design/rules/search.md) |
+| Group chat, senders, incoming replies, growing drafts and Return | [chat](skills/design/rules/chat.md) |
+| AI answers, follow-up questions, sources, progress and approval to act | [chat](skills/design/rules/chat.md), [assistant](skills/design/rules/assistant.md) |
+| First use, onboarding and resuming setup after leaving or reloading | [first-run](skills/design/rules/first-run.md) |
+| Pairing devices by QR code or matching numbers | [scan](skills/design/rules/scan.md) |
+| Sign-in, permissions, refusal, returning from Settings and lost connections | [access](skills/design/rules/access.md) |
+| Reminders, invitations, notifications and where they lead | [access](skills/design/rules/access.md), [other-devices](skills/design/rules/other-devices.md) |
+| Tabs, sidebars, links, Back, Close and preserving drafts | [navigation](skills/design/rules/navigation.md) |
+| Colors for tags, meters, completed items, possible or actual delays and dark mode | [color](skills/design/rules/color.md) |
+| Type sizes, weights, line heights, numbers, long words and filenames | [text](skills/design/rules/text.md) |
+| Symbols, saved and liked items, logo sources | [icons](skills/design/rules/icons.md) |
+| Rounded corners, shadows, blur and content scrolling under bars | [layers](skills/design/rules/layers.md) |
+| Press, drag, slide off, moving words, numbers or rows | [motion](skills/design/rules/motion.md) |
+| Page or URL changes, home and About, enlarging pictures, what stays and what reverses | [transitions](skills/design/rules/transitions.md), [motion](skills/design/rules/motion.md) |
+| Korean sentence endings and particles after names | [korean](skills/design/rules/korean.md) |
+| SwiftUI and Compose tokens, units, themes, spacing and type | [app-tokens](skills/design/rules/app-tokens.md) |
+| HTML, CSS and scripts together, offline use and name clashes | [web](skills/design/rules/web.md) |
+| iPhone, iPad and Android launch, rotation, system edge gestures, keyboard and haptics | [phone](skills/design/rules/phone.md) |
+| Opening, resizing and closing Mac windows and panes | [mac](skills/design/rules/mac.md) |
+| Mac commands in menus, toolbars and shortcuts | [mac](skills/design/rules/mac.md), [menu](skills/design/rules/menu.md) |
+| Watches, TVs, CarPlay, Vision Pro, widgets, app switchers, Mac status items, Dock, saving and quitting | [other-devices](skills/design/rules/other-devices.md) |
+| Weak, crowded, empty, inconsistent or loose layouts and comparing designs | [better](skills/design/rules/better.md) |
+
+## Rules for every screen
+
+- Let the visit decide the layout. Never copy a finished screen. All facts in good order are useless if people came for something else.
+- Make the first answer stand out by its place and the room around it. Keep the text at reading size. Align the content along a few edges. Leave the largest open space on one side. Never fill a page with a picture, large letters or gray.
+- Show what people need to choose or compare. If space runs out, show all answers to the question that rules out the most options. Then show only the options that fit the chosen answer.
+- Keep each row or block to what people need now. Leave further details where they open the item. If the screen feels crowded, remove what nobody would miss. Never add a line, box or heading to solve crowding.
+- If groups still merge with the spacing on **page**, widen the gap between them. Check again by eye.
+- Keep a name closest to its own value. In a phone row with a button, put name and value at the start and the button at the end.
+- Make controls look different from what people only read. A [tag](guide/controls.md#a-tag-is-not-a-button) describes a state with an adjective. It never acts as a button.
+- Use color sparingly to identify a kind, a state or an action. Keep it to a small area and a soft tone.
+- Put prompts inside search and message fields. In step 6 give both a screen reader name.
+- After each action or undo, check that every value, count, error and offer to undo still matches the facts.
+
+Use system controls and the project’s shared parts. Check class, token and function names in the files. A wrong name silently drops a distance, a fill or a font.
+
+## Which source wins
+
+Follow the request, then the project’s design document, shared parts and recorded exceptions. The platform (see Apple’s [Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines)) decides behavior and what the system draws. Cards decide the rest. Specific cases win. “Required” marks WCAG or platform rules. “Consider” marks advice.
+
+Match accepted layouts, names, facts and routes. If a screen breaks a rule without a recorded reason, follow the rule. Honor accessibility settings in step 6. If a rule hinders use, put use first. Explain conflicts in your report.
+
+## Level and choice
+
+**Choices** give a product its character. Every screen must reach the **level**. A different choice is no fault. No choice excuses missing the level.
+
+Use the project’s choices, else the defaults. Record the choices and exceptions in [the project’s design document](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md). Keep them consistent across screens.
+
+| Choice | Default | What stays true |
+| --- | --- | --- |
+| Button corners | A square with rounded corners | Buttons that do the same job have the same shape. |
+| Grays | Faintly blue or neutral | The product uses one set throughout. |
+| Korean sentence endings | One ending or two according to purpose | Even the hardest message sounds sincere. |
+| Text weights | A bold title and a few strong words | The title and names still stand out when you blur the picture. |
+
+Every screen must meet all nine tests.
+
+| Check | What you see |
+| --- | --- |
+| Reading order | You see the answer, then what explains it, then the next step. |
+| Space and rhythm | You can tell groups apart at a glance. Equal items have equal gaps. |
+| Alignment | Items start along a few common lines. Nothing just misses a line. |
+| Amount of text | Every sentence adds something people need. Nothing is missing. |
+| Continuity | What stays keeps its place or moves to the new one. Nothing jumps, blinks or cuts off abruptly. |
+| Response to a press | Controls go down at once and stay down while held. |
+| States | Empty, loading and failed states look as finished as the first picture. So does very long content. |
+| Needless marks | Each line, box, symbol and color has a job. |
+| Fit | The screen works in dark mode, in narrow and wide windows and, at the end, with enlarged text. |
 
 ## Samples
 
-Finished web pages that run, with real text and all their states, in [`preview/`](https://github.com/taeyoon0137/design/tree/main/preview):
-
-| You build | Start from |
-| --- | --- |
-| A conversation, a field that grows, a request for access | `conversation.html` |
-| A list, details, editing | `expenses.html` |
-| Settings | `settings.html` |
-| Choosing a day, a time or an amount | `booking.html` |
-
-- **On the web,** copy the page together with its own script, such as `booking.html` with `booking.js`. Take the [web files](#web-files) and change the links from `../dist/` to where you put them. Leave out the line with `theme.js`, which only serves the preview.
-- **In an app,** take from it the order, the space, the amount of text and the states. Bars, sheets and transitions come from the system.
-- **Keep** how a part is built, spaced, pressed and moved. **Replace** the words, the facts and the groups by those of your plan. If nothing fits, take the nearest sample only to compare the level.
-
-## Which chapter to read
-
-Take every row that fits. For a new screen, read the first row before you write any markup. The chapters lie in the folder `guide/` beside this file. If you have only this file, replace its name in its address with the path of the chapter, such as `guide/layout.md`, in the same version. If you cannot, follow [the rules below](#if-you-read-nothing-else).
-
-| You are about to | Read |
-| --- | --- |
-| Design a new screen or flow | [Planning](guide/planning.md) with [the questions for each device](guide/devices.md#answer-these-before-the-layout) and [how the structures differ](guide/structure.md#how-the-structures-differ), [Layout](guide/layout.md), [Hierarchy](guide/hierarchy.md), then the rows below as you reach them |
-| Plan how people open the app, leave it and come back, or bring it to another device | [Devices](guide/devices.md), [Tokens on each platform](#on-each-platform) |
-| Choose between the same page, a tab, a window or a sheet, or decide what Back and Close do | [Structure](guide/structure.md#how-the-structures-differ), [Planning](guide/planning.md#connect-the-steps) |
-| Design a first launch, or ask for an account or access | [Onboarding](guide/onboarding.md), then [the scan case](guide/cases/scan.md) |
-| Design a home page, or open a short text such as About | [Motion](guide/motion.md#let-a-text-come-into-focus), then [the case of an About text](guide/cases/about.md) |
-| Design a chat or an assistant, or work that people ask for and that runs for long | [Conversation](guide/conversation.md) |
-| Design a search | [Search](guide/search.md) |
-| Design a window on a Mac | [Desktop](guide/desktop.md) |
-| Show that nothing is there or connected, or ask people to sign in again | [Planning](guide/planning.md#plan-the-states), [Onboarding](guide/onboarding.md#keep-it-apart-from-the-working-screen), [Writing](guide/writing.md#empty-screens) |
-| Offer several designs to choose from | [Planning](guide/planning.md#offer-alternatives) |
-| Rework a screen that looks weak or is hard to use | [Aesthetics](guide/aesthetics.md#critique-your-own-work) to find the cause, [Planning](guide/planning.md#test-the-plan) to test the way through |
-| Show times, amounts, a comparison or a long list | [Layout](guide/layout.md#choose-an-arrangement), [Arrangements](guide/arrangements.md) |
-| Decide groups, a distance or another width | [Layout](guide/layout.md#decide-the-groups) |
-| Show an article or long answers | [Layout](guide/layout.md#working-or-reading), [Typography](guide/typography.md#choose-the-role), for answers also [Conversation](guide/conversation.md#give-it-a-rhythm) |
-| Set titles, dates or numbers | [Hierarchy](guide/hierarchy.md), [Typography](guide/typography.md#numbers) |
-| Add a button, choice, field, sheet or menu | [Controls](guide/controls.md), [Shape and depth](guide/shape-and-depth.md#rounded-square-or-fully-round) |
-| Add an icon or a company's logo | [Icons](guide/icons.md) |
-| Add or remove a color, add a chart or dark mode | [Color](guide/color.md) |
-| Animate, drag or open something | [Motion](guide/motion.md) |
-| Write a label, an error or a translation | [Writing](guide/writing.md) |
-| Finish any screen | [Accessibility](guide/accessibility.md#check) and the Check at the end of each chapter you used |
-
-## If you read nothing else
-
-Short forms, beside the [level](#level-and-choice). Sources and exceptions are in the chapters.
-
-**Arrange and rank**
-
-- Before you begin, complete *When …, someone wants to …, so that ….* without naming a control. What people choose from or compare is in sight. If that is too much for one look, show every answer to the question that rules out the most, and the next level only for the one they chose. [Weigh each press](guide/planning.md#weigh-presses-against-information) against what it saves people from reading.
-- Before any distance, write down which things people use together, and in which order the groups come. Neither a box nor its absence proves a group: blur the picture and count.
-- A name is nearest to its own value. In the single column of a phone, name and value stand at the leading side and the button of that row at its trailing end.
-- Never type a distance. Ask what two neighbors are to each other and take the first that fits: they are in different groups, titled or not, `gap-part`. A title of a part and what follows, `gap-title`, or above rows without a fill about the distance between two rows. One explains the other, or both are one tool, `gap-detail`. Items of one list, `gap-item`. In one group, and each says enough alone, `gap-group`.
-- The distance outside a thing is wider than any inside it. If not, take `gap-group` instead of a smaller one. A few places have a [fixed answer](guide/layout.md#fixed-answers). Below the title of the screen, a remark follows after `gap-title`. The content follows after `gap-group`, which is about as wide as the margin at the side, and a list without a fill after {{space.6}}.
-- Only the parent sets a distance, once. A part has no space around itself.
-- Text starts `inset-edge` from the side, except what stands alone in the middle of a screen.
-- Titles are strong or bold, except [the quiet title of a group](guide/hierarchy.md#choose-the-title-of-a-group), and say something people came for: `Wednesday, December 23`, not `Date`. A title alone makes no group, and the only group has none.
-- Text on one line has one size. What matters less is paler or lighter.
-- The end of a row is empty unless this row differs. Then it has one mark, such as `45 min late`.
-- The role `title` is made for one thing on a screen. After the title comes at most one remark, then the content: no second title, no count, no summary.
-
-**Style**
-
-- Color that tells a kind, a state or what can be pressed stays, in a small area or a soft tone.
-- A state that helps people, such as overdue or failed, can be a tag with a fill. It is an adjective, never a button.
-- One dark button, for the most likely next step. Red is for errors, deletions and what has already gone wrong.
-- Unless the project chose otherwise, fully round are only floating buttons, filters, Send, photos of people, counts and the chosen day in a calendar.
-- A shadow is for what lies over other content, and it is wide and faint. Put no box into a sheet.
-- An icon is several color steps lighter than its word, filled where it can be, never smaller to be quieter. No sparkles.
-- Never redraw a company's icon. Without its file, write the name.
-
-**Behave**
-
-- What can be pressed looks different from what can only be read. A field has a fill of its own and a name above it.
-- After each action, undo included, [the whole screen is true again](guide/controls.md#feedback): values that came from the old state, counts, errors and offers to undo. What is not known yet says so.
-- Never say **No results** before every source has answered.
-- Deleting can be undone, or asks first and says what goes.
-- Names are phrases, explanations are sentences.
+See `preview/`.
 
 ## Tokens
 
-Every token is in this file, for every platform: most at its start, the rest in the table below. Choose by what a thing does, never by the value. For colors, the comments at the start say it. For the others, the chapters do: [text](guide/typography.md#specifications), [distances and sizes](guide/layout.md#specifications), [corners](guide/shape-and-depth.md#specifications).
+Comments at the start of this file explain each token. Choose by its job.
 
-- **Units.** 1 px is 1 CSS px, 1 pt on Apple platforms and 1 dp on Android. A line height is a multiple of the text size. The text sizes are for the web and for what has no system styles, see [below](#on-each-platform).
-- **Groups.** `light` and `dark` are faintly blue, `light-neutral` and `dark-neutral` neutral. [Take one pair for the whole product](guide/color.md#two-palettes-of-gray). `cursor` is for a mouse or trackpad, `reading` for [a screen people read](guide/layout.md#working-or-reading), `-more` for people who ask for more contrast. What a group leaves out stays as it is.
-- **See-through colors.** `rgb(8 30 53 / 4.5%)` is red 8, green 30, blue 53 of 255 in sRGB and an opacity of 0.045. On `surface`, on a fill and on `floating` in dark, take the one in `on-surface` if there is one. So a part you build has to be told what it lies on.
-- **`gray`** has the steps of the palette. Take one only where no role fits, such as [step 15](guide/color.md#choose-a-gray) for a third gray people read. With more contrast, that becomes `text`.
-
-{{table rest}}
-
-The stiffness is for a mass of 1. If you can read the size of a control, its scale follows [from that](guide/motion.md#how-far-it-goes-in), and a [dimmer](guide/motion.md#choose-the-sign) lies over it: start with 10% black, or 20% white on what is dark now, and [judge it by eye](guide/motion.md#where-to-get-it). In CSS, the blur of a `blur-` token is [the standard deviation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/filter-function/blur) itself, but that of a shadow is [twice as large](https://www.w3.org/TR/css-backgrounds-3/#shadow-blur). So 56 px is a deviation of 28.
+- One token px equals 1 CSS px on the web, 1 pt on Apple platforms and 1 dp on Android.
+- Use `cursor` for a mouse or trackpad, `reading` for a reading screen. Other values stay the same.
+- On `surface`, on a fill and on `floating` in dark mode, use the color of the same name in `on-surface` if it exists.
 
 ### On each platform
 
-Text styles, controls and transitions come from the system first, and what it draws keeps its look: a system list its lines, heights and titles, a system button its shape and its answer to a press. Tokens are for what you draw yourself, and for the colors a system lets you set.
-
-- **Web.** The [web files](#web-files) have each token as a variable, such as `--design-text` and `--design-gap-item`, which follows the theme, the pointer and the person's settings.
-- **SwiftUI.** Text takes [the system's styles](guide/typography.md#specifications). Make each gray a [color set](https://developer.apple.com/documentation/uikit/supporting-dark-mode-in-your-interface) for light, dark and high contrast. [Some colors](guide/color.md#specifications) come from the system. A spring is [`.spring(response:dampingFraction:)`](https://developer.apple.com/documentation/swiftui/animation/spring(response:dampingfraction:blendduration:)), a press [one `ButtonStyle`](guide/motion.md#where-to-get-it).
-- **Compose.** Text takes the styles of [`MaterialTheme`](https://developer.android.com/develop/ui/compose/designsystems/material3), the nearest in size: `headlineMedium` for `title`, `titleLarge` for `heading`, `bodyLarge` for `label`, `body` and `read`, `bodyMedium` for `caption`. The weights come from this guide. Its components count as the system's. Give them your colors by what [each name is for](https://developer.android.com/reference/kotlin/androidx/compose/material3/ColorScheme): `background` and `surface` are `canvas`, the `surfaceContainer` ones `floating`, `onSurface` is `text`, `onSurfaceVariant` `muted`, `primary` `action`, `onPrimary` `on-action`, `outline` `control`, `outlineVariant` `line`, `error` `alert`. What you leave out keeps a color of Material. Put what it has no name for into [a `CompositionLocal`](https://developer.android.com/develop/ui/compose/designsystems/custom). Its dynamic colors come from the wallpaper, not from a palette of this guide. A spring is [`spring(dampingRatio, stiffness)`](https://developer.android.com/develop/ui/compose/animation/customize), a shadow [`Modifier.dropShadow`](https://developer.android.com/develop/ui/compose/graphics/draw/shadows). What people touch is [at least 48 dp](https://developer.android.com/develop/ui/compose/accessibility/api-defaults) there. Draw it at its `size-` and enlarge only the area around it.
-- **Anything else.** Read the values here, or from `tokens.json` in a [release](https://github.com/taeyoon0137/design/releases), with the same groups in [the DTCG format](https://www.designtokens.org/tr/2025.10/) for tools that write code.
+The [platform tables](guide/platforms.md) list both gray palettes, higher-contrast colors, springs, blurs and shadows.
 
 ## Web files
 
-One way to use the tokens, for the web only. A [release](https://github.com/taeyoon0137/design/releases) has `tokens.css` (the [tokens](#tokens) as variables), `controls.css` (plain HTML becomes finished controls), `moves.js` (what needs a script), `film.mjs` ([shows a movement frame by frame](guide/motion.md#watch-it-move)) and `check.mjs` (measures the result).
+Use web files from a matching [release](https://github.com/taeyoon0137/design/releases).
 
-[Web files in full](guide/web-files.md) has examples of a screen, a sheet, a conversation and the kinds of rows, and the class for every part.
-
-- **Begin with [the page](guide/web-files.md#a-screen),** then [find the class](guide/web-files.md#find-the-class) for each part of your plan, and read the comment above it in `controls.css` before you use it.
-- **Link the files.** Paste them in whole only if one HTML file has to work alone.
-- **Write no CSS for what these classes cover,** and no `margin`, `padding` or `gap` in px at all. What you build yourself takes the variables, such as `--design-gap-item` and `--design-canvas`. An invented name silently drops a distance, a fill or a font.
-- A project with its own components takes only `tokens.css`. The [adoption guide](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md) shows how.
+- With your own components, load [only `tokens.css`](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md), the tokens as variables.
+- For the guide’s controls, add `controls.css` for plain HTML and `moves.js` for behavior and movement.
+- `check.mjs` measures the page in a browser. `film.mjs` shows movement frame by frame.
 
 ## Check and report
 
-1. **Hold it against the request.** Write `Request`, `Data` and `Failures` of [the plan](guide/planning.md#specifications) again, now only from the pictures and from what you pressed, on a phone and in a wide window.
-2. **Measure.** A web page is not done before `node check.mjs page.html` ran (Node.js 22 and Chrome, Edge or Chromium). Fix each finding or say why it is right. If you take pictures of a phone yourself, emulate its touch too, not only its width: with a mouse, the web files are in the smaller sizes. In a native app, take the pictures in the simulator or on a device, and calculate from the view tree. Record each press and transition and [look at its frames](guide/motion.md#watch-it-move): `node film.mjs recording.mov` (Node.js 22 and `ffmpeg`).
-3. **Look** at each picture with one question at a time, as in [Aesthetics](guide/aesthetics.md#critique-your-own-work). Always ask these:
-   - Blurred, are there as many groups as in the plan, in its order?
-   - Do you read each word before its symbol?
-   - Is there a second title, a count or a summary between the title and the content?
-   - Can you see how to do the most frequent action without touching anything?
-4. **Use it.** Do each job by keyboard and by touch, with long names and enlarged text. Open every state. Press twice quickly, undo, and cause each failure.
-5. **[Hold it beside a finished sample](#beside-a-finished-sample).**
-6. **If you corrected something, look at what it did before.** Remove the fault, not [the job](guide/motion.md#decide-whether-to-move-it). Read the whole section of the rule you follow, because the next line may name your case. Then check the moments nobody complained about, too: the first visit, going on, coming back.
-7. **Report.** Hand over the plan, the lines from step 1, the comparison, your choices, what you assumed, which rule or document each main decision came from, and what you could not check. Show each change before and after.
+### Measure
 
-**Done** means: no sentence or value in step 1 without a place and no failure without a message, no finding in step 2 without an answer, no line in step 5 in which the sample is better.
+For implementation, cover every state. Capture missing or changed states in light and dark on a phone and in a wide window. Include loading, failure and recovery where possible. Show variable lists with zero, one and many items.
+
+Capture apps on devices or simulators. Measure the view tree. Put matching files beside the page. Emulate touch for phone captures. A mouse gives smaller controls. At step 6 run the first command with Node.js 22 and Chrome, Edge or Chromium to include 200% text.
+
+```sh
+node check.mjs index.html
+node film.mjs recording.mov
+```
+
+Record every press and transition. Inspect them frame by frame with the last command and `ffmpeg`.
+
+Inspect each finding, including every **Look**. Compare like with like in the picture, names with names and dates with dates. An estimate proves nothing. When editing, fix confirmed faults. Never drop a requested function to pass a check. Rerun affected checks.
+
+### Look at it
+
+You tend to see what you meant to build. Look in this order.
+
+1. **Compare whole screens before and after.** Put each state beside its earlier picture. What catches your eye first? Does the answer from step 1 stand out even when you blur the picture? Read only the strong words. Which side is heavier? Where is a hole? Which two edges bound the largest empty area? What purpose does it serve? Which states look identical? What would nobody miss?
+2. **Open each new picture at full size, one at a time.** Reuse it across passes. Equal numbers do not look equal. Correct by eye. Write the reason beside each changed value.
+3. **Follow the visit in the pictures from the first glance to the last press.** Where do people hesitate or miss a fact? At each width rebuild Request, Data and Failures from pictures and presses alone. Check each sentence, value, function and failure message. What did nobody ask for?
+
+Rethink the plan if the answer is buried, a request is missing or the task changes but the order stays the same. Restart a failed layout with the same idea and facts. For a weak picture, follow **better** before dropping the idea.
+
+### Try each path
+
+- Test each full path by keyboard and touch where supported, with long names. After each action, what changed and what stayed? Can you return?
+- Press twice quickly. Trigger each failure. Try undo. When a choice becomes unavailable, test both a choice someone made and a default nobody touched.
+- Recheck each affected part with its card. Retest first visits, reloads, next steps and returns.
 
 ### Beside a finished sample
 
-Models [agree with experts more often](https://arxiv.org/abs/2510.18560) when they choose between two pages than when they score one. So compare, however good the measurements are. The steps are a decision of this guide.
+1. Show yours beside an accepted screen from this product in one picture. Match device, scale and theme. Use real content on both. If none exists, skip this and say why.
+2. Justify a winner or tie on each [test](#level-and-choice). *Their rows are easier to scan. Mine start on three lines, theirs on one.*
+3. Repeat for common states. Compare press and transition frames side by side.
+4. Where yours falls short, use **better** to find the cause. Correct it. Compare fresh pictures.
 
-1. **Make them alike.** Take the nearest sample, or a finished screen of the same product. Same device, theme and scale, both with real content, side by side in one picture.
-2. **Go through the nine lines of the [level](#level-and-choice).** For each, write which of the two is better and what shows it: *The sample: its rows start on one line, mine on three.* If they are even, say what shows that.
-3. **Skip the choices.** Another corner, gray, ending or weight is no finding.
-4. **Do the same with the states** people meet most, and with enlarged text. For a press and a transition, lay [the frames](guide/motion.md#watch-it-move) of both side by side.
-5. **Where the sample is better, find [the cause](guide/aesthetics.md#critique-your-own-work),** correct it, and compare new pictures. If you cannot, report that line as not done.
+### Report
 
-Exceptions and choices of one product belong in [its own design document](https://github.com/taeyoon0137/design/blob/main/docs/adoption.md).
+For implementation, verify all checks, compilation and existing features. Rerun only missing, failed or affected checks. Send no agents to find faults.
+
+- Show the plan if you made one. Include the request checked against the pictures and the comparison with the other screen.
+- Explain assumptions and choices. Give the source and reason for each key decision. Answer all findings. Justify what stayed unchanged.
+- Name missing tools, tests, states, pictures or comparisons. Mark anything unverified or still weaker as unfinished.
+- Give evidence for each result. A list of rules proves nothing.
+
+Only the person who asked decides whether the screen is good, from the pictures side by side.
