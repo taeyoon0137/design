@@ -28,12 +28,13 @@
 .rights > p { view-transition-name: copyright }
 .rights > span { view-transition-name: links }
 ::view-transition-group(brand), ::view-transition-group(menu),
-::view-transition-group(copyright), ::view-transition-group(links) { animation-duration: .4s; animation-timing-function: ease-in-out }
+::view-transition-group(copyright), ::view-transition-group(links) { animation-duration: .4s; animation-timing-function: cubic-bezier(.6, 0, .4, 1) }
 ::view-transition-old(brand), ::view-transition-old(menu), ::view-transition-old(copyright), ::view-transition-old(links) { display: none }
 ::view-transition-new(brand), ::view-transition-new(menu), ::view-transition-new(copyright), ::view-transition-new(links) { animation: none }
 @media (prefers-reduced-motion: no-preference) {
-  .site, .foot { transition: max-width .4s ease-in-out }
+  .site, .foot { transition: max-width .4s cubic-bezier(.6, 0, .4, 1) }
   .opening { animation: open-chapter var(--design-motion-enter) }
+  .chapters.opening { animation: come .4s ease-in-out }
   @keyframes open-chapter { from { opacity: .4; filter: blur(var(--design-blur-change)) } }
 }
 @media (width >= 56rem) and (height >= 30rem) { .book > .chapters { view-transition-name: chapters } }

@@ -423,7 +423,10 @@
       }
       describe(url, page)
       current = url.pathname
-      if (!reduced()) (page.home ? main : $('#reading')).classList.add('opening')
+      if (!reduced()) {
+        if (frame) $('.chapters', main).classList.add('opening')
+        $('#reading').classList.add('opening')
+      }
     }
     navigation.addEventListener('navigate', event => {
       const url = new URL(event.destination.url), home = url.pathname === front
