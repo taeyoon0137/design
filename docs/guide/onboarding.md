@@ -11,9 +11,9 @@ At best, people understand a product [simply by using it](https://developer.appl
 
 **Try it without onboarding first.** Test [the bare product](https://www.nngroup.com/articles/mobile-app-onboarding/) with new people, and fix the design where they stop. In [one study with four simple iPhone apps](https://www.nngroup.com/articles/mobile-tutorials/), people who read a tutorial did no better than people who skipped it, and found the tasks harder. Complex tools were not tested.
 
-**Begin where people open it.** The experience starts when people press an icon, open a file or follow a link, and it goes on from there without a break. This is a decision of this guide. The work is still in two parts, because onboarding [comes after the launch](https://developer.apple.com/design/human-interface-guidelines/onboarding) and is not a part of it. [Start at the icon](#start-at-the-icon) says what stands in between on each device.
+**Begin where people open it.** The experience starts when people press an icon, open a file or follow a link, and it goes on from there without a break. The work is still in two parts, because onboarding [comes after the launch](https://developer.apple.com/design/human-interface-guidelines/onboarding) and is not a part of it. [Start at the icon](#start-at-the-icon) says what stands in between on each device.
 
-**Keep onboarding apart from the working screen.** It never stands inside the working screen, between the sidebar, the list and the toolbar. This is a decision of this guide. [Keep it apart](#keep-it-apart-from-the-working-screen) says what the working screen shows instead.
+**Keep onboarding apart from the working screen.** It never stands inside the working screen, between the sidebar, the list and the toolbar. [Keep it apart](#keep-it-apart-from-the-working-screen) says what the working screen shows instead.
 
 **Let one thing connect the steps.** What two screens share [makes the change between them smoother](https://carbondesignsystem.com/elements/motion/choreography/). [Compose the scene](#compose-the-scene) shows how.
 
@@ -75,7 +75,7 @@ The press, the opening, the launch and the first scene are one experience for pe
 
 **Carry the symbol on**
 
-The icon is the last thing people touched and the first thing they look for. If its color stays but its symbol is gone, the press led nowhere, and what follows seems to be another place. So let what people pressed become what they see next. This section is a decision of this guide.
+The icon is the last thing people touched and the first thing they look for. If its color stays but its symbol is gone, the press led nowhere, and what follows seems to be another place. So let what people pressed become what they see next.
 
 1. **Give the symbol a place or a job on the first screen.** It can stand there as a whole, such as above the title. Or its parts become parts of the page, such as the corners of a frame and the main button, and the page shows no other logo. That needs a symbol made of separate parts and a page with a use for each of them. Do not force it. With neither a place nor a job, the symbol is only advertising, and the launch screen shows the plain color.
 2. **Show the same symbol on the launch screen,** alone in the [optical center](aesthetics.md#optical-correction), on the color of the icon.
@@ -104,7 +104,7 @@ On later days, the app opens with what people left, which has no place for the s
 
 ## Keep it apart from the working screen
 
-This section is a decision of this guide. When a graphic stands among the menus and tools of the working screen, people cannot tell what belongs to the introduction and what is a tool. For a first run, this guide has decided only on the Mac and, on iPhone, on one short task such as connecting. Everywhere else, keep it out of the working screen too, take the form from the guidelines of the platform, and mark your choice [as an assumption](planning.md#best-practices).
+When a graphic stands among the menus and tools of the working screen, people cannot tell what belongs to the introduction and what is a tool. For a first run, this guide covers only the Mac and, on iPhone, on one short task such as connecting. Everywhere else, keep it out of the working screen too, take the form from the guidelines of the platform, and mark your choice [as an assumption](planning.md#best-practices).
 
 | People | They see |
 | --- | --- |
@@ -113,13 +113,13 @@ This section is a decision of this guide. When a graphic stands among the menus 
 | Have to sign in again before they can go on | What they need, [directly in the middle](#a-sheet-or-the-middle), without a sheet or a card. The content behind is blurred so strongly that nobody can read it |
 | Meet another exception they have to solve | A form sheet over the working screen. A sheet is for [one short task](https://developer.apple.com/design/human-interface-guidelines/sheets), and its title [names it](https://developer.apple.com/design/human-interface-guidelines/modality) |
 
-- **Show the mark once.** If the graphic is made from it, the screen has no second logo. This is a decision of this guide. People [seldom need to be reminded](https://developer.apple.com/design/human-interface-guidelines/branding) which app they are using.
+- **Show the mark once.** If the graphic is made from it, the screen has no second logo. People [seldom need to be reminded](https://developer.apple.com/design/human-interface-guidelines/branding) which app they are using.
 
 ### A sheet or the middle
 
 - **A form sheet can be put away.** People expect to [swipe it down](https://developer.apple.com/design/human-interface-guidelines/sheets#iOS-iPadOS), and it needs [an obvious way out](https://developer.apple.com/design/human-interface-guidelines/modality#Best-practices). Behind it, the app says that nothing is connected and has [a button](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices) for the same step. On an upright iPhone, the system leaves [a part of the app in sight](https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/formsheet) above it. When the height is compact, as on its side, the same sheet fills the screen.
-- **A sheet is for something short.** For several steps or a camera, use [a full-screen view](https://developer.apple.com/design/human-interface-guidelines/sheets#Best-practices). [Connect by scanning a code](cases/scan.md) is such a flow: it is the first screen itself, with nothing behind it, and a sheet serves only the side path, such as **Other ways to connect**. When people add a second connection later, the same screen gets a way to close it and leaves out the opening. This is a decision of this guide.
-- **Signing in again stands in the middle,** without a sheet or a card, because the content behind must not show through. This is a decision of this guide. The blur has to hide the content, so the one behind a sheet [is not enough](shape-and-depth.md#blur). [Aesthetics](aesthetics.md#optical-correction) says where the middle is.
+- **A sheet is for something short.** For several steps or a camera, use [a full-screen view](https://developer.apple.com/design/human-interface-guidelines/sheets#Best-practices). [Connect by scanning a code](cases/scan.md) is such a flow: it is the first screen itself, with nothing behind it, and a sheet serves only the side path, such as **Other ways to connect**. When people add a second connection later, the same screen gets a way to close it and leaves out the opening.
+- **Signing in again stands in the middle,** without a sheet or a card, because the content behind must not show through. The blur has to hide the content, so the one behind a sheet [is not enough](shape-and-depth.md#blur). [Aesthetics](aesthetics.md#optical-correction) says where the middle is.
 
 <!-- pending: decision | signing in again: whether the blur also covers the sidebar and the toolbar, and the way out for someone who forgot the password or wants another account -->
 <!-- pending: decision | a first run on a Mac: where the content and the button stand in the window, and whether people can go on without connecting. A first run on iPad and Android: a screen of its own or a form sheet -->
@@ -128,19 +128,19 @@ This section is a decision of this guide. When a graphic stands among the menus 
 
 ## Compose the scene
 
-A first run has three materials. They come together naturally in one scene, and the whole stays restrained. This is a decision of this guide.
+A first run has three materials. They come together naturally in one scene, and the whole stays restrained.
 
 - **The interface:** such as a button, a field or a row.
 - **Graphic elements,** such as repetition, cropping, position.
 - **True graphics,** such as a photo, a scan, an object, a map, a cover.
 
-For example, a photo is the choice, a line of repeated marks is the slider, or a real row shows what the product does. People who do not know the interface yet [cannot tell whether a picture of it can be used](https://m1.material.io/growth-communications/onboarding.html). Parts of it may appear all the same, a decision of this guide. Let people [try them](https://developer.apple.com/design/human-interface-guidelines/onboarding) as far as possible. [Connect by scanning a code](cases/scan.md) is a model of such a scene.
+For example, a photo is the choice, a line of repeated marks is the slider, or a real row shows what the product does. People who do not know the interface yet [cannot tell whether a picture of it can be used](https://m1.material.io/growth-communications/onboarding.html). Parts of it may appear all the same. Let people [try them](https://developer.apple.com/design/human-interface-guidelines/onboarding) as far as possible. [Connect by scanning a code](cases/scan.md) is a model of such a scene.
 
 ### Choose the picture
 
 Give each picture [one point of focus](https://m1.material.io/growth-communications/onboarding.html). If there are several screens, [connect them](https://m1.material.io/growth-communications/onboarding.html), for example with one thing that appears on all of them, such as the page people will return to or the photo they will send.
 
-**Different ideas, not different pictures.** If you offer several scenes to choose from, each has [an idea of its own](planning.md#offer-alternatives). This is a decision of this guide.
+**Different ideas, not different pictures.** If you offer several scenes to choose from, each has [an idea of its own](planning.md#offer-alternatives).
 
 ### Choose by situation
 
@@ -155,7 +155,7 @@ Give each picture [one point of focus](https://m1.material.io/growth-communicati
 
 - **Show only what the idea needs.** [Reduce a picture to the essentials](https://m1.material.io/growth-communications/onboarding.html). If words say it better, use words and go to [the first question](#build-one-step). [Aesthetics](aesthetics.md#proportion) says how to find its size.
 - **Bring in no ground without a reason.** A gray area needs [a job](color.md#choose-a-gray), and being a step is none.
-- **Use color with restraint, but do not remove it.** This is a decision of this guide. [Color](color.md#best-practices) says which color has a job and stays.
+- **Use color with restraint, but do not remove it.** [Color](color.md#best-practices) says which color has a job and stays.
 - **What goes on moving can be paused.** [Motion](motion.md#several-movements-at-once) says when this is needed.
 - **The button works as soon as it is there.** As much as possible, people do not wait [for an animation](https://developer.apple.com/design/human-interface-guidelines/motion).
 
@@ -171,7 +171,7 @@ Without a photo or an illustration, something from the product can be the graphi
 2. **The real part is the graphic.** One row, card or notification at its real size, going through its states.
 3. **The tool of the task is the graphic.** The frame that finds a code, for example. In [Connect by scanning a code](cases/scan.md) it is made from the symbol, does a job in every step and leaves when its work is over.
 
-Two things do not count as a graphic. This is a decision of this guide:
+Two things do not count as a graphic:
 
 - **Enlarged text.** On a screen that already has its text, a word set very large is no idea. It only adds more to read.
 - **An abstract shape** that means nothing and is not beautiful. [Branding defers to content](https://developer.apple.com/design/human-interface-guidelines/branding), and a space that only shows a brand takes room from it.
@@ -180,7 +180,7 @@ Two things do not count as a graphic. This is a decision of this guide:
 
 | Mistake | Why | Instead |
 | --- | --- | --- |
-| A graphic without a meaning | It only fills the space, a decision of this guide | Something from the product, or no graphic |
+| A graphic without a meaning | It only fills the space | Something from the product, or no graphic |
 | A new style on each page | It breaks [the visual continuity](https://m1.material.io/growth-communications/onboarding.html) | The same style throughout |
 | Pictures of controls that do not work | People cannot tell [whether they can press them](https://m1.material.io/growth-communications/onboarding.html) | A part that works |
 | Everything moves all the time | It [distracts](https://developer.apple.com/design/human-interface-guidelines/motion), and people cannot [stop it](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html) | Less movement, and a way to pause what goes on |
@@ -197,8 +197,6 @@ Two things do not count as a graphic. This is a decision of this guide:
 <!-- demo: book-to-row | the page people choose becomes smaller beside its page number and ends in the first row of the list -->
 
 ## Choose the shape of the steps
-
-This choice is a decision of this guide.
 
 | Situation | Shape |
 | --- | --- |
@@ -219,8 +217,8 @@ The page needs no "Step 2 of 3". It still stands [apart from the working screen]
 [Start with one question to a screen](https://design-system.service.gov.uk/patterns/question-pages/). Several fields may stand together if they belong together. From top to bottom:
 
 1. **Back.** Every step has [a way back](https://design-system.service.gov.uk/patterns/question-pages/).
-2. **Title:** the question or [a short statement](https://design-system.service.gov.uk/patterns/question-pages/) of its subject. This guide has decided on a noun phrase: "Name of the shared space".
-3. **Reason:** [one short sentence](https://design-system.service.gov.uk/patterns/question-pages/) that helps people answer or says how the answer is used. "Everyone you invite sees this name." is a reason. "For a better experience." [is not](https://www.nngroup.com/articles/permission-requests/). Write it as a full sentence with a period, a decision of this guide.
+2. **Title:** the question or [a short statement](https://design-system.service.gov.uk/patterns/question-pages/) of its subject. Use a noun phrase: "Name of the shared space".
+3. **Reason:** [one short sentence](https://design-system.service.gov.uk/patterns/question-pages/) that helps people answer or says how the answer is used. "Everyone you invite sees this name." is a reason. "For a better experience." [is not](https://www.nngroup.com/articles/permission-requests/). Write it as a full sentence with a period.
 4. **Answer:** a choice [instead of typing](https://developer.apple.com/design/human-interface-guidelines/entering-data) where possible. Fill in [reasonable values](https://developer.apple.com/design/human-interface-guidelines/entering-data), but never a password. If a slider is the main way, [add a field](https://design-system.service.gov.uk/patterns/question-pages/), because a slider is hard for some people to use.
 5. **Main button:** in a step that only leads to the next one, [one word for going on](https://developer.apple.com/design/human-interface-guidelines/writing), such as **Continue**, the same each time. In a step that does something, [a verb](https://developer.apple.com/design/human-interface-guidelines/buttons) that says what, such as **Create space**. [Controls](controls.md#when-the-button-cannot-work-yet) says what it does while the answer is missing.
 
@@ -232,7 +230,7 @@ The page needs no "Step 2 of 3". It still stands [apart from the working screen]
 
 ## When a step fails
 
-Show the failure in the step itself, not in an alert. The title says [what has happened](https://design-system.service.gov.uk/components/error-message/), the reason says what helps, and the main button does it. They stand where the title, the reason and the button of the step stood, so people find the answer where they already look. The place and the table are decisions of this guide.
+Show the failure in the step itself, not in an alert. The title says [what has happened](https://design-system.service.gov.uk/components/error-message/), the reason says what helps, and the main button does it. They stand where the title, the reason and the button of the step stood, so people find the answer where they already look.
 
 To find the main button, ask: **can people still use what they have?**
 
@@ -245,13 +243,13 @@ To find the main button, ask: **can people still use what they have?**
 | Nothing on this device helps | None. Say who can help | Start again |
 
 - **Say only what you know.** [Writing](writing.md#errors) has the words. A refusal can also be right: if two numbers differed, say that it was correct not to connect.
-- **Go on when the cause is gone.** If people turn on a setting or the network comes back, try again once without another press, and say so before they leave: "Turn it on in Settings. Connecting goes on when you come back." If the product cannot do this, name the button to press instead. Never repeat by yourself what counts only once, such as a payment or a code that was already accepted. This is a decision of this guide.
+- **Go on when the cause is gone.** If people turn on a setting or the network comes back, try again once without another press, and say so before they leave: "Turn it on in Settings. Connecting goes on when you come back." If the product cannot do this, name the button to press instead. Never repeat by yourself what counts only once, such as a payment or a code that was already accepted.
 - **Do not count the time people need to read.** Some people [need more time](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html) than others. While the system asks something, an attempt does not fail because it took too long, and the page behind says which answer lets people go on. Only a limit that protects people, such as the life of a code, keeps running.
-- **Keep the screen on** while people wait with the device in their hand, if a locked screen would end the step. This is a decision of this guide.
+- **Keep the screen on** while people wait with the device in their hand, if a locked screen would end the step.
 
 ## When someone else has to help
 
-Sometimes another person has the code, the key or the right to approve. Whoever waits should not have to explain that person's job. This section is a decision of this guide.
+Sometimes another person has the code, the key or the right to approve. Whoever waits should not have to explain that person's job.
 
 1. **Offer a finished message.** One button opens the system's share sheet. The message says what is needed, when to do it, and each step on the other device in the exact words of its menus.
 2. **Remember that they asked.** When they come back, the first page is the same, but its sentence says what to do with the answer, and the way to bring it in is in sight. Do not say that the message arrived. You only know that it was sent.
@@ -260,7 +258,7 @@ Sometimes another person has the code, the key or the right to approve. Whoever 
 
 ## When two devices take part
 
-Plan both screens as one scene, because people look from one to the other. Show both together for each moment, as in [Connect by scanning a code](cases/scan.md#what-both-screens-show). This section is a decision of this guide. Check each moment:
+Plan both screens as one scene, because people look from one to the other. Show both together for each moment, as in [Connect by scanning a code](cases/scan.md#what-both-screens-show). Check each moment:
 
 1. **Only one of them asks at a time.** The other says who has to do what.
 2. **The same thing has the same words.** If the phone waits for a button on the computer, it names the button exactly as it is written there.
@@ -301,7 +299,7 @@ The movements are those of [Spring or curve](motion.md#spring-or-curve).
 - **Leaving keeps every answer.** People can [stop and go on later](https://www.nngroup.com/articles/wizards/) at the same step.
 - **Two equal choices look equal.** Buttons of [the same size](https://developer.apple.com/design/human-interface-guidelines/buttons) say that they belong to one set of choices. If neither is preferred, both have the same style.
 - **Say when it is done.** End with a word that [shows it](https://developer.apple.com/design/human-interface-guidelines/writing), such as **Done**.
-- **Let one page carry the wait and the end.** The main sentence keeps its place. Below it, a line says what is still missing. When that arrives, a checkmark takes the place of the spinner, and only this line changes. This is a decision of this guide.
+- **Let one page carry the wait and the end.** The main sentence keeps its place. Below it, a line says what is still missing. When that arrives, a checkmark takes the place of the spinner, and only this line changes.
 
 ## Teach one thing by doing
 
@@ -350,7 +348,7 @@ While the screen is empty, and as it fills:
 ## Leave out
 
 - Pages that [list features](https://www.nngroup.com/articles/mobile-app-onboarding/). They belong in the store, or beside the feature. Only a new kind of product may show [up to three benefits](https://m1.material.io/growth-communications/onboarding.html).
-- Graphics that mean nothing here, a decision of this guide.
+- Graphics that mean nothing here.
 - Tips that explain [a tab, a search](https://developer.apple.com/design/human-interface-guidelines/offering-help) or another standard control.
 - [Ratings and purchases](https://developer.apple.com/design/human-interface-guidelines/onboarding) before people know the product. An offer does not cover it as it opens.
 - [License texts](https://developer.apple.com/design/human-interface-guidelines/onboarding). The store can show them.

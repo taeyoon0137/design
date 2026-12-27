@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/restraint-avoid-dark.png">
-  <img src="../figures/restraint-avoid.png" width="420" alt="Avoid. A reading list of four books, each on a card with a shadow. Large bright tags say Novel, Memoir or Story, and the dates are strong, so names, tags and dates all ask to be read first.">
+  <img src="../figures/restraint-avoid.png" width="420" alt="Avoid. A reading list of four books, each on a card with a shadow. Bright tags say Novel, Memoir or Story, and the dates are strong, so names, tags and dates all ask to be read first.">
 </picture>
 
 Cards, loud tags and strong dates compete with the names of the books. Everything asks to be read first.

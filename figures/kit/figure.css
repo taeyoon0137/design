@@ -3,7 +3,8 @@
 @import url("styles/controls.touch.css");
 
 :root {
-  --ground: light-dark(var(--design-chosen), var(--design-fill)); /* one step away from a screen, and from the page of GitHub in both themes */
+  --ground: var(--design-surface); /* the token for an area that only serves the main one. site.css uses the same for all that lies around an example */
+  --shadow-of-screen: 0 1px 8px light-dark(rgb(21 30 47 / 6%), rgb(0 0 0 / 40%)); /* barely there. It holds the edge of a screen whose sidebar has the color of the ground. site.css has the same */
   --mark: light-dark(#1f6feb, #6cabff); /* the one color no product uses */
   --edge-of-ground: 40px;
   --screens-apart: 20px; /* two screens on one ground stand closer together than to its edge */
@@ -18,6 +19,7 @@ body { display: grid; justify-content: center; justify-items: start; gap: 12px; 
 .shot > * { margin: 0 } /* the parts of a product give a figure distances of its own */
 .pair { display: flex; flex-wrap: wrap; gap: 12px }
 .shot iframe { display: block; border: 0; background: var(--design-canvas) }
+.shot iframe:not(.crop > *, .zoom > *), .crop, .zoom, .device { box-shadow: var(--shadow-of-screen) }
 .shot > iframe, .crop, .zoom { flex: none; border-radius: var(--design-radius-md); overflow: clip }
 .shot > .window { border-radius: var(--design-radius-sm) }
 .crop, .zoom { position: relative; background: var(--design-canvas) }
@@ -29,6 +31,7 @@ iframe ~ figcaption { margin-block-start: 18px } /* closer to the screen it name
 .shot > figcaption > svg { flex: none; width: 20px; height: 20px; margin: -4px 0 -4px -3px; fill: currentColor }
 /* The verdict is a shape and a color. The word beside it says the same, for people who cannot tell the colors apart. */
 .shot svg[data-icon="xmark.circle.fill"] { color: var(--design-alert) }
+.shot svg[data-icon="exclamationmark.circle.fill"] { color: light-dark(#b35900, #ffa01a) }
 .shot svg[data-icon="checkmark.circle.fill"] { color: light-dark(#1a7f37, #3fb950) }
 .shot svg[data-icon="hand.thumbsup.circle.fill"] { color: var(--mark) }
 .shot > figcaption > small { font: inherit; font-weight: 400 }

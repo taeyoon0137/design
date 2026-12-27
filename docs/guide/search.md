@@ -4,7 +4,7 @@ How people begin a search, what stands there before they type, how results appea
 
 People search because they know something about a thing but not where it is. So a search is good when they recognize the right thing after a few letters, and when the screen never claims something that is not true, such as **No results** while it still looks.
 
-The rules come from the documents they link to. What this guide has decided itself is marked as *a decision of this guide*. Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
+The rules come from the documents they link to. Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
 
 ## Work it out in this order
 
@@ -13,8 +13,6 @@ The rules come from the documents they link to. What this guide has decided itse
 3. **Name what tells two results apart,** such as the date of two notes with the same title. That, and nothing else, joins the name in the row.
 4. **Decide what comes first,** for each of the five searches.
 5. **Go through [the moments](#the-moments-of-a-search)** and give each one its picture.
-
-The order is a decision of this guide.
 
 ## Choose the place
 
@@ -34,7 +32,7 @@ Give people [one clearly identified place](https://developer.apple.com/design/hu
 
 ## The moments of a search
 
-**Nothing on the screen may say more than the app knows.** This is a decision of this guide, and it settles most of the table.
+**Nothing on the screen may say more than the app knows.** This settles most of the table.
 
 | Moment | What stands there |
 | --- | --- |
@@ -47,8 +45,8 @@ Give people [one clearly identified place](https://developer.apple.com/design/hu
 | People go to a result and come back | The same words, the same results, [the same place in the list](devices.md#best-practices) |
 | The search is cleared or left | The list, where it was before |
 
-- **Between two letters, keep what is still true.** After `lem` comes `lemo`. Take out the rows that no longer match and leave the others in place until the new answer is there. The list then gets shorter instead of blinking. If a slower source answers later for the same words, its results come below those people already see, or in a group of their own. Sort everything anew only when the words change. This is a decision of this guide.
-- **An old answer never replaces a newer one.** Answers can arrive in another order than the questions. Stop the old search when the words change, and check before you show an answer that it belongs to the words in the field. This is a decision of this guide.
+- **Between two letters, keep what is still true.** After `lem` comes `lemo`. Take out the rows that no longer match and leave the others in place until the new answer is there. The list then gets shorter instead of blinking. If a slower source answers later for the same words, its results come below those people already see, or in a group of their own. Sort everything anew only when the words change.
+- **An old answer never replaces a newer one.** Answers can arrive in another order than the questions. Stop the old search when the words change, and check before you show an answer that it belongs to the words in the field.
 - **If a search is costly, ask less often.** [Update the results less often, or wait for Return](https://developer.apple.com/documentation/swiftui/performing-a-search-operation#Conduct-the-search). The letters themselves appear at once in any case.
 - **Results do not travel.** The rows change in place, without a movement of your own. People type quickly, and a movement for each letter would run [in something they do often](https://developer.apple.com/design/human-interface-guidelines/motion).
 - **Recent searches can be seen by others.** Offer [a way to clear them](https://developer.apple.com/design/human-interface-guidelines/searching#Best-practices), and leave them out where the subject is private.
@@ -64,21 +62,21 @@ Give people [one clearly identified place](https://developer.apple.com/design/hu
 3. They stand somewhere else in the name.
 4. They stand in the content.
 
-Within one step, what people used last comes first. This order is a decision of this guide.
+Within one step, what people used last comes first.
 
-- **Be generous about how people write.** They are [poor at changing a search that failed](https://www.nngroup.com/articles/search-visible-and-simple/), so the first one has to work. Capitals and accents make no difference. In Korean, spaces make none either, because some words [may be written with or without one](writing.md#spaces-and-particles). This is a decision of this guide.
-- **Group results only if they are of different kinds,** such as people and files. [Categories help](https://developer.apple.com/design/human-interface-guidelines/search-fields#Best-practices) people pass over what they do not need. The titles are [quiet](hierarchy.md#choose-the-title-of-a-group). A single group has none. The order above then holds inside each group, and the group with the best match comes first. That order is a decision of this guide.
+- **Be generous about how people write.** They are [poor at changing a search that failed](https://www.nngroup.com/articles/search-visible-and-simple/), so the first one has to work. Capitals and accents make no difference. In Korean, spaces make none either, because some words [may be written with or without one](writing.md#spaces-and-particles).
+- **Group results only if they are of different kinds,** such as people and files. [Categories help](https://developer.apple.com/design/human-interface-guidelines/search-fields#Best-practices) people pass over what they do not need. The titles are [quiet](hierarchy.md#choose-the-title-of-a-group). A single group has none. The order above then holds inside each group, and the group with the best match comes first.
 - **Search everything first, narrow it down afterward.** [Begin with the broader scope](https://developer.apple.com/design/human-interface-guidelines/search-fields#Scope-bars-and-tokens). People [overlook and forget a limit](https://www.nngroup.com/articles/scoped-search/) they did not set themselves, and then believe that the thing does not exist. If a limit is on, say so at the results and offer everything [with one press](https://www.nngroup.com/articles/scoped-search/).
 
 ## Show why a result is there
 
 A row answers one question: *Is this the one I mean?*
 
-- **The found words stay `text`, the rest of the line is `muted`.** [Controls](controls.md#choosing) has the rule. All of the line keeps one size and one weight, so the letters do not shift while people type. Only when people [ask for more contrast](accessibility.md) is the match strong as well, because `muted` then turns into `text`. That exception is a decision of this guide. Before the first letter nothing is found yet, so names are `text`.
-- **If the match is not in the name, show the line that has it,** beginning shortly before the match, so that it is never cut off. The name above it is then `text`, because it says what people would open. Where the line begins is a decision of this guide.
+- **The found words stay `text`, the rest of the line is `muted`.** [Controls](controls.md#choosing) has the rule. All of the line keeps one size and one weight, so the letters do not shift while people type. Only when people [ask for more contrast](accessibility.md) is the match strong as well, because `muted` then turns into `text`. Before the first letter nothing is found yet, so names are `text`.
+- **If the match is not in the name, show the line that has it,** beginning shortly before the match, so that it is never cut off. The name above it is then `text`, because it says what people would open.
 - **If the match is in the name, one line is enough.** A second line only holds [what tells results apart](#work-it-out-in-this-order).
 - **Suggestions are the opposite.** A suggestion that only completes what people typed says something new in the letters they have *not* typed, so [those stand out](https://www.nngroup.com/articles/site-search-suggestions/). Suggest only what [has good results](https://www.nngroup.com/articles/site-search-suggestions/).
-- **Show no count while people type.** It changes with each letter, and a short list shows it anyway. If the results fill several pages, a count helps people decide whether to narrow the search. A screen reader [announces it](#keyboard-and-screen-reader) in any case. This is a decision of this guide.
+- **Show no count while people type.** It changes with each letter, and a short list shows it anyway. If the results fill several pages, a count helps people decide whether to narrow the search. A screen reader [announces it](#keyboard-and-screen-reader) in any case.
 
 **Bad:** eight rows with a symbol, a name, a folder, a date and a yellow mark behind each match. **Good:** eight names in which only the found letters are dark, and a date where two of them have the same name.
 
@@ -86,14 +84,14 @@ A row answers one question: *Is this the one I mean?*
 
 1. **Say it where the results would stand,** in the middle of what people look at. A small line beside the field [is overlooked](https://www.nngroup.com/articles/search-no-results-serp/).
 2. **Repeat the words,** so a spelling mistake shows: `No recipe with "lemongras"`. The field [keeps them](https://www.nngroup.com/articles/search-no-results-serp/), too.
-3. **Offer one way on that fits the cause.** Is a limit on? **Search all recipes**. Is there something very similar? Show it below its own title. Can people add what is missing? **Add "lemongrass"**. If none fits, offer **Clear search**. The words stay in the field, so people can also correct them there. Which one to offer is a decision of this guide.
+3. **Offer one way on that fits the cause.** Is a limit on? **Search all recipes**. Is there something very similar? Show it below its own title. Can people add what is missing? **Add "lemongrass"**. If none fits, offer **Clear search**. The words stay in the field, so people can also correct them there.
 4. **Make no fun of what happened.** Even a brand with humor has to be careful here, because people [may think the joke is about them](https://www.nngroup.com/articles/search-no-results-serp/).
 
 [Writing](writing.md#empty-screens) has the words for the other reasons why a screen is empty.
 
 ## Phone and Mac
 
-[Choose the place](#choose-the-place) decides where the field stands. The words, the order and the moments are the same. The arrangement is not, because a phone shows the results *instead of* the content and a Mac shows them *beside* it. Where the table has no link, it is a decision of this guide.
+[Choose the place](#choose-the-place) decides where the field stands. The words, the order and the moments are the same. The arrangement is not, because a phone shows the results *instead of* the content and a Mac shows them *beside* it.
 
 | | Phone | Mac |
 | --- | --- | --- |
@@ -112,7 +110,7 @@ A row answers one question: *Is this the one I mean?*
 
 ## Keyboard and screen reader
 
-- **Decide what Return does.** If results appear as people type and a keyboard is attached, it opens the first one, unless people have chosen another. Show which one that is with the fill `chosen`. If the search waits for Return, it starts the search and opens nothing. On the keyboard of a phone's screen, it only puts the keyboard away, and no row is marked. This is a decision of this guide.
+- **Decide what Return does.** If results appear as people type and a keyboard is attached, it opens the first one, unless people have chosen another. Show which one that is with the fill `chosen`. If the search waits for Return, it starts the search and opens nothing. On the keyboard of a phone's screen, it only puts the keyboard away, and no row is marked.
 - **Where results stand in a panel, or in a list on a Mac, arrow keys walk through them and typing goes on in the field.** On the web, results that open in a panel below the field are a [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/): focus stays in the field, and `aria-activedescendant` names the row. Results in the main content are ordinary links, and people reach them with Tab.
 - **Escape goes back one step.** First it [closes what the search has opened](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) and keeps the words. Pressed again, it can clear them, and the list is as it was before.
 - **Return can also finish a letter.** In Korean, Japanese and Chinese, people compose letters and confirm them. On the web, do nothing while [`isComposing`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing) is true [or `keyCode` is 229](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event). The key that ends the composition can arrive with `isComposing` already false.

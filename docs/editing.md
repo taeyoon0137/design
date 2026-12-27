@@ -16,7 +16,7 @@ docs/design.md becomes DESIGN.md, the entry. Every page in docs/guide/ becomes t
 ## Rules in a chapter
 
 - State one action per rule. Add the reason when it is not obvious, and give a concrete value or example instead of words such as "appropriate".
-- A rule comes only from a document or from a decision by the owner of this guide. Link it to the document, and say no more than the document says, or mark it as a decision of this guide. If it has neither source, leave it out.
+- A rule comes only from a document or from a decision by the owner of this guide. Link it to the document, and say no more than the document says, or leave it without a link if the owner decided it. Do not write in the text that a rule is a decision of this guide: people read rules, not where each one came from, and [the front page](design.md) says once what a missing link means. Name such a rule in your report. If it has neither source, leave it out.
 - Add a rule only for a problem that has come up more than once. Correct the existing rule if it already covers the case. Keep every obligation, condition and exception. Record the old place, new place and reason for each move. Block a change that leaves one without a home.
 - Two chapters never answer the same case. One owns it, the other links to it.
 

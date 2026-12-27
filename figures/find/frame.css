@@ -1,5 +1,5 @@
 /* What holds a screen in the figures of this folder: a browser, a window, a phone. Thin lines only, no brand. What is on the screens comes from the real parts. */
-.device { position: relative; isolation: isolate; flex: none; box-sizing: border-box; overflow: clip; border: 1px solid var(--design-control); border-radius: var(--design-radius-sm); background: var(--design-canvas) }
+.device { position: relative; isolation: isolate; flex: none; box-sizing: border-box; overflow: clip; border-radius: var(--design-radius-sm); background: var(--design-canvas) }
 .device.phone { border-radius: var(--design-radius-md) }
 .panes { display: flex }
 .panes > iframe + iframe { border-left: 1px solid var(--design-line) }

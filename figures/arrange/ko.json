@@ -1,4 +1,7 @@
 {
+ "3:30 PM": "오후 3:30",
+ "layout-no-cut": "잘리지 않는 글자",
+ "Words end behind something people see, or they fade. They never end on empty ground.": "글자는 눈에 보이는 것 뒤로 들어가거나 서서히 흐려집니다. 빈 바탕에서 잘리는 일은 없습니다.",
  "Pick up My Ántonia": "나의 안토니아 받기",
  "My Ántonia": "나의 안토니아",
  "This afternoon": "오늘 오후",
@@ -7,7 +10,6 @@
  "Another day": "다른 날 고르기",
  "Pick up": "받기",
  "On four shared columns, the gap between the buttons stands right below the gap between the second and the third time.": "같은 네 열을 쓰면 버튼 사이의 간격이 둘째와 셋째 시간 사이의 간격 바로 아래에 옵니다.",
-
  "City Library": "시립도서관",
  "Edit City Library": "시립도서관 편집",
  "User name": "사용자 이름",
@@ -34,7 +36,6 @@
  "Add website": "웹사이트 추가",
  "Blurred, the even column falls apart into single facts, while the groups are still four blocks without a box around any of them.": "흐리게 보면 간격이 모두 같은 화면은 낱낱이 흩어지고, 묶음을 나눈 화면은 상자 없이도 네 덩어리로 보입니다.",
  "With the names above their fields and a title for each group, the picture shows what belongs together even when no word can be read.": "이름이 입력란 위에 있고 묶음마다 제목이 있으면 글자를 읽을 수 없어도 무엇이 한 묶음인지 보입니다.",
-
  "Files": "파일",
  "Favorites": "즐겨찾기",
  "Other files": "다른 파일",
@@ -50,7 +51,6 @@
  "Dec 18": "12월 18일",
  "Dec 21": "12월 21일",
  "The same titles and distances on both sides. Once the symbols are no stronger than the names, the two groups are seen before the three colors.": "제목과 간격은 양쪽이 같습니다. 아이콘이 이름보다 강하지 않으면 세 가지 색보다 두 묶음이 먼저 보입니다.",
-
  "Saved apartments": "저장한 아파트",
  "Saved": "저장한 아파트",
  "Elm St": "느티로",
@@ -71,7 +71,10 @@
  "705 ft²": "65.5m²",
  "610 ft²": "56.7m²",
  "Rooms": "방",
- "layout-pane-edge.screen.html": { "2": "2개", "3": "3개" },
+ "layout-pane-edge.screen.html": {
+  "2": "2개",
+  "3": "3개"
+ },
  "Floor": "층",
  "Fourth": "지상 4층",
  "Ground": "지상 1층",
@@ -85,7 +88,6 @@
  "30 min": "버스 30분",
  "20 min": "버스 20분",
  "A line says where the names end. A blur behind it also shows that the values go on.": "선은 이름이 끝나는 곳을 알려 줍니다. 그 뒤의 블러는 값이 더 이어진다는 것까지 보여 줍니다.",
-
  "January": "1월",
  "$155.47 in January": "1월 결제 184,800원",
  "Photo storage, 2&nbsp;TB": "사진과 동영상 저장 공간 2TB",
@@ -110,7 +112,6 @@
  "Jan 26": "1월 26일",
  "$15.49": "17,000원",
  "Run down the prices for the highest one: the rows give it a single column to stand in, the cards seven places.": "가장 큰 금액을 찾아보세요. 행에서는 금액이 한 열에 모여 있고, 카드에서는 일곱 군데에 흩어져 있습니다.",
-
  "Move to": "이동",
  "Budget": "예산",
  "Shared with me": "공유받은 폴더",
@@ -118,7 +119,6 @@
  ":first-child > span\">further": ":first-child > span\">더 멀리",
  "further": "더 멀리",
  "On one line, the first folder seems to belong to the button. With a line of its own, the title is close to its folders.": "한 줄에 두면 첫 폴더가 버튼에 딸린 것처럼 보입니다. 버튼에 따로 한 줄을 주면 제목이 폴더와 가까워집니다.",
-
  "Wednesday, December 23": "12월 23일 수요일",
  "Morning": "오전",
  "Afternoon": "오후",
@@ -132,14 +132,12 @@
  "Rehearsal": "발표 리허설",
  "Both free 2:00–3:30 PM": "둘 다 비어 있음 오후 2:00–3:30",
  "As cards, half an hour looks like an hour and a half, and no gap can be seen. Drawn to length, the time both have free stands out.": "카드에서는 30분이 1시간 30분처럼 보이고 빈 시간도 보이지 않습니다. 길이대로 그리면 둘 다 비는 시간이 눈에 띕니다.",
-
  "Eight readers told us how they choose their next book. Six of them start from a person and not from a list: a friend, a teacher or somebody at the library.": "독자 여덟 명에게 다음에 읽을 책을 어떻게 고르는지 물었다. 여섯 명은 목록이 아니라 사람에게서 시작한다고 했다. 친구나 선생님, 도서관 사서가 권한 책부터 찾아본다는 것이다.",
  "Most keep a pile at home and still borrow new ones. The pile is for later, they say, and a borrowed book has a date.": "집에 쌓아 둔 책이 있어도 대부분 새 책을 또 빌린다. 쌓아 둔 책은 나중에 읽어도 되지만 빌린 책에는 반납일이 있기 때문이라고 한다.",
  "Nobody wanted to count pages. They remember a place in the story, so the last sentence they read helps them more than a number does.": "쪽수를 세고 싶다는 사람은 없었다. 어디까지 읽었는지는 이야기 속 장면으로 기억한다. 그래서 숫자보다 마지막에 읽은 문장을 보여 주는 편이 더 도움이 된다.",
  "Two stopped in the middle of a long book because they had lost the names. Both would have gone on with a short reminder of who is who.": "두 명은 긴 책을 읽다가 등장인물의 이름을 잊어서 중간에 그만두었다. 누가 누구인지 짧게 알려 주는 글만 있었어도 둘 다 덮지 않고 끝까지 읽었을 것이라고 했다.",
  "In January we show four of them the new page and ask them to find the place where they stopped.": "1월에는 이 가운데 네 명에게 새 화면을 보여 주고, 읽다 만 곳을 찾아보게 할 예정이다.",
  "The bar has no ground. The text goes on behind its title, paler and softer up to the edge.": "상단 바에 바탕이 없습니다. 본문은 제목 뒤로 이어지며 가장자리로 갈수록 옅어지고 흐려집니다.",
-
  "Wide window": "넓은 창",
  "its left side": "왼쪽 부분",
  "beside it, the open message": "그 옆에 열린 메시지",
@@ -163,5 +161,24 @@
  "Pages 4 and 9 still wait for numbers from Jun.": "4쪽과 9쪽에는 아직 준 님의 숫자가 없어요.",
  "Daniel and I are both free from 2:00 to 3:30.": "대니얼 님과 저는 2:00–3:30에 둘 다 비어요.",
  "Reply": "답장",
- "A wide window keeps the open message beside its list. On a phone with large text the same facts stand below each other, and none is missing.": "넓은 창에서는 열린 메시지가 목록 옆에 있습니다. 글자를 키운 휴대폰에서는 같은 정보가 위아래로 놓이고 빠지는 것이 없습니다."
+ "A wide window keeps the open message beside its list. On a phone with large text the same facts stand below each other, and none is missing.": "넓은 창에서는 열린 메시지가 목록 옆에 있습니다. 글자를 키운 휴대폰에서는 같은 정보가 위아래로 놓이고 빠지는 것이 없습니다.",
+ "Reading list": "읽을 책",
+ "Borrow all 8 books": "8권 모두 빌리기",
+ "Middlemarch": "미들마치",
+ "Walden": "월든",
+ "Dracula": "드라큘라",
+ "Emma": "에마",
+ "Dubliners": "더블린 사람들",
+ "Jane Eyre": "제인 에어",
+ "Frankenstein": "프랑켄슈타인",
+ "Persuasion": "설득",
+ "George Eliot": "조지 엘리엇",
+ "Henry David Thoreau": "헨리 데이비드 소로",
+ "Bram Stoker": "브램 스토커",
+ "Jane Austen": "제인 오스틴",
+ "James Joyce": "제임스 조이스",
+ "Charlotte Brontë": "샬럿 브론테",
+ "Mary Shelley": "메리 셸리",
+ "Avoid. Book covers in two columns with a button fixed to the bottom. The covers end in a straight line a little above the button, because the padding around the button is filled with the color of the screen.": "피할 예. 책 표지가 두 줄로 이어지고 버튼이 아래쪽에 고정된 화면입니다. 버튼 둘레의 여백이 화면과 같은 색으로 채워져 있어서, 표지가 버튼 바로 위에서 일자로 잘립니다.",
+ "Prefer. The same screen at the same place of the scroll, with the same button and padding. The covers go on behind the button and get blurred and pale around it.": "권장. 스크롤 위치와 버튼, 여백이 모두 같은 화면입니다. 표지가 버튼 뒤까지 이어지면서 버튼 둘레에서 흐려지고 옅어집니다."
 }

@@ -27,8 +27,8 @@ Keep choices visible for comparison. For AI questions except dates, times and am
 | One choice limits another | Keep both visible and keep valid answers. Start with the choice that rules out the most options. Show days above the chosen day's times, `gap-part` apart. |
 | Unavailable options | Hide or disable them. Show taken slots disabled in `muted` text without fill. On a time axis instead fill the span they occupy. |
 | Choices that may miss an answer | End with `None of the above` or **Something else**. Turn **Something else** into a field in place when chosen. |
-| A calendar day | Make the whole cell pressable. Circle the chosen number with a 1.5 px ring in the `text` color. Start with a circle {{size.small}} wide. A mark enclosing the weekday too is a rounded square. On an unchosen day check that the weekday is closer to the number than to the title. |
-| Choices side by side | Keep filters round and other choices square with rounded corners. Mark selections with strong text and a 1.5 px `text` ring. Make selection visible without color (required). |
+| A calendar day | Make the whole cell pressable. Circle the chosen number with a 1.5 px ring in the `text` color. Start {{size.small}} wide. A mark enclosing the weekday too is a rounded square. On an unchosen day check that the weekday is closer to the number than to the title. |
+| Choices side by side | Keep filters round, other choices rounded squares. Fill chosen filters with `action`, ring others 1.5 px in `text`, with strong text. Make selection visible without color (required). |
 | Short answers sharing a row | Leave `gap-column` between choices horizontally and vertically. Give two answers half each. For three to eight start with quarters. Of three, one that matters more takes half. If labels do not fit, widen choices to halves then whole rows. Never shrink text. |
 | An order, booking or step | Mark the choice as soon as people select it. Never advance on selection (required). Wait for a [button](buttons.md) to proceed, order or book. Name the result, as in **Order Large**. |
 | A view, filter or ordinary setting | Apply it at once. |

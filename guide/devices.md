@@ -6,7 +6,7 @@ Plan how people open the app on each device, how they hold and use it, what inte
 
 People on a Mac typically [run more than one app at a time and switch between windows as they work](https://developer.apple.com/design/human-interface-guidelines/multitasking#macOS), and people on iPhone [like to switch between apps frequently](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios).
 
-The rules here come from the documents they link to. What this guide has decided itself is marked as *a decision of this guide*. What windows, tabs and screens hold is in [Structure](structure.md).
+The rules here come from the documents they link to. What windows, tabs and screens hold is in [Structure](structure.md).
 
 ## Best practices
 
@@ -24,7 +24,7 @@ The rules here come from the documents they link to. What this guide has decided
 
 ## Start with the press
 
-**The experience begins with the press, and it goes on from there without a break.** This is a decision of this guide. Plan the press, the opening and the first screen as one experience, for every way in.
+**The experience begins with the press, and it goes on from there without a break.** Plan the press, the opening and the first screen as one experience, for every way in.
 
 An icon on the Home Screen is only one of them, and the same press can mean different things:
 
@@ -36,11 +36,11 @@ An icon on the Home Screen is only one of them, and the same press can mean diff
 | [Apple Vision Pro](#apple-vision-pro) | An icon | A window [beside those of other apps](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos), where [the system places it](https://developer.apple.com/design/human-interface-guidelines/windows#visionOS) |
 | [Apple TV](#apple-tv-and-carplay) | An icon, with the remote | A launch screen that [does not move](https://developer.apple.com/design/human-interface-guidelines/launching#tvOS), then the first screen |
 
-What stands between the press and the first screen is in [Onboarding](onboarding.md#start-at-the-icon). It also says how the symbol people pressed goes on into the first screen, which is a decision of this guide. The documents read for this chapter do not say how an app should continue the movement of its icon.
+What stands between the press and the first screen is in [Onboarding](onboarding.md#start-at-the-icon). It also says how the symbol people pressed goes on into the first screen. The documents read for this chapter do not say how an app should continue the movement of its icon.
 
 ## Answer these before the layout
 
-The system and the device are part of the design from the start. This is a decision of this guide. So answer these questions for each device the app runs on.
+The system and the device are part of the design from the start. So answer these questions for each device the app runs on.
 
 | Moment | Ask |
 | --- | --- |
@@ -137,7 +137,7 @@ People hold it in one or both hands, turn it as needed and use it [for a minute 
 - **Stay clear of the edges the system uses.** The safe area avoids [the bars and the Dynamic Island](https://developer.apple.com/design/human-interface-guidelines/layout#Guides-and-safe-areas), and your gestures [do not conflict with those of the system](https://developer.apple.com/design/human-interface-guidelines/gestures#Custom-gestures).
 - **Leave room beside Camera Control.** In a camera app, [its overlay](https://developer.apple.com/design/human-interface-guidelines/camera-control#Best-practices) covers that part of the screen, upright and sideways.
 - **Plan for the keyboard,** also on iPad. [Important parts stay visible](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards#iOS-iPadOS) while it is open. On Apple Vision Pro it is [a window of its own](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards#visionOS) that needs no room in your layout.
-- **On iPhone Duo, leave the bars where the system puts them.** On the outer display, and on the inner one in landscape, they [stand at the side](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Vertical-controls). Functions and states are [the same on both displays](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Best-practices), and the inner one may show one more level. If you place a field at the bottom yourself, ask the system [where its bars stand](https://developer.apple.com/documentation/swiftui/environmentvalues/toolbarverticaledge) and not which device it is. With the bars at the side, the page ends at a bar, a list or the fold and not in a round corner. So the field keeps the width of the text above it and stands on one line with the last item of the side bar. That is a decision of this guide. Let the system place the title, too. On the inner display in portrait, the bars [are above and below again](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Vertical-controls), so test that as well.
+- **On iPhone Duo, leave the bars where the system puts them.** On the outer display, and on the inner one in landscape, they [stand at the side](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Vertical-controls). Functions and states are [the same on both displays](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Best-practices), and the inner one may show one more level. If you place a field at the bottom yourself, ask the system [where its bars stand](https://developer.apple.com/documentation/swiftui/environmentvalues/toolbarverticaledge) and not which device it is. With the bars at the side, the page ends at a bar, a list or the fold and not in a round corner. So the field keeps the width of the text above it and stands on one line with the last item of the side bar. Let the system place the title, too. On the inner display in portrait, the bars [are above and below again](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Vertical-controls), so test that as well.
 
 **Interruption**
 

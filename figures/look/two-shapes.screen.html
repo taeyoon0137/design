@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review</title>
 <script src="../kit/screen.js"></script>
+<style>
+  .bar { grid-template-columns: 1fr 1fr; column-gap: var(--design-gap-column) }
+  .bar > button { margin-block: 0 !important; padding-inline: 0 }
+</style>
 <style data-only="avoid">
-  button { border-radius: var(--design-radius-full) }
+  .bar > .main { border-radius: var(--design-radius-full) }
 </style>
 
 <main>
@@ -16,7 +20,6 @@
       <h1>Quarterly report for the board, draft.pdf</h1>
       <p>Mina Seo, due today</p>
     </div>
-    <button class="main" type="button">Approve</button>
   </header>
   <section>
     <h2>Comments</h2>
@@ -35,4 +38,4 @@
   </section>
 </main>
 
-<button class="float icon" type="button" aria-label="New comment"><svg class="symbol" data-icon="plus"></svg></button>
+<div class="bar"><button type="button">Request changes</button><button class="main" type="button">Approve</button></div>

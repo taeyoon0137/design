@@ -6,7 +6,7 @@ A model for a first run in which each thing turns into the next one, from the ic
 
 A notes app on a phone has to be connected once to the computer that keeps the notes. People point the phone at the computer, and the person at the computer allows the connection. Nobody types or compares anything.
 
-That this case is a model is a decision of this guide. Why it works is our reading of it, not a finding. Where a document says the same, it is linked.
+Why it works is our reading of it, not a finding. Where a document says the same, it is linked.
 
 ## What both screens show
 
@@ -165,7 +165,7 @@ These are the places where it is easy to go wrong. For your own times, start wit
 ## Before you use it in a product
 
 - **The words on the phone.** The model already says `You are connected` while the person at the computer can still refuse. Whether the model keeps these words is still open. In your own product, follow [Controls](../controls.md#feedback): while someone else still has to answer, say only what is done, such as `The numbers match`.
-- **The request for the camera.** The first page shows the task, so it may keep one quiet way for people without a code, where the thumb reaches it. This is a decision of this guide. A page that only prepares for the system's question has [only one button](https://developer.apple.com/design/human-interface-guidelines/privacy), which is not called **Allow**.
+- **The request for the camera.** The first page shows the task, so it may keep one quiet way for people without a code, where the thumb reaches it. A page that only prepares for the system's question has [only one button](https://developer.apple.com/design/human-interface-guidelines/privacy), which is not called **Allow**.
 - **The safety of the connection.** This case is only about the design. Have someone who knows security check whether a short number and a camera are enough.
 - **Reduced motion.** The first page is simply there, the digits appear in the sheet [without traveling](../motion.md#reduced-motion), and the news fades in as a whole.
 - **Voice output.** The movement is [never the only sign](https://developer.apple.com/design/human-interface-guidelines/motion). That the code was found, the digits, the news and the end are also words, and the digits are read one by one.

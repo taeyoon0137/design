@@ -1,17 +1,20 @@
 // First script of every product screen. It links the styles, puts in the icons and reads what the figure asks for:
 //   ?touch        the values for a finger, on any device
-//   ?only=avoid   keeps the elements with data-only="avoid" and takes the other side away
+//   ?only=avoid   keeps the elements with data-only="avoid" and takes the other side away. Several stand with a + between them
 //   ?theme=dark   one theme, for figures that show both
 //   ?calm         reduced motion      ?slow   everything at a fifth of its speed
 //   ?film         time stands still, and film(press, ms) in here moves it
 {
   const ask = new URLSearchParams(location.search), kit = new URL('.', document.currentScript.src).href
   const end = ask.has('touch') ? '.touch.css' : '.css', root = document.documentElement
-  document.write(`<link rel="stylesheet" href="${kit}styles/tokens${end}"><link rel="stylesheet" href="${kit}styles/controls${end}"><link rel="stylesheet" href="${kit}icons.css">${ask.has('calm') ? `<link rel="stylesheet" href="${kit}styles/calm.css">` : ''}<script src="${kit}icons.js"><\/script><script src="${kit}styles/moves.js"><\/script>`)
+  if (document.currentScript.hasAttribute('data-web')) {
+    const styles = ask.has('touch') ? kit : '/dist/'
+    document.write(`<link rel="stylesheet" href="${styles}tokens${end}"><link rel="stylesheet" href="${styles}controls${end}"><script src="/dist/moves.js"><\/script>`)
+  } else document.write(`<link rel="stylesheet" href="${kit}styles/tokens${end}"><link rel="stylesheet" href="${kit}styles/controls${end}"><link rel="stylesheet" href="${kit}icons.css">${ask.has('calm') ? `<link rel="stylesheet" href="${kit}styles/calm.css">` : ''}<script src="${kit}icons.js"><\/script><script src="${kit}styles/moves.js"><\/script>`)
   if (ask.has('theme')) root.dataset.designTheme = ask.get('theme')
 
   document.addEventListener('DOMContentLoaded', () => {
-    for (const part of document.querySelectorAll('[data-only]')) if (part.dataset.only !== ask.get('only')) part.remove()
+    for (const part of document.querySelectorAll('[data-only]')) if (!(ask.get('only') ?? '').split(' ').includes(part.dataset.only)) part.remove()
     for (const symbol of document.querySelectorAll('[data-icon]')) icon(symbol, symbol.dataset.icon)
   })
   // The drawing comes from kit/icons.js, the size and color from .symbol.

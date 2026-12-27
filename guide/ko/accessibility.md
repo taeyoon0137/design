@@ -12,7 +12,7 @@
 
 **실제 요소를 쓰세요.** `button`, `input`, `dialog`나 SwiftUI의 `Toggle`에는 [의미와 동작이 이미 들어 있습니다](https://www.w3.org/TR/using-aria/#rule1). 모양만 그려서 흉내 낸 것에는 둘 다 없습니다.
 
-**한 가지 방법으로만 알리지 마세요.** [색만으로](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) 알리거나 [소리만으로](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing) 알리지 말고, 말로도 적으세요.
+**한 가지 방법으로만 알리지 마세요.** [색만으로](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) 알리거나 [소리만으로](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing) 알리지 말고, 말로도 적으세요. 자리가 좁아 색이 있는 작은 표시만 써야 한다면, 사용자가 [색 없이 구별하는 설정](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitydifferentiatewithoutcolor)을 켰을 때 상태마다 다른 모양으로 바꿔 주세요. 웹에서는 제품 안에 그 설정을 마련합니다.
 
 **모든 일을 키보드로 할 수 있게 하세요.** [키보드만으로](https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech) 모든 것에 접근하고 모든 것을 쓸 수 있어야 합니다.
 
@@ -40,32 +40,25 @@
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-avoid-dark.png">
-  <img src="figures/accessibility-carrier-avoid.png" width="420" alt="피할 예. 파일 세 개가 든 이사회 폴더입니다. 2027년 예산.xlsx 옆에는 초록색 점, 4분기 이사회 보고서 옆에는 주황색 점, 독자 인터뷰.zip 옆에는 빨간색 점이 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-caution-dark.png">
+  <img src="figures/accessibility-carrier-caution.png" width="420" alt="주의. 파일 세 개가 든 이사회 폴더입니다. 2027년 예산.xlsx 옆에는 초록색 점, 4분기 이사회 보고서 옆에는 주황색 점, 독자 인터뷰.zip 옆에는 빨간색 점이 있습니다.">
 </picture>
 
-**색이 보일 때**는 초록색, 주황색, 빨간색 점으로 파일의 상태를 구분합니다. 상태를 알려 주는 것은 이 색뿐입니다.
+점은 한 번 익히면 자리를 아껴 줍니다. 하지만 이 색들을 구별하지 못하는 사람도 있습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-prefer-dark.png">
-  <img src="figures/accessibility-carrier-prefer.png" width="420" alt="권장. 같은 폴더입니다. 2027년 예산.xlsx 아래 줄에는 “오늘 오전 9:20에 동기화됨”이라고 쓰여 있습니다. 4분기 이사회 보고서의 행 끝에는 대기 중 태그가, 독자 인터뷰.zip의 행 끝에는 빨간색 실패 태그가 있습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-mode-dark.png">
+  <img src="figures/accessibility-carrier-mode.png" width="420" alt="권장. 색 없이 구별하는 설정을 켠 같은 폴더입니다. 점이 있던 자리에 같은 색의 체크 표시, 시계, 느낌표가 든 삼각형이 있습니다.">
 </picture>
 
-**색이 보일 때**도 파일의 상태는 글자가 알려 줍니다. **실패**의 빨간색은 거들 뿐입니다.
+**색 없이 구별하는 설정을 켜면** 점이 같은 자리에서 저마다 모양이 다른 심벌로 바뀝니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-avoid-gray-dark.png">
-  <img src="figures/accessibility-carrier-avoid-gray.png" width="420" alt="피할 예. 점이 있는 폴더를 흑백으로 보여 줍니다. 회색 점 세 개만 남아 어느 파일에 문제가 있는지 알 수 없습니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-words-dark.png">
+  <img src="figures/accessibility-carrier-words.png" width="420" alt="권장. 같은 폴더입니다. 2027년 예산.xlsx 아래 줄에는 “오늘 오전 9:20에 동기화됨”이라고 쓰여 있습니다. 4분기 이사회 보고서의 행 끝에는 대기 중 태그가, 독자 인터뷰.zip의 행 끝에는 빨간색 실패 태그가 있습니다.">
 </picture>
 
-**색이 없으면** 회색 점 세 개만 남아, 어느 파일이 실패했는지 알 수 없습니다.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-prefer-gray-dark.png">
-  <img src="figures/accessibility-carrier-prefer-gray.png" width="420" alt="권장. 글자가 있는 폴더를 흑백으로 보여 줍니다. 동기화됨, 대기 중, 실패를 모두 그대로 읽을 수 있습니다.">
-</picture>
-
-**색이 없어도** 글자는 그대로 읽을 수 있어, 어느 파일이 실패했는지 알 수 있습니다.
+자리가 있으면 글자로 알려 주세요. 익히거나 설정을 켤 필요가 없습니다. **실패**의 빨간색은 거들 뿐입니다.
 
 <!-- end of the row -->
 
@@ -82,13 +75,13 @@
 
 | 일어난 일 | 초점이 갈 곳 |
 | --- | --- |
-| 입력할 것이 있는 시트가 열림 | [첫 입력란](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). 닫기 버튼에는 절대로 초점을 두지 않습니다. 닫기 버튼에 초점 테두리가 보이면 다음에 할 일이 닫기라는 뜻이 됩니다. 닫기 버튼에 초점을 두지 않는 것은 이 지침에서 정한 규칙입니다 |
+| 입력할 것이 있는 시트가 열림 | [첫 입력란](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). 닫기 버튼에는 절대로 초점을 두지 않습니다. 닫기 버튼에 초점 테두리가 보이면 다음에 할 일이 닫기라는 뜻이 됩니다. |
 | 목록, 표나 긴 글이 있는 시트가 열림 | [시트의 제목이나 첫 문장](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). 초점 테두리는 표시하지 않습니다. 시트 이름이 먼저 들리고, Tab 키를 누르면 첫 컨트롤로 갑니다 |
 | 삭제하기 전에 묻는 대화상자가 열림 | [지금 상태를 그대로 두는 버튼](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
 | 위의 시트나 대화상자가 닫힘 | [그 시트나 대화상자를 연 요소](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). 그 요소가 사라졌으면 다음으로 쓸모 있는 곳 |
 | 행이 삭제됨 | [다음 행](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) |
 | 새 내용이 저절로 들어옴 | [옮기지 않습니다](https://www.w3.org/WAI/ARIA/apg/patterns/alert/). [음성 안내](#바뀐-것-알리기)로 알립니다 |
-| 초점이 있던 입력란 자리에 카드가 나타남 | [카드의 제목](conversation.md#플랫폼별-고려-사항). 답 버튼에는 절대로 초점을 두지 않습니다. 이 지침에서 정한 규칙입니다 |
+| 초점이 있던 입력란 자리에 카드가 나타남 | [카드의 제목](conversation.md#플랫폼별-고려-사항). 답 버튼에는 절대로 초점을 두지 않습니다. |
 
 ## 귀로 듣는 이름 짓기
 
@@ -120,8 +113,8 @@
 
 - **[급한 일일 때만 말을 끊으세요](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** 나머지는 화면 읽기 프로그램이 말을 마칠 때까지 기다립니다.
 - **음성 안내가 들어갈 요소는 [글보다 먼저 있어야 합니다](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** 요소와 글이 한꺼번에 들어오면 읽지 않고 지나치는 화면 읽기 프로그램이 많습니다.
-- **시간을 넉넉히 주세요.** 저절로 사라지는 알림보다 [사용자가 직접 닫는 알림](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive)이 낫습니다. 답이 필요한 알림은 언제나 남겨 두세요. Apple 앱에서는 [VoiceOver가 켜져 있는지](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled) 확인하세요. 켜져 있으면 알림이 모두 남고, 스크롤해도 바가 숨지 않으며, 카메라가 필요한 단계를 버튼으로도 할 수 있어야 합니다. 웹사이트에서는 확인할 수 없으니 켜져 있다고 보고 디자인하세요. 각 경우에 무엇을 남길지는 이 지침에서 정한 규칙입니다.
-- **빠르게 바뀌는 것은 모아서 알리세요.** 몇 초 사이에 숫자가 여러 번 올라가면 몇 초 간격으로 최신 값만 알리세요. 그러지 않으면 다른 말이 모두 묻힙니다. 이 지침에서 정한 규칙입니다.
+- **시간을 넉넉히 주세요.** 저절로 사라지는 알림보다 [사용자가 직접 닫는 알림](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive)이 낫습니다. 답이 필요한 알림은 언제나 남겨 두세요. Apple 앱에서는 [VoiceOver가 켜져 있는지](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled) 확인하세요. 켜져 있으면 알림이 모두 남고, 스크롤해도 바가 숨지 않으며, 카메라가 필요한 단계를 버튼으로도 할 수 있어야 합니다. 웹사이트에서는 확인할 수 없으니 켜져 있다고 보고 디자인하세요.
+- **빠르게 바뀌는 것은 모아서 알리세요.** 몇 초 사이에 숫자가 여러 번 올라가면 몇 초 간격으로 최신 값만 알리세요. 그러지 않으면 다른 말이 모두 묻힙니다.
 
 ## 화면 모양을 바꿀 수 있게 하기
 

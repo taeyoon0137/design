@@ -12,7 +12,7 @@ The pictures retell the change with a diary app. The times were measured on the 
 
 ## Why it works
 
-That this case is a model is a decision of this guide. The reasons are our reading of it, not a finding. Where a document says the same, it is linked.
+The reasons are our reading of it, not a finding. Where a document says the same, it is linked.
 
 <!-- figure: text-in-focus | halfway through the change, left a plain cross-fade with the title and the text over each other, right the text getting sharp from its first words on after the title is gone -->
 

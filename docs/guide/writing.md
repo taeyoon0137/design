@@ -14,7 +14,7 @@ People [scan a screen](https://www.nngroup.com/articles/how-users-read-on-the-we
 
 **Give one thing one name.** [Keep a list of the terms you use](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started) and stay with them. If a list is called **Trips**, its button is **New trip**, not **Add journey**. If people have to press something on another device, write its name exactly as it stands there. Use [the words people know](https://www.nngroup.com/articles/ten-usability-heuristics/), not the one in the code.
 
-**Names are phrases, explanations are sentences.** A decision of this guide: titles and other names are phrases, and descriptions are complete sentences. Names end without punctuation and sentences with a period, as [in alerts](https://developer.apple.com/design/human-interface-guidelines/alerts#Content). Korean orthography, too, [leaves the period out of titles](https://korean.go.kr/kornorms/m/m_regltn.do).
+**Names are phrases, explanations are sentences.** Titles and other names are phrases, and descriptions are complete sentences. Names end without punctuation and sentences with a period, as [in alerts](https://developer.apple.com/design/human-interface-guidelines/alerts#Content). Korean orthography, too, [leaves the period out of titles](https://korean.go.kr/kornorms/m/m_regltn.do).
 
 **Put what differs first.** In a list, people see [about the first two words](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/) of each line. `March invoice` and `April invoice` differ at once. `Invoice for March` and `Invoice for April` do not.
 
@@ -26,7 +26,7 @@ People [scan a screen](https://www.nngroup.com/articles/how-users-read-on-the-we
 
 ## One voice, a tone for each moment
 
-The voice is who speaks, and it [stays the same](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). The tone is how it speaks, and it [follows the situation](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). Choose the voice for the product, from [who uses it](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). If the project has not chosen one, write calmly, exactly and briefly. This default is a decision of this guide.
+The voice is who speaks, and it [stays the same](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). The tone is how it speaks, and it [follows the situation](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). Choose the voice for the product, from [who uses it](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). If the project has not chosen one, write calmly, exactly and briefly.
 
 | The moment | What people need | So write | Example |
 | --- | --- | --- | --- |
@@ -80,8 +80,8 @@ Check [every word](#replace-words-nobody-uses) for its exact meaning: `goes easy
 | Description, dialog text | Sentence | `Others can see your name.` | `다른 사람이 내 이름을 볼 수 있습니다.` |
 | Error, text of an empty screen | Sentence | `This name is taken.` | `이미 사용 중인 이름입니다.` |
 
-- In Korean, names end in a noun or a noun form: `전체 내역 삭제`, not `전체 내역을 삭제할까요?`. A decision of this guide.
-- **States, groups, totals and buttons take the established word of a screen,** not a piece of conversation: `이동 중`, `도착 예상`, `합계`, `주소 등록`, not `지금 가고 있어요`, `곧 와요`, `다 더하면`, `주소 적기`. In English `In transit`, not `It is on its way`. People find such a word while scanning. A decision of this guide. In Korean, [look the word up](#replace-words-nobody-uses).
+- In Korean, names end in a noun or a noun form: `전체 내역 삭제`, not `전체 내역을 삭제할까요?`.
+- **States, groups, totals and buttons take the established word of a screen,** not a piece of conversation: `이동 중`, `도착 예상`, `합계`, `주소 등록`, not `지금 가고 있어요`, `곧 와요`, `다 더하면`, `주소 적기`. In English `In transit`, not `It is on its way`. People find such a word while scanning. In Korean, [look the word up](#replace-words-nobody-uses).
 - English names [capitalize only the first word and proper nouns](https://www.carbondesignsystem.com/building-blocks/foundations/content). Keep [one style for each kind of element](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices).
 
 **A setting is named by what is on.** Say the name and add [`on` or `off`](https://www.nngroup.com/articles/toggle-switch-guidelines/). If that makes no sense, change the name. Write `Read receipts`, not `Hide read receipts`. A description says [what happens while it is on](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices).
@@ -121,7 +121,7 @@ Check [every word](#replace-words-nobody-uses) for its exact meaning: `goes easy
 
 ## Words that are not yours
 
-If a question of the product repeats what a website, an AI or a stranger wrote, put these words in quotation marks: `The assistant wants to press “Book now”.` Remove quotation marks inside them, and show characters that are normally invisible. Otherwise somebody could write words that read like yours, and people would agree to something else. The product asks first, and a reason that somebody else gives comes after it. A value on a line of its own needs no quotation marks if the text above says whose it is. This is a decision of this guide.
+If a question of the product repeats what a website, an AI or a stranger wrote, put these words in quotation marks: `The assistant wants to press “Book now”.` Remove quotation marks inside them, and show characters that are normally invisible. Otherwise somebody could write words that read like yours, and people would agree to something else. The product asks first, and a reason that somebody else gives comes after it. A value on a line of its own needs no quotation marks if the text above says whose it is.
 
 ## Empty screens
 
@@ -212,7 +212,7 @@ Choose one of two patterns for the ending of a Korean sentence, by the character
 - **Read the hardest sentence aloud in both,** such as a failed payment. Which one sounds like this brand, and would people believe it then?
 - **If the brand gives no answer, take the default.** The examples in this guide do.
 - **Write the choice down** in the design document of the project, and [keep to it](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices).
-- **A sentence cut to `-음` or `-함` is neither.** A result such as `예약을 취소함` sounds like an office memo. Write `예약을 취소했습니다.` or `예약을 취소했어요.`, by the pattern. A state that stands alone is a noun, such as `취소됨`. This is a decision of this guide.
+- **A sentence cut to `-음` or `-함` is neither.** A result such as `예약을 취소함` sounds like an office memo. Write `예약을 취소했습니다.` or `예약을 취소했어요.`, by the pattern. A state that stands alone is a noun, such as `취소됨`.
 - **A request ends in `-세요` in both.** Except in legal texts, that is [more natural than `-하십시오`](https://aka.ms/korean-styleguide).
 
 | | Two endings | One ending |
@@ -220,8 +220,6 @@ Choose one of two patterns for the ending of a Korean sentence, by the character
 | Error | `카드가 승인되지 않았습니다. 다른 카드로 결제해 보세요.` | `카드가 승인되지 않았어요. 다른 카드로 결제해 보세요.` |
 | Warning | `되돌릴 수 없습니다.` | `되돌릴 수 없어요.` |
 | Tip | `별을 누르면 저장돼요.` | The same |
-
-These two patterns and the default are decisions of this guide.
 
 ### Write it as people say it
 
@@ -240,7 +238,7 @@ These two patterns and the default are decisions of this guide.
 
 ### Replace words nobody uses
 
-A text can keep every rule above and still sound odd, because it was thought in English, or because a common word was spelled out in simpler ones. Check names and sentences alike, in this order. The order is a decision of this guide.
+A text can keep every rule above and still sound odd, because it was thought in English, or because a common word was spelled out in simpler ones. Check names and sentences alike, in this order.
 
 1. **Read each text alone,** in a plain list without the screen or the English. If it [can mean two things](https://korean.go.kr/common/download.do?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=guide.pdf), make it exact: `첫 화면` can be where the app starts or the view it shows by default, `기본 보기`.
 2. **Look each name up.** Search for the same action or state in the Korean interface of the platform, then in Korean products of this kind, and [take their word](https://www.nngroup.com/articles/ten-usability-heuristics/), whether it is Korean, Sino-Korean or borrowed: `날짜 선택`, not `날짜 고르기`, and `일정 확정`, not `일정 컨펌`. If you find your word nowhere, you probably made it up. If you could not look, say so. Spell borrowed words by the standard: `메시지`, not `메세지`.
@@ -259,9 +257,9 @@ In Korean, everything that describes a thing stands in front of it. A translated
 
 ### Spaces and particles
 
-- **A particle [is attached](https://korean.go.kr/kornorms/m/m_regltn.do) to the word before it, a dependent noun [is not](https://korean.go.kr/kornorms/m/m_regltn.do).** `할 수 있어요`, `배송 중`, `3일 만에`. Keep the space in a state, too, `예약 중` and not `예약중`, so that the state and the sentence have the same word. A decision of this guide.
+- **A particle [is attached](https://korean.go.kr/kornorms/m/m_regltn.do) to the word before it, a dependent noun [is not](https://korean.go.kr/kornorms/m/m_regltn.do).** `할 수 있어요`, `배송 중`, `3일 만에`. Keep the space in a state, too, `예약 중` and not `예약중`, so that the state and the sentence have the same word.
 - **Where two spellings are allowed, choose one.** After a digit, the unit [may be attached](https://korean.go.kr/kornorms/m/m_regltn.do), and it reads faster: `3개`, `20분`. An auxiliary verb is [apart by rule](https://korean.go.kr/kornorms/m/m_regltn.do): `골라 보세요`.
-- **A name that changes changes its particle.** `지우를`, but `민준을`. First try to put the name where it needs none: `받는 사람: 민준`. If that is not possible, let the code choose the particle by the last sound. With `로` and `으로`, a final `ㄹ` counts like a vowel: `서울로`, but `부산으로`. For a name in Latin letters, the sound decides, not the letter: `iPhone으로`. `을(를)` is [a way out](https://aka.ms/korean-styleguide) when nobody knows the word, and it reads like a form. This order is a decision of this guide.
+- **A name that changes changes its particle.** `지우를`, but `민준을`. First try to put the name where it needs none: `받는 사람: 민준`. If that is not possible, let the code choose the particle by the last sound. With `로` and `으로`, a final `ㄹ` counts like a vowel: `서울로`, but `부산으로`. For a name in Latin letters, the sound decides, not the letter: `iPhone으로`. `을(를)` is [a way out](https://aka.ms/korean-styleguide) when nobody knows the word, and it reads like a form.
 
 ### Numbers, dates and money in Korean
 
@@ -307,7 +305,7 @@ Where people ask for the work in a chat, [Conversation](conversation.md#while-it
 
 ## Platform considerations
 
-- **Apple platforms:** In English, [menus](https://developer.apple.com/design/human-interface-guidelines/menus#Labels) and [system buttons](https://developer.apple.com/design/human-interface-guidelines/buttons#Content) use title-style capitalization. A menu item that needs more input before it can finish [ends in `…`](https://developer.apple.com/design/human-interface-guidelines/menus#Labels), and so does a button on a Mac that [opens another window](https://developer.apple.com/design/human-interface-guidelines/buttons#Push-buttons). On every platform, a state that is still going on may end in it too, such as `Sending…`. These are the only exceptions to names without punctuation. The one for states is a decision of this guide.
+- **Apple platforms:** In English, [menus](https://developer.apple.com/design/human-interface-guidelines/menus#Labels) and [system buttons](https://developer.apple.com/design/human-interface-guidelines/buttons#Content) use title-style capitalization. A menu item that needs more input before it can finish [ends in `…`](https://developer.apple.com/design/human-interface-guidelines/menus#Labels), and so does a button on a Mac that [opens another window](https://developer.apple.com/design/human-interface-guidelines/buttons#Push-buttons). On every platform, a state that is still going on may end in it too, such as `Sending…`. These are the only exceptions to names without punctuation.
 - **Touch and mouse:** If you name a gesture, [name the one of this device](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices): never `click` on a phone. [`Choose`](https://developer.apple.com/design/human-interface-guidelines/alerts#Content), `선택`, is right everywhere.
 - **macOS:** A [tooltip](https://developer.apple.com/design/human-interface-guidelines/offering-help#macOS-visionOS) starts with a verb, does not repeat the name, has at most 60 to 75 characters and, unlike other sentences, usually [no period](https://developer.apple.com/design/human-interface-guidelines/offering-help#macOS-visionOS).
 - **Web:** The page title [starts with the name of the page](https://www.w3.org/WAI/tips/writing/), followed by the name of the site.

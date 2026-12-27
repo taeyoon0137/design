@@ -16,7 +16,7 @@
 
 **같은 것은 늘 같은 이름으로 부르세요.** [쓰는 용어를 목록으로 정리](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started)하고 그대로 지킵니다. 목록 이름이 **여행**이면 버튼은 **여정 추가**가 아니라 **새 여행**입니다. 다른 기기에서 눌러야 하는 것이 있으면 그 기기에 적힌 이름을 똑같이 옮겨 씁니다. 코드에서 쓰는 이름이 아니라 [사람들이 아는 말](https://www.nngroup.com/articles/ten-usability-heuristics/)을 씁니다.
 
-**이름은 구로, 설명은 문장으로 쓰세요.** 제목을 비롯한 이름은 구로 쓰고, 설명은 완전한 문장으로 씁니다. 이 지침에서 정한 규칙입니다. [경고](https://developer.apple.com/design/human-interface-guidelines/alerts#Content)에서처럼 이름 끝에는 문장 부호를 찍지 않고, 문장 끝에는 마침표를 찍습니다. 한글 맞춤법에서도 [제목에는 마침표를 찍지 않습니다](https://korean.go.kr/kornorms/m/m_regltn.do).
+**이름은 구로, 설명은 문장으로 쓰세요.** 제목을 비롯한 이름은 구로 쓰고, 설명은 완전한 문장으로 씁니다. [경고](https://developer.apple.com/design/human-interface-guidelines/alerts#Content)에서처럼 이름 끝에는 문장 부호를 찍지 않고, 문장 끝에는 마침표를 찍습니다. 한글 맞춤법에서도 [제목에는 마침표를 찍지 않습니다](https://korean.go.kr/kornorms/m/m_regltn.do).
 
 **서로 다른 부분을 앞에 두세요.** 목록에서는 줄마다 [앞의 두 단어쯤](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/)만 눈에 들어옵니다. `3월 청구서`와 `4월 청구서`는 바로 구별되지만 `청구서 (3월)`과 `청구서 (4월)`은 그렇지 않습니다.
 
@@ -28,7 +28,7 @@
 
 ## 말투는 하나로, 어조는 상황에 맞게
 
-말투는 누가 말하는지를 드러내며 [늘 같습니다](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). 어조는 어떻게 말하는지를 뜻하며 [상황에 따라 달라집니다](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). 제품의 말투는 [그 제품을 쓰는 사람](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started)을 보고 고르세요. 프로젝트에서 정한 말투가 없으면 차분하고 정확하고 짧게 씁니다. 이 기본값은 이 지침에서 정한 규칙입니다.
+말투는 누가 말하는지를 드러내며 [늘 같습니다](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). 어조는 어떻게 말하는지를 뜻하며 [상황에 따라 달라집니다](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). 제품의 말투는 [그 제품을 쓰는 사람](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started)을 보고 고르세요. 프로젝트에서 정한 말투가 없으면 차분하고 정확하고 짧게 씁니다.
 
 | 상황 | 사람들에게 필요한 것 | 쓰는 방법 | 예 |
 | --- | --- | --- | --- |
@@ -98,8 +98,8 @@
 | 설명, 대화상자 본문 | 문장 | `다른 사람이 내 이름을 볼 수 있습니다.` |
 | 오류, 빈 화면의 글 | 문장 | `이미 사용 중인 이름입니다.` |
 
-- 이름은 명사나 명사형으로 끝냅니다. `전체 내역을 삭제할까요?`가 아니라 `전체 내역 삭제`로 씁니다. 이 지침에서 정한 규칙입니다.
-- **상태, 묶음, 합계, 버튼에는 화면에서 흔히 쓰는 말을 쓰세요.** 대화하듯 풀어 쓰지 않습니다. `지금 가고 있어요`, `곧 와요`, `다 더하면`, `주소 적기`가 아니라 `이동 중`, `도착 예상`, `합계`, `주소 등록`입니다. 훑어보다가 바로 찾을 수 있는 말이기 때문입니다. 이 지침에서 정한 규칙입니다. [실제로 쓰는 말인지 찾아보세요](#아무도-쓰지-않는-말-바꾸기).
+- 이름은 명사나 명사형으로 끝냅니다. `전체 내역을 삭제할까요?`가 아니라 `전체 내역 삭제`로 씁니다.
+- **상태, 묶음, 합계, 버튼에는 화면에서 흔히 쓰는 말을 쓰세요.** 대화하듯 풀어 쓰지 않습니다. `지금 가고 있어요`, `곧 와요`, `다 더하면`, `주소 적기`가 아니라 `이동 중`, `도착 예상`, `합계`, `주소 등록`입니다. 훑어보다가 바로 찾을 수 있는 말이기 때문입니다. [실제로 쓰는 말인지 찾아보세요](#아무도-쓰지-않는-말-바꾸기).
 - 영문 이름은 [첫 단어와 고유 명사만 대문자로 시작합니다](https://www.carbondesignsystem.com/building-blocks/foundations/content). [같은 종류의 요소에는 같은 방식](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)을 씁니다.
 
 **설정에는 켰을 때 작동하는 기능의 이름을 붙이세요.** 이름 뒤에 [`켬`이나 `끔`](https://www.nngroup.com/articles/toggle-switch-guidelines/)을 붙여 읽어 보고, 말이 되지 않으면 이름을 바꿉니다. `읽음 확인 숨기기`가 아니라 `읽음 확인`으로 씁니다. 설명에는 [켜져 있는 동안 일어나는 일](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)을 씁니다.
@@ -155,7 +155,7 @@
 
 ## 제품이 쓰지 않은 글
 
-제품이 묻는 말에 웹사이트나 AI, 모르는 사람이 쓴 글을 옮겨 넣을 때는 `어시스턴트가 “지금 예약” 버튼을 누르려고 합니다.`처럼 따옴표로 묶으세요. 그 안에 있던 따옴표는 지우고, 평소에 보이지 않는 문자는 보이게 표시합니다. 그러지 않으면 누군가가 제품이 하는 말처럼 읽히는 글을 써넣을 수 있고, 사람들은 엉뚱한 일에 동의하게 됩니다. 제품의 질문을 먼저 쓰고, 다른 쪽이 제시한 이유는 그 뒤에 둡니다. 한 줄을 따로 차지하는 값은 누구의 것인지 위에서 밝혔다면 따옴표가 필요 없습니다. 이 지침에서 정한 규칙입니다.
+제품이 묻는 말에 웹사이트나 AI, 모르는 사람이 쓴 글을 옮겨 넣을 때는 `어시스턴트가 “지금 예약” 버튼을 누르려고 합니다.`처럼 따옴표로 묶으세요. 그 안에 있던 따옴표는 지우고, 평소에 보이지 않는 문자는 보이게 표시합니다. 그러지 않으면 누군가가 제품이 하는 말처럼 읽히는 글을 써넣을 수 있고, 사람들은 엉뚱한 일에 동의하게 됩니다. 제품의 질문을 먼저 쓰고, 다른 쪽이 제시한 이유는 그 뒤에 둡니다. 한 줄을 따로 차지하는 값은 누구의 것인지 위에서 밝혔다면 따옴표가 필요 없습니다.
 
 ## 빈 화면
 
@@ -290,7 +290,7 @@
 - **결제 실패처럼 가장 말하기 어려운 문장을 두 방식으로 소리 내어 읽어 보세요.** 어느 쪽이 이 브랜드답게 들리나요? 그 순간에 사람들이 믿을 만한 말은 어느 쪽인가요?
 - **브랜드에서 답을 찾을 수 없으면 기본값을 쓰세요.** 이 지침의 예문도 기본값을 따릅니다.
 - **정한 방식은 프로젝트의 디자인 문서에 적어 두고** [그대로 지키세요](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices).
-- **`-음`이나 `-함`으로 줄인 문장은 두 방식 어디에도 맞지 않습니다.** `예약을 취소함`은 업무 메모처럼 들립니다. 방식에 맞춰 `예약을 취소했습니다.`나 `예약을 취소했어요.`로 쓰세요. 문장 없이 상태만 쓸 때는 `취소됨`처럼 명사형으로 씁니다. 이 지침에서 정한 규칙입니다.
+- **`-음`이나 `-함`으로 줄인 문장은 두 방식 어디에도 맞지 않습니다.** `예약을 취소함`은 업무 메모처럼 들립니다. 방식에 맞춰 `예약을 취소했습니다.`나 `예약을 취소했어요.`로 쓰세요. 문장 없이 상태만 쓸 때는 `취소됨`처럼 명사형으로 씁니다.
 - **요청하는 문장은 두 방식 모두 `-세요`로 끝내세요.** 법률 문서가 아니라면 [`-하십시오`보다 자연스럽습니다](https://aka.ms/korean-styleguide).
 
 | | 말끝 두 가지 | 말끝 하나 |
@@ -298,8 +298,6 @@
 | 오류 | `카드가 승인되지 않았습니다. 다른 카드로 결제해 보세요.` | `카드가 승인되지 않았어요. 다른 카드로 결제해 보세요.` |
 | 경고 | `되돌릴 수 없습니다.` | `되돌릴 수 없어요.` |
 | 도움말 | `별을 누르면 저장돼요.` | 같음 |
-
-두 방식과 기본값은 이 지침에서 정한 규칙입니다.
 
 ### 평소에 말하는 대로 쓰기
 
@@ -318,7 +316,7 @@
 
 ### 아무도 쓰지 않는 말 바꾸기
 
-위의 규칙을 모두 지켜도 어색한 글이 있습니다. 영문으로 생각하고 썼거나, 흔히 쓰는 말을 굳이 쉬운 말로 풀어 썼기 때문입니다. 이름과 문장을 모두 다음 순서로 확인하세요. 이 순서는 이 지침에서 정한 규칙입니다.
+위의 규칙을 모두 지켜도 어색한 글이 있습니다. 영문으로 생각하고 썼거나, 흔히 쓰는 말을 굳이 쉬운 말로 풀어 썼기 때문입니다. 이름과 문장을 모두 다음 순서로 확인하세요.
 
 1. **글을 하나씩 따로 읽으세요.** 화면이나 영문 원문 없이 글만 목록으로 늘어놓고 봅니다. [두 가지로 읽히면](https://korean.go.kr/common/download.do?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=guide.pdf) 정확한 말로 바꿉니다. `첫 화면`은 앱을 열면 나오는 곳일 수도 있고, 기본으로 보여 주는 `기본 보기`일 수도 있습니다.
 2. **이름을 하나하나 찾아보세요.** 같은 동작이나 상태를 플랫폼의 국문 화면에서 먼저 찾고, 다음으로 같은 종류의 국내 제품에서 찾아 [거기서 쓰는 말](https://www.nngroup.com/articles/ten-usability-heuristics/)을 씁니다. 고유어든 한자어든 외래어든 상관없습니다. `날짜 고르기`가 아니라 `날짜 선택`, `일정 컨펌`이 아니라 `일정 확정`입니다. 어디에서도 찾을 수 없다면 지어낸 말이기 쉽습니다. 찾아볼 방법이 없었다면 그렇다고 밝힙니다. 외래어는 `메세지`가 아니라 `메시지`처럼 표기법에 맞게 씁니다.
@@ -337,9 +335,9 @@
 
 ### 띄어쓰기와 조사
 
-- **조사는 앞말에 [붙여 쓰고](https://korean.go.kr/kornorms/m/m_regltn.do), 의존 명사는 [띄어 쓰세요](https://korean.go.kr/kornorms/m/m_regltn.do).** `할 수 있어요`, `배송 중`, `3일 만에`처럼 씁니다. 상태도 `예약중`이 아니라 `예약 중`으로 띄어 써서 문장에 나오는 말과 같게 합니다. 이 지침에서 정한 규칙입니다.
+- **조사는 앞말에 [붙여 쓰고](https://korean.go.kr/kornorms/m/m_regltn.do), 의존 명사는 [띄어 쓰세요](https://korean.go.kr/kornorms/m/m_regltn.do).** `할 수 있어요`, `배송 중`, `3일 만에`처럼 씁니다. 상태도 `예약중`이 아니라 `예약 중`으로 띄어 써서 문장에 나오는 말과 같게 합니다.
 - **두 가지 표기가 모두 허용되면 하나로 정하세요.** 숫자 뒤의 단위는 [붙여 쓸 수 있고](https://korean.go.kr/kornorms/m/m_regltn.do) 그편이 빨리 읽힙니다. `3개`, `20분`이 그 예입니다. 보조 용언은 `골라 보세요`처럼 [띄어 쓰는 것이 원칙입니다](https://korean.go.kr/kornorms/m/m_regltn.do).
-- **바뀌는 이름에는 조사도 맞춰 바꾸세요.** `지우를`이지만 `민준을`입니다. 먼저 `받는 사람: 민준`처럼 조사가 필요 없는 자리에 이름을 둘 수 있는지 봅니다. 그럴 수 없으면 코드가 마지막 소리에 따라 조사를 고르게 합니다. `로`와 `으로`를 고를 때는 받침 `ㄹ`을 받침이 없는 것처럼 다룹니다. `서울로`지만 `부산으로`입니다. 로마자로 쓴 이름은 철자가 아니라 소리를 따릅니다. `iPhone으로`가 맞습니다. `을(를)`은 어떤 말이 올지 알 수 없을 때 쓰는 [마지막 방법](https://aka.ms/korean-styleguide)이고, 서류 양식처럼 읽힙니다. 이 순서는 이 지침에서 정한 규칙입니다.
+- **바뀌는 이름에는 조사도 맞춰 바꾸세요.** `지우를`이지만 `민준을`입니다. 먼저 `받는 사람: 민준`처럼 조사가 필요 없는 자리에 이름을 둘 수 있는지 봅니다. 그럴 수 없으면 코드가 마지막 소리에 따라 조사를 고르게 합니다. `로`와 `으로`를 고를 때는 받침 `ㄹ`을 받침이 없는 것처럼 다룹니다. `서울로`지만 `부산으로`입니다. 로마자로 쓴 이름은 철자가 아니라 소리를 따릅니다. `iPhone으로`가 맞습니다. `을(를)`은 어떤 말이 올지 알 수 없을 때 쓰는 [마지막 방법](https://aka.ms/korean-styleguide)이고, 서류 양식처럼 읽힙니다.
 
 ### 국문의 숫자, 날짜, 금액
 
@@ -385,7 +383,7 @@
 
 ## 플랫폼별 고려 사항
 
-- **Apple 플랫폼:** 영문 [메뉴](https://developer.apple.com/design/human-interface-guidelines/menus#Labels)와 [시스템 버튼](https://developer.apple.com/design/human-interface-guidelines/buttons#Content)은 주요 단어의 첫 글자를 모두 대문자로 씁니다. 입력을 더 받아야 끝나는 메뉴 항목은 [`…`로 끝납니다](https://developer.apple.com/design/human-interface-guidelines/menus#Labels). Mac에서 [다른 창을 여는](https://developer.apple.com/design/human-interface-guidelines/buttons#Push-buttons) 버튼도 같습니다. 모든 플랫폼에서 `보내는 중…`처럼 아직 진행 중인 상태도 `…`로 끝낼 수 있습니다. 이름에 문장 부호를 찍지 않는 규칙의 예외는 이것뿐입니다. 이 가운데 상태에 관한 예외는 이 지침에서 정한 규칙입니다.
+- **Apple 플랫폼:** 영문 [메뉴](https://developer.apple.com/design/human-interface-guidelines/menus#Labels)와 [시스템 버튼](https://developer.apple.com/design/human-interface-guidelines/buttons#Content)은 주요 단어의 첫 글자를 모두 대문자로 씁니다. 입력을 더 받아야 끝나는 메뉴 항목은 [`…`로 끝납니다](https://developer.apple.com/design/human-interface-guidelines/menus#Labels). Mac에서 [다른 창을 여는](https://developer.apple.com/design/human-interface-guidelines/buttons#Push-buttons) 버튼도 같습니다. 모든 플랫폼에서 `보내는 중…`처럼 아직 진행 중인 상태도 `…`로 끝낼 수 있습니다. 이름에 문장 부호를 찍지 않는 규칙의 예외는 이것뿐입니다.
 - **터치와 마우스:** 동작을 말할 때는 [그 기기에서 쓰는 동작](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)으로 쓰세요. 휴대폰에서 `클릭`이라고 쓰지 않습니다. [`선택`](https://developer.apple.com/design/human-interface-guidelines/alerts#Content)은 어디서나 맞습니다.
 - **macOS:** [툴팁](https://developer.apple.com/design/human-interface-guidelines/offering-help#macOS-visionOS)은 `새 탭 열기`처럼 동작을 나타내는 말로 끝내고, 이름을 되풀이하지 않으며, 길어도 60~75자로 씁니다. 다른 문장과 달리 대개 [마침표를 찍지 않습니다](https://developer.apple.com/design/human-interface-guidelines/offering-help#macOS-visionOS).
 - **웹:** 페이지 제목은 [페이지 이름으로 시작하고](https://www.w3.org/WAI/tips/writing/) 그 뒤에 사이트 이름을 붙이세요.

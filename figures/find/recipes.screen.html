@@ -31,7 +31,7 @@
   /* The quick search hangs from a fixed line and grows downward. The words in the field and the names below it start on one line. */
   body { position: relative }
   .window { position: absolute; inset: 0 auto auto 0; width: 818px; translate: -166px 0; filter: blur(var(--design-blur-behind)) }
-  body::after { content: ""; position: absolute; inset: 0; background: var(--design-shade) }
+  body::after { content: ""; position: absolute; inset: 0; background: var(--design-shade); opacity: .5 } /* the whole shade has the color of the ground around the window */
   .quick { --under: var(--design-floating); position: absolute; z-index: 1; inset: 56px var(--edge) auto; padding: 8px; border-radius: calc(var(--design-radius-sm) + 8px); background: var(--design-floating); box-shadow: var(--lifted) }
   .quick input { background: none }
   .quick > h2, .quick > p { margin: 0; padding: 10px 12px 8px 36px; color: var(--design-muted); font: var(--design-type-label) }
@@ -54,7 +54,7 @@
   main { width: 100%; box-sizing: border-box; margin: 0 }
   .near { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--design-space-2); padding: var(--design-space-3) var(--edge) }
   .near > .icon { background: var(--design-fill); color: var(--design-muted) }
-  .keys { height: 72px; display: grid; place-items: center; border-block-start: 1px solid var(--design-line); background: var(--design-surface); color: var(--design-muted); font: var(--design-type-caption) }
+  .keys { height: 72px; display: grid; place-items: center; border-block-start: 1px solid var(--design-line); background: var(--design-gray-4); color: var(--design-muted); font: var(--design-type-caption) }
   .going { margin-block-start: calc(var(--design-space-3) - var(--design-gap-part)) }
 </style>
 

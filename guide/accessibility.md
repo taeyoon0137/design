@@ -12,7 +12,7 @@ One person enlarges the text, one hears the screen, one works without a mouse. A
 
 **Use the real element.** A `button`, an `input`, a `dialog` or a SwiftUI `Toggle` [already has its meaning and its behavior](https://www.w3.org/TR/using-aria/#rule1). A drawn copy has neither.
 
-**Say it in more than one way.** Never rely on [color alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) or on [sound alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing). Put it into words as well.
+**Say it in more than one way.** Never rely on [color alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) or on [sound alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing). Put it into words as well. Where a small colored mark has to do because space is short, give each state a shape of its own as soon as people ask [to tell things apart without color](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitydifferentiatewithoutcolor). On the web, offer that setting in the product.
 
 **Let the keyboard do every job.** People should reach and use everything [with the keyboard alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech).
 
@@ -40,32 +40,25 @@ Films have [captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prere
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-avoid-dark.png">
-  <img src="figures/accessibility-carrier-avoid.png" width="420" alt="Avoid. A folder named Board with three files. A green dot stands beside Budget 2027.xlsx, an orange one beside the Korean quarterly report and a red one beside Reader interviews.zip.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-caution-dark.png">
+  <img src="figures/accessibility-carrier-caution.png" width="420" alt="Caution. A folder named Board with three files. A green dot stands beside Budget 2027.xlsx, an orange one beside the Korean quarterly report and a red one beside Reader interviews.zip.">
 </picture>
 
-**In color,** the dots are green, orange and red. That color alone says how each file is doing.
+Once people have learned the dots, they save space. But some people cannot tell these colors apart.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-prefer-dark.png">
-  <img src="figures/accessibility-carrier-prefer.png" width="420" alt="Prefer. The same folder. The line below Budget 2027.xlsx says Synced today, 9:20 AM. The Korean quarterly report has a tag Waiting at the end of its row, and Reader interviews.zip a red tag Failed.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-mode-dark.png">
+  <img src="figures/accessibility-carrier-mode.png" width="420" alt="Prefer. The same folder with the setting on that tells things apart without color. A checkmark in a circle, a clock and a triangle with an exclamation mark stand where the dots were, in the same colors.">
 </picture>
 
-**In color,** words say how each file is doing. The red of **Failed** only adds to them.
+**With the setting to tell things apart without color,** each dot becomes a symbol of its own shape in the same place.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-avoid-gray-dark.png">
-  <img src="figures/accessibility-carrier-avoid-gray.png" width="420" alt="Avoid. The folder with the dots, shown in gray. Three gray dots are left, and nothing says which file has a problem.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-words-dark.png">
+  <img src="figures/accessibility-carrier-words.png" width="420" alt="Prefer. The same folder. The line below Budget 2027.xlsx says Synced today, 9:20 AM. The Korean quarterly report has a tag Waiting at the end of its row, and Reader interviews.zip a red tag Failed.">
 </picture>
 
-**Without color,** three gray dots are left. They no longer say which file failed.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/accessibility-carrier-prefer-gray-dark.png">
-  <img src="figures/accessibility-carrier-prefer-gray.png" width="420" alt="Prefer. The folder with the words, shown in gray. Synced today, Waiting and Failed can all still be read.">
-</picture>
-
-**Without color,** the words can still be read, so it is clear which file failed.
+Where there is room, words need neither learning nor a setting. The red of **Failed** only adds to them.
 
 <!-- end of the row -->
 
@@ -82,13 +75,13 @@ Films have [captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prere
 
 | What happens | Focus goes to |
 | --- | --- |
-| A sheet with something to type opens | [The first field](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), never the button that closes. A ring around it says that closing comes next. That it never gets the focus is a decision of this guide |
+| A sheet with something to type opens | [The first field](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), never the button that closes. A ring around it says that closing comes next. |
 | A sheet with a list, a table or a long text opens | [Its title or its first sentence](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), without a ring. Its name is heard first, and the next Tab leads to the first control |
 | A question before a deletion opens | [The button that keeps things as they are](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
 | Any of them closes | [What opened it](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). If that is gone, the next useful thing |
 | A row is deleted | [The next row](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) |
 | New content arrives by itself | [Nowhere](https://www.w3.org/WAI/ARIA/apg/patterns/alert/). Say it in an [announcement](#say-what-changed) |
-| A card takes the place of the field that had the focus | [The title of the card](conversation.md#platform-considerations), never an answer. This is a decision of this guide |
+| A card takes the place of the field that had the focus | [The title of the card](conversation.md#platform-considerations), never an answer. |
 
 ## Name what people hear
 
@@ -120,8 +113,8 @@ What people see is a [notice](controls.md#feedback) or the thing itself. What th
 
 - **[Interrupt only for what is urgent](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** Everything else waits until the screen reader is silent.
 - **The place for an announcement [exists before its text](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** Many screen readers pass over one that arrives together with its text.
-- **Give people time.** [Prefer a notice that people close themselves](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive) to one that disappears. One that needs an answer always stays. In an Apple app, ask whether [VoiceOver is on](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled). If it is, every notice stays, bars do not hide while people scroll, and a step that needs the camera also works with buttons. A website cannot ask, so design it as if the answer were yes. What stays in each case is a decision of this guide.
-- **Sum up what changes quickly.** If a count goes up several times in a few seconds, announce only the newest value, some seconds apart. Otherwise it talks over everything else. This is a decision of this guide.
+- **Give people time.** [Prefer a notice that people close themselves](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive) to one that disappears. One that needs an answer always stays. In an Apple app, ask whether [VoiceOver is on](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled). If it is, every notice stays, bars do not hide while people scroll, and a step that needs the camera also works with buttons. A website cannot ask, so design it as if the answer were yes.
+- **Sum up what changes quickly.** If a count goes up several times in a few seconds, announce only the newest value, some seconds apart. Otherwise it talks over everything else.
 
 ## Let people change the look
 

@@ -1,0 +1,44 @@
+<!doctype html>
+<!-- One screen with two sides. Follow the one without data-only. What is marked data-only="avoid" is the mistake. The columns are out of step, so at every point of the scroll a cover lies where the area of the button begins. -->
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading list</title>
+<script src="../kit/screen.js"></script>
+<style>
+  main { display: block !important; padding-block: 0 !important }
+  h1 { display: flex; align-items: center; height: 64px; margin: 0 !important }
+  .shelf { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 !important; padding-block-end: 84px }
+  .shelf > div { display: grid; align-content: start; gap: 12px }
+  .book { display: flex; flex-direction: column; justify-content: space-between; box-sizing: border-box; padding: 16px; border-radius: var(--design-radius-sm); color: #fff; background: var(--of); font-size: 14px }
+  .book > strong { font-size: 20px; line-height: 1.25 }
+  /* The same area on both sides: the button with 16px around it, fixed to the end of the screen. Only what lies behind the button differs. */
+  .stay { position: fixed; z-index: 2; inset: auto 0 -2px; box-sizing: border-box; height: 86px; margin: 0 !important; padding: 16px 20px 18px } /* 2px past the end, or a scaled frame shows a line of the covers there */
+  .stay > .main { position: relative; width: 100%; height: 52px }
+  /* The covers get softer in two overlapping steps, then pale, each on a slope that begins and ends gently. */
+  .soft, .soft::before, .soft::after { position: absolute; inset: -56px 0 0 }
+  .soft::before, .soft::after { content: ""; inset: 0 0 24px } /* ends above the round corners */
+  .soft::before { -webkit-backdrop-filter: blur(calc(var(--design-blur-under) / 2.5)); backdrop-filter: blur(calc(var(--design-blur-under) / 2.5)); mask: linear-gradient(to bottom, rgb(0 0 0 / 0%) 0%, rgb(0 0 0 / 3.8%) 5.625%, rgb(0 0 0 / 14.6%) 11.25%, rgb(0 0 0 / 30.9%) 16.875%, rgb(0 0 0 / 50%) 22.5%, rgb(0 0 0 / 69.1%) 28.125%, rgb(0 0 0 / 85.4%) 33.75%, rgb(0 0 0 / 96.2%) 39.375%, rgb(0 0 0 / 100%) 45%) }
+  .soft::after { -webkit-backdrop-filter: blur(var(--design-blur-under)); backdrop-filter: blur(var(--design-blur-under)); mask: linear-gradient(to bottom, rgb(0 0 0 / 0%) 25%, rgb(0 0 0 / 3.8%) 31.25%, rgb(0 0 0 / 14.6%) 37.5%, rgb(0 0 0 / 30.9%) 43.75%, rgb(0 0 0 / 50%) 50%, rgb(0 0 0 / 69.1%) 56.25%, rgb(0 0 0 / 85.4%) 62.5%, rgb(0 0 0 / 96.2%) 68.75%, rgb(0 0 0 / 100%) 75%) }
+  .pale { position: absolute; inset: -56px 0 0; background: linear-gradient(to bottom, rgb(from var(--design-canvas) r g b / 0%) 5%, rgb(from var(--design-canvas) r g b / 3.8%) 14.5%, rgb(from var(--design-canvas) r g b / 14.6%) 24%, rgb(from var(--design-canvas) r g b / 30.9%) 33.5%, rgb(from var(--design-canvas) r g b / 50%) 43%, rgb(from var(--design-canvas) r g b / 69.1%) 52.5%, rgb(from var(--design-canvas) r g b / 85.4%) 62%, rgb(from var(--design-canvas) r g b / 96.2%) 71.5%, rgb(from var(--design-canvas) r g b / 100%) 81%) }
+</style>
+<style data-only="avoid">/* a hair below opaque: Chrome leaves out what lies under an opaque layer, and in a scaled frame a line shows at its edge */ .stay { background: var(--design-canvas); opacity: .999 } .soft, .pale { display: none }</style>
+
+<main>
+  <h1>Reading list</h1>
+  <div class="shelf">
+    <div>
+      <div class="book" style="--of: #7a3b2e; height: 210px"><strong>Middlemarch</strong><span>George Eliot</span></div>
+      <div class="book" style="--of: #2f5d50; height: 250px"><strong>Walden</strong><span>Henry David Thoreau</span></div>
+      <div class="book" style="--of: #3a2f4f; height: 250px"><strong>Dracula</strong><span>Bram Stoker</span></div>
+      <div class="book" style="--of: #a8642a; height: 250px"><strong>Emma</strong><span>Jane Austen</span></div>
+    </div>
+    <div>
+      <div class="book" style="--of: #2d4a6b; height: 130px"><strong>Dubliners</strong><span>James Joyce</span></div>
+      <div class="book" style="--of: #8a3a55; height: 250px"><strong>Jane Eyre</strong><span>Charlotte Brontë</span></div>
+      <div class="book" style="--of: #4c5a2c; height: 250px"><strong>Frankenstein</strong><span>Mary Shelley</span></div>
+      <div class="book" style="--of: #5b4636; height: 250px"><strong>Persuasion</strong><span>Jane Austen</span></div>
+    </div>
+  </div>
+  <div class="stay"><div class="soft"></div><div class="pale"></div><button class="main" type="button">Borrow all 8 books</button></div>
+</main>
