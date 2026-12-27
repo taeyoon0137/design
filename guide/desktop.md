@@ -6,7 +6,7 @@ How to build a Mac window: its sidebar, its toolbar, a list beside what is open,
 
 A Mac window is not a large phone screen. People [sit in front of it](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) for minutes or hours, use a keyboard and a pointer, and have other windows beside it. So it shows [more at once, in fewer levels](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos), and its frame is so quiet that people see only what they work on.
 
-The rules come from the documents they link to. What this guide has decided itself is marked as *a decision of this guide*. How people open a Mac app, leave it and return is in [Devices](devices.md#mac), when something gets a window of its own in [Structure](structure.md#in-a-desktop-app). Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
+The rules come from the documents they link to. How people open a Mac app, leave it and return is in [Devices](devices.md#mac), when something gets a window of its own in [Structure](structure.md#in-a-desktop-app). Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
 
 ## Work it out in this order
 
@@ -15,8 +15,6 @@ The rules come from the documents they link to. What this guide has decided itse
 3. **Fill it with real content,** long names included. That gives [the widths](#a-list-beside-what-is-open) and then [the first size](#the-first-size-of-a-window).
 4. **List every action.** Each goes into [the menu bar](#menus-and-shortcuts). Then decide which few also stand in the window.
 5. **Take the pointer away, then the keyboard.** Each job still works with the other one.
-
-The order is a decision of this guide.
 
 **Let the system draw the frame.** Windows that people know [look and behave in a known way](https://developer.apple.com/design/human-interface-guidelines/windows#Best-practices), and a copy that is not perfect feels broken. In SwiftUI, begin with a [`NavigationSplitView`](https://developer.apple.com/documentation/swiftui/navigationsplitview), a `List` in the [style `sidebar`](https://developer.apple.com/documentation/swiftui/liststyle/sidebar), the toolbar and a [`Settings`](https://developer.apple.com/documentation/swiftui/settings) scene. They bring materials, heights, the change between an active and an inactive window, and the keyboard. The rest of this chapter is about what they leave to you.
 
@@ -35,10 +33,10 @@ A sidebar answers *Where can I go?* It is read by its first letters, so everythi
 
 - **Put places into it, not actions that belong to one item.** It is for [areas of the app or collections at the top level](https://developer.apple.com/design/human-interface-guidelines/sidebars).
 - **In general, at most [two levels](https://developer.apple.com/design/human-interface-guidelines/sidebars#Best-practices).** A third one becomes a list in a pane of its own.
-- **Two straight lines hold it together:** one for the symbols, one for the names. A row below another begins [on the line of the names](layout.md#align), so it needs no lines or branches to show where it belongs. If the rows of a group have no symbol, all their names start on the line of the symbols. This is a decision of this guide.
+- **Two straight lines hold it together:** one for the symbols, one for the names. A row below another begins [on the line of the names](layout.md#align), so it needs no lines or branches to show where it belongs. If the rows of a group have no symbol, all their names start on the line of the symbols.
 - **The titles of groups are [quiet](hierarchy.md#choose-the-title-of-a-group),** because people look for a name and not for the group. They are [short](https://developer.apple.com/design/human-interface-guidelines/sidebars#Best-practices).
 - **Few rows have something [at the end](layout.md#pairs-on-one-line):** a count, or a dot where something is new. Whatever people can do with a row [appears under the pointer](#the-pointer).
-- **The chosen row says where people are.** It [stays marked](https://developer.apple.com/design/human-interface-guidelines/split-views#Best-practices), also if the item was opened from somewhere else, such as a search or a menu. The second part is a decision of this guide.
+- **The chosen row says where people are.** It [stays marked](https://developer.apple.com/design/human-interface-guidelines/split-views#Best-practices), also if the item was opened from somewhere else, such as a search or a menu.
 - **Nothing important [at the bottom](https://developer.apple.com/design/human-interface-guidelines/sidebars#macOS).** People often move a window until its lower edge is off the screen. An account or a state may stand there if there is a second way to it, such as **Settings** in the app menu.
 - **Long names:** let people make the sidebar wider. If names still get cut off, find out [what tells them apart](typography.md#line-length-and-wrapping), and show the whole name in a tooltip.
 - **If people collect many places, let them [sort and remove them](https://developer.apple.com/design/human-interface-guidelines/sidebars#Best-practices).** Groups can be closed.
@@ -64,13 +62,13 @@ People choose at the left and read at the right, without losing either. That is 
 
 - **Give each pane the width of its content.** For the list: its longest usual name, and what stands at the end of the row. For the open item: a [line that is comfortable to read](typography.md#line-length-and-wrapping), with its margins. [Layout](layout.md#each-pane-has-its-own-grid) says which pane gives way first.
 - **Set how narrow and how wide each pane can get,** so that people can drag the divider and [never lose it](https://developer.apple.com/design/human-interface-guidelines/split-views#macOS). In SwiftUI, [`navigationSplitViewColumnWidth`](https://developer.apple.com/documentation/swiftui/view/navigationsplitviewcolumnwidth%28min:ideal:max:%29) takes the smallest, the usual and the largest width. Keep [the thin divider](https://developer.apple.com/design/human-interface-guidelines/split-views#macOS).
-- **When the window grows, the open item takes the room,** and its text stops at `measure`. Text beside empty space is fine, a line across the whole window is not. What is no text, such as rows with a value at the end, bars and pictures, ends as far from the trailing edge as it begins from the leading one. If all of it stops only a little earlier, the side looks forgotten: let it reach the margin, or leave clearly more room. This is a decision of this guide.
+- **When the window grows, the open item takes the room,** and its text stops at `measure`. Text beside empty space is fine, a line across the whole window is not. What is no text, such as rows with a value at the end, bars and pictures, ends as far from the trailing edge as it begins from the leading one. If all of it stops only a little earlier, the side looks forgotten: let it reach the margin, or leave clearly more room.
 - **The first line of a pane begins below its title.** The system sets [that margin](layout.md#each-pane-has-its-own-grid), so it wins over `inset-edge` here.
-- **Choosing shows at once.** One click or an arrow key marks the row and [changes the pane beside it](https://developer.apple.com/documentation/swiftui/navigationsplitview). If the content needs a moment, its title comes first, so people see that the right thing is opening. The second part is a decision of this guide.
+- **Choosing shows at once.** One click or an arrow key marks the row and [changes the pane beside it](https://developer.apple.com/documentation/swiftui/navigationsplitview). If the content needs a moment, its title comes first, so people see that the right thing is opening.
 - **A double click does the main thing,** such as opening the item in [a window of its own](https://developer.apple.com/documentation/swiftui/view/contextmenu%28forselectiontype:menu:primaryaction:%29).
-- **Usually something is open:** at the start what was open last, the first time the first row, after a deletion the next row. If opening changes something, such as marking a message as read, nothing opens by itself. If nothing can be, the pane says in one line [what to choose](writing.md#empty-screens). This is a decision of this guide.
-- **If several rows are chosen, the pane says how many** and shows only what works for all of them. This is a decision of this guide.
-- **Details about the item go into [an inspector](https://developer.apple.com/documentation/swiftui/view/inspector%28ispresented:content:%29)** at the trailing side. It is closed until people ask for it, unless they need it for every item. When it is closed is a decision of this guide.
+- **Usually something is open:** at the start what was open last, the first time the first row, after a deletion the next row. If opening changes something, such as marking a message as read, nothing opens by itself. If nothing can be, the pane says in one line [what to choose](writing.md#empty-screens).
+- **If several rows are chosen, the pane says how many** and shows only what works for all of them.
+- **Details about the item go into [an inspector](https://developer.apple.com/documentation/swiftui/view/inspector%28ispresented:content:%29)** at the trailing side. It is closed until people ask for it, unless they need it for every item.
 
 **The chosen row has three looks.** The system [draws them](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices). If you draw a row yourself, you owe all three:
 
@@ -91,16 +89,14 @@ An app without an accent color of its own shows one its design never chose. Peop
 3. **Look at the main button while it is off.** If its fill still looks like the next step, give it the ordinary style until it can be pressed, as [everywhere](color.md#the-dark-button).
 4. **Choose blue in System Settings and look again.** Do not paint over it.
 
-The steps are a decision of this guide.
-
 ## The pointer
 
 A pointer hits small things and can rest on something without pressing it. The first allows a higher density. The second is useful for what helps but would disturb if it were always there.
 
-- **Sort the things in a row.** What people need in order to choose is always in sight: the name, a state. What they do *after* they chose a row, such as rename or close, can wait until the pointer is on the row or the row is chosen, so that it also appears for people who use the keyboard. This is a decision of this guide.
-- **Nothing moves when it appears.** Keep its place free, or let it take the place of the date or the count. The name does not get shorter under the pointer. This is a decision of this guide.
+- **Sort the things in a row.** What people need in order to choose is always in sight: the name, a state. What they do *after* they chose a row, such as rename or close, can wait until the pointer is on the row or the row is chosen, so that it also appears for people who use the keyboard.
+- **Nothing moves when it appears.** Keep its place free, or let it take the place of the date or the count. The name does not get shorter under the pointer.
 - **It is not the only way.** The same action stands in [the context menu](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices) and in the menu bar. On a Mac with a touch display, [a tap near its place](https://developer.apple.com/design/human-interface-guidelines/pointing-devices#Touch-support-for-hidden-controls) shows it, and the choice stays as it was.
-- **What can be pressed answers with `hover`,** the whole row and without gaps between two rows. In a gap, the fill disappears for a moment, which is [distracting](https://developer.apple.com/design/human-interface-guidelines/pointing-devices#Standard-pointers-and-effects) in the bars of an iPad. A row does not [grow under the pointer](https://developer.apple.com/design/human-interface-guidelines/pointing-devices#Customizing-pointers) either, because it would cover its neighbors. The `hover` fill comes and goes without a transition, also after a press. Otherwise a trail follows the pointer down the list. This is a decision of this guide.
+- **What can be pressed answers with `hover`,** the whole row and without gaps between two rows. In a gap, the fill disappears for a moment, which is [distracting](https://developer.apple.com/design/human-interface-guidelines/pointing-devices#Standard-pointers-and-effects) in the bars of an iPad. A row does not [grow under the pointer](https://developer.apple.com/design/human-interface-guidelines/pointing-devices#Customizing-pointers) either, because it would cover its neighbors. The `hover` fill comes and goes without a transition, also after a press. Otherwise a trail follows the pointer down the list.
 - **The arrow stays an arrow,** also over a button. It changes [for what it means](https://developer.apple.com/design/human-interface-guidelines/pointing-devices#Pointers): text, a link, an edge to drag. The system does this for its own parts.
 - **A tooltip says what the control does,** in [a short phrase](https://developer.apple.com/design/human-interface-guidelines/offering-help). It does not repeat a name people can already read, and nothing they need stands only there.
 - **What opens because the pointer rests on it waits [0.3 to 0.5 seconds](https://www.nngroup.com/articles/timing-exposing-content/).** A pointer that is only passing opens nothing. The hover fill itself does not wait.
@@ -126,15 +122,15 @@ A window for what people [set once and rarely change](https://developer.apple.co
 
 - **It opens from the app menu and with Command-comma,** and [not from a toolbar](https://developer.apple.com/design/human-interface-guidelines/settings#macOS).
 - **It is a window of its own,** with [panes in a toolbar](https://developer.apple.com/design/human-interface-guidelines/settings#macOS) that always shows which one is open. The title is the name of the pane. With only one pane there is no toolbar, and the title is the [name of the app and **Settings**](https://developer.apple.com/design/human-interface-guidelines/settings#macOS). It opens where people were last. In SwiftUI, a `TabView` in the [`Settings`](https://developer.apple.com/documentation/swiftui/settings) scene builds it.
-- **Name a pane after what people want to change,** not after a part of the code: **Notifications**, not **Services**. This is a decision of this guide.
-- **The window is [as high as its pane](https://developer.apple.com/design/human-interface-guidelines/settings#macOS).** All panes have one width, so only the lower edge moves, which is a decision of this guide. It neither minimizes nor zooms.
-- **One line for the names, one for the values.** A `Form` with the [style `grouped`](https://developer.apple.com/documentation/swiftui/groupedformstyle) does this: names at the leading side, controls at the trailing one. Keep the window narrow enough that the eye finds the way across. That width is a decision of this guide: try the longest name and its control on one line, and add no more than the margin.
-- **A change works at once,** without **Save**. A value that only works as a whole, such as the address of a server, takes effect when people press Return or a button beside it, and says whether it worked. If a change cannot be undone or concerns other people, it asks first. This is a decision of this guide.
+- **Name a pane after what people want to change,** not after a part of the code: **Notifications**, not **Services**.
+- **The window is [as high as its pane](https://developer.apple.com/design/human-interface-guidelines/settings#macOS).** All panes have one width, so only the lower edge moves. It neither minimizes nor zooms.
+- **One line for the names, one for the values.** A `Form` with the [style `grouped`](https://developer.apple.com/documentation/swiftui/groupedformstyle) does this: names at the leading side, controls at the trailing one. Keep the window narrow enough that the eye finds the way across. To find that width, try the longest name and its control on one line, and add no more than the margin.
+- **A change works at once,** without **Save**. A value that only works as a whole, such as the address of a server, takes effect when people press Return or a button beside it, and says whether it worked. If a change cannot be undone or concerns other people, it asks first.
 - **An explanation stands below its setting,** only where the name leaves a question open, in [one sentence](writing.md#say-it-once).
 
 ## A quick search over the window
 
-A small panel for people who know where they want to go: they press a shortcut, type three letters and press Return. It covers the window for a few seconds, and their place behind it does not change. Everything here without a link is a decision of this guide.
+A small panel for people who know where they want to go: they press a shortcut, type three letters and press Return. It covers the window for a few seconds, and their place behind it does not change.
 
 **Decide whether you need one.** The field in the toolbar is [the known place](search.md#choose-the-place). A panel is worth it if people often jump between far places of the app, or if the sidebar is usually hidden. It never replaces the field or the menus, because nobody can see that it exists. So **Quick Search…** stands in a menu with its shortcut.
 
@@ -189,8 +185,6 @@ The first size is seen once, because the system [restores the one people chose](
 4. **Try it on the smallest display** you support, with the menu bar and the Dock. All of it fits. [`defaultWindowPlacement`](https://developer.apple.com/documentation/swiftui/scene/defaultwindowplacement%28_:%29) knows how much room there is.
 5. **Smallest size:** make the window narrower until the sidebar is gone and the main pane still works. The content sets this limit, and the window [follows it](https://developer.apple.com/documentation/swiftui/windowresizability/contentminsize) by default.
 6. **Zoom:** a click on **Zoom** in the Window menu goes to [a size that suits the content](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar#Window-menu), not to the whole display. In SwiftUI, that is [`windowIdealSize`](https://developer.apple.com/documentation/swiftui/scene/windowidealsize%28_:%29).
-
-Where a step has no link, it is a decision of this guide.
 
 ## Platform considerations
 

@@ -27,12 +27,10 @@
 .site nav { view-transition-name: menu }
 .rights > p { view-transition-name: copyright }
 .rights > span { view-transition-name: links }
-::view-transition-group(brand), ::view-transition-group(menu),
-::view-transition-group(copyright), ::view-transition-group(links) { animation-duration: .4s; animation-timing-function: cubic-bezier(.6, 0, .4, 1) }
+/* These four are pictures of their own, so they stay sharp and are where the page has them. The spring of scenes.js alone moves them. */
 ::view-transition-old(brand), ::view-transition-old(menu), ::view-transition-old(copyright), ::view-transition-old(links) { display: none }
 ::view-transition-new(brand), ::view-transition-new(menu), ::view-transition-new(copyright), ::view-transition-new(links) { animation: none }
 @media (prefers-reduced-motion: no-preference) {
-  .site, .foot { transition: max-width .4s cubic-bezier(.6, 0, .4, 1) }
   .opening { animation: open-chapter var(--design-motion-enter) }
   .chapters.opening { animation: come .4s ease-in-out }
   @keyframes open-chapter { from { opacity: .4; filter: blur(var(--design-blur-change)) } }
@@ -58,11 +56,8 @@
 
 /* ---------- The section people read ---------- */
 
-/* One mark for all sections. It travels, so people see which way they went. */
-.chapters .names { position: relative; isolation: isolate }
-.chapters .names::after { content: ""; position: absolute; z-index: -1; inset: 0 calc(-1 * var(--over)) auto calc(var(--design-space-4) - var(--over)); height: var(--mark-tall, 0px); translate: 0 var(--mark-at, 0px); border-radius: var(--design-radius-sm); background: var(--design-fill); opacity: 0; pointer-events: none }
-.chapters .names.marked::after { opacity: 1 }
-.chapters .names.moving.marked::after { transition: translate var(--design-motion-move), height var(--design-motion-move), opacity var(--design-motion-fade) }
+/* Only the open chapter has a ground. The section people read is told by its darker words. */
+.chapters :is(.names, .outline) { position: relative; isolation: isolate }
 .chapters .list > .part::before { inset-inline-start: var(--design-space-4) }
 .chapters.moving:not(:focus-within) { scroll-behavior: smooth }
 .chapters .list > .part:active::before { background-color: var(--design-chosen) }

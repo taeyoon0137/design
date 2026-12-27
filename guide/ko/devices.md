@@ -6,7 +6,7 @@
 
 Mac을 쓰는 사람은 대개 [앱을 둘 이상 켜 두고 창을 오가며 일합니다](https://developer.apple.com/design/human-interface-guidelines/multitasking#macOS). iPhone을 쓰는 사람은 [앱을 자주 바꿔 가며 쓰기를 좋아합니다](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios).
 
-여기에 있는 규칙은 링크한 문서에서 가져온 것입니다. 이 지침이 스스로 정한 것에는 *이 지침에서 정한 규칙*이라고 적었습니다. 창, 탭, 화면에 무엇을 담는지는 [구조](structure.md)에서 설명합니다.
+여기에 있는 규칙은 링크한 문서에서 가져온 것입니다. 창, 탭, 화면에 무엇을 담는지는 [구조](structure.md)에서 설명합니다.
 
 ## 모범 사례
 
@@ -24,7 +24,7 @@ Mac을 쓰는 사람은 대개 [앱을 둘 이상 켜 두고 창을 오가며 �
 
 ## 누르는 순간부터 시작하기
 
-**경험은 누르는 순간 시작되고, 거기서부터 끊기지 않고 이어집니다.** 이 지침에서 정한 규칙입니다. 들어오는 길마다 누르기, 열리는 과정, 첫 화면을 하나의 경험으로 계획하세요.
+**경험은 누르는 순간 시작되고, 거기서부터 끊기지 않고 이어집니다.** 들어오는 길마다 누르기, 열리는 과정, 첫 화면을 하나의 경험으로 계획하세요.
 
 홈 화면의 아이콘은 앱으로 들어오는 여러 길 가운데 하나일 뿐이고, 똑같이 눌러도 결과가 다를 수 있습니다.
 
@@ -36,11 +36,11 @@ Mac을 쓰는 사람은 대개 [앱을 둘 이상 켜 두고 창을 오가며 �
 | [Apple Vision Pro](#apple-vision-pro) | 아이콘 | [다른 앱의 창 옆에](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos) 열리는 창. 위치는 [시스템이 정합니다](https://developer.apple.com/design/human-interface-guidelines/windows#visionOS) |
 | [Apple TV](#apple-tv와-carplay) | 리모컨으로 고른 아이콘 | [움직이지 않는](https://developer.apple.com/design/human-interface-guidelines/launching#tvOS) 실행 화면, 이어서 첫 화면 |
 
-누른 뒤 첫 화면이 나올 때까지 무엇이 있는지는 [온보딩](onboarding.md#아이콘에서-시작하기)에서 설명합니다. 누른 심벌을 첫 화면까지 이어 가는 방법도 거기에 있으며, 이 지침에서 정한 규칙입니다. 이 장을 쓰면서 읽은 문서에는 아이콘의 움직임을 앱에서 어떻게 이어 가야 하는지 나와 있지 않습니다.
+누른 뒤 첫 화면이 나올 때까지 무엇이 있는지는 [온보딩](onboarding.md#아이콘에서-시작하기)에서 설명합니다. 누른 심벌을 첫 화면까지 이어 가는 방법도 거기에 있습니다. 이 장을 쓰면서 읽은 문서에는 아이콘의 움직임을 앱에서 어떻게 이어 가야 하는지 나와 있지 않습니다.
 
 ## 레이아웃 전에 답할 질문
 
-시스템과 기기는 처음부터 디자인의 일부입니다. 이 지침에서 정한 규칙입니다. 그러니 앱을 쓸 수 있는 기기마다 다음 질문에 답하세요.
+시스템과 기기는 처음부터 디자인의 일부입니다. 그러니 앱을 쓸 수 있는 기기마다 다음 질문에 답하세요.
 
 | 순간 | 질문 |
 | --- | --- |
@@ -137,7 +137,7 @@ iPhone은 한 손이나 두 손으로 들고, 필요하면 돌려 가며 [1분�
 - **시스템이 쓰는 가장자리는 피하세요.** 안전 영역은 [바와 Dynamic Island](https://developer.apple.com/design/human-interface-guidelines/layout#Guides-and-safe-areas)를 피하게 해 줍니다. 앱의 제스처는 [시스템의 제스처와 충돌하지 않아야](https://developer.apple.com/design/human-interface-guidelines/gestures#Custom-gestures) 합니다.
 - **카메라 컨트롤 옆을 비워 두세요.** 카메라 앱에서는 세로로 들든 가로로 들든 [카메라 컨트롤의 오버레이](https://developer.apple.com/design/human-interface-guidelines/camera-control#Best-practices)가 그 부분을 덮습니다.
 - **키보드가 열릴 때를 계획하세요.** iPad에서도 마찬가지입니다. 키보드가 열려 있는 동안에도 [중요한 부분은 계속 보여야](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards#iOS-iPadOS) 합니다. Apple Vision Pro에서는 키보드가 [별도의 창](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards#visionOS)이라 레이아웃에 자리를 마련할 필요가 없습니다.
-- **iPhone Duo에서는 바를 시스템이 놓은 자리에 그대로 두세요.** 바깥쪽 디스플레이에서, 그리고 안쪽 디스플레이를 가로로 쓸 때 바는 [옆에 있습니다](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Vertical-controls). 기능과 상태는 [두 디스플레이에서 같고](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Best-practices), 안쪽 디스플레이에는 한 단계를 더 보여 줄 수 있습니다. 아래쪽에 입력란을 직접 둔다면 어떤 기기인지 따지지 말고 [바가 어디에 있는지](https://developer.apple.com/documentation/swiftui/environmentvalues/toolbarverticaledge) 시스템에서 확인하세요. 바가 옆에 있으면 페이지는 둥근 모서리가 아니라 바나 목록, 접히는 부분에서 끝납니다. 그래서 입력란은 위에 있는 글과 너비가 같고, 옆에 있는 바의 마지막 항목과 한 줄에 놓입니다. 이 지침에서 정한 규칙입니다. 제목의 위치도 시스템에 맡기세요. 안쪽 디스플레이를 세로로 쓰면 바가 [다시 위아래로 가므로](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Vertical-controls) 이때도 시험해 보세요.
+- **iPhone Duo에서는 바를 시스템이 놓은 자리에 그대로 두세요.** 바깥쪽 디스플레이에서, 그리고 안쪽 디스플레이를 가로로 쓸 때 바는 [옆에 있습니다](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Vertical-controls). 기능과 상태는 [두 디스플레이에서 같고](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Best-practices), 안쪽 디스플레이에는 한 단계를 더 보여 줄 수 있습니다. 아래쪽에 입력란을 직접 둔다면 어떤 기기인지 따지지 말고 [바가 어디에 있는지](https://developer.apple.com/documentation/swiftui/environmentvalues/toolbarverticaledge) 시스템에서 확인하세요. 바가 옆에 있으면 페이지는 둥근 모서리가 아니라 바나 목록, 접히는 부분에서 끝납니다. 그래서 입력란은 위에 있는 글과 너비가 같고, 옆에 있는 바의 마지막 항목과 한 줄에 놓입니다. 제목의 위치도 시스템에 맡기세요. 안쪽 디스플레이를 세로로 쓰면 바가 [다시 위아래로 가므로](https://developer.apple.com/design/human-interface-guidelines/designing-for-iphone-duo#Vertical-controls) 이때도 시험해 보세요.
 
 **방해받기**
 

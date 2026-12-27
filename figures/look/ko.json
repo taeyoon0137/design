@@ -1,6 +1,6 @@
 {
  "contrast": "대비",
- "Sender in text, preview in step 15: the previews stay quiet and can still be read, in both themes. The color disabled is not made for reading.": "보낸 사람은 text 색, 미리보기는 15단계입니다. 두 테마 모두 미리보기가 차분하면서도 잘 읽힙니다. disabled는 읽을 글자에 쓰는 색이 아닙니다.",
+ "Sender in text, preview in step 15: the previews stay quiet and can still be read. The color disabled is not made for reading.": "보낸 사람은 text 색, 미리보기는 15단계입니다. 미리보기가 차분하면서도 잘 읽힙니다. disabled는 읽을 글자에 쓰는 색이 아닙니다.",
  "Messages": "메시지",
  "Mina Seo": "서미나",
  "Jun Park": "박준",
@@ -94,11 +94,12 @@
  "50 min": "50분",
 
  "two-shapes": "두 가지 형태",
- "Only what filters, floats or stands for a person is fully round, so its shape says something.": "필터이거나, 떠 있거나, 사람을 나타내는 것만 완전히 둥급니다. 그래서 형태만 보고도 무엇인지 알 수 있습니다.",
+ "Buttons side by side share one shape, so they read as two answers to one question.": "나란히 놓인 버튼의 형태가 같아서 한 질문에 대한 두 답으로 읽힙니다.",
  "Review": "검토",
  "Quarterly report for the board, draft.pdf": "2026년 4분기 이사회 보고서 초안.pdf",
  "Mina Seo, due today": "서미나, 오늘까지",
  "Approve": "승인",
+ "Request changes": "수정 요청",
  "Comments": "댓글",
  "All": "전체",
  "Open": "미해결",

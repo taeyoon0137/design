@@ -1,6 +1,6 @@
 /* Screens taken from the simulator, on the ground of the kit. The marks of figure.js measure an iframe, so the ones on a picture have places of their own here, with the same look. */
 .d { position: relative; margin: 0 }
-.d img { display: block; width: 100%; height: auto; border-radius: var(--design-radius-md) }
+.d img { display: block; width: 100%; height: auto; border-radius: var(--design-radius-md); filter: drop-shadow(var(--shadow-of-screen)) }
 .d > p { display: flex; align-items: center; height: 12px; margin: 2px 0 14px; font: var(--design-type-label); white-space: nowrap }
 .d .screen { position: relative }
 .d.d-small img { border-radius: 12px } /* the same corner at less than half the size */

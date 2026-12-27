@@ -1,6 +1,6 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/restraint-avoid-dark.png">
-  <img src="../figures/restraint-avoid.png" width="420" alt="피할 예. 책 네 권의 독서 목록이며 책마다 그림자가 있는 카드에 담겨 있습니다. 소설, 회고록, 단편이라고 쓴 크고 밝은 태그가 있고 날짜도 강해서, 이름, 태그, 날짜가 서로 먼저 읽히려고 다툽니다.">
+  <img src="../figures/restraint-avoid.png" width="420" alt="피할 예. 책 네 권의 독서 목록이며 책마다 그림자가 있는 카드에 담겨 있습니다. 소설, 회고록, 단편이라고 쓴 밝은 태그가 있고 날짜도 강해서, 이름, 태그, 날짜가 서로 먼저 읽히려고 다툽니다.">
 </picture>
 
 카드와 요란한 태그, 굵은 날짜가 책 이름과 다툽니다. 모두 먼저 읽어 달라고 하는 셈입니다.

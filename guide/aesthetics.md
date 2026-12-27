@@ -24,7 +24,7 @@ A screen can answer every question and still look careless. People [judge the ca
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/restraint-avoid-dark.png">
-  <img src="figures/restraint-avoid.png" width="420" alt="Avoid. A reading list of four books, each on a card with a shadow. Large bright tags say Novel, Memoir or Story, and the dates are strong, so names, tags and dates all ask to be read first.">
+  <img src="figures/restraint-avoid.png" width="420" alt="Avoid. A reading list of four books, each on a card with a shadow. Bright tags say Novel, Memoir or Story, and the dates are strong, so names, tags and dates all ask to be read first.">
 </picture>
 
 Cards, loud tags and strong dates compete with the names of the books. Everything asks to be read first.
@@ -49,7 +49,7 @@ Go through everything visible that is not content:
 
 **Restraint is not zero.** A color that helps people [tell a kind, a state or what they can press](https://developer.apple.com/design/human-interface-guidelines/color) stays. [Color](color.md#best-practices) says how to tune it.
 
-**A graphic has to mean something here.** Words of the screen made very large are no graphic, and an abstract shape without a meaning does not help. This is a decision of this guide, and [Onboarding](onboarding.md#when-there-is-no-graphic) has examples of what can be one.
+**A graphic has to mean something here.** Words of the screen made very large are no graphic, and an abstract shape without a meaning does not help. [Onboarding](onboarding.md#when-there-is-no-graphic) has examples of what can be one.
 
 **Good:** an account page with rows set apart by space and one group of settings on a single fill. **Bad:** the same page with a box around every section. The titles and the space already show the sections, and the boxes [only add clutter](https://www.nngroup.com/articles/common-region/). **Also bad:** the same page without its current values. It is empty, not restrained, because people have to press to learn what is set.
 
@@ -58,10 +58,10 @@ Go through everything visible that is not content:
 - **Few sizes.** A pleasing design [generally has no more than three](https://www.nngroup.com/articles/principles-visual-design/), the largest for the most important thing. The [roles](typography.md#specifications) add a small fourth, `caption`, for what only adds. Take no size beside them.
 - **Fit a field to its content.** A field for a year [is short](https://developer.apple.com/design/human-interface-guidelines/text-fields). A column of text is as wide as [a comfortable line](typography.md#line-length-and-wrapping), not as the window.
 - **Fit a chart to its detail.** It is [large enough](https://developer.apple.com/design/human-interface-guidelines/charting-data) to read what it shows, and no larger.
-- **Size a graphic by a relation,** not by a fixed number: as [a share of the window or column](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe(_:alignment:)) it stands in. [Larger things draw more attention](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), so make it smaller if it is seen before what people came for. That the size comes from a relation is a decision of this guide.
+- **Size a graphic by a relation,** not by a fixed number: as [a share of the window or column](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe(_:alignment:)) it stands in. [Larger things draw more attention](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), so make it smaller if it is seen before what people came for.
 - **Pictures in one row share** [one ratio](https://developer.android.com/design/ui/mobile/guides/layout-and-content/grids-and-units).
 - **Keep a box small** beside [what surrounds it](https://developer.apple.com/design/human-interface-guidelines/boxes). A box nearly as large as the screen separates little.
-- **Side by side, let the content set the widths.** Where panes are too narrow, their content [wraps or gets cut off](https://developer.apple.com/design/human-interface-guidelines/split-views) and is harder to read. So give each the width its real content needs, which is a decision of this guide. Then try [several window widths](https://developer.apple.com/design/human-interface-guidelines/split-views), not only the widest.
+- **Side by side, let the content set the widths.** Where panes are too narrow, their content [wraps or gets cut off](https://developer.apple.com/design/human-interface-guidelines/split-views) and is harder to read. So give each the width its real content needs. Then try [several window widths](https://developer.apple.com/design/human-interface-guidelines/split-views), not only the widest.
 
 ## Rhythm
 
@@ -71,7 +71,7 @@ Things and the space between them [form a rhythm](https://atlassian.design/found
 - **Break it where the meaning changes.** A different distance [draws attention](https://atlassian.design/foundations/spacing). Where that is, the [groups](layout.md#decide-the-groups) say.
 - **Let a row grow with its text,** as when [people enlarge it](https://developer.apple.com/design/human-interface-guidelines/layout).
 
-To see it, write down the relationship behind each gap from top to bottom, such as *title, item, item, part, title, detail*. [Layout](layout.md#group-with-space) has the five. Every gap comes from one of them, and none is chosen on its own, which is a decision of this guide. Two gaps with one name that look different often have [two owners that have added up](layout.md#one-owner-for-each-distance).
+To see it, write down the relationship behind each gap from top to bottom, such as *title, item, item, part, title, detail*. [Layout](layout.md#group-with-space) has the five. Every gap comes from one of them, and none is chosen on its own. Two gaps with one name that look different often have [two owners that have added up](layout.md#one-owner-for-each-distance).
 
 ## Empty space
 
@@ -130,7 +130,7 @@ What measures equal does not always look equal, because things [differ in visual
 | A play symbol seems off center | [Its weight](https://developer.apple.com/design/human-interface-guidelines/icons) lies to one side | Add space on one side until it looks centered |
 | Two symbols of one size look unequal | One is [visually heavier](https://developer.apple.com/design/human-interface-guidelines/icons) | Adjust the size of the odd one, as in [Icons](icons.md) |
 | A word sits too high or low in a button | Its line was centered, and [its box differs by font](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box-trim) | Center from the top of a capital to the baseline. The web files do this. In SwiftUI, [a wider line height](typography.md#platform-considerations) can be the cause |
-| Something alone in the middle of a screen seems to sink | When people halve an upright line by eye, they [tend to aim too high](https://www.cambridge.org/core/journals/journal-of-the-international-neuropsychological-society/article/agerelated-changes-in-the-allocation-of-vertical-attention/3B0E5DAB3F7695C3A5F2B6275C84CB6E). In graphic design, the [optical center](https://sites.math.duke.edu/education/ccp/resources/write/design/graphic7.html) of an area lies slightly above the measured one | Raise it by 1 to 2% of the height left free around it, in the screen, window, pane or sheet it stands in. Use the ratio and not a fixed distance, so that it fits every size. This holds for a symbol at the opening, a message without content and a sign-in in the middle. The amount is a decision of this guide |
+| Something alone in the middle of a screen seems to sink | When people halve an upright line by eye, they [tend to aim too high](https://www.cambridge.org/core/journals/journal-of-the-international-neuropsychological-society/article/agerelated-changes-in-the-allocation-of-vertical-attention/3B0E5DAB3F7695C3A5F2B6275C84CB6E). In graphic design, the [optical center](https://sites.math.duke.edu/education/ccp/resources/write/design/graphic7.html) of an area lies slightly above the measured one | Raise it by 1 to 2% of the height left free around it, in the screen, window, pane or sheet it stands in. Use the ratio and not a fixed distance, so that it fits every size. This holds for a symbol at the opening, a message without content and a sign-in in the middle. |
 | A large title starts further in than the rows | Its first letter carries empty space, and how much depends on the font and the letter | Draw a line up from the first stroke of the text below and move the title out until its own first stroke meets it. Try several first letters and set one shift as a share of the text size. The web files have such a share, set by eye. Check it again with another font |
 | A round group looks narrower than the text above | Round corners seem to end earlier. In an experiment, ovals [looked narrower than rectangles](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497920/) | Try a smaller corner |
 
@@ -161,7 +161,7 @@ A critique asks whether a design [meets its goals](https://www.nngroup.com/artic
 6. **Covered.** *What can go [without a loss](https://www.nngroup.com/articles/aesthetic-minimalist-design/)?*
 7. **In use.** *Does [each press](https://developer.apple.com/design/human-interface-guidelines/buttons) get its answer?* A still picture cannot tell. [Motion](motion.md#check) says how to look.
 
-Then correct the cause and leave what was not wrong as it is, which is a decision of this guide. Compare both versions and [discard what does not work](https://developer.apple.com/design/human-interface-guidelines/design-principles). A [choice](../DESIGN.md#level-and-choice) you would have made differently is no fault.
+Then correct the cause and leave what was not wrong as it is. Compare both versions and [discard what does not work](https://developer.apple.com/design/human-interface-guidelines/design-principles). A [choice](../DESIGN.md#level-and-choice) you would have made differently is no fault.
 
 **Two versions are not two ideas.** [Planning](planning.md#offer-alternatives) says how to find real alternatives.
 

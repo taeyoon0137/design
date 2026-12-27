@@ -23,15 +23,16 @@
   .home .write { align-self: end }
   .float { position: absolute; z-index: 3; inset: auto auto var(--edge) 50%; translate: -50%; white-space: nowrap }
   /* The question */
-  .ask { position: absolute; z-index: 6; inset: auto 12px 12px; padding: 28px 20px 20px; border-radius: var(--design-radius-lg); background: var(--design-floating); box-shadow: var(--lifted); text-align: center }
+  .ask { position: absolute; z-index: 6; inset: auto 12px 12px; padding: 28px 20px 20px; border-radius: 0; background: none; box-shadow: none; text-align: center }
   .ask :is(h2, p, output) { text-box: trim-both cap alphabetic }
   .ask h2 { font: var(--design-type-label); font-weight: var(--design-font-weight-strong) }
   .ask p { color: var(--design-muted) }
   .ask output { display: block; width: max-content; margin: 24px auto; font: var(--design-type-title); font-variant-numeric: tabular-nums }
-  /* The card while the code is read, and the news the number turns into */
-  .card { position: absolute; z-index: 5; inset: auto 12px 12px; display: flex; align-items: center; justify-content: space-between; min-height: 72px; box-sizing: border-box; padding: 12px 12px 12px 20px; border-radius: var(--design-radius-lg); background: var(--design-floating); box-shadow: var(--lifted); font: var(--design-type-label) }
+  /* The card while the code is read, and the news the number turns into. The sheet behind the card grows into the one behind the question. */
+  .plain { position: absolute; z-index: 4; inset: auto 12px 12px; border-radius: var(--design-radius-lg); background: var(--design-floating); box-shadow: var(--lifted) }
+  .card { position: absolute; z-index: 5; inset: auto 12px 12px; display: flex; align-items: center; justify-content: space-between; min-height: 72px; box-sizing: border-box; padding: 12px 12px 12px 20px; font: var(--design-type-label) }
   .news { position: absolute; z-index: 9; inset: 50% 0 auto; translate: 0 -50%; display: grid; justify-items: center; font: var(--design-type-title); font-variant-numeric: tabular-nums; white-space: pre }
-  .news > * { grid-area: 1 / 1 } .news span { display: inline-block; white-space: pre }
+  .news > * { grid-area: 1 / 1; font-weight: inherit } .news span { display: inline-block; white-space: pre }
   .desk {
     --design-type-title: 700 1.5rem/1.2 var(--design-font-family); --design-type-heading: 600 1.25rem/1.2 var(--design-font-family); --design-type-label: 400 .875rem/1.2 var(--design-font-family); --design-type-body: 400 .875rem/1.5 var(--design-font-family);
     --design-size-control: 36px; --design-radius-sm: 10px;
@@ -101,6 +102,7 @@
 
   <button class="float" data-s="float">Other ways to connect</button>
 
+  <div class="plain" id="sheet"></div>
   <!-- The question. Its number is built from the squares of the code. -->
   <div class="ask" id="ask" role="dialog" aria-labelledby="q">
     <h2 data-s="q" id="q">Point at the number on the computer</h2>
@@ -176,7 +178,7 @@ class Track {
 }
 const track = {
   frame: new Track('tiny'), seen: new Track(0), open: new Track(0), pic: new Track(0), blur: new Track(16),
-  ask: new Track(0), news: new Track(1), code: new Track(1), number: new Track(0), asked: new Track(1),
+  ask: new Track(1), news: new Track(1), code: new Track(1), number: new Track(0), asked: new Track(1), sheet: new Track(0), grow: new Track(0), label: new Track(0),
 }
 const page = Object.fromEntries($$('[data-page]').map(e => [e.dataset.page, new Track(0)]))
 const show = {}; for (const e of $$('[data-s]')) show[e.dataset.s] ??= new Track(0)
@@ -212,7 +214,7 @@ const box = (x, y, w, h) => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]
 let rest = 15 // around the code, and in dark around the white plate it stands on
 const place = {} // the field and the number are measured once the text is there
 const frames = {
-  tiny: () => ({ q: box(167, 179, 46, 46), r: 11, arm: .5, ink: 0 }),
+  tiny: () => ({ q: box(167, H / 2 - 23, 46, 46), r: 11, arm: .5, ink: 0 }),
   finder: () => ({ q: box(30, 42, 320, 320), r: 30, arm: .15, ink: 0 }),
   code: m => ({ q: quad(Code.x - rest, Code.y - rest, Code.s + 2 * rest, Code.s + 2 * rest).map(p => by(m, p)), r: 16, arm: .2, ink: 0 }),
   six: m => ({ q: quad(...place.six).map(p => by(m, p)), r: 12, arm: .28, ink: 0 }),
@@ -287,7 +289,7 @@ function squares(g, t, m, flying, alpha) {
 }
 
 // ---------- Draw ----------
-let sharp = 0, turned = Infinity, risen = 0
+let bar = null, sharp = 0, turned = Infinity, risen = 0
 function size() { const k = Math.max(2, Math.ceil(devicePixelRatio)); if (k == sharp) return; sharp = k; for (const c of $$('#phone canvas')) { c.width = W * k; c.height = H * k } }
 const clean = id => { const g = $(id).getContext('2d'); g.setTransform(sharp, 0, 0, sharp, 0, 0); g.clearRect(0, 0, W, H); return g }
 const dress = (e, p, extra = '') => { p = clamp(p); e.style.opacity = p; e.style.filter = p > .995 || calm ? '' : `blur(${6 * (1 - p)}px)`; e.style.visibility = p < .004 ? 'hidden' : ''; }
@@ -305,8 +307,10 @@ function draw(t) {
     $('#plate').style.opacity = Math.max(page.code.at(t), (1 - ease(flight.n + .7, flight.n + .95, t)) * +(t > held && page.six.at(t) < .01))
     const left = Math.max(0, 599.4 - (t - held)), time = `${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')}`; if ($('time').textContent != time) $('time').textContent = time
   }
-  // The sheet
-  { const e = $('#ask'), v = track.ask.at(t); e.style.transform = `translateY(${(1 - v) * (e.offsetHeight + 16)}px)`; e.style.opacity = track.ask.dip(t); e.style.visibility = v < .002 ? 'hidden' : '' }
+  // The sheet. It comes behind the card and grows into the question, so nothing is taken away between the two
+  { const e = $('#ask'), sheet = $('#sheet'), v = track.ask.at(t), a = track.sheet.at(t), y = (1 - v) * (e.offsetHeight + 16)
+    e.style.transform = `translateY(${y}px)`; e.style.opacity = track.ask.dip(t); e.style.visibility = v < .002 ? 'hidden' : ''
+    sheet.style.height = mix($('.card').offsetHeight, e.offsetHeight, track.grow.at(t)) + 'px'; sheet.style.transform = `translateY(${y + (1 - a) * 12}px)`; sheet.style.opacity = a * track.ask.dip(t); sheet.style.visibility = a * v < .002 ? 'hidden' : '' }
   $('#here').style.opacity = ease(0, .6, track.number.at(t)) * track.asked.at(t); $('#here').style.visibility = track.number.at(t) < .01 ? 'hidden' : ''
   // Words
   for (const e of $$('[data-s]')) dress(e, show[e.dataset.s].at(t))
@@ -316,10 +320,11 @@ function draw(t) {
   // The code, the frame and what travels
   const flying = !calm && t >= flight.n, a = track.code.at(t)
   if (near && !flying && a > 0) squares(low, t, m, false, a)
-  { // The bar of the symbol is the seed of the button
-    const p = spring(t, .3, .6, .14), a = 1 - ease(.66, .84, t), b = $('#go'), o = inPhone(b.getBoundingClientRect())
-    if (a > 0) { const q = [[180, o.x], [199.5, o.y], [20, o.w], [5, o.h]].map(([u, v]) => mix(u, v, p)); top.globalAlpha = a; top.fillStyle = tone(color.text, color.action, clamp(p)); top.beginPath(); top.roundRect(...q, Math.min(q[3] / 2, mix(2.5, 14, clamp(p)))); top.fill(); top.globalAlpha = 1 }
-  }
+  { // The bar of the symbol is the button itself, cut down to the size of the bar, so nothing takes the place of anything
+    const p = spring(t, .3, .6, .14), c = clamp(p), b = $('#go'), o = bar, w = Math.min(o.w, mix(20, o.w, p)), h = Math.min(o.h, mix(5, o.h, p)), still = Math.abs(1 - p) < .001
+    b.style.transform = still ? '' : `translate(${(1 - p) * (W / 2 - o.x - o.w / 2)}px, ${(1 - p) * (H / 2 - o.y - o.h / 2)}px)`
+    b.style.clipPath = still ? '' : `inset(${(o.h - h) / 2}px ${(o.w - w) / 2}px round ${Math.min(h / 2, mix(2.5, o.r, c))}px)`
+    b.style.background = still ? '' : tone(color.text, color.action, c); b.style.color = `color-mix(in srgb, var(--design-on-action) ${100 * track.label.at(t)}%, transparent)` }
   const seen = track.seen.at(t)
   if (seen > 0) corners(top, frameAt(t, m), seen * track.frame.dip(t))
   if (flying && track.number.at(t) < 1 && a > 0) squares(top, t, m, true, a)
@@ -327,26 +332,26 @@ function draw(t) {
 
 // ---------- What happens, in seconds ----------
 function play(pressed, found, yes) {
-  held = pressed; seats(); $('#there').textContent = code[1]
+  held = pressed; seats(); bar = { ...inPhone($('#go').getBoundingClientRect()), r: parseFloat(getComputedStyle($('#go')).borderTopLeftRadius) }; show.go.reset(1); $('#there').textContent = code[1]
   { const d = $('#there'); place.six = [Mid.x - d.offsetWidth / 2 - 30, 262 - 27, d.offsetWidth + 60, 54] }
   // The request
-  track.seen.fade(1, 0, .12); track.frame.go('finder', .3, .6, .14); show.title.fade(1, .62, .32); show.body.fade(1, .7, .32); show.go.fade(1, .8, .32)
+  track.seen.fade(1, 0, .12); track.frame.go('finder', .3, .6, .14); show.title.fade(1, .62, .32); show.body.fade(1, .7, .32); track.label.fade(1, .72, .32)
   // The camera turns on
   for (const k of ['title', 'body', 'go']) show[k].fade(0, pressed, .18)
   page.code.fade(1, pressed, .01); track.open.go(1, pressed + .06, .62); track.pic.fade(1, pressed + .08, .2); track.blur.fade(0, pressed + .2, .75); show.float.fade(1, pressed + .8, .3)
   // It finds the code and reads it
-  track.frame.go('code', found, .34, .2); page.code.fade(0, found, .1); show.float.fade(0, found, .18)
-  show.card.fade(1, found, .2); show.card.fade(0, found + .75, .15)
+  track.frame.go('code', found, .34, .2); page.code.fade(0, found, .25); show.float.fade(0, found, .18)
+  track.sheet.fade(1, found, .2); show.card.fade(1, found, .2); show.card.fade(0, found + .75, .15)
   const n = flight.n = found + .9, stands = n + 1.06
-  track.ask.go(1, n, .36); track.number.fade(1, stands, .16); show.q.fade(1, stands + .06, .28); show.then.fade(1, stands + .14, .28)
-  track.frame.go('six', stands + .1, .5, .08); page.six.fade(1, stands + .34, .26)
+  track.grow.go(1, n - .1, .42); track.number.fade(1, stands - .06, .3); show.q.fade(1, stands + .06, .28); show.then.fade(1, stands + .14, .28)
+  track.frame.go('six', n + .95, .5, .08); page.six.fade(1, n + .96, .34)
   // The number was read, and the computer asks
   turned = yes; { const o = inPhone($('#here').getBoundingClientRect()); risen = o.y + o.h / 2 - H / 2 }
   for (const [id, words] of [['#old', code[1]], ['#new', 'You are connected']]) $(id).replaceChildren(...[...words].map(c => Object.assign(document.createElement('span'), { textContent: c })))
   track.asked.fade(0, yes, .01); track.ask.go(0, yes + .04, .42); track.pic.fade(0, yes, .3); track.blur.fade(14, yes, .3); track.seen.fade(0, yes, .2)
   // The person at the computer allows it
-  yes += 2.4; track.news.fade(0, yes, .2)
-  show.hello.fade(1, yes + .34, .3); show.ideas.fade(1, yes + .4, .3); [0, 1, 2].forEach(i => show['idea' + i].fade(1, yes + .46 + .05 * i, .3)); show.note.fade(1, yes + .5, .3); show.send.fade(1, yes + .5, .3)
+  yes += 2.4; track.news.fade(0, yes, .3)
+  show.hello.fade(1, yes + .1, .4); show.ideas.fade(1, yes + .16, .4); [0, 1, 2].forEach(i => show['idea' + i].fade(1, yes + .22 + .06 * i, .4)); show.note.fade(1, yes + .28, .4); show.send.fade(1, yes + .28, .4)
 }
 const ready = Promise.all([document.fonts.ready, new Promise(done => addEventListener('load', done))]).then(() => { readColors(); play(1.95, 3.45, 7.4); draw(0) })
 window.film = async (press, ms) => { await ready; draw(ms / 1000) }

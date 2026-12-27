@@ -12,17 +12,17 @@
 
 **아이콘은 도움이 되는 곳에만 쓰고, 그렇지 않으면 빼세요.** 메뉴에서는 가장 자주 쓰는 동작, 장소, 사물에만 [목적에 맞게 절제해서 쓰세요](https://developer.apple.com/design/human-interface-guidelines/menus). [불필요한 아이콘](https://atlassian.design/foundations/iconography)은 어디에서든 빼세요. 절제해서 쓰라는 말은 쓰지 말라는 뜻이 아닙니다. 누구나 아는 아이콘은 [흔한 동작의 글자](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx)를 대신할 수 있습니다.
 
-**글자가 먼저 읽히게 하세요.** 아이콘은 옆에 있는 글자보다 눈에 더 띕니다. 둘이 균형을 이룰 때까지 아이콘의 색을 몇 단계 낮추세요. 회색은 더 옅게 하고, [하는 일이 있는 색](color.md#모범-사례)은 부드럽게 하되 남겨 두세요. 이 지침에서 정한 규칙입니다.
+**글자가 먼저 읽히게 하세요.** 아이콘은 옆에 있는 글자보다 눈에 더 띕니다. 둘이 균형을 이룰 때까지 아이콘의 색을 몇 단계 낮추세요. 회색은 더 옅게 하고, [하는 일이 있는 색](color.md#모범-사례)은 부드럽게 하되 남겨 두세요.
 
-**크기로 위계를 나타내지 마세요.** 크기는 아이콘끼리, 그리고 아이콘과 글자가 고르게 보이도록 맞출 때만 조절합니다. 너무 눈에 띄는 아이콘은 색을 부드럽게 하세요. 이 지침에서 정한 규칙입니다.
+**크기로 위계를 나타내지 마세요.** 크기는 아이콘끼리, 그리고 아이콘과 글자가 고르게 보이도록 맞출 때만 조절합니다. 너무 눈에 띄는 아이콘은 색을 부드럽게 하세요.
 
-**채운 아이콘을 먼저 쓰세요.** 이 지침에서 정한 규칙입니다. 행 끝의 상태 표시에도 적용됩니다. 외곽선 아이콘이 맡는 일은 하나입니다. 탭 바처럼 한 아이콘의 두 가지 모양으로 두 상태를 구별할 때, 채운 모양과 반대되는 상태를 나타냅니다. 얇은 선은 [지정한 색보다 옅어 보일 수 있으므로](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) 부드러운 색에는 채운 아이콘이 더 알맞습니다. 외곽선 아이콘은 [글자 옆에](https://developer.apple.com/design/human-interface-guidelines/sf-symbols) 두어도 되고, 아이콘을 채우면 더 강조됩니다.
+**채운 아이콘을 먼저 쓰세요.** 행 끝의 상태 표시에도 적용됩니다. 외곽선 아이콘이 맡는 일은 하나입니다. 탭 바처럼 한 아이콘의 두 가지 모양으로 두 상태를 구별할 때, 채운 모양과 반대되는 상태를 나타냅니다. 얇은 선은 [지정한 색보다 옅어 보일 수 있으므로](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) 부드러운 색에는 채운 아이콘이 더 알맞습니다. 외곽선 아이콘은 [글자 옆에](https://developer.apple.com/design/human-interface-guidelines/sf-symbols) 두어도 되고, 아이콘을 채우면 더 강조됩니다.
 
 **모든 아이콘이 한 세트처럼 보이게 하세요.** 한 제품의 아이콘은 [크기, 세밀함, 선 두께, 시점](https://developer.apple.com/design/human-interface-guidelines/icons)이 모두 같아야 합니다. 직접 만든 아이콘과 시스템의 아이콘을 섞어 쓸 때도 마찬가지입니다. 세트가 다르면 이런 점이 다를 때가 많습니다. 맞는 아이콘이 없으면 [짧은 레이블이 더 분명할 수 있습니다](https://developer.apple.com/design/human-interface-guidelines/buttons).
 
-**뜻과 함께 생김새도 보세요.** 뜻이 맞는 그림 가운데 보기 좋고 빽빽하지 않은 것을 고르세요. 이 지침에서 정한 규칙입니다. 작은 아이콘이 너무 세밀하면 [헷갈리거나 알아볼 수 없습니다](https://developer.apple.com/design/human-interface-guidelines/icons).
+**뜻과 함께 생김새도 보세요.** 뜻이 맞는 그림 가운데 보기 좋고 빽빽하지 않은 것을 고르세요. 작은 아이콘이 너무 세밀하면 [헷갈리거나 알아볼 수 없습니다](https://developer.apple.com/design/human-interface-guidelines/icons).
 
-**반짝이 아이콘은 절대로 쓰지 마세요.** AI 기능에도 쓰지 마세요. 이 지침에서 정한 규칙입니다. 한 연구에서 107명은 이 아이콘의 뜻을 [제각각 다르게 읽었습니다](https://www.nngroup.com/articles/ai-sparkles-icon-problem/). 대신 **요약하기**, **한국어로 번역하기**처럼 결과를 글자로 쓰세요.
+**반짝이 아이콘은 절대로 쓰지 마세요.** AI 기능에도 쓰지 마세요. 한 연구에서 107명은 이 아이콘의 뜻을 [제각각 다르게 읽었습니다](https://www.nngroup.com/articles/ai-sparkles-icon-problem/). 대신 **요약하기**, **한국어로 번역하기**처럼 결과를 글자로 쓰세요.
 
 ## 아이콘이 필요한지 정하기
 
@@ -71,7 +71,7 @@
 
 ### 회사와 에이전트
 
-**에이전트는 제공하는 회사의 아이콘으로 나타내세요.** 이 지침에서 정한 규칙입니다.
+**에이전트는 제공하는 회사의 아이콘으로 나타내세요.**
 
 - 회사가 공개한 아이콘을 쓰고 [원래 형태를 유지하세요](https://developer.apple.com/design/human-interface-guidelines/right-to-left). 다시 그리지 말고, [색도 절대로 바꾸지 마세요](https://fluent2.microsoft.design/iconography).
 - 파일이 없으면 이름을 글자로 쓰세요. 짧은 레이블이 [아이콘보다 분명할 수 있습니다](https://developer.apple.com/design/human-interface-guidelines/buttons).
@@ -80,7 +80,7 @@
 
 아이콘 둘레의 빈 공간은 세트마다 다르므로 모든 세트에 맞는 숫자는 없습니다.
 
-1. 20 px 정사각형에서 시작하세요. 이 지침에서 정한 규칙입니다.
+1. 20 px 정사각형에서 시작하세요.
 2. 아이콘을 실제 글자 옆에 실제 크기로 놓아 보세요. 모두 너무 크거나 작아 보이나요? 한 제품의 아이콘은 [크기가 일정해야 하므로](https://developer.apple.com/design/human-interface-guidelines/icons) `--design-size-symbol`을 한 번만 바꾸세요.
 3. 하나만 튀어 보이나요? 그 아이콘만 고치세요. 무거운 그림과 가벼운 그림은 [크기가 조금 달라야](https://developer.apple.com/design/human-interface-guidelines/icons) 같아 보일 때도 있습니다.
 
@@ -88,7 +88,7 @@ Apple 플랫폼에서는 아이콘에 옆 글자와 같은 텍스트 스타일�
 
 ## 색 낮추기
 
-아이콘과 글자의 균형을 맞추는 방법은 두 가지입니다. 이 지침에서 정한 규칙입니다. 한 앱의 아이콘은 [선 두께와 세밀함이 같아야 하므로](https://developer.apple.com/design/human-interface-guidelines/icons) 제품 전체에서 한 가지만 쓰세요.
+아이콘과 글자의 균형을 맞추는 방법은 두 가지입니다. 한 앱의 아이콘은 [선 두께와 세밀함이 같아야 하므로](https://developer.apple.com/design/human-interface-guidelines/icons) 제품 전체에서 한 가지만 쓰세요.
 
 - **채우고, 몇 단계 옅게 합니다.** 기본값입니다.
 - **외곽선으로 그리고, 한 단계 옅게 합니다.**
@@ -110,52 +110,31 @@ Apple 플랫폼에서는 아이콘에 옆 글자와 같은 텍스트 스타일�
 - **선택되었거나 열려 있는 행의 아이콘은 한 단계 진합니다.** 아래에 깔린 채움이 대비를 낮추기 때문에 웹 파일에서 이렇게 합니다.
 - **색은 토큰에서 가져오세요.** 그래야만 [대비를 높이는 설정](https://developer.apple.com/design/human-interface-guidelines/accessibility)을 따릅니다.
 - **아이콘에 고유한 색이 있다면 [색마다 목적이 있어야 합니다](https://developer.apple.com/design/human-interface-guidelines/sidebars).** 종류를 구별하는 것이 그 예입니다. 이때 종류마다 [그림도 다르게](https://www.nngroup.com/articles/visual-indicators-differentiators/) 하세요.
-- **색은 없애기 전에 부드럽게 하세요.** 더 부드러운 색으로도 부족하면 아이콘의 더 작은 부분에만 색을 넣으세요. 이 지침에서 정한 규칙입니다.
+- **색은 없애기 전에 부드럽게 하세요.** 더 부드러운 색으로도 부족하면 아이콘의 더 작은 부분에만 색을 넣으세요.
 - **사진 위의 아이콘에도 같은 대비가 필요합니다.** 밝은 사진 위의 투명한 Liquid Glass 아래에는 [어두운 레이어를 더하세요](https://developer.apple.com/design/human-interface-guidelines/materials).
 
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-light-dark.png">
-  <img src="figures/icons-color-text-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 ‘알림’ 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-dark.png">
+  <img src="figures/icons-color-text.png" width="420" alt="속이 찬 종 아이콘이 있는 ‘알림’ 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
 </picture>
 
 text 색의 종은 글자만큼 강해서 글자가 먼저 읽히지 않습니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-light-dark.png">
-  <img src="figures/icons-color-muted-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 ‘알림’ 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-dark.png">
+  <img src="figures/icons-color-muted.png" width="420" alt="속이 찬 종 아이콘이 있는 ‘알림’ 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
 </picture>
 
 muted 색의 종은 글자보다 조금 약할 뿐입니다.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-light-dark.png">
-  <img src="figures/icons-color-control-light.png" width="420" alt="속이 찬 종 아이콘이 있는 라이트 테마의 ‘알림’ 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-dark.png">
+  <img src="figures/icons-color-control.png" width="420" alt="속이 찬 종 아이콘이 있는 ‘알림’ 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
 </picture>
 
 control 색의 종은 몇 단계 더 약해서 글자가 먼저 읽힙니다.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-dark-theme-dark.png">
-  <img src="figures/icons-color-text-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 ‘알림’ 설정 행입니다. 종에 text 색을 써서 글자만큼 강합니다.">
-</picture>
-
-다크에서도 text 색의 종은 글자만큼 강합니다.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-dark-theme-dark.png">
-  <img src="figures/icons-color-muted-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 ‘알림’ 설정 행입니다. 종에 muted 색을 써서 글자보다 조금 약합니다.">
-</picture>
-
-다크에서도 muted 색의 종은 조금만 물러납니다.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-dark-theme-dark.png">
-  <img src="figures/icons-color-control-dark-theme.png" width="420" alt="속이 찬 종 아이콘이 있는 다크 테마의 ‘알림’ 설정 행입니다. 종에 control 색을 써서 글자보다 몇 단계 약하므로 글자가 먼저 읽힙니다.">
-</picture>
-
-다크에서도 종에 control 색을 쓰면 글자가 먼저 읽힙니다.
 
 <!-- end of the row -->
 

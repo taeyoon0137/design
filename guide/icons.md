@@ -12,17 +12,17 @@ This chapter is about the small drawings inside the interface, called *symbols*.
 
 **Use a symbol where it helps, and leave it out where it does not.** In menus, use symbols [sparingly and with a purpose](https://developer.apple.com/design/human-interface-guidelines/menus): for the most common actions, places and things. Leave out [needless ones](https://atlassian.design/foundations/iconography) everywhere. Sparingly does not mean never: a symbol people know may replace [a common action in words](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx).
 
-**Let the word be read first.** A symbol draws more attention than the word beside it. Lower its color by several steps until the two are in balance: a gray gets lighter, and a color with a [job](color.md#best-practices) gets softer but stays. This is a decision of this guide.
+**Let the word be read first.** A symbol draws more attention than the word beside it. Lower its color by several steps until the two are in balance: a gray gets lighter, and a color with a [job](color.md#best-practices) gets softer but stays.
 
-**Never use size to show rank.** Size only makes symbols look even beside each other and beside the text. If one is too loud, soften its color. This is a decision of this guide.
+**Never use size to show rank.** Size only makes symbols look even beside each other and beside the text. If one is too loud, soften its color.
 
-**Use filled symbols first.** This is a decision of this guide. It holds for the status marks at the end of a row too. An outline has one job: where two forms of a symbol tell two states apart, as in a tab bar, it is the other state. In a soft color, a filled symbol is the better choice, because a thin line can [look fainter than the color you gave it](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). An outline may also [stand beside text](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), and a fill gives a symbol more emphasis.
+**Use filled symbols first.** It holds for the status marks at the end of a row too. An outline has one job: where two forms of a symbol tell two states apart, as in a tab bar, it is the other state. In a soft color, a filled symbol is the better choice, because a thin line can [look fainter than the color you gave it](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). An outline may also [stand beside text](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), and a fill gives a symbol more emphasis.
 
 **Let all symbols look like one set.** All symbols of a product share [size, detail, line width and perspective](https://developer.apple.com/design/human-interface-guidelines/icons), also where you mix your own with those of the system. Two sets often differ in these. If a symbol is missing, [a short label can be clearer](https://developer.apple.com/design/human-interface-guidelines/buttons).
 
-**Choose a drawing for its looks as well as its meaning.** Of the drawings that say the right thing, take one that looks good and is not dense. This is a decision of this guide. Too many details can make a small one [confusing or unreadable](https://developer.apple.com/design/human-interface-guidelines/icons).
+**Choose a drawing for its looks as well as its meaning.** Of the drawings that say the right thing, take one that looks good and is not dense. Too many details can make a small one [confusing or unreadable](https://developer.apple.com/design/human-interface-guidelines/icons).
 
-**Never use sparkles,** also not for AI. This is a decision of this guide. In a study, 107 people read this symbol [in many different ways](https://www.nngroup.com/articles/ai-sparkles-icon-problem/). Name the result instead: **Summarize**, **Translate to Korean**.
+**Never use sparkles,** also not for AI. In a study, 107 people read this symbol [in many different ways](https://www.nngroup.com/articles/ai-sparkles-icon-problem/). Name the result instead: **Summarize**, **Translate to Korean**.
 
 ## Decide whether you need one
 
@@ -71,7 +71,7 @@ Without the envelopes, the names and subjects gain the space and start in line w
 
 ### Companies and agents
 
-**Show an agent by the icon of the company that provides it.** This is a decision of this guide.
+**Show an agent by the icon of the company that provides it.**
 
 - Use the icon the company publishes and [keep its original form](https://developer.apple.com/design/human-interface-guidelines/right-to-left). Do not redraw it, and [never change its colors](https://fluent2.microsoft.design/iconography).
 - Without the file, write the name. A short label [can be clearer than a symbol](https://developer.apple.com/design/human-interface-guidelines/buttons).
@@ -80,7 +80,7 @@ Without the envelopes, the names and subjects gain the space and start in line w
 
 Every set draws its symbols with its own empty space, so no number fits all of them.
 
-1. Start with a square of 20 px. This is a decision of this guide.
+1. Start with a square of 20 px.
 2. Put your symbols beside real text, at real size. Do all of them look too large or too small? Change `--design-size-symbol` once, because all symbols of a product need [a consistent size](https://developer.apple.com/design/human-interface-guidelines/icons).
 3. Does a single one stand out? Correct only that one. Heavy and light drawings may need [slightly different sizes](https://developer.apple.com/design/human-interface-guidelines/icons) to look the same.
 
@@ -88,7 +88,7 @@ On Apple platforms, give the symbol the text style of its word. It then takes [t
 
 ## Lower the color
 
-There are two ways to bring a symbol into balance with its word. They are a decision of this guide. Use one of them in the whole product, because the symbols of an app share [one line width and level of detail](https://developer.apple.com/design/human-interface-guidelines/icons):
+There are two ways to bring a symbol into balance with its word. Use one of them in the whole product, because the symbols of an app share [one line width and level of detail](https://developer.apple.com/design/human-interface-guidelines/icons):
 
 - **Filled, and several steps lighter.** This is the default.
 - **Outlined, and one step lighter.**
@@ -110,52 +110,31 @@ Then take the first row that fits. Apart from the second row, the table says how
 - **The symbol of a chosen or open row is one step darker** in the web files, because the fill below it takes contrast away.
 - **Take the color from a token.** Only then does it follow the [setting for more contrast](https://developer.apple.com/design/human-interface-guidelines/accessibility).
 - **If symbols have colors of their own, each color [has a purpose](https://developer.apple.com/design/human-interface-guidelines/sidebars),** such as telling one kind of thing from another. Give each kind [a drawing of its own as well](https://www.nngroup.com/articles/visual-indicators-differentiators/).
-- **Soften a color before you remove it.** If a softer tone is not enough, color a smaller part of the symbol. This is a decision of this guide.
+- **Soften a color before you remove it.** If a softer tone is not enough, color a smaller part of the symbol.
 - **Over a photo, a symbol needs the same contrast.** Below clear Liquid Glass on a bright picture, [add a dark layer](https://developer.apple.com/design/human-interface-guidelines/materials).
 
 <!-- a row -->
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-light-dark.png">
-  <img src="figures/icons-color-text-light.png" width="420" alt="The settings row Notifications in the light theme, with a filled bell. The bell has the color text and is as strong as the word.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-dark.png">
+  <img src="figures/icons-color-text.png" width="420" alt="The settings row Notifications, with a filled bell. The bell has the color text and is as strong as the word.">
 </picture>
 
 In the color text, the bell is as strong as the word, so the word is not read first.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-light-dark.png">
-  <img src="figures/icons-color-muted-light.png" width="420" alt="The settings row Notifications in the light theme, with a filled bell. The bell has the color muted and is a little weaker than the word.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-dark.png">
+  <img src="figures/icons-color-muted.png" width="420" alt="The settings row Notifications, with a filled bell. The bell has the color muted and is a little weaker than the word.">
 </picture>
 
 In muted, the bell is only a little weaker than the word.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-light-dark.png">
-  <img src="figures/icons-color-control-light.png" width="420" alt="The settings row Notifications in the light theme, with a filled bell. The bell has the color control and is several steps weaker than the word, so the word is read first.">
+  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-dark.png">
+  <img src="figures/icons-color-control.png" width="420" alt="The settings row Notifications, with a filled bell. The bell has the color control and is several steps weaker than the word, so the word is read first.">
 </picture>
 
 In control, the bell is several steps weaker, and the word is read first.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-text-dark-theme-dark.png">
-  <img src="figures/icons-color-text-dark-theme.png" width="420" alt="The settings row Notifications in the dark theme, with a filled bell. The bell has the color text and is as strong as the word.">
-</picture>
-
-In dark, a bell in text is as strong as the word, too.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-muted-dark-theme-dark.png">
-  <img src="figures/icons-color-muted-dark-theme.png" width="420" alt="The settings row Notifications in the dark theme, with a filled bell. The bell has the color muted and is a little weaker than the word.">
-</picture>
-
-In dark, a bell in muted steps back only a little.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="figures/icons-color-control-dark-theme-dark.png">
-  <img src="figures/icons-color-control-dark-theme.png" width="420" alt="The settings row Notifications in the dark theme, with a filled bell. The bell has the color control and is several steps weaker than the word, so the word is read first.">
-</picture>
-
-In dark, too, the word is read first once the bell has the color control.
 
 <!-- end of the row -->
 

@@ -22,6 +22,7 @@ People often press dark buttons without reading. Keep the main action visible. P
 | Buttons in a set | Match size and shape. If shapes conflict, use rounded squares. Send stays round. Keep corners in every state. |
 | A small button | Make the press target at least 24 by 24 CSS px on the web except for inline links (required), 44 by 44 pt on iOS, 28 by 28 pt on Mac or 48 by 48 dp in Compose. |
 | An action on one item | Put it by the item. On phones put Copy at the trailing end. At large text sizes move cramped buttons below the item, still at the trailing edge. |
+| Two or more filled buttons together | Give them one height, whatever their colors. Check in the picture that their tops and bottoms are equally far apart. |
 | Finishing a task | Put the button after the last group or in a phone’s bottom bar. |
 | A person lacks permission | Hide the action. Keep needed facts as text. In the Mac menu bar keep the command dimmed. |
 | An answer or step is missing | Keep tabs and menu openers working. Disable only actions that need the answer or step unless the web project keeps them enabled. Name the missing input on the button, as in **Choose a time**. On a disabled main button use `muted` words and a 1 px `line` ring without fill so it differs from a field. Round Send keeps `fill`. |

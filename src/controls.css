@@ -281,6 +281,8 @@ svg.symbol:not([fill="none"]) { fill: currentColor }
 :where(.small, .filters > button, .notice > button) { --tall: var(--small); padding-inline: 14px; border-radius: var(--design-radius-xs) }
 :where(.small, .filters > button, .notice > button)::before { inset-block: calc((var(--small) - var(--control)) / 2) }
 .main { --tall: var(--main); padding-inline: 28px; background-color: var(--design-action); color: var(--design-on-action); font-weight: var(--design-font-weight-strong) }
+/* A filled button beside or below the main one is as high as it. One that is lower looks like a mistake, not like a lesser choice. */
+:is(button:has(+ .main), .main + button):not(.icon, .quiet, .card, [aria-pressed], .main) { --tall: var(--main) }
 /* .quiet is the button that leaves or cancels. It has the fill of any other button, because without one it would look like a word. Only as a row it has none. */
 :is(.list, .panel) > .quiet { background-color: transparent }
 .icon { width: var(--tall); padding: 0; background-color: transparent }
@@ -331,9 +333,9 @@ input[type="number"] { appearance: textfield }
 ::-webkit-datetime-edit-hour-field:focus, ::-webkit-datetime-edit-minute-field:focus, ::-webkit-datetime-edit-ampm-field:focus { border-radius: 4px; background: var(--design-text); color: var(--design-canvas) }
 
 .search { position: relative; display: block }
-.search > .symbol { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: calc(var(--reach) - 2px); margin-block: auto; color: var(--design-muted); pointer-events: none } /* a stroke, so one step is enough */
+.search > .symbol { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: calc(var(--reach) - var(--design-space-2)); margin-block: auto; color: var(--design-muted); pointer-events: none } /* a stroke, so one step is enough. The glass is smaller than its box, so this leaves as much on its left as above it and before the words */
 .search:has(> input:disabled) > .symbol { color: var(--design-disabled-on-surface) }
-.search > input { padding-inline-start: calc(var(--reach) + var(--design-size-symbol) + 6px) }
+.search > input { padding-inline-start: calc(var(--reach) + var(--design-size-symbol)) }
 
 /* A text that is sent: .write with a textarea rows="1" and, beside it, button.send with an arrow and an aria-label. The field grows with the text, and the button stays at its last line. */
 .write { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px }
@@ -647,7 +649,7 @@ main:has(.days) { overflow-x: clip } /* the empty side of the last cell reaches 
 .filters { --give: calc((var(--control) - var(--small)) / 2); display: flex; gap: var(--design-gap-item); margin: calc(-1 * var(--give)) calc(-1 * var(--edge)); padding: var(--give) var(--edge); overflow-x: auto; scroll-padding-inline: var(--edge); scrollbar-width: none }
 .filters > button { flex: none; border-radius: var(--design-radius-full); transition: --s var(--design-motion-press), background-color var(--design-motion-fade), box-shadow var(--design-motion-fade) }
 .filters > button:active { transition: --s var(--design-motion-press) } /* the fill answers at once */
-.filters > [aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--design-text); font-weight: var(--design-font-weight-strong) }
+.filters > [aria-pressed="true"] { background-color: var(--design-action); color: var(--design-on-action); font-weight: var(--design-font-weight-strong) } /* filled as a whole, never a line around it */
 .filters > :focus-visible { outline-offset: 0 }
 @media (width >= 48rem) { .filters { flex-wrap: wrap; margin-inline: 0; padding-inline: 0 } }
 

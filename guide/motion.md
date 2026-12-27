@@ -6,7 +6,7 @@ Motion shows that a press arrived, what it changed and where things went.
 
 It [conveys status, gives feedback and instructs](https://developer.apple.com/design/human-interface-guidelines/motion). It matters because people [can miss a change that happens at once](https://www.nngroup.com/articles/animation-purpose-ux/), above all one away from the place where they look. Done wrong, it is worse than none: a movement that makes no sense [leaves people disoriented](https://developer.apple.com/design/human-interface-guidelines/motion), and one they have to wait for holds them up.
 
-Small interactions matter very much here. That is a decision of this guide.
+Small interactions matter very much here.
 
 The names in `code` are values from the [table](#specifications) or functions of `moves.js`, one of the web files.
 
@@ -26,7 +26,7 @@ The names in `code` are values from the [table](#specifications) or functions of
 
 **Do not make people wait for it.** As much as possible, let people act [before an animation is over](https://developer.apple.com/design/human-interface-guidelines/motion). A new press [turns the movement around](https://developer.apple.com/videos/play/wwdc2018/803/) from where it is.
 
-**Protect an answer that appears under a finger.** If yes, pay or delete takes the place of another button or appears by itself, a press meant for what was there before could trigger it. Put it somewhere else. If you cannot, let it take a press only when a double tap would be over, after about 0.7 s, for touch, keys and screen readers alike. A button that only goes on never waits. This is a decision of this guide.
+**Protect an answer that appears under a finger.** If yes, pay or delete takes the place of another button or appears by itself, a press meant for what was there before could trigger it. Put it somewhere else. If you cannot, let it take a press only when a double tap would be over, after about 0.7 s, for touch, keys and screen readers alike. A button that only goes on never waits.
 
 **Never let motion be the only sign.** Not everyone can see it or wants it, so [say the important things in another way too](https://developer.apple.com/design/human-interface-guidelines/motion). Some changes can also be [felt](#let-people-feel-it).
 
@@ -34,7 +34,7 @@ The names in `code` are values from the [table](#specifications) or functions of
 
 ## Decide whether to move it
 
-Begin with no movement, and add one only where something is missing. Look at the finished screen without it, then answer these questions. Keep the movement only if every answer is yes. This order is a decision of this guide.
+Begin with no movement, and add one only where something is missing. Look at the finished screen without it, then answer these questions. Keep the movement only if every answer is yes.
 
 1. **Do people miss something without it?** Say in one sentence what: that the press arrived, what changed, where it went or what they can do. "It looks smoother" and "the browser can do it" are no reasons. [Excessive motion distracts](https://developer.apple.com/design/human-interface-guidelines/motion).
 2. **Do they need it at this moment?** Someone who opens a page wants to read it. If its title already says where they are, a title that flies there from the list tells them nothing new.
@@ -48,9 +48,9 @@ A no does not mean that the change has to be abrupt. First make it quieter: move
 
 Ask the same about movements that are already there, all of them together, because each one may be fine alone and the screen still restless.
 
-**Between the pages of a website, change only the text.** The old text goes out of focus, and the new one comes into focus over it, title and all, as [between a row and its detail beside the list](#choose-the-transition). A list beside it stands still, and no title or name travels. Two texts meet [only while neither can be read](#let-a-text-come-into-focus). In the browser, [a view transition between two pages](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) does this. Let the old page blur without fading, so that no empty ground shows, and give the list a name of its own. This is a decision of this guide.
+**Between the pages of a website, change only the text.** The old text goes out of focus, and the new one comes into focus over it, title and all, as [between a row and its detail beside the list](#choose-the-transition). A list beside it stands still, and no title or name travels. Two texts meet [only while neither can be read](#let-a-text-come-into-focus). In the browser, [a view transition between two pages](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) does this. Let the old page blur without fading, so that no empty ground shows, and give the list a name of its own.
 
-**Let the first screen arrive.** It is the first impression, and people see it once, not a hundred times. A page that is suddenly there wastes it. So everything has its place from the start and gets sharp there. The title leads, [in the order of reading](#let-a-text-come-into-focus). Then one group after the other follows, each together with its heading, and each begins while the one before is still coming. If all the rest comes at once, it is suddenly there again, only softer. Nothing travels, nothing pushes, and all of it is over in about a second. People can press at any time. This is a decision of this guide.
+**Let the first screen arrive.** It is the first impression, and people see it once, not a hundred times. A page that is suddenly there wastes it. So everything has its place from the start and gets sharp there. The title leads, [in the order of reading](#let-a-text-come-into-focus). Then one group after the other follows, each together with its heading, and each begins while the one before is still coming. If all the rest comes at once, it is suddenly there again, only softer. Nothing travels, nothing pushes, and all of it is over in about a second. People can press at any time.
 
 ## Let the system move it
 
@@ -170,7 +170,7 @@ On the web, the browser brings few movements for controls. There, the web files 
 
 There can be more than one cause, so go through all three. Afterwards the code has less in it than before, and no time or curve that was not there. If it has more, you have built a replacement. If it does not move in the empty screen either, first check whether the device asks for less motion. If it does not, the system has decided that this change needs no movement. Leave it.
 
-The reasons and the order are a decision of this guide. The links show what each builds on.
+The links show what each builds on.
 
 ## Answer the press
 
@@ -335,11 +335,9 @@ struct PressStyle: ButtonStyle {
 
 Find the strength of the dimmer by looking. Take a picture at rest and one while you hold, in light and in dark, and put them side by side. If you have to search for the difference, it is too weak. If the words are harder to read, it is too strong.
 
-The rule for the scale, the 0.1 s and the choice of signs are decisions of this guide.
-
 ## Watch it move
 
-**A still picture cannot show a movement.** It shows where something began or where it ended. Both can be right while everything between them is broken: a jump, an empty screen, two movements one after the other, a thing that flickers. So never judge a transition or a press by pictures of the screens before and after it. The steps and the table are a decision of this guide.
+**A still picture cannot show a movement.** It shows where something began or where it ended. Both can be right while everything between them is broken: a jump, an empty screen, two movements one after the other, a thing that flickers. So never judge a transition or a press by pictures of the screens before and after it.
 
 1. **Record it.** An iOS simulator records with `xcrun simctl io booted recordVideo --codec h264 out.mov`. Do each thing in it: hold for half a second, tap quickly, slide away, go forward and back, and go back while it still moves.
 2. **Lay the frames side by side.** `node film.mjs out.mov` finds each change in the recording. It needs `ffmpeg`. It writes a strip of its frames, cut to the place that changed, and lists how far the change was at each moment. Without the tool, take a frame every 16 ms with `ffmpeg`.
@@ -454,7 +452,7 @@ The line goes on along the dotted one, without a bend. The spring starts as fast
 
 ### Acceleration
 
-In nature nothing is fast at once, and nothing stops at once. A ball that is pushed gathers speed, then rolls more and more slowly until it rests. What keeps one speed, or is at its fastest in the first moment, looks pushed by a machine. So let the speed change as it does for a thing with weight. This section is a decision of this guide, except where it links to a source.
+In nature nothing is fast at once, and nothing stops at once. A ball that is pushed gathers speed, then rolls more and more slowly until it rests. What keeps one speed, or is at its fastest in the first moment, looks pushed by a machine. So let the speed change as it does for a thing with weight.
 
 **Read the speed from the slope.** A curve shows time from left to right and the way from bottom to top. Where it is steep, the thing is fast. Where it is flat, it is slow or stands still. What goes from rest to rest has a curve that is flat at both ends.
 
@@ -554,7 +552,7 @@ These five questions describe one interaction. For the hand-over, name [each ele
 
 ### When the device does the work
 
-Some steps succeed without a press, through a camera, a sensor or a connection. Show [what is happening](https://developer.apple.com/design/human-interface-guidelines/feedback) and leave a way out: it is looking, it has it, it is done. The rest is a decision of this guide.
+Some steps succeed without a press, through a camera, a sensor or a connection. Show [what is happening](https://developer.apple.com/design/human-interface-guidelines/feedback) and leave a way out: it is looking, it has it, it is done.
 
 - **Make it easier to stay than to enter.** Once the thing is caught, allow more movement and forgive a very short loss. Otherwise the picture flickers at the limit.
 - **Show a success only when there is one.** It may appear more slowly than the device found it, so that the eye can follow. If the thing is lost meanwhile, take the sign back and begin again.
@@ -563,7 +561,7 @@ Some steps succeed without a press, through a camera, a sensor or a connection. 
 
 ### Follow the scroll or play
 
-Something that changes while people scroll can hang on the scroll position, or start at one point and then play by itself. Which one fits is a decision of this guide:
+Something that changes while people scroll can hang on the scroll position, or start at one point and then play by itself. Choose the one that fits:
 
 - **Let it follow the scroll if it has a meaning halfway.** The text behind a bar gets paler the further it has gone under it, and that is right at every place where people stop.
 - **Let it play if it has only two states.** A title is in the bar or it is not. Tied to the scroll, a quick swipe takes it through its whole change within one frame, and it seems to jump in without any movement. With a slow finger it stops half blurred. So the scroll only decides when, and the title then takes its own time.
@@ -593,20 +591,18 @@ Choose a haptic by what happened. The system's have [meanings that people know](
 - **Do not disturb [the camera or the microphone](https://developer.apple.com/design/human-interface-guidelines/playing-haptics).** While one of them works, keep it short and light, and test on a real device that it still works.
 - **Let people [turn it off](https://developer.apple.com/design/human-interface-guidelines/playing-haptics),** and say the same on the screen.
 
-The kind of impact in each row is a decision of this guide.
-
 ## Several movements at once
 
 - **Keep movements from colliding.** Many animations at once [overwhelm people](https://www.nngroup.com/articles/animation-purpose-ux/). For lists in a Live Activity, [move only the item that gets a new place](https://developer.apple.com/design/human-interface-guidelines/live-activities) and fade the others.
 - **What moves together starts together.** When rows make room, they go at the same time and with the same spring. In [an experiment](https://inria.hal.science/hal-01054408), a delay from one dot to the next did not help people to follow them and sometimes made it harder, because it hid which ones belonged together. So in the web files, rows that appear do so together, without [a short delay between them](https://carbondesignsystem.com/elements/motion/choreography/).
 - **Show what people add, delete or reorder.** Consider [animating the row](https://developer.apple.com/design/human-interface-guidelines/collections). In the web files, a new row opens its own place and comes into focus on the way, and a deleted one closes it.
 - **Use two steps only if one would hide the other.** For charts, researchers advise [simple movements](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) and splitting a complex change into simple steps.
-- **Start the next step when its place is free.** Ask what has to be out of the way first, because things that cover each other are [harder to follow](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf). Words leave before something flies over them, and new words come into focus when the things around them are nearly in place. If each step waits until the last spring is completely still, the chain stutters, and that moment [is hard to predict](https://developer.apple.com/videos/play/wwdc2023/10158/). If none waits, two things ask to be read at once. That the free place decides is a decision of this guide.
+- **Start the next step when its place is free.** Ask what has to be out of the way first, because things that cover each other are [harder to follow](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf). Words leave before something flies over them, and new words come into focus when the things around them are nearly in place. If each step waits until the last spring is completely still, the chain stutters, and that moment [is hard to predict](https://developer.apple.com/videos/play/wwdc2023/10158/). If none waits, two things ask to be read at once.
 - **Let people pause what keeps moving.** What starts by itself and runs for more than five seconds beside other content [needs a way to pause it](https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html). A sign that work goes on is an exception only while people cannot do anything else there.
 
 **Replace through a blur.** When a text or a group changes in place, `refocus()` takes it out of focus and brings the new one into focus. What stays the same moves or counts instead. Blur only the words, not the card or the button that holds them: a ground that fades lets through what lies behind it. [Shape and depth](shape-and-depth.md#blur) has the rule and the other uses.
 
-**Hold the place while the words change.** Keep things [in predictable positions](https://developer.apple.com/design/human-interface-guidelines/design-principles), so that only the meaning changes. The rest is a decision of this guide:
+**Hold the place while the words change.** Keep things [in predictable positions](https://developer.apple.com/design/human-interface-guidelines/design-principles), so that only the meaning changes. For the rest:
 
 - **Reserve the room.** The old and the new share one place, as large as the longer one needs. A button keeps its width while it works. The reason for a failure stands [near the button or the thing](controls.md#feedback). Only where a whole step failed, as in [a first run](onboarding.md#when-a-step-fails), does it take the place of the title.
 - **The wider a thing is, the less it shrinks as it changes:** a lone symbol clearly, a short word a little, a whole line not at all. Its ends would travel.
@@ -656,9 +652,9 @@ When people open a short text to read it, let its words get sharp one after anot
 - **Use it seldom.** It fits an About text, a greeting, the first screen. [What people do often](https://developer.apple.com/design/human-interface-guidelines/motion) should get no added motion, so rows, values, settings and answers to a press do not get it.
 - **Everything else keeps its place.** Two such texts at the same time have no first word. On a first screen, the groups below get sharp one after the other while the title is still coming.
 
-**Turn one short line into another only if the second is the result of the first,** as when a number that was checked becomes the news that it was right. The change runs through the line in the order of reading: each part goes out of focus, becomes the new one and gets sharp, while the rest can still be read. Two texts may meet in one place only while both are out of focus. Any other new text, such as a label, [replaces the old one as a whole](#several-movements-at-once), or this sign loses its meaning. In the web files: `refocus.letters(element, text)`. This is a decision of this guide.
+**Turn one short line into another only if the second is the result of the first,** as when a number that was checked becomes the news that it was right. The change runs through the line in the order of reading: each part goes out of focus, becomes the new one and gets sharp, while the rest can still be read. Two texts may meet in one place only while both are out of focus. Any other new text, such as a label, [replaces the old one as a whole](#several-movements-at-once), or this sign loses its meaning. In the web files: `refocus.letters(element, text)`.
 
-On the web, put both contents into `.layers` and call `giveWay(from, to)`, on the way back `giveWay(from, to, true)`. For a text that comes alone, `read(element)`. Many large blurs at once [cost the browser a lot](https://motion.dev/docs/text-animation), so keep it to a few paragraphs. In SwiftUI, a [`TextRenderer`](https://developer.apple.com/documentation/swiftui/textrenderer) draws each part of a text with its own blur. We found no study of words that get sharp one after another, so the order, the times and the size of the blur are a decision of this guide, taken from [the case of an About text](cases/about.md).
+On the web, put both contents into `.layers` and call `giveWay(from, to)`, on the way back `giveWay(from, to, true)`. For a text that comes alone, `read(element)`. Many large blurs at once [cost the browser a lot](https://motion.dev/docs/text-animation), so keep it to a few paragraphs. In SwiftUI, a [`TextRenderer`](https://developer.apple.com/documentation/swiftui/textrenderer) draws each part of a text with its own blur. We found no study of words that get sharp one after another, so the order, the times and the size of the blur are taken from [the case of an About text](cases/about.md).
 
 ### Pace a scene that plays once
 
@@ -668,8 +664,6 @@ Some scenes go on by themselves, such as the moment in which a connection succee
 - **An early event waits for the reader.** If the answer of another device comes while people still read, let them finish the line. The work behind it goes on.
 - **Nothing people need later stands only in such a pause,** and where people press something to go on, there is none.
 
-The calculation is a decision of this guide.
-
 ## From one screen to the next
 
 A transition answers two questions: where did I go, and how do I get back? First decide [where the new screen goes](#what-holds-the-screens). Then look for [what appears on both screens](https://carbondesignsystem.com/elements/motion/choreography/). That continues, and the rest is replaced.
@@ -678,7 +672,7 @@ A transition answers two questions: where did I go, and how do I get back? First
 - **Continue the surface, replace the content.** When a card or a button grows into a screen, [its surface goes on](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) while the old content fades out and the new content fades in.
 - **Keep still what stays.** Keep controls [in predictable places](https://developer.apple.com/design/human-interface-guidelines/design-principles). A header that slides out only to slide in again [looks wrong](https://developer.chrome.com/docs/web-platform/view-transitions/same-document), so [animate the header apart from the rest](https://developer.chrome.com/docs/web-platform/view-transitions/same-document).
 - **Never wait for the transition.** Be ready for [the next one at any time](https://developer.apple.com/videos/play/wwdc2024/10145/). Do not hold back a press, or work, until the movement is over.
-- **Do heavy work behind a still picture.** Building a large screen or starting a camera can stop every movement for a moment. Let the last line of the old screen stand, build the new screen behind it, and only then let the line go. Add no time for this. A live picture sinks into the color of the page before you switch it off. If a frame comes late in a scene that plays by itself, go on from what people last saw instead of jumping ahead. This is a decision of this guide.
+- **Do heavy work behind a still picture.** Building a large screen or starting a camera can stop every movement for a moment. Let the last line of the old screen stand, build the new screen behind it, and only then let the line go. Add no time for this. A live picture sinks into the color of the page before you switch it off. If a frame comes late in a scene that plays by itself, go on from what people last saw instead of jumping ahead.
 
 ### What holds the screens
 
@@ -756,15 +750,15 @@ These cases are easy to get wrong:
 A graphic can turn into a part of the interface. A [first run](onboarding.md#compose-the-scene) uses this to bring people into the product.
 
 - **They need something in common.** If one thing turns into another that has nothing to do with it, the movement [claims a relation that is not there](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf). A page can become the small page in a row. The digits that a code contains can form from its squares, as in [Connect by scanning a code](cases/scan.md). If the two are not the same, the web files use `refocus()` in the place of the first.
-- **Only one of it is in sight.** While the picture travels, the control in its goal cannot be seen, but it can already be pressed. It shows when the picture arrives. A copy that also stands in the picture behind leaves first. This is a decision of this guide.
+- **Only one of it is in sight.** While the picture travels, the control in its goal cannot be seen, but it can already be pressed. It shows when the picture arrives. A copy that also stands in the picture behind leaves first.
 - **Take the corner along.** The shape [changes together with the size](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md), in the same movement.
 - **It works before the movement is over.** The real control lies below from the start, so people can [press it](https://developer.apple.com/design/human-interface-guidelines/motion) while the picture still flies.
-- **A symbol can come apart into the parts of the screen,** if it already has as many simple parts as the screen needs, and only in a scene that plays once. Draw each part and its goal as one shape, such as a bar with a direction, a length, a width and a bend. Then nothing is swapped on the way. Each part leaves in the direction in which it points and flies one curve, because a path that people [can predict](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) is easier to follow. Read the goals from the real layout, or they miss with larger text. If the symbol does not fit without force, [move it as a whole](onboarding.md#start-at-the-icon). This is a decision of this guide.
+- **A symbol can come apart into the parts of the screen,** if it already has as many simple parts as the screen needs, and only in a scene that plays once. Draw each part and its goal as one shape, such as a bar with a direction, a length, a width and a bend. Then nothing is swapped on the way. Each part leaves in the direction in which it points and flies one curve, because a path that people [can predict](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) is easier to follow. Read the goals from the real layout, or they miss with larger text. If the symbol does not fit without force, [move it as a whole](onboarding.md#start-at-the-icon).
 - **Consider moving only the chosen one.** If several pictures were shown, the others can fade where they are. The same [holds for lists](https://developer.apple.com/design/human-interface-guidelines/live-activities) in Live Activities.
 
 ### Across two devices
 
-When [two devices take part](onboarding.md#when-two-devices-take-part) in one step, let one hand over and the other receive. This is a decision of this guide.
+When [two devices take part](onboarding.md#when-two-devices-take-part) in one step, let one hand over and the other receive.
 
 - **One after the other.** The second device begins as the thing leaves the first, so people know where to look. What arrives stands where the old thing was.
 - **By an event, not by the clock.** Each device waits for the message of the other. A short delay after it lets the first movement clear the place.
@@ -780,7 +774,7 @@ When [two devices take part](onboarding.md#when-two-devices-take-part) in one st
 
 ### From one tab to another
 
-**One tab dissolves into the next: the old screen goes out of focus and fades, the new one comes into focus, and both move a little along the bar.** This is the common change of tabs in every app that follows this guide, and a decision of this guide. Three things are said at once:
+**One tab dissolves into the next: the old screen goes out of focus and fades, the new one comes into focus, and both move a little along the bar.** This is the common change of tabs in every app that follows this guide. Three things are said at once:
 
 - **The blur and the fade say that this is another place,** not the next page of the same one. Areas without a strong relation [fade](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) instead of sliding past each other.
 - **The small shift says on which side it lies.** Things that lie beside each other [move along the axis they share](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md). The new screen comes from the side where its tab stands, and the old one gives way to the other side. If the bar stands at the side of the window, both move up or down. In a language that runs from right to left, the direction turns around with the bar.

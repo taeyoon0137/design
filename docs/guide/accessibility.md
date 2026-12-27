@@ -10,7 +10,7 @@ One person enlarges the text, one hears the screen, one works without a mouse. A
 
 **Use the real element.** A `button`, an `input`, a `dialog` or a SwiftUI `Toggle` [already has its meaning and its behavior](https://www.w3.org/TR/using-aria/#rule1). A drawn copy has neither.
 
-**Say it in more than one way.** Never rely on [color alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) or on [sound alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing). Put it into words as well.
+**Say it in more than one way.** Never rely on [color alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) or on [sound alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing). Put it into words as well. Where a small colored mark has to do because space is short, give each state a shape of its own as soon as people ask [to tell things apart without color](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitydifferentiatewithoutcolor). On the web, offer that setting in the product.
 
 **Let the keyboard do every job.** People should reach and use everything [with the keyboard alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech).
 
@@ -35,7 +35,7 @@ For each needed fact of the plan, find what carries it now, and add what the las
 
 Films have [captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html), and recordings have [a transcript](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing). If one starts by itself, people can [stop it right there](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive).
 
-<!-- figure: accessibility-carrier | Left: three sync states as a green, an orange and a red dot, shown in color and in gray. Right: the same rows in words, Synced in the quiet line below the name, Waiting and Failed as tags at the end. Shows which one still answers without color -->
+<!-- figure: accessibility-carrier | Three sync states as a green, an orange and a red dot; the same places with a symbol of its own shape for each, for people who have the setting on; the states in words. Shows what saves space, whom it leaves out and how to answer that -->
 
 ## Work without a pointer
 
@@ -50,13 +50,13 @@ Films have [captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prere
 
 | What happens | Focus goes to |
 | --- | --- |
-| A sheet with something to type opens | [The first field](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), never the button that closes. A ring around it says that closing comes next. That it never gets the focus is a decision of this guide |
+| A sheet with something to type opens | [The first field](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), never the button that closes. A ring around it says that closing comes next. |
 | A sheet with a list, a table or a long text opens | [Its title or its first sentence](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), without a ring. Its name is heard first, and the next Tab leads to the first control |
 | A question before a deletion opens | [The button that keeps things as they are](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) |
 | Any of them closes | [What opened it](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/). If that is gone, the next useful thing |
 | A row is deleted | [The next row](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) |
 | New content arrives by itself | [Nowhere](https://www.w3.org/WAI/ARIA/apg/patterns/alert/). Say it in an [announcement](#say-what-changed) |
-| A card takes the place of the field that had the focus | [The title of the card](conversation.md#platform-considerations), never an answer. This is a decision of this guide |
+| A card takes the place of the field that had the focus | [The title of the card](conversation.md#platform-considerations), never an answer. |
 
 ## Name what people hear
 
@@ -88,8 +88,8 @@ What people see is a [notice](controls.md#feedback) or the thing itself. What th
 
 - **[Interrupt only for what is urgent](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** Everything else waits until the screen reader is silent.
 - **The place for an announcement [exists before its text](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** Many screen readers pass over one that arrives together with its text.
-- **Give people time.** [Prefer a notice that people close themselves](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive) to one that disappears. One that needs an answer always stays. In an Apple app, ask whether [VoiceOver is on](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled). If it is, every notice stays, bars do not hide while people scroll, and a step that needs the camera also works with buttons. A website cannot ask, so design it as if the answer were yes. What stays in each case is a decision of this guide.
-- **Sum up what changes quickly.** If a count goes up several times in a few seconds, announce only the newest value, some seconds apart. Otherwise it talks over everything else. This is a decision of this guide.
+- **Give people time.** [Prefer a notice that people close themselves](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive) to one that disappears. One that needs an answer always stays. In an Apple app, ask whether [VoiceOver is on](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled). If it is, every notice stays, bars do not hide while people scroll, and a step that needs the camera also works with buttons. A website cannot ask, so design it as if the answer were yes.
+- **Sum up what changes quickly.** If a count goes up several times in a few seconds, announce only the newest value, some seconds apart. Otherwise it talks over everything else.
 
 ## Let people change the look
 

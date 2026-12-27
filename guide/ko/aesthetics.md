@@ -24,7 +24,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/restraint-avoid-dark.png">
-  <img src="figures/restraint-avoid.png" width="420" alt="피할 예. 책 네 권의 독서 목록이며 책마다 그림자가 있는 카드에 담겨 있습니다. 소설, 회고록, 단편이라고 쓴 크고 밝은 태그가 있고 날짜도 강해서, 이름, 태그, 날짜가 서로 먼저 읽히려고 다툽니다.">
+  <img src="figures/restraint-avoid.png" width="420" alt="피할 예. 책 네 권의 독서 목록이며 책마다 그림자가 있는 카드에 담겨 있습니다. 소설, 회고록, 단편이라고 쓴 밝은 태그가 있고 날짜도 강해서, 이름, 태그, 날짜가 서로 먼저 읽히려고 다툽니다.">
 </picture>
 
 카드와 요란한 태그, 굵은 날짜가 책 이름과 다툽니다. 모두 먼저 읽어 달라고 하는 셈입니다.
@@ -49,7 +49,7 @@
 
 **절제는 아무것도 남기지 않는 것이 아닙니다.** [종류나 상태, 누를 수 있는 곳을 알려 주는](https://developer.apple.com/design/human-interface-guidelines/color) 색은 남깁니다. 색을 다듬는 방법은 [색](color.md#모범-사례)에 있습니다.
 
-**그래픽에는 이 화면에 맞는 뜻이 있어야 합니다.** 화면에 있는 말을 아주 크게 키운 것은 그래픽이 아니고, 뜻 없는 추상 도형은 도움이 되지 않습니다. 이 지침에서 정한 규칙입니다. 그래픽이 될 수 있는 것의 예는 [온보딩](onboarding.md#그래픽이-없을-때)에 있습니다.
+**그래픽에는 이 화면에 맞는 뜻이 있어야 합니다.** 화면에 있는 말을 아주 크게 키운 것은 그래픽이 아니고, 뜻 없는 추상 도형은 도움이 되지 않습니다. 그래픽이 될 수 있는 것의 예는 [온보딩](onboarding.md#그래픽이-없을-때)에 있습니다.
 
 **좋은 예:** 계정 페이지의 행을 여백으로 나누고, 설정 묶음 하나만 채움 위에 두었습니다. **나쁜 예:** 같은 페이지에서 모든 부분에 상자를 둘렀습니다. 제목과 여백으로 이미 나뉘어 있으니 상자는 [어수선하게 할 뿐입니다](https://www.nngroup.com/articles/common-region/). **이것도 나쁜 예:** 같은 페이지에서 현재 값을 뺐습니다. 무엇으로 설정되어 있는지 알려면 눌러 봐야 하니, 절제한 것이 아니라 빈 것입니다.
 
@@ -58,10 +58,10 @@
 - **크기의 가짓수를 줄이세요.** 보기 좋은 디자인에는 [보통 크기가 세 가지를 넘지 않고](https://www.nngroup.com/articles/principles-visual-design/), 가장 중요한 것이 가장 큽니다. 이 지침의 [역할](typography.md#사양)에는 덧붙이는 정보에만 쓰는 작은 네 번째 크기 `caption`이 더 있습니다. 여기에 없는 크기는 쓰지 마세요.
 - **입력란의 너비는 내용에 맞추세요.** 연도를 적는 입력란은 [짧습니다](https://developer.apple.com/design/human-interface-guidelines/text-fields). 본문의 너비는 창이 아니라 [읽기 편한 줄 길이](typography.md#줄-길이와-줄바꿈)에 맞춥니다.
 - **차트의 크기는 담긴 내용에 맞추세요.** 읽을 수 있을 만큼 [충분히 크게](https://developer.apple.com/design/human-interface-guidelines/charting-data) 하고, 그보다 키우지 않습니다.
-- **그래픽의 크기는 비율로 정하세요.** 고정된 수치가 아니라 [그래픽이 놓인 창이나 열에서 차지하는 비율](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe(_:alignment:))로 정합니다. [큰 것일수록 눈길을 끄니](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), 사람들이 보러 온 것보다 먼저 보이면 줄이세요. 크기를 비율로 정하는 것은 이 지침에서 정한 규칙입니다.
+- **그래픽의 크기는 비율로 정하세요.** 고정된 수치가 아니라 [그래픽이 놓인 창이나 열에서 차지하는 비율](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe(_:alignment:))로 정합니다. [큰 것일수록 눈길을 끄니](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), 사람들이 보러 온 것보다 먼저 보이면 줄이세요.
 - **한 줄에 놓인 사진은** [비율을 똑같이](https://developer.android.com/design/ui/mobile/guides/layout-and-content/grids-and-units) 맞추세요.
 - **상자는 [주변](https://developer.apple.com/design/human-interface-guidelines/boxes)보다 훨씬 작게 두세요.** 화면만 한 상자는 무엇도 제대로 나누지 못합니다.
-- **나란히 놓을 때는 내용에 맞춰 너비를 정하세요.** 영역이 너무 좁으면 내용이 [여러 줄로 꺾이거나 잘려서](https://developer.apple.com/design/human-interface-guidelines/split-views) 읽기 어렵습니다. 그러니 영역마다 실제 내용에 필요한 너비를 주세요. 이 지침에서 정한 규칙입니다. 그런 다음 가장 넓은 창에서만 보지 말고 [여러 창 너비](https://developer.apple.com/design/human-interface-guidelines/split-views)에서 확인하세요.
+- **나란히 놓을 때는 내용에 맞춰 너비를 정하세요.** 영역이 너무 좁으면 내용이 [여러 줄로 꺾이거나 잘려서](https://developer.apple.com/design/human-interface-guidelines/split-views) 읽기 어렵습니다. 그러니 영역마다 실제 내용에 필요한 너비를 주세요. 그런 다음 가장 넓은 창에서만 보지 말고 [여러 창 너비](https://developer.apple.com/design/human-interface-guidelines/split-views)에서 확인하세요.
 
 ## 리듬
 
@@ -71,7 +71,7 @@
 - **뜻이 달라지는 곳에서 간격을 바꾸세요.** 간격이 달라지면 [눈길이 갑니다](https://atlassian.design/foundations/spacing). 어디에서 바꿀지는 [묶음](layout.md#묶음-정하기)이 정합니다.
 - **글이 늘어나면 행도 따라 커지게 하세요.** [글자를 키웠을 때](https://developer.apple.com/design/human-interface-guidelines/layout)도 마찬가지입니다.
 
-리듬을 확인하려면 위에서 아래로 내려가며 간격마다 어떤 관계인지 토큰의 이름으로 적어 보세요. *title, item, item, part, title, detail*처럼 적습니다. 관계 다섯 가지는 [레이아웃](layout.md#여백으로-묶기)에 있습니다. 모든 간격은 다섯 가지 가운데 하나에서 나오며, 따로 정하는 간격은 없습니다. 이 지침에서 정한 규칙입니다. 이름이 같은 두 간격이 다르게 보이면 [두 요소가 준 간격이 더해진 것](layout.md#간격은-한-요소에서만-정하기)일 때가 많습니다.
+리듬을 확인하려면 위에서 아래로 내려가며 간격마다 어떤 관계인지 토큰의 이름으로 적어 보세요. *title, item, item, part, title, detail*처럼 적습니다. 관계 다섯 가지는 [레이아웃](layout.md#여백으로-묶기)에 있습니다. 모든 간격은 다섯 가지 가운데 하나에서 나오며, 따로 정하는 간격은 없습니다. 이름이 같은 두 간격이 다르게 보이면 [두 요소가 준 간격이 더해진 것](layout.md#간격은-한-요소에서만-정하기)일 때가 많습니다.
 
 ## 빈 공간
 
@@ -130,7 +130,7 @@
 | 재생 아이콘이 가운데에 있지 않은 것 같음 | [무게](https://developer.apple.com/design/human-interface-guidelines/icons)가 한쪽으로 쏠려 있습니다 | 가운데로 보일 때까지 한쪽에 여백을 더합니다 |
 | 크기가 같은 두 아이콘이 달라 보임 | 하나가 [더 무거워 보입니다](https://developer.apple.com/design/human-interface-guidelines/icons) | [아이콘](icons.md)에서 설명하듯 달라 보이는 쪽의 크기를 조절합니다 |
 | 버튼 안의 글자가 위나 아래로 치우쳐 보임 | 줄 전체를 가운데에 맞췄는데, [줄이 차지하는 자리는 서체마다 다릅니다](https://developer.mozilla.org/en-US/docs/Web/CSS/text-box-trim) | 대문자 윗선부터 기준선까지를 가운데에 맞춥니다. 웹 파일은 이렇게 되어 있습니다. SwiftUI에서는 [넓힌 행간](typography.md#플랫폼별-고려-사항)이 원인일 수 있습니다 |
-| 화면 가운데에 혼자 있는 것이 아래로 처져 보임 | 세로선의 절반을 눈으로 짚으면 [실제보다 위를 짚는 경향이 있습니다](https://www.cambridge.org/core/journals/journal-of-the-international-neuropsychological-society/article/agerelated-changes-in-the-allocation-of-vertical-attention/3B0E5DAB3F7695C3A5F2B6275C84CB6E). 그래픽 디자인에서는 영역의 [시각적 중심](https://sites.math.duke.edu/education/ccp/resources/write/design/graphic7.html)이 실제 중심보다 조금 위에 있다고 봅니다 | 요소가 놓인 화면, 창, 영역이나 시트에서 요소를 빼고 남는 높이의 1~2%만큼 올립니다. 어떤 크기에도 맞도록 고정된 거리가 아니라 비율을 씁니다. 앱을 열 때 보이는 심벌, 내용이 없을 때의 메시지, 가운데에 둔 로그인에 모두 해당합니다. 올리는 양은 이 지침에서 정한 규칙입니다 |
+| 화면 가운데에 혼자 있는 것이 아래로 처져 보임 | 세로선의 절반을 눈으로 짚으면 [실제보다 위를 짚는 경향이 있습니다](https://www.cambridge.org/core/journals/journal-of-the-international-neuropsychological-society/article/agerelated-changes-in-the-allocation-of-vertical-attention/3B0E5DAB3F7695C3A5F2B6275C84CB6E). 그래픽 디자인에서는 영역의 [시각적 중심](https://sites.math.duke.edu/education/ccp/resources/write/design/graphic7.html)이 실제 중심보다 조금 위에 있다고 봅니다 | 요소가 놓인 화면, 창, 영역이나 시트에서 요소를 빼고 남는 높이의 1~2%만큼 올립니다. 어떤 크기에도 맞도록 고정된 거리가 아니라 비율을 씁니다. 앱을 열 때 보이는 심벌, 내용이 없을 때의 메시지, 가운데에 둔 로그인에 모두 해당합니다. |
 | 큰 제목이 아래 행보다 안쪽에서 시작함 | 첫 글자에 빈 공간이 들어 있습니다. 빈 공간의 크기는 서체와 글자마다 다릅니다 | 아래 글의 첫 획에서 위로 선을 긋고, 제목의 첫 획이 선에 닿을 때까지 제목을 바깥으로 옮깁니다. 첫 글자를 여러 가지로 바꿔 보고, 옮길 거리를 글자 크기의 일정한 비율로 하나만 정합니다. 웹 파일에는 눈으로 보고 정한 비율이 들어 있습니다. 서체를 바꾸면 다시 확인합니다 |
 | 모서리가 둥근 묶음이 위의 글보다 좁아 보임 | 둥근 모서리는 더 일찍 끝나는 것처럼 보입니다. 한 실험에서는 타원이 [직사각형보다 좁아 보였습니다](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497920/) | 더 작은 모서리를 써 봅니다 |
 
@@ -161,7 +161,7 @@
 6. **가려 보기.** *[없어도 되는 것](https://www.nngroup.com/articles/aesthetic-minimalist-design/)은 무엇인가요?*
 7. **써 보기.** *[누를 때마다](https://developer.apple.com/design/human-interface-guidelines/buttons) 반응이 있나요?* 멈춘 그림으로는 알 수 없습니다. 보는 방법은 [모션](motion.md#확인하기)에 있습니다.
 
-그런 다음 원인을 고치고, 잘못되지 않은 것은 그대로 두세요. 이 지침에서 정한 규칙입니다. 고치기 전과 후를 비교해서 [효과가 없는 것은 버리세요](https://developer.apple.com/design/human-interface-guidelines/design-principles). 나라면 다르게 했을 [선택](../../DESIGN.ko.md#수준과-선택)은 잘못이 아닙니다.
+그런 다음 원인을 고치고, 잘못되지 않은 것은 그대로 두세요. 고치기 전과 후를 비교해서 [효과가 없는 것은 버리세요](https://developer.apple.com/design/human-interface-guidelines/design-principles). 나라면 다르게 했을 [선택](../../DESIGN.ko.md#수준과-선택)은 잘못이 아닙니다.
 
 **시안이 둘이라고 아이디어가 둘인 것은 아닙니다.** 정말로 다른 대안을 찾는 방법은 [화면 설계](planning.md#대안-제시하기)에 있습니다.
 

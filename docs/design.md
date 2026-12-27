@@ -3,7 +3,7 @@
 For apps and sites in personal projects and open-source libraries. Answer the first question, follow the operating system and keep the screen as quiet as possible.
 
 <!-- about:
-This guide says how the screens of personal projects and open-source libraries are planned, arranged, written and moved. Every rule names its source, or says that it is a decision of this guide.
+This guide says how the screens of personal projects and open-source libraries are planned, arranged, written and moved. A rule that follows a source links to it, and a rule without a link was decided here.
 
 It begins with what people want to know and ends with a screen that is checked in a picture. It explains why a value is what it is, so the next screen can find its own.
 

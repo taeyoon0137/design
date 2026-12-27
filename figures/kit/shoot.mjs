@@ -12,6 +12,7 @@ import { createHash } from 'node:crypto'
 import { createServer } from 'node:http'
 import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs'
 import { extname, join, resolve } from 'node:path'
+import { translate } from './korean.mjs'
 import { small } from './png.mjs'
 
 const kit = import.meta.dirname, root = resolve(kit, '..'), args = process.argv.slice(2), take = name => { const at = args.indexOf(name); return at < 0 ? undefined : args.splice(at, 2)[1] }, flag = name => { const at = args.indexOf(name); return at >= 0 && !!args.splice(at, 1) }
@@ -50,16 +51,7 @@ put(join(kit, 'styles/calm.css'), `@layer controls, person;\n${calm.tokens.join(
 // Words in a page, in the attributes people see or hear, and whole strings in a script are replaced before the page is sent.
 const json = file => existsSync(file) ? JSON.parse(read(file)) : {}
 const both = ko ? { ...json(join(kit, 'ko.json')), ...json(join(root, folder, 'ko.json')) } : {}, missing = new Set()
-const korean = (text, name) => {
-  const words = { ...both, ...both[name] }, has = key => typeof words[key] === 'string'
-  const say = part => { const key = part.replace(/\s+/g, ' ').trim(); if (!key) return part; if (has(key)) return part.match(/^\s*/)[0] + words[key] + part.match(/\s*$/)[0]; if (/[A-Za-z]{2}/.test(key.replace(/&\w+;/g, ''))) missing.add(`${name}: ${key}`); return part }
-  return text.replace(/<html\b[^>]*>/, tag => /\blang=/.test(tag) ? tag.replace(/\blang="[^"]*"/, 'lang="ko"') : tag.replace('<html', '<html lang="ko"')).split(/(<!--[\s\S]*?-->|<style[\s\S]*?<\/style>|<script[\s\S]*?<\/script>|<[^>]+>)/).map(part => {
-    if (part.startsWith('<script')) return part.replace(/(['"`])((?:\\.|(?!\1)[^\\\n])+)\1/g, (all, mark, inner) => has(inner) ? mark + words[inner] + mark : all)
-    if (part.startsWith('<!--') || part.startsWith('<style')) return part
-    if (part.startsWith('<')) return part.replace(/(\s(?:placeholder|value|data-word|data-text)=")([^"]*)(")/g, (all, before, inner, after) => before + (has(inner) ? words[inner] : inner) + after)
-    return say(part)
-  }).join('')
-}
+const korean = (text, name) => translate(text, name, both, missing)
 
 // ---------- What has to be taken ----------
 

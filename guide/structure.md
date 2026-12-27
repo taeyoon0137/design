@@ -58,7 +58,7 @@ Back takes off the top screen, and the one below is as people left it. There is 
 
 **Lay out for the space, not for the device.** In iOS and iPadOS, [size classes](https://developer.apple.com/design/human-interface-guidelines/layout#Size-classes) decide, not the type of device or its orientation. What the app can do stays the same. How much of it is visible may change.
 
-**Let a new size rearrange the page, never start it again.** What people were writing, the cursor, the scroll position and an open search are the same before and after they resize, turn or unfold. So change the arrangement inside one structure instead of swapping the structure. Whether an app begins with tabs or a sidebar may follow the kind of device, which [stays the same while the window changes](https://developer.apple.com/design/human-interface-guidelines/layout#Size-classes). How many panes it shows follows the space. If you do switch from tabs to a sidebar in a wider window, carry all of this over. This is a decision of this guide.
+**Let a new size rearrange the page, never start it again.** What people were writing, the cursor, the scroll position and an open search are the same before and after they resize, turn or unfold. So change the arrangement inside one structure instead of swapping the structure. Whether an app begins with tabs or a sidebar may follow the kind of device, which [stays the same while the window changes](https://developer.apple.com/design/human-interface-guidelines/layout#Size-classes). How many panes it shows follows the space. If you do switch from tabs to a sidebar in a wider window, carry all of this over.
 
 ### On the web
 
@@ -70,7 +70,7 @@ Back takes off the top screen, and the one below is as people left it. There is 
 - **Save when the page is hidden.** That is often [the last moment you can count on](https://developer.chrome.com/docs/web-platform/page-lifecycle-api).
 - **Check a page that comes back.** What was restored [may be out of date](https://web.dev/articles/bfcache), such as a cart or whether someone is signed in.
 - **An installed web app** gets [its own window and icon, without the address bar](https://www.w3.org/TR/appmanifest/). A back button of your own, shown [only in that mode](https://web.dev/learn/pwa/app-design), is one answer.
-- **A Back button on the page does what the Back of the browser does.** It returns to the page people came from and to the place where they left it, not to a page above it that opens again at its top. That page is only for people who came by a link from elsewhere and have nothing to go back to. This is a decision of this guide. In the web files, the first link of a `.top` works like this, and its `href` is the page for those people.
+- **A Back button on the page does what the Back of the browser does.** It returns to the page people came from and to the place where they left it, not to a page above it that opens again at its top. That page is only for people who came by a link from elsewhere and have nothing to go back to. In the web files, the first link of a `.top` works like this, and its `href` is the page for those people.
 
 ### In a desktop app
 

@@ -16,19 +16,19 @@
 
 **행간은 읽는 방식에 맞추세요.** 폭이 넓거나 긴 글에는 읽던 줄을 놓치지 않도록 [행간을 넓게](https://developer.apple.com/design/human-interface-guidelines/typography) 주고, 목록의 행처럼 높이가 부족한 곳에는 좁게 줍니다.
 
-**자간은 조정하지 마세요.** 시스템 서체는 [크기마다 자간을 자동으로 조절하고](https://developer.apple.com/design/human-interface-guidelines/typography), 알맞은 값은 [서체마다 다릅니다](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing). 원칙적으로 `letter-spacing`, `tracking`, `kerning`을 지정하지 않습니다. 이 지침에서 정한 규칙입니다.
+**자간은 조정하지 마세요.** 시스템 서체는 [크기마다 자간을 자동으로 조절하고](https://developer.apple.com/design/human-interface-guidelines/typography), 알맞은 값은 [서체마다 다릅니다](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing). 원칙적으로 `letter-spacing`, `tracking`, `kerning`을 지정하지 않습니다.
 
 **글이 커지고 줄이 바뀔 수 있게 하세요.** 글은 [두 배로 키워도](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) 문제가 없어야 하고, 번역문은 원문보다 [길 때가 많습니다](https://www.w3.org/International/articles/article-text-size). 행은 글에 맞춰 [높이가 늘어나게](https://developer.apple.com/design/human-interface-guidelines/layout) 합니다.
 
-**글자가 커질 때는 중요한 것부터 커지게 하세요.** 글자를 크게 설정한 사람은 내용을 읽고 싶은 것이지, [화면의 모든 글자](https://developer.apple.com/design/human-interface-guidelines/typography)를 그 크기로 보려는 것이 아닙니다. 어떤 크기에서도 위계 단계를 그대로 유지하고, 뜻이 있는 아이콘은 글과 함께 키웁니다. 바에 있는 제목이나 아이콘은 일정한 크기까지만 커져도 됩니다. 바가 커지면 [내용이 놓일 자리가 줄기](https://developer.apple.com/documentation/swiftui/view/accessibilityshowslargecontentviewer%28%29) 때문입니다. 크기를 제한한 곳은 길게 누르면 크게 볼 수 있게 합니다. SwiftUI에서는 `accessibilityShowsLargeContentViewer`를 씁니다. 이 방법이 글자를 키우는 일을 대신하지는 못하므로 목록, 질문, 답은 언제나 글자 크기 설정을 따라 커져야 합니다. 가장 큰 크기에서는 화면 아래쪽 입력란을 더 적은 줄까지만 늘어나게 해서, 무엇에 답하고 있는지 계속 보이게 합니다. 마지막에 말한 입력란에 관한 내용은 이 지침에서 정한 규칙입니다.
+**글자가 커질 때는 중요한 것부터 커지게 하세요.** 글자를 크게 설정한 사람은 내용을 읽고 싶은 것이지, [화면의 모든 글자](https://developer.apple.com/design/human-interface-guidelines/typography)를 그 크기로 보려는 것이 아닙니다. 어떤 크기에서도 위계 단계를 그대로 유지하고, 뜻이 있는 아이콘은 글과 함께 키웁니다. 바에 있는 제목이나 아이콘은 일정한 크기까지만 커져도 됩니다. 바가 커지면 [내용이 놓일 자리가 줄기](https://developer.apple.com/documentation/swiftui/view/accessibilityshowslargecontentviewer%28%29) 때문입니다. 크기를 제한한 곳은 길게 누르면 크게 볼 수 있게 합니다. SwiftUI에서는 `accessibilityShowsLargeContentViewer`를 씁니다. 이 방법이 글자를 키우는 일을 대신하지는 못하므로 목록, 질문, 답은 언제나 글자 크기 설정을 따라 커져야 합니다. 가장 큰 크기에서는 화면 아래쪽 입력란을 더 적은 줄까지만 늘어나게 해서, 무엇에 답하고 있는지 계속 보이게 합니다.
 
 **Apple 플랫폼에서는 시스템 서체를 쓰고, 시스템 서체가 없는 곳에서만 Pretendard를 쓰세요.** 그 이유와 순서는 [서체](#서체) 절에 있습니다.
 
 ## 서체
 
-**서체는 Apple 플랫폼의 시스템 서체입니다.** 로마자와 숫자에는 SF Pro, 한글에는 Apple SD Gothic Neo를 씁니다. 둘 다 중립적이고 매우 공들여 만든 서체입니다. 이 지침에서 정한 규칙입니다. 네이티브 앱에서는 서체 이름을 지정하지 않으면 이 서체가 나옵니다. 앱에 [넣어 배포하지](https://developer.apple.com/design/human-interface-guidelines/typography) 마세요. 이 지침은 서체 하나로 충분합니다. 서체가 너무 많으면 [위계가 드러나지 않습니다](https://developer.apple.com/design/human-interface-guidelines/typography).
+**서체는 Apple 플랫폼의 시스템 서체입니다.** 로마자와 숫자에는 SF Pro, 한글에는 Apple SD Gothic Neo를 씁니다. 둘 다 중립적이고 매우 공들여 만든 서체입니다. 네이티브 앱에서는 서체 이름을 지정하지 않으면 이 서체가 나옵니다. 앱에 [넣어 배포하지](https://developer.apple.com/design/human-interface-guidelines/typography) 마세요. 이 지침은 서체 하나로 충분합니다. 서체가 너무 많으면 [위계가 드러나지 않습니다](https://developer.apple.com/design/human-interface-guidelines/typography).
 
-**Pretendard는 시스템 서체를 대신할 때만 씁니다.** 다른 운영체제에는 이 서체들이 없으므로 그곳에서는 [Pretendard](https://github.com/orioncactus/pretendard)를 씁니다. 이 지침이 정한 Pretendard의 역할은 이것뿐입니다. 이 지침의 서체도 아니고, 브랜드 서체도 아니며, 시스템 서체와 나란히 놓고 고르는 서체도 아닙니다. 맨 앞에 두지 마세요. 모양이 마음에 든다는 이유로 Apple 기기에서 써서도 안 됩니다.
+**Pretendard는 시스템 서체를 대신할 때만 씁니다.** 다른 운영체제에는 이 서체들이 없으므로 그곳에서는 [Pretendard](https://github.com/orioncactus/pretendard)를 씁니다. Pretendard의 역할은 이것뿐입니다. 이 지침의 서체도 아니고, 브랜드 서체도 아니며, 시스템 서체와 나란히 놓고 고르는 서체도 아닙니다. 맨 앞에 두지 마세요. 모양이 마음에 든다는 이유로 Apple 기기에서 써서도 안 됩니다.
 
 웹에서는 `--design-font-family`에 이미 순서가 담겨 있습니다. 코드에 쓰는 [고정폭 서체](#역할-고르기) 말고는 다른 곳에서 서체 이름을 지정하지 마세요.
 
@@ -52,7 +52,7 @@
 | 문장이거나 두 줄을 넘을 수 있는 글 | `body` |
 | 행, 버튼, 입력하는 글 등 나머지 모두 | `label` |
 
-- **`read`는 터치와 마우스에서 모두 17 px이고,** `body`보다 행간이 넓습니다. 이 지침에서 정한 규칙입니다. 읽는 글은 [적어도 16px](https://designsystem.digital.gov/components/typography/)이어야 하고, 길수록 행간을 넓혀야 합니다.
+- **`read`는 터치와 마우스에서 모두 17 px이고,** `body`보다 행간이 넓습니다. 읽는 글은 [적어도 16px](https://designsystem.digital.gov/components/typography/)이어야 하고, 길수록 행간을 넓혀야 합니다.
 - **`label`과 `body`는 크기가 같고** 행간만 다릅니다. 세 줄부터는 [좁은 행간을 피해야](https://developer.apple.com/design/human-interface-guidelines/typography) 하므로, 더 긴 글에는 `body`를 씁니다.
 - **`caption`은 덧붙이는 글에만 쓰세요.** [큰 글이 먼저 눈에 띄므로](https://www.nngroup.com/articles/principles-visual-design/) 가장 작은 역할은 덜 중요한 글에 어울립니다. `caption` 옆에 놓인 [경고](hierarchy.md#강조-절제하기)는 예외이고, 시간 축의 글도 예외입니다. 시간 축의 항목은 이어지는 시간만큼만 길어서, 작은 역할을 써야 글이 더 많이 들어갑니다. 이 글은 다른 내용만큼 중요하므로 색은 `text`를 유지합니다.
 - **`caption`이 가장 작은 역할입니다.** 앱에서는 [iOS에서 11포인트, Mac에서 10포인트](https://developer.apple.com/design/human-interface-guidelines/typography)보다 작게 쓰지 마세요.
@@ -63,7 +63,7 @@
 
 **고정폭 서체는 주변 글보다 조금 작게 하세요.** 크기가 같으면 더 커 보여서 글보다 먼저 눈에 띕니다. 같은 크기라도 서체마다 실제로 보이는 크기가 다르고, 두 서체를 섞으면 [한쪽이 훨씬 커 보일 수 있습니다](https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/visually-stable-mixed-fonts). 다른 곳에서도 이렇게 합니다. GitHub는 줄 안의 코드를 [93%](https://github.com/primer/primitives/blob/main/src/tokens/functional/typography/typography.json5)로, 문서의 코드를 [85%](https://github.com/primer/css/blob/main/src/markdown/code.scss)로 씁니다.
 
-**크기는 습관이 아니라 두 서체를 비교해서 정하세요.** 다음은 이 지침이 정한 방법입니다.
+**크기는 습관이 아니라 두 서체를 비교해서 정하세요.** 방법은 다음과 같습니다.
 
 1. 같은 글을 같은 크기의 두 서체로 써 놓고, `x`의 높이와 줄의 길이를 비교합니다.
 2. 높이와 길이가 각각 몇 %에서 같아지는지 계산합니다. 둘 중 작은 값이 하한이고 100%가 상한입니다.
@@ -80,9 +80,9 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 
 일반적으로 쓰는 굵기는 세 가지입니다. 레귤러는 내용에, 강한 굵기(600)는 [눈에 띄어도 되는 몇 군데](hierarchy.md#강조-절제하기)에, 볼드(700)는 `title`에만 씁니다. 네 번째인 미디엄(500)은 [묶음의 작은 제목](hierarchy.md#묶음의-제목-고르기)에만 쓰며 토큰이 없습니다. `font-weight: 500`으로 쓰고, SwiftUI에서는 `.fontWeight(.medium)`으로 씁니다. 굵은 글자는 [필요한 곳에만 써야](https://atlassian.design/foundations/typography) 효과가 유지되고, [단계를 하나 더](https://developer.apple.com/design/human-interface-guidelines/typography) 만들 수 있습니다.
 
-**얼마나 굵게 할지는 선택입니다.** 아래 내용은 기본값입니다. 프로젝트에서 더 가벼운 제목처럼 다른 성격을 골랐다면 모든 화면에서 그대로 따르고, 이를 문제로 지적하지 않습니다. 무엇을 고르든 지킬 것이 있습니다. 화면을 흐리게 해서 보아도 제목과 이름이 먼저 보여야 하고, 서로 거의 구별되지 않는 굵기만으로 위계 단계를 나누면 안 됩니다. 이 지침에서 정한 규칙입니다.
+**얼마나 굵게 할지는 선택입니다.** 아래 내용은 기본값입니다. 프로젝트에서 더 가벼운 제목처럼 다른 성격을 골랐다면 모든 화면에서 그대로 따르고, 이를 문제로 지적하지 않습니다. 무엇을 고르든 지킬 것이 있습니다. 화면을 흐리게 해서 보아도 제목과 이름이 먼저 보여야 하고, 서로 거의 구별되지 않는 굵기만으로 위계 단계를 나누면 안 됩니다.
 
-**기본값에서 제목은 웹과 iOS 모두 [세미볼드나 볼드](https://fluent2.microsoft.design/typography)입니다.** 이 지침에서 정한 규칙입니다. Apple 플랫폼의 텍스트 스타일은 제목이 기본으로 레귤러이고, 스타일마다 더 굵은 형태가 따로 있습니다. 미디엄도 [읽기에는 문제가 없지만](https://developer.apple.com/design/human-interface-guidelines/typography) 토큰에는 없습니다. 국문에서는 영문에서보다 레귤러와 구별하기 어려우므로, 미디엄만으로 위계 단계를 나타내지 않습니다. 묶음의 작은 제목은 크기와 회색, 위쪽 여백으로도 구별됩니다. 서체에 세미볼드가 없으면 브라우저가 [그보다 한 단계 굵은 것](https://www.w3.org/TR/css-fonts-4/#font-style-matching)을 쓰므로 제목은 여전히 제목으로 보입니다.
+**기본값에서 제목은 웹과 iOS 모두 [세미볼드나 볼드](https://fluent2.microsoft.design/typography)입니다.** Apple 플랫폼의 텍스트 스타일은 제목이 기본으로 레귤러이고, 스타일마다 더 굵은 형태가 따로 있습니다. 미디엄도 [읽기에는 문제가 없지만](https://developer.apple.com/design/human-interface-guidelines/typography) 토큰에는 없습니다. 국문에서는 영문에서보다 레귤러와 구별하기 어려우므로, 미디엄만으로 위계 단계를 나타내지 않습니다. 묶음의 작은 제목은 크기와 회색, 위쪽 여백으로도 구별됩니다. 서체에 세미볼드가 없으면 브라우저가 [그보다 한 단계 굵은 것](https://www.w3.org/TR/css-fonts-4/#font-style-matching)을 쓰므로 제목은 여전히 제목으로 보입니다.
 
 **레귤러보다 가늘게 쓰지 마세요.** [가는 굵기](https://developer.apple.com/design/human-interface-guidelines/typography)는 작은 크기에서 잘 보이지 않으므로 피하세요. 레귤러부터 볼드까지의 굵기를 권합니다.
 
@@ -117,14 +117,14 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 | 제목, 행, 버튼 | 104~120% | 줄 수가 적고 [높이를 덜 차지합니다](https://developer.apple.com/design/human-interface-guidelines/typography) |
 | 문장과 캡션 | 140~160% | 눈이 [다음 줄을 찾아야](https://developer.apple.com/design/human-interface-guidelines/typography) 합니다 |
 
-이 범위는 이 지침에서 정한 규칙입니다. [제목은 1~1.35, 긴 글은 1.5 이상](https://designsystem.digital.gov/components/typography/)이라는 기준에 가깝습니다. 역할에는 범위 안에서 고른 값이 이미 들어 있습니다.
+[제목은 1~1.35, 긴 글은 1.5 이상](https://designsystem.digital.gov/components/typography/)이라는 기준에 가깝습니다. 역할에는 범위 안에서 고른 값이 이미 들어 있습니다.
 
 - **제목은 짧게 쓰세요.** 제목은 행간이 좁고, [세 줄부터는](https://developer.apple.com/design/human-interface-guidelines/typography) 좁은 행간을 피해야 합니다.
 - **행간 때문에 글 위아래에 생기는 공간은 간격이 아닙니다.** 어디서부터 재는지는 [레이아웃](layout.md#눈에-보이는-대로-재기)에서 설명합니다.
 
 ## 줄 길이와 줄바꿈
 
-**문장의 폭은 36em를 넘지 않게 하세요.** 토큰은 `measure`입니다. 한글로 50자쯤이며 글자 크기에 따라 함께 늘어납니다. `read`와 `body`에 쓰고, 목록과 입력란, 버튼은 [열](layout.md#좁은-화면과-넓은-화면)을 따릅니다. 이 값은 이 지침에서 정한 규칙입니다. 국문 웹 페이지로 한 [작은 실험](https://koreascience.or.kr/article/JAKO200310103403108.pdf)에서는 50자가 30자보다 조금 빨리 읽혔지만, 사람들은 30자를 더 좋아했습니다. 영문은 [45~90자](https://designsystem.digital.gov/components/typography/)가 좋습니다. WCAG의 가장 엄격한 수준에서는 [80자 이하](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)를, 한국어와 중국어, 일본어에서는 40자 이하를 요구합니다. 이 수준을 지켜야 하는 프로젝트에서는 `measure`를 더 작게 정합니다.
+**문장의 폭은 36em를 넘지 않게 하세요.** 토큰은 `measure`입니다. 한글로 50자쯤이며 글자 크기에 따라 함께 늘어납니다. `read`와 `body`에 쓰고, 목록과 입력란, 버튼은 [열](layout.md#좁은-화면과-넓은-화면)을 따릅니다. 국문 웹 페이지로 한 [작은 실험](https://koreascience.or.kr/article/JAKO200310103403108.pdf)에서는 50자가 30자보다 조금 빨리 읽혔지만, 사람들은 30자를 더 좋아했습니다. 영문은 [45~90자](https://designsystem.digital.gov/components/typography/)가 좋습니다. WCAG의 가장 엄격한 수준에서는 [80자 이하](https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation.html)를, 한국어와 중국어, 일본어에서는 40자 이하를 요구합니다. 이 수준을 지켜야 하는 프로젝트에서는 `measure`를 더 작게 정합니다.
 
 **줄이 어디서 바뀔지 정하세요.**
 
@@ -192,9 +192,9 @@ Apple 플랫폼의 서체도 이 방법으로 쟀습니다. 소문자의 높이�
 
 **macOS.** Mac에서는 Apple의 텍스트 스타일이 [Dynamic Type을 따르지 않고](https://developer.apple.com/design/human-interface-guidelines/typography) 크기도 더 작습니다. 본문은 13포인트입니다.
 
-**SwiftUI.** 강한 굵기는 `.fontWeight(.semibold)`이고, 강한 `label`은 `.headline`입니다. 문장의 행간은 [`.lineHeight(.multiple(factor:))`](https://developer.apple.com/documentation/swiftui/view/lineheight(_:))에 표의 값을 넣어 지정하며, 시스템 버전 26부터 쓸 수 있습니다. 그 전 버전에서는 텍스트 스타일의 행간을 그대로 씁니다. 직접 살펴본 한 앱에서는 늘어난 높이가 줄 아래에만 붙어서 말풍선과 버튼 안, 아이콘 옆의 글이 위로 치우쳤습니다. 공식 문서에는 없는 내용이므로 만들고 있는 앱의 화면을 캡처해 확인합니다. 같은 현상이 보이면 늘린 높이의 절반만큼 글을 아래로 내립니다. 이 값은 글자 크기에서 계산하고, 쓰는 곳마다 넣지 말고 역할에 한 번만 넣습니다. 이 지침에서 정한 규칙입니다. 시스템 `List`나 `Form`의 머리글은 원래 모양을 그대로 둡니다.
+**SwiftUI.** 강한 굵기는 `.fontWeight(.semibold)`이고, 강한 `label`은 `.headline`입니다. 문장의 행간은 [`.lineHeight(.multiple(factor:))`](https://developer.apple.com/documentation/swiftui/view/lineheight(_:))에 표의 값을 넣어 지정하며, 시스템 버전 26부터 쓸 수 있습니다. 그 전 버전에서는 텍스트 스타일의 행간을 그대로 씁니다. 직접 살펴본 한 앱에서는 늘어난 높이가 줄 아래에만 붙어서 말풍선과 버튼 안, 아이콘 옆의 글이 위로 치우쳤습니다. 공식 문서에는 없는 내용이므로 만들고 있는 앱의 화면을 캡처해 확인합니다. 같은 현상이 보이면 늘린 높이의 절반만큼 글을 아래로 내립니다. 이 값은 글자 크기에서 계산하고, 쓰는 곳마다 넣지 말고 역할에 한 번만 넣습니다. 시스템 `List`나 `Form`의 머리글은 원래 모양을 그대로 둡니다.
 
-**앱의 국문 줄바꿈.** 먼저 어절 안에서 줄이 바뀌는지 보세요. UIKit과 AppKit에는 이를 위한 줄바꿈 방식인 [`hangulWordPriority`](https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/hangulwordpriority)가 있고, 인터페이스의 글에는 이 방식을 권합니다. SwiftUI의 `Text`에서는 이런 설정을 찾지 못했습니다. 대신 도우미 함수 하나를 두어 어절의 글자 사이에 [단어 결합자](https://www.unicode.org/reports/tr14/)(U+2060)를 넣을 수 있습니다. 화면에 그리는 글에만 넣고, 복사하거나 검색하거나 소리로 듣는 글에는 넣지 않습니다. 긴 주소와 파일 이름은 제외합니다. 그러지 않으면 줄이 전혀 바뀌지 않습니다. 이 도우미 함수는 이 지침에서 정한 방법입니다.
+**앱의 국문 줄바꿈.** 먼저 어절 안에서 줄이 바뀌는지 보세요. UIKit과 AppKit에는 이를 위한 줄바꿈 방식인 [`hangulWordPriority`](https://developer.apple.com/documentation/uikit/nsparagraphstyle/linebreakstrategy-swift.struct/hangulwordpriority)가 있고, 인터페이스의 글에는 이 방식을 권합니다. SwiftUI의 `Text`에서는 이런 설정을 찾지 못했습니다. 대신 도우미 함수 하나를 두어 어절의 글자 사이에 [단어 결합자](https://www.unicode.org/reports/tr14/)(U+2060)를 넣을 수 있습니다. 화면에 그리는 글에만 넣고, 복사하거나 검색하거나 소리로 듣는 글에는 넣지 않습니다. 긴 주소와 파일 이름은 제외합니다. 그러지 않으면 줄이 전혀 바뀌지 않습니다.
 
 **웹.** 역할에는 `rem`을 쓰므로 브라우저에서 설정한 글자 크기를 따릅니다. 강한 굵기는 `var(--design-font-weight-strong)`입니다. `font`가 [굵기를 초기화하므로](https://developer.mozilla.org/en-US/docs/Web/CSS/font) 그 뒤에 쓰세요. 글이 들어가는 요소에는 높이를 고정하지 마세요. 200%에서 글이 잘리면 [WCAG 기준에 어긋납니다](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html).
 

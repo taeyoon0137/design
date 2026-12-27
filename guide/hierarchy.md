@@ -22,7 +22,7 @@ The [plan](planning.md) names the first, second and third answer. This chapter t
 
 **Give equal things an equal look.** Titles of one rank look the same. Things of one size and look seem [equally important and of one kind](https://www.nngroup.com/articles/gestalt-similarity/).
 
-**Make titles strong or bold.** This is a decision of this guide. The [roles](typography.md#specifications) hold the sizes and weights. Only [the quiet title of a group](#choose-the-title-of-a-group) steps back.
+**Make titles strong or bold.** The [roles](typography.md#specifications) hold the sizes and weights. Only [the quiet title of a group](#choose-the-title-of-a-group) steps back.
 
 **Keep the order when the text grows.** With larger text, the [ranks stay](https://developer.apple.com/design/human-interface-guidelines/typography) and the most important things stay near the top.
 
@@ -74,11 +74,11 @@ Where a document settles what leads:
 
 **What the title says, nothing below it needs to repeat.** Below `Unpaid`, a row leaves it out, in words and as a tag. The words of a task are an example: where the context makes their meaning clear, [use fewer](https://developer.apple.com/design/human-interface-guidelines/carekit#Tasks).
 
-**Put no second title below the title of the screen,** and no summary that looks like one. A count or a word such as `Overview` only repeats what the title and the rows say. [Layout](layout.md#keep-the-head-short) says what may stand there. This is a decision of this guide.
+**Put no second title below the title of the screen,** and no summary that looks like one. A count or a word such as `Overview` only repeats what the title and the rows say. [Layout](layout.md#keep-the-head-short) says what may stand there.
 
-**A title is not what makes a group.** This is a decision of this guide. [Layout](layout.md#decide-the-groups) decides the groups and their order.
+**A title is not what makes a group.** [Layout](layout.md#decide-the-groups) decides the groups and their order.
 
-**Then let it say something.** Titles are nouns, not sentences, which is a decision of this guide. Keep them [short](https://developer.apple.com/design/human-interface-guidelines/toolbars). Take the first row that fits:
+**Then let it say something.** Titles are nouns, not sentences. Keep them [short](https://developer.apple.com/design/human-interface-guidelines/toolbars). Take the first row that fits:
 
 | If | The title is | Example |
 | --- | --- | --- |
@@ -105,11 +105,9 @@ This is for groups of rows. Ask: *Do people look for the group first, or for a n
 
 **Check it with a real question,** such as *What is late?* or *Where is the note about taxes?* Answer it on the picture and notice what you read first, a title or a name. Then blur the picture: large titles appear before the names, quiet ones after them. If it is the other way around, take the other kind.
 
-This section is a decision of this guide.
-
 ## Rank facts that contain each other
 
-A month contains days, and a day contains times. So a month, a day and a time do not have the same rank, and neither do a country and its cities, or an order and its items. The four steps are a decision of this guide.
+A month contains days, and a day contains times. So a month, a day and a time do not have the same rank, and neither do a country and its cities, or an order and its items.
 
 1. **Say what contains the others once,** at the place that holds them all. If every row repeats it, people read the same words again and again to find the part that differs.
 2. **Let the place show the rank.** What belongs to a line above it is [indented](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy), and what belongs together stands [closer than what does not](layout.md#one-owner-for-each-distance). Size and weight only support this. A bigger word above a flat list is not a rank yet.
@@ -158,8 +156,6 @@ Do this on every screen, before you make anything larger or bolder. If all text 
 - **The same kind of fact has the same gray in every row.** Only what is done steps back, and then the whole row does, the name too.
 - **Then blur the screen,** or [squint](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) from a step away. The title, the groups and the names should appear in this order, with [quiet titles](#choose-the-title-of-a-group) after the names. If you see one even gray, too much is `text`.
 
-The table and these rules are a decision of this guide.
-
 ## Give each rank its look
 
 **First decide what takes `title`.** The role is made for one thing on a screen, or for one on each side of a split screen: the [largest text](https://www.nngroup.com/articles/principles-visual-design/) belongs to the most important thing. If a number is what people came for, such as what they spent this month or a temperature, the number is the `title` and the head of the screen. A count of the rows below it is not. Otherwise the title of the screen is, unless [nothing is lost without it](#let-each-title-do-a-job).
@@ -175,7 +171,7 @@ Then give every other text its look. The parts use the roles like this:
 | The name of a field | `caption` |
 | What only adds to a line, and the name above a single value or number | `caption` in step 15 |
 
-- **Text on one line has one size.** If a part of it matters less, such as the `6 seats` after the name of a room, make it paler or lighter, never smaller. Small text stands only on a line of its own, such as a remark or the name of a field. A [tag](controls.md#a-tag-is-not-a-button) has a ground, so it is a mark beside the row and not a part of the line. This is a decision of this guide.
+- **Text on one line has one size.** If a part of it matters less, such as the `6 seats` after the name of a room, make it paler or lighter, never smaller. Small text stands only on a line of its own, such as a remark or the name of a field. A [tag](controls.md#a-tag-is-not-a-button) has a ground, so it is a mark beside the row and not a part of the line.
 - **A title the table does not cover takes the role of the content right below it, in strong.** On [macOS](https://developer.apple.com/design/human-interface-guidelines/typography), too, a headline and body text differ only in weight. So the third level of an article is `read` in strong. On a time axis, where the content is a `caption`, the name of a lane is a strong `caption`.
 - **Rank a button by its style,** [not by its size](https://developer.apple.com/design/human-interface-guidelines/buttons). [Color](color.md#the-dark-button) says how many stand out.
 
@@ -185,7 +181,7 @@ Then give every other text its look. The parts use the roles like this:
 
 **Keep strong text for what people have to find without reading the rest.** Titles are strong anyway. Beside them, that may be the current choice, the main button or the person's own entry. What qualifies depends on the screen. Read only the strong words. If one that is not a title can turn regular and people still find what they came for, make it regular.
 
-**A warning keeps the size of the text around it.** A color and a symbol set it apart, not larger text. This is a decision of this guide. Its words [say it, too](https://developer.apple.com/design/human-interface-guidelines/color).
+**A warning keeps the size of the text around it.** A color and a symbol set it apart, not larger text. Its words [say it, too](https://developer.apple.com/design/human-interface-guidelines/color).
 
 **To lower a text:**
 
@@ -222,7 +218,7 @@ The names step back, and the number leads at its normal size.
 
 ## Balance symbols and words
 
-A symbol is a compact dark shape, so it can outrank its word. **Lower the color of the symbol until the word comes first, never its size.** This is a decision of this guide. Both keep [the same weight](https://developer.apple.com/design/human-interface-guidelines/icons). [Icons](icons.md#lower-the-color) has the rule, the steps and the exceptions.
+A symbol is a compact dark shape, so it can outrank its word. **Lower the color of the symbol until the word comes first, never its size.** Both keep [the same weight](https://developer.apple.com/design/human-interface-guidelines/icons). [Icons](icons.md#lower-the-color) has the rule, the steps and the exceptions.
 
 ## Example: a book in a library
 

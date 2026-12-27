@@ -2,7 +2,7 @@
 // The files stay here. Apple lets people use the symbols in pictures of apps for its platforms, not hand them on.
 import AppKit
 let kit = "kit/", box = 20.0, point = 14.0, scale = 32.0 // a symbol is drawn at 14 in a place of 20, so a circle looks as high as a capital with some air
-let filled = ["bell.fill", "book.fill", "bookmark.fill", "bubble.left.fill", "checkmark.circle.fill", "desktopcomputer", "doc.text.fill", "envelope.fill", "folder.fill", "forward.end.fill", "globe", "hand.thumbsup.circle.fill", "icloud.and.arrow.down.fill", "lock.fill", "person.2.fill", "photo.fill", "play.fill", "tablecells.fill", "trash.fill", "video.fill", "xmark.circle.fill"]
+let filled = ["bell.fill", "book.fill", "bookmark.fill", "bubble.left.fill", "checkmark.circle.fill", "clock.fill", "desktopcomputer", "doc.text.fill", "envelope.fill", "exclamationmark.circle.fill", "exclamationmark.triangle.fill", "folder.fill", "forward.end.fill", "globe", "hand.thumbsup.circle.fill", "icloud.and.arrow.down.fill", "lock.fill", "person.2.fill", "photo.fill", "play.fill", "tablecells.fill", "trash.fill", "video.fill", "xmark.circle.fill"]
 let strokes = ["arrow.up", "checkmark", "chevron.left", "chevron.right", "ellipsis", "magnifyingglass", "plus", "xmark"]
 
 func draw(_ name: String, _ weight: NSFont.Weight, _ size: Double, crop: Bool) -> (url: String, x: Double, y: Double, w: Double, h: Double) {

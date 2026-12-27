@@ -8,11 +8,11 @@ This chapter ends with a plan in words. It names the arrangement, but no size, c
 
 ## Best practices
 
-**Plan in words first.** A decision of this guide: planning a screen and styling it are two skills, so where people look and what they need to do is thought through on its own. Fill in [the plan](#specifications), its `Layout` line last, before you draw anything.
+**Plan in words first.** Planning a screen and styling it are two skills, so where people look and what they need to do is thought through on its own. Fill in [the plan](#specifications), its `Layout` line last, before you draw anything.
 
 **Describe the problem, not a solution.** [Write needs without naming a solution](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). "Pick a slot" already contains a grid. "Find a time between two other plans" leaves the layout open and says that the end matters too.
 
-**Plan beyond your own screens.** A decision of this guide: the experience begins where people reach for the app, not at its first screen, and the system and the device are part of it. Before the layout, answer the [questions for each device](devices.md#answer-these-before-the-layout).
+**Plan beyond your own screens.** The experience begins where people reach for the app, not at its first screen, and the system and the device are part of it. Before the layout, answer the [questions for each device](devices.md#answer-these-before-the-layout).
 
 **Keep what people need, and leave out the rest.** Show [only what is necessary](https://developer.apple.com/design/human-interface-guidelines/design-principles). Simple is not the same as minimal. [Every extra unit of information competes](https://www.nngroup.com/articles/ten-usability-heuristics/) with the ones that matter, so extra facts go. Needed ones stay: in a study of 900 real screens, [whether the target was there](https://jyx.jyu.fi/jyx/Record/jyx_123456789_101939) affected search time more than visual complexity did.
 
@@ -55,17 +55,17 @@ Write what people think, in their own words, one line for each thought. A journe
 5. **"What if I get it wrong?"** Answer the doubt before the button: what happens next, what it costs, until when it can be changed. People who know that they [can go back](https://developer.apple.com/design/human-interface-guidelines/design-principles#Agency) decide more freely.
 6. **"What exactly am I agreeing to?"** The button [names the result](writing.md#best-practices), with the values they chose.
 
-Not every screen has all six. A screen that people only read may end at the first. The order is a decision of this guide.
+Not every screen has all six. A screen that people only read may end at the first.
 
 **Choose a default in people's interest.** Defaults work: across [58 data sets](https://www.cambridge.org/core/product/identifier/S2398063X1800043X/type/journal_article), a preselected option was chosen clearly more often. That is a reason for care, because it also works against people. If the most expensive option is the default, [the product loses credibility](https://www.nngroup.com/articles/the-power-of-defaults/).
 
 **Keep choices together that depend on each other.** Steps are a problem when people have to [go back and forth between them](https://www.nngroup.com/articles/progressive-disclosure/). If the day decides which times are free, both stay in sight, and a change of one keeps the other wherever it can.
 
-**Never exchange what people chose.** A decision of this guide: if something else makes their choice impossible, show that it is gone and let them choose again. A default may change by itself, because nobody chose it.
+**Never exchange what people chose.** If something else makes their choice impossible, show that it is gone and let them choose again. A default may change by itself, because nobody chose it.
 
 **Match the time to the stakes.** What can be undone is decided in one look. What costs a lot or lasts long gets the facts to compare and [a chance to check](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html). Do not slow down the first or hurry the second.
 
-**Change the screen when the thought does not fit.** A decision of this guide: if people have to turn your options into their own question, the parts follow the data. Regroup them before you style anything. A better surface, line or color does not repair the wrong question.
+**Change the screen when the thought does not fit.** If people have to turn your options into their own question, the parts follow the data. Regroup them before you style anything. A better surface, line or color does not repair the wrong question.
 
 ### Weigh presses against information
 
@@ -73,7 +73,7 @@ The thoughts say what is on people's minds, not how much to show at once. That i
 
 So neither number is a goal. To save presses, a screen could show everything, and people would be [overwhelmed by long, cluttered menus](https://www.nngroup.com/articles/flat-vs-deep-hierarchy/). To look calm, it could hide everything, and people would have to open things only to find out. There is no right number of presses either: [no published study supports a limit of three](https://www.nngroup.com/articles/3-click-rule/). Look for the least effort in all.
 
-Not every press and not every item weighs the same. How the table and the steps below weigh them is a decision of this guide.
+Not every press and not every item weighs the same.
 
 | | Light | Heavy |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ List the questions people ask before they act, each with the fact that answers i
 - **What belongs together stays together.** [Group it with space, a background or a line](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy), as [Layout](layout.md#decide-the-groups) describes.
 - **The main action** follows what it depends on: Next or Continue works [once the required data is there](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices). On a phone, the [middle and the bottom are easiest to reach](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios#Best-practices).
 
-**Then write the path of one visit.** A decision of this guide: follow the eyes and the hand, beginning with the press that opens the app, such as an icon on the Home Screen or in the Dock, a file or a notification. [Onboarding](onboarding.md#start-at-the-icon) shows that opening. Write it in this form: *reads … → presses … → sees the answer at … → presses …*. If the eyes have to go back, change the order so that it follows [the order of reading](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy).
+**Then write the path of one visit.** Follow the eyes and the hand, beginning with the press that opens the app, such as an icon on the Home Screen or in the Dock, a file or a notification. [Onboarding](onboarding.md#start-at-the-icon) shows that opening. Write it in this form: *reads … → presses … → sees the answer at … → presses …*. If the eyes have to go back, change the order so that it follows [the order of reading](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy).
 
 - **Bad:** reads the plans → presses the monthly or yearly switch below them → goes back up to see the new prices.
 - **Good:** sees monthly or yearly with its value → reads the prices → presses the plan.
@@ -191,7 +191,7 @@ For each state that can happen, the plan says what happened, what is still there
 
 ### Know what holds a screen
 
-The same job has another structure in a browser, on a desktop and on a phone. A decision of this guide: the plan says what holds one screen, how several stand beside each other and what Back means. [Structure](structure.md#how-the-structures-differ) compares pages, windows and stacks.
+The same job has another structure in a browser, on a desktop and on a phone. The plan says what holds one screen, how several stand beside each other and what Back means. [Structure](structure.md#how-the-structures-differ) compares pages, windows and stacks.
 
 On the web, plan two more things:
 
@@ -202,7 +202,7 @@ On the web, plan two more things:
 
 ### Two devices in one job
 
-If a job needs two devices, such as a phone that is connected to a computer, plan both screens in one table, with a row for each moment: what each shows, and who does what. Otherwise each screen is right alone, and between them nobody knows where to look. This is a decision of this guide. [Onboarding](onboarding.md#when-two-devices-take-part) has the questions for each row, and [the scan case](cases/scan.md) is a full example. If a step depends on another person, plan [the message to that person](onboarding.md#when-someone-else-has-to-help), too.
+If a job needs two devices, such as a phone that is connected to a computer, plan both screens in one table, with a row for each moment: what each shows, and who does what. Otherwise each screen is right alone, and between them nobody knows where to look. [Onboarding](onboarding.md#when-two-devices-take-part) has the questions for each row, and [the scan case](cases/scan.md) is a full example. If a step depends on another person, plan [the message to that person](onboarding.md#when-someone-else-has-to-help), too.
 
 ### Choose the top level
 
@@ -258,8 +258,8 @@ A screen for subscriptions paid by card.
 
 Alternatives are for a choice that is still open. They help because they [explore different directions](https://www.nngroup.com/articles/parallel-and-iterative-design/).
 
-1. **Give each an idea of its own.** A decision of this guide: two with the same arrangement that differ only in the picture are one alternative.
-2. **Do not count a variation as new.** A decision of this guide: a variation of an earlier alternative is not another one.
+1. **Give each an idea of its own.** Two with the same arrangement that differ only in the picture are one alternative.
+2. **Do not count a variation as new.** A variation of an earlier alternative is not another one.
 3. **Make [three to five](https://www.nngroup.com/articles/parallel-and-iterative-design/), and keep them rough.** Wireframes are enough.
 4. **Look at existing solutions first,** and [say what sets yours apart](https://developer.apple.com/design/human-interface-guidelines/design-principles).
 5. **Join the best parts.** A design merged from four was [more usable than the best single one](https://www.nngroup.com/articles/parallel-and-iterative-design/).
