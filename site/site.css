@@ -11,22 +11,28 @@ html:not(.scripting) .scripted { display: none !important }
 @media (prefers-contrast: more) { #reading a:not(.list a, .panel a, .icon, .here, .main) { text-decoration-color: currentColor } }
 
 
+@media (width >= 40rem) {
+  body { --edge: clamp(var(--design-space-6), 5vw, var(--design-space-7)) }
+}
+
 /* ---------- The first page ---------- */
 
 /* The name, About and GitHub are one line of text in one size. */
-.site { display: flex; flex-wrap: wrap; container-type: inline-size; justify-content: space-between; width: 100%; max-width: var(--frame, 100%); margin-inline: auto; padding: max(var(--design-space-3), env(safe-area-inset-top)) var(--edge) 0; font: var(--design-type-label) }
+.site { display: flex; flex-flow: row nowrap; align-items: center; gap: 0; container-type: inline-size; justify-content: space-between; width: 100%; max-width: var(--frame, 100%); margin-inline: auto; padding: max(var(--design-space-3), env(safe-area-inset-top)) var(--edge) 0; font: var(--design-type-label) }
 .site nav { display: flex; margin-inline-start: auto; gap: var(--design-gap-item) }
-.site a { position: relative; display: inline-flex; align-items: center; min-height: var(--design-size-control); color: var(--design-muted); text-decoration: none; scale: var(--s); transition: --s var(--design-motion-press), color var(--design-motion-fade) }
+.site a { position: relative; display: inline-flex; align-items: center; min-height: var(--design-size-control); color: var(--design-muted); text-decoration: none; text-underline-offset: .2em; transition: color var(--design-motion-fade) }
 .site nav a { padding-inline: var(--design-space-2) }
 .site nav a:nth-last-child(2) { margin-inline-end: calc(-1 * var(--design-space-2)) }
-.site a:active { --s: var(--sized, var(--press)) }
 .site .name, .site a[aria-expanded="true"] { color: var(--design-text); font-weight: var(--design-font-weight-strong) }
-.site .name { max-width: 100%; overflow-wrap: anywhere }
-@container (width < 11rem) { .site .name i { display: inline-block } }
+.site .name { flex: 0 1 auto; min-width: 0; white-space: nowrap }
+.site .name > span { overflow: hidden; text-overflow: ellipsis }
+@container (width < 17rem) { .site .name .owner { display: none } }
 .site a[aria-expanded="true"] { font-weight: inherit }
 /* The slash of the font hangs below the line of the figures. `case` is the font's own form for capitals and figures. */
 .name i { color: light-dark(var(--design-gray-9), var(--design-gray-13)); font-style: normal; font-feature-settings: "case" }
-@media (hover: hover) { .site a:hover { color: var(--design-text) } }
+@media (hover: hover) {
+  .site a:hover, .site a:hover .swap > * { color: var(--design-text); text-decoration-line: underline }
+}
 .site .swap > :last-child { justify-self: end } .site .swap > :first-child { justify-self: end }
 
 /* Everything stands on one grid of four columns. The field belongs to the sentence above it. */
@@ -188,7 +194,7 @@ body > .home { width: 100%; flex: 1 0 auto }
 .here:focus-visible, .here.done { opacity: 1 }
 @media (hover: hover) { :is(h2, h3, h4, .rule):hover > .here { opacity: 1 } .here:hover { color: var(--design-text) } }
 @media (hover: none) { .here { display: none } }
-@media (56rem <= width < 60rem) { .read { overflow-x: clip; overflow-clip-margin: var(--design-space-5) } }
+@media (width < 60rem) { .read { overflow-x: clip } }
 li.rule::after, li > .rule::after { inset-inline-start: calc(-1 * var(--design-space-6)) }
 .read { isolation: isolate }
 

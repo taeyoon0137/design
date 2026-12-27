@@ -172,7 +172,11 @@
     let present = null, waiting = false, jumped = true // a link has led here, and the page can be too short to bring its section up
     const mark = () => {
       waiting = false
-      const end = innerHeight + scrollY >= root.scrollHeight - 4, now = end && scrollY > 0 ? heads.at(-1)?.id : heads.findLast(head => head.getBoundingClientRect().top < innerHeight * .28)?.id
+      // Use the same reading edge as a section link. Above the first section
+      // only the chapter itself is current, even in a very tall window.
+      const edge = parseFloat(getComputedStyle(root).scrollPaddingTop) + 1
+      const end = scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 4
+      const now = end ? heads.at(-1)?.id : heads.findLast(head => head.getBoundingClientRect().top <= edge)?.id
       const aimed = end && jumped && heads.find(head => head.id === location.hash.slice(1).split('--')[0])?.id
       if ((aimed || now) === present) return
       present = aimed || now
@@ -183,7 +187,7 @@
     for (const type of ['wheel', 'touchmove', 'keydown']) on(type, () => { jumped = false }, { passive: true })
     on('hashchange', () => { jumped = true; mark() })
     scan()
-    if (side) { on('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(mark) } }, { passive: true }); mark() }
+    if (side) { on('resize', mark); on('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(mark) } }, { passive: true }); mark() }
 
     // A rule that is gone leads to its section, and a section that is gone to the beginning.
     const aim = () => {

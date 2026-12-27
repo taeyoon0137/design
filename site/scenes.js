@@ -86,7 +86,11 @@
       let goal = null, late = 0
       const mark = () => {
         const part = goal?.isConnected && !goal.closest('[inert]') ? goal : $('.outline:not([inert]) .part[aria-current]', list)
-        if (part) { list.style.setProperty('--mark-at', `${part.offsetTop}px`); list.style.setProperty('--mark-tall', `${part.offsetHeight}px`) }
+        if (part) {
+          const box = part.getBoundingClientRect()
+          list.style.setProperty('--mark-at', `${box.top - list.getBoundingClientRect().top}px`)
+          list.style.setProperty('--mark-tall', `${box.height}px`)
+        }
         if (part && !list.classList.contains('marked')) list.offsetWidth // it appears in its place and does not travel there from the top
         list.classList.toggle('marked', !!part)
       }

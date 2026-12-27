@@ -462,7 +462,7 @@ const edition = (ko, first) => {
     }
   }
   const ways = kind => `<a data-guides href="${base_}/start-here">Guides</a><a${kind} href="${base_}/preview">Samples</a><a${kind} href="${base_}/agents">Agents</a>${github(kind)}`
-  const bar = home => `<header class="site" lang="en"><a class="name" href="${front}"><span>taeyoon0137<wbr><i>/</i>design</span></a><nav aria-label="Site"><a class="scripted" data-about href="${front}#about"${home ? ' aria-expanded="false"' : ''} aria-label="About"><span class="swap"><span>About</span><span>Close</span></span></a>${ways(' class="wide"')}<button class="icon others" type="button" aria-label="More" popovertarget="others">${symbol('s-more')}</button></nav><div popover id="others">${ways('')}</div></header>`
+  const bar = home => `<header class="site" lang="en"><a class="name" href="${front}"><span><span class="owner">taeyoon0137<i>/</i></span>design</span></a><nav aria-label="Site"><a class="scripted" data-about href="${front}#about"${home ? ' aria-expanded="false"' : ''} aria-label="About"><span class="swap"><span>About</span><span>Close</span></span></a>${ways(' class="wide"')}<button class="icon others" type="button" aria-label="More" popovertarget="others">${symbol('s-more')}</button></nav><div popover id="others">${ways('')}</div></header>`
   const chooser = `<div class="results" hidden></div><div class="names minor" id="names">${names(null, true)}</div>`
 
   const folder = ko ? 'ko/' : ''
