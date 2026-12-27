@@ -1,4 +1,25 @@
-// How the site answers. This file only watches: search, About and the present section work without it, and so does every page.
+// On entry, use the first language the browser and the guide share.
+// Keep a direct link to Korean and remember only a choice made on the site.
+{
+  const key = 'design-language'
+  const korean = document.querySelector('link[rel="alternate"][hreflang="ko"]')
+  if (korean && document.documentElement.lang === 'en' && !document.referrer.startsWith(`${location.origin}/`)) {
+    let language
+    try { language = localStorage.getItem(key) } catch {}
+    const languages = navigator.languages?.length ? navigator.languages : [navigator.language]
+    language ||= languages.map(tag => tag.toLowerCase().split('-')[0]).find(tag => tag === 'en' || tag === 'ko')
+    if (language === 'ko') location.replace(new URL(korean.href).pathname + location.search + location.hash)
+  }
+  addEventListener('click', event => {
+    const link = event.target.closest?.('[data-language]')
+    if (!link || event.defaultPrevented) return
+    link.search = location.search
+    link.hash = location.hash
+    try { localStorage.setItem(key, link.hreflang) } catch {}
+  })
+}
+
+// How the site answers. The rest only watches: search, About and the present section work without it, and so does every page.
 {
   const root = document.documentElement, $ = (one, within = document) => within.querySelector(one), $$ = (all, within = document) => [...within.querySelectorAll(all)]
   const wide = () => matchMedia('(width >= 56rem)').matches, plainly = event => !event.button && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey
@@ -19,14 +40,33 @@
       const groups = $$(title ? '.home .find, .home .names section, .home .names > .list, .foot' : '.home h1, .home header p, .shelf > section, .read > header > *, .read > :not(header), .foot').filter(group => { const box = group.getBoundingClientRect(); return box.height && box.top < innerHeight && box.bottom > 0 })
       const pause = Math.min(45, 360 / groups.length)
       groups.forEach((group, n) => { group.classList.add('comes'); group.style.setProperty('--turn', `${(title ? 160 : 0) + n * pause}ms`) })
-      Promise.allSettled(document.getAnimations().map(move => move.finished)).then(() => { root.classList.remove('arriving', 'arrives'); for (const group of groups) { group.classList.remove('comes'); group.style.removeProperty('--turn') } })
+      Promise.allSettled(document.getAnimations().filter(move => move.animationName === 'come').map(move => move.finished)).then(() => { root.classList.remove('arriving', 'arrives'); for (const group of groups) { group.classList.remove('comes'); group.style.removeProperty('--turn') } })
     }
     addEventListener('DOMContentLoaded', () => document.hidden ? document.addEventListener('visibilitychange', begin, { once: true }) : begin())
   }
 
-  // A page that comes back as it was shows its own chapter again.
-  addEventListener('pageshow', ({ persisted }) => { if (persisted) choosing(location.pathname) })
-  const choosing = path => { const side = $('.chapters .names'); if (side) for (const row of $$('a:not(.part)', side)) row.getAttribute('href') === path ? row.setAttribute('aria-current', 'true') : row.removeAttribute('aria-current') }
+  // Open the next outline while the previous one folds. Measure the destination
+  // without the outgoing rows so the selected chapter comes to rest below search.
+  window.unfold = (side, row, links) => {
+    for (const old of $$('.outline[inert]', side)) old.remove()
+    const previous = $('.outline', side), outline = document.createElement('div')
+    outline.className = 'list outline'
+    for (const link of links) { const part = link.cloneNode(true); part.className = 'part'; outline.append(part) }
+    row.after(outline)
+    const height = previous?.offsetHeight, next = outline.offsetHeight
+    const top = row.getBoundingClientRect().top - $('.head', side).getBoundingClientRect().bottom
+    const to = side.scrollTop + top - (previous?.compareDocumentPosition(row) & Node.DOCUMENT_POSITION_FOLLOWING ? height : 0)
+    if (reduced() || !row.offsetHeight) previous?.remove()
+    else {
+      const timing = pace('move')
+      if (previous) {
+        previous.inert = true
+        previous.animate({ height: [height + 'px', '0px'] }, timing).finished.then(() => previous.remove())
+      }
+      if (next) outline.animate({ height: ['0px', next + 'px'] }, timing)
+    }
+    if (row.offsetHeight) side.scrollTo({ top: to, behavior: reduced() ? 'instant' : 'smooth' })
+  }
 
   // On the same page, a picture of the window before and one of it afterwards
   const change = (kind, act) => {
@@ -38,14 +78,14 @@
   }
   window.blend = act => change('blend', act)
 
-  addEventListener('DOMContentLoaded', () => {
+  window.watchLists = () => {
     /* ---------- The list beside the text ---------- */
 
     const list = $('.chapters .names')
     if (list) {
       let goal = null, late = 0
       const mark = () => {
-        const part = goal ?? $('.part[aria-current]', list)
+        const part = goal?.isConnected && !goal.closest('[inert]') ? goal : $('.outline:not([inert]) .part[aria-current]', list)
         if (part) { list.style.setProperty('--mark-at', `${part.offsetTop}px`); list.style.setProperty('--mark-tall', `${part.offsetHeight}px`) }
         if (part && !list.classList.contains('marked')) list.offsetWidth // it appears in its place and does not travel there from the top
         list.classList.toggle('marked', !!part)
@@ -56,21 +96,7 @@
       new ResizeObserver(mark).observe(list)
       mark()
       requestAnimationFrame(() => requestAnimationFrame(() => { list.classList.add('moving'); list.parentElement.classList.add('moving') })) // what is there from the start does not travel
-      // The pressed chapter is the chosen one at once, while its page is on the way.
-      list.addEventListener('click', event => { const row = event.target.closest('a:not(.part)'); if (row && plainly(event)) choosing(row.getAttribute('href')) })
     }
-
-    /* ---------- To another place on the same page ---------- */
-
-    // A place in sight is reached by scrolling, so people see which way it is. Any other is there at once.
-    addEventListener('click', event => {
-      const link = event.target.closest('a[href*="#"]')
-      if (!link || !$('.read') || !plainly(event) || event.defaultPrevented || link.closest('dialog, .here') || link.pathname !== location.pathname || reduced()) return
-      const goal = document.getElementById(decodeURIComponent(link.hash.slice(1)))
-      if (!goal || Math.abs(goal.getBoundingClientRect().top) >= innerHeight * 1.1) return
-      root.style.scrollBehavior = 'smooth'
-      clearTimeout(root.scrolling); root.scrolling = setTimeout(() => { root.style.scrollBehavior = '' }, 100) // it has begun by then, and a wheel takes over
-    })
 
     /* ---------- Search ---------- */
 
@@ -103,10 +129,26 @@
       input.addEventListener('beforeinput', note)
       input.addEventListener('focus', note)
       // This runs before the browser draws what has changed.
-      new MutationObserver(arrange).observe(home, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] })
+      new MutationObserver(arrange).observe(results, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] })
     }
 
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    watchLists()
+    /* ---------- To another place on the same page ---------- */
+
+    // A place in sight is reached by scrolling, so people see which way it is. Any other is there at once.
+    addEventListener('click', event => {
+      const link = event.target.closest('a[href*="#"]')
+      if (!link || !$('.read') || !plainly(event) || event.defaultPrevented || link.closest('dialog, .here') || link.pathname !== location.pathname || reduced()) return
+      const goal = document.getElementById(decodeURIComponent(link.hash.slice(1)))
+      if (!goal || Math.abs(goal.getBoundingClientRect().top) >= innerHeight * 1.1) return
+      root.style.scrollBehavior = 'smooth'
+      clearTimeout(root.scrolling); root.scrolling = setTimeout(() => { root.style.scrollBehavior = '' }, 100) // it has begun by then, and a wheel takes over
+    })
+
     // A link that is pressed and pulled is let go, like every other control. Nobody drags the name of a chapter somewhere.
-    addEventListener('dragstart', event => { if (event.target.closest?.('.site a, .list > a, .panel > a, .here, .head > .name, a.main, .icon')) event.preventDefault() })
+    addEventListener('dragstart', event => { if (event.target.closest?.('.site a, .list > a, .panel > a, .here, a.main, .icon')) event.preventDefault() })
   })
 }

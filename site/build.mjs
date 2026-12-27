@@ -39,6 +39,9 @@ const site = 'https://design.taeyoon.xyz', repo = 'https://github.com/taeyoon013
 const notes = [], note = text => notes.push(text)
 const load = (...path) => readFileSync(join(root, ...path), 'utf8')
 
+const stamp = text => createHash('sha256').update(text).digest('hex').slice(0, 10)
+const favicon = `<link rel="icon" href="/icon.svg?v=${stamp(load('site/icon.svg'))}" sizes="any" type="image/svg+xml">`
+
 // dist/ is not in the repository, so a fresh checkout makes it first.
 if (!['tokens.css', 'controls.css', 'moves.js', 'tokens.json'].every(name => existsSync(join(root, 'dist', name)))) execFileSync('python3', [join(root, 'scripts/build.py')], { stdio: 'inherit' })
 
@@ -132,6 +135,8 @@ const edition = (ko, first) => {
   const png = path => { const data = readFileSync(join(root, path)); return [data.readUInt32BE(16), data.readUInt32BE(20)] }
   const hasPreview = name => existsSync(join(root, 'preview', name))
 
+  const sampleUrl = name => name === 'index.html' ? `${base_}/preview` : `/preview/${name.replace(/\.html$/, '')}`
+
   // Where a link of a document leads on the site. What the site does not have stays on GitHub.
   const lead = (href, file) => {
     const own = href.match(/^https:\/\/github\.com\/taeyoon0137\/design\/(?:blob|tree)\/main\/([^#]*)(#.*)?$/)
@@ -139,8 +144,9 @@ const edition = (ko, first) => {
     const [path, hash = ''] = own ? [own[1], own[2]] : href.startsWith('#') ? [file, href] : [posix.join(posix.dirname(file), href.split('#')[0]), href.includes('#') ? `#${href.split('#')[1]}` : '']
     const page = chapters.find(chapter => chapter.file === path.replace(/\/$/, ''))
     if (page) { const id = decodeURIComponent(hash.slice(1)); return (href.startsWith('#') ? '' : page.url) + (hash && page.english ? `#${page.english.get(id) ?? id}` : hash) }
-    if (/^preview\/?$/.test(path)) return `${base_}/preview/`
-    if (/^(preview|guide\/(?:ko\/)?figures|skills)\//.test(path) && existsSync(join(root, path))) return `/${path}${hash}`
+    if (/^preview\/?$/.test(path)) return `${base_}/preview`
+    if (path.startsWith('preview/') && hasPreview(path.slice(8))) return sampleUrl(path.slice(8)) + hash
+    if (/^(guide\/(?:ko\/)?figures|skills)\//.test(path) && existsSync(join(root, path))) return `/${path}${hash}`
     return `${repo}/blob/main/${path}${hash}`
   }
 
@@ -197,7 +203,7 @@ const edition = (ko, first) => {
       link({ href, tokens }) { const to = lead(href, file); links.push([url, to]); return `<a href="${escape(to)}">${this.parser.parseInline(tokens)}</a>` },
       codespan({ text }) {
         const code = `<code${/\s/.test(text) ? '' : ' class="one"'}>${escape(text)}</code>`, sample = text.match(/^(?:preview\/)?([a-z]+\.html)$/)
-        return sample && hasPreview(sample[1]) ? `<a href="/preview/${sample[1]}">${code}</a>` : code
+        return sample && hasPreview(sample[1]) ? `<a href="${sampleUrl(sample[1])}">${code}</a>` : code
       },
       code({ text, lang }) {
         const html = lang === 'text' ? escape(text) : colored(text, lang)
@@ -217,13 +223,13 @@ const edition = (ko, first) => {
         const heads = header.map(({ tokens }) => cell(tokens)), body = rows.map(row => row.map(({ tokens }) => cell(tokens)))
         const words = row => row.map(plain), longest = Math.max(...[heads, ...body].flatMap(row => words(row).map(wide_)))
         for (const row of body) say(TEXT, section?.name ?? page.title, at(), words(row).filter(Boolean).join(' – '))
-        const brief = heads.map((_, n) => n && Math.max(...body.map(row => wide_(plain(row[n]))), wide_(plain(heads[n]))) <= 24)
         const first = html => { const name = plain(html); return html === `<code class="one">${name}</code>` && tokenNames.has(name) ? `<a href="${base_}/tokens#${name}">${html}</a>` : html }
-        // Short values that people compare stay a table and scroll sideways. Rows of words become blocks where it is narrow.
         const short = heads.length > 2 && longest <= 24
+        const prose = heads.map((_, n) => body.some(row => wide_(plain(row[n])) > 40))
+        const field = (html, n) => n ? `<td${prose[n] ? ' class="prose"' : ''}>${html}</td>` : `<th scope="row">${first(html)}</th>`
         const table = `<table class="${short ? 'compare steps' : 'words'}" role="table"><thead role="rowgroup"><tr role="row">${heads.map(html => `<th scope="col" role="columnheader">${html}</th>`).join('')}</tr></thead><tbody role="rowgroup">${
-          body.map(row => `<tr role="row">${row.map((html, n) => n ? `<td role="cell"${brief[n] ? ' class="short"' : ''} data-head="${escape(plain(heads[n]))}">${html}</td>` : `<th scope="row" role="rowheader">${first(html)}</th>`).join('')}</tr>`).join('')}</tbody></table>`
-        return short ? `<div class="scroll" tabindex="0" role="group" aria-label="${escape(plain(heads.join(', ')))}">${table}</div>` : `<div class="cells c${Math.min(heads.length, 5)}">${table}</div>`
+          body.map(row => `<tr role="row">${row.map(field).join('')}</tr>`).join('')}</tbody></table>`
+        return short ? `<div class="scroll" tabindex="0" role="group" aria-label="${escape(plain(heads.join(', ')))}">${table}</div>` : `<div class="cells c${Math.min(heads.length, 5)}" role="group" aria-label="${escape(plain(heads.join(', ')))}">${table}</div>`
       },
     } })
 
@@ -336,13 +342,12 @@ const edition = (ko, first) => {
   /* ---------- The pages ---------- */
 
   const files = { '/dist/tokens.css': load('dist/tokens.css'), '/dist/controls.css': load('dist/controls.css'), '/dist/moves.js': load('dist/moves.js'), '/site.css': readFileSync(join(here, 'site.css'), 'utf8'), '/scenes.css': readFileSync(join(here, 'scenes.css'), 'utf8'), '/scenes.js': readFileSync(join(here, 'scenes.js'), 'utf8'), '/site.js': readFileSync(join(here, 'site.js'), 'utf8') }
-  const stamp = text => createHash('sha256').update(text).digest('hex').slice(0, 10)
   const asset = path => `${path}?v=${stamp(files[path])}`
 
   const field = `<div class="find scripted" role="search"><label class="search">${symbol('s-search')}<input type="search" aria-label="${t('Search the guide')}" placeholder="${t('Search')}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search"></label><p class="unseen" role="status"></p></div>`
   const results = '<div class="results" hidden></div>'
   const names = (page, minor) => listed.map(([name, pages]) => {
-    const rows = pages.map(entry => `<a href="${entry.url}"${entry === page ? ' aria-current="true"' : ''}><span>${escape(entry.title)}</span></a>${entry === page ? page.sections.filter(({ depth }) => depth === 2).map(({ id, name }) => `<a class="part" href="#${id}"><span>${escape(name)}</span></a>`).join('') : ''}`).join('')
+    const rows = pages.map(entry => `<a href="${entry.url}"${entry === page ? ' aria-current="true"' : ''}><span>${escape(entry.title)}</span></a>${entry === page ? '<div class="list outline">' + page.sections.filter(({ depth }) => depth === 2).map(({ id, name }) => `<a class="part" href="#${id}"><span>${escape(name)}</span></a>`).join('') + '</div>' : ''}`).join('')
     return minor ? `<section><h2>${name}</h2><div class="list">${rows}</div></section>` : `<div class="list">${rows}</div>`
   }).join('')
 
@@ -372,8 +377,8 @@ const edition = (ko, first) => {
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="taeyoon0137/design. ${t('Clean, restrained personal design guidelines tailored to each platform')}">
   <meta name="twitter:card" content="summary_large_image">` : '<meta name="robots" content="noindex">'}
-  <link rel="icon" href="/favicon.ico" sizes="32x32">
-  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32" media="(prefers-color-scheme: light)">
+  ${favicon}
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   ${raw ? `<link rel="alternate" type="text/markdown" href="${raw}" title="Markdown">\n` : ''}<style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto } }</style>
   <link rel="stylesheet" href="${asset('/dist/tokens.css')}">
@@ -391,25 +396,36 @@ const edition = (ko, first) => {
   const sheet = (id, title, inside) => `<dialog class="sheet" id="${id}" closedby="any" aria-labelledby="${id}-title"><div class="top"><h2 id="${id}-title" tabindex="-1" autofocus>${title}</h2><button class="icon" type="button" aria-label="${t('Close')}" commandfor="${id}" command="close">${symbol('s-close')}</button></div>${inside}</dialog>`
 
   // The year stands in LICENSE only.
-  const rights = url => `<div class="rights"><p>Copyrights ${load('LICENSE').match(/Copyright \(c\) (\d+)/)[1]} Taeyoon Lee. <a href="${repo}/blob/main/LICENSE">MIT License</a>.</p><span>${change(url)}<a href="${repo}">GitHub</a></span></div>`
+  const github = kind => `<a${kind} href="${repo}">GitHub<svg class="symbol out" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#s-out"/></svg></a>`
+  const rights = url => `<div class="rights"><p>Copyrights ${load('LICENSE').match(/Copyright \(c\) (\d+)/)[1]} Taeyoon Lee. <a href="${repo}/blob/main/LICENSE">MIT License</a>.</p><span>${change(url)}${github('')}</span></div>`
   const foot = url => `<footer class="foot">${rights(url)}</footer>`
+
+  const book = (page, article, sections) => `<main class="split book">
+  <nav class="chapters" aria-label="${t('Chapters')}"><div class="head">${field}</div>${results}<div class="names">${names(page)}</div></nav>
+  ${article}
+  </main>
+  ${sheet('sections', t('Sections'), `<nav class="list" aria-label="${t('Sections')}">${sections}</nav>`)}
+  ${sheet('finder', t('Search'), `${field}${results}<div class="names"></div>`)}`
 
   const chapterPage = page => {
     const next = order[order.indexOf(page) + 1], parts = page.sections.filter(({ depth }) => depth === 2)
-    return shell({
-      title: `Design – ${page.title}`, description: page.description, url: page.url, raw: page.file && `/${page.file}`, type: 'article', wait: 'beginning', // the names, their script and the title are there before the first picture, so they can travel to their places
-      body: `${skip}${sprite}
-  <main class="split book">
-  <nav class="chapters" aria-label="${t('Chapters')}"><div class="head"><a class="name" href="${front}"><span>taeyoon0137<i>/</i>design</span></a>${change(page.url)}${field}</div>${results}<div class="names">${names(page)}</div>${scripts}</nav>
-  <article class="read" id="reading" tabindex="-1">
-  <div class="top"><a class="icon" href="${front}" aria-label="${t('Back')}">${symbol('s-back')}</a><b><button type="button" commandfor="sections" command="show-modal" aria-label="${escape(t('{0}, sections', page.title))}"><span>${escape(page.title)}</span><span class="more"></span></button></b><button class="icon scripted" type="button" aria-label="${t('Search the guide')}" data-search>${symbol('s-search')}</button></div>
+    const sections = parts.map(({ id, name }) => `<a href="#${id}"><span>${escape(name)}</span></a>`).join('')
+    const navTitle = ko ? first.known.get(page.id).title : page.title
+    const article = `<article class="read" id="reading" tabindex="-1">
+  <div class="top"><a class="icon" href="${front}" aria-label="${t('Back')}">${symbol('s-back')}</a><b><button type="button" commandfor="sections" command="show-modal" lang="en" aria-label="${escape(navTitle)}, sections"><span>${escape(navTitle)}</span><span class="more"></span></button></b><button class="icon scripted" type="button" aria-label="${t('Search the guide')}" data-search>${symbol('s-search')}</button></div>
   <header id="beginning"><h1><span class="titled">${escape(page.title)}</span></h1>${page.lead}${page.head ?? ''}${parts.length ? `<div class="panel jump"><button type="button" commandfor="sections" command="show-modal"><span>${t('Sections')}</span></button></div>` : ''}</header>
   ${page.body}
-  <footer>${next ? `<nav class="panel" aria-label="${t('Next chapter')}"><a href="${next.url}" rel="next"><span><small class="beside">${t('Next')}</small> <span class="titled">${escape(next.title)}</span></span></a></nav>` : ''}${page.file ? `<p><a href="/${page.file}">${t('This page as Markdown')}</a></p>` : `<p><a href="/dist/tokens.json">${t('All tokens as JSON')}</a></p>`}${rights(page.url)}</footer>
-  </article>
-  </main>
-  ${sheet('sections', t('Sections'), `<nav class="list" aria-label="${t('Sections')}">${parts.map(({ id, name }) => `<a href="#${id}"><span>${escape(name)}</span></a>`).join('')}</nav>`)}
-  ${sheet('finder', t('Search'), `${field}${results}<div class="names"></div>`)}`,
+  <footer>${next ? `<nav class="panel" aria-label="${t('Next chapter')}"><a href="${next.url}" rel="next"><span><small class="beside">${t('Next')}</small> <span class="titled">${escape(next.title)}</span></span></a></nav>` : ''}${page.file ? `<p><a href="/${page.file}">${t('This page as Markdown')}</a></p>` : `<p><a href="/dist/tokens.json">${t('All tokens as JSON')}</a></p>`}</footer>
+  </article>`
+    const title = `Design – ${page.title}`, raw = page.file && `/${page.file}`
+    // A chapter link can keep the site bar, search and the chapter list in place.
+    out_[`${page.url.slice(1)}.json`] = JSON.stringify({ title, description: page.description, raw, other: other(page.url), article: spoken(article), sections: spoken(sections) })
+    return shell({
+      title, description: page.description, url: page.url, raw, type: 'article', wait: 'beginning', // the names, their script and the title are there before the first picture, so they can travel to their places
+      body: `${skip}${sprite}
+  ${bar(false)}
+  ${scripts}
+  ${book(page, article, sections)}${foot(page.url)}`,
     })
   }
 
@@ -445,17 +461,12 @@ const edition = (ko, first) => {
       page.body = `<h2 id="download">${t('Download')}</h2><div class="list">${handed.map(name => `<a href="/dist/${name}" download><span>${name}${uses[name] ? `<small>${escape(uses[name])}</small>` : ''}</span><span>${weight(name)}</span></a>`).join('')}</div>${changes.length ? `<p class="remark">${t('Newer than {0} on GitHub.', `<a href="${repo}/releases">${t('version {0}', version)}</a>`)}</p>` : ''}${page.body}`
     }
   }
-  const ways = kind => `<a data-guides href="${base_}/start-here">${t('Guides')}</a><a${kind} href="${base_}/preview/">${t('Samples')}</a><a${kind} href="${base_}/agents">${t('Agents')}</a><a${kind} href="${repo}">GitHub<svg class="symbol out" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#s-out"/></svg></a>`
-  const bar = (url, right = '') => `<header class="site"><a class="name" href="${front}"><span>taeyoon0137<i>/</i>design</span></a><nav aria-label="${t('Site')}">${right}${ways(' class="wide"')}${change(url).replace('<a', '<a class="wide"')}<button class="icon others" type="button" aria-label="${t('More')}" popovertarget="others">${symbol('s-more')}</button></nav><div popover id="others">${ways('')}${change(url)}</div></header>`
+  const ways = kind => `<a data-guides href="${base_}/start-here">Guides</a><a${kind} href="${base_}/preview">Samples</a><a${kind} href="${base_}/agents">Agents</a>${github(kind)}`
+  const bar = home => `<header class="site" lang="en"><a class="name" href="${front}"><span>taeyoon0137<wbr><i>/</i>design</span></a><nav aria-label="Site"><a class="scripted" data-about href="${front}#about"${home ? ' aria-expanded="false"' : ''} aria-label="About"><span class="swap"><span>About</span><span>Close</span></span></a>${ways(' class="wide"')}<button class="icon others" type="button" aria-label="More" popovertarget="others">${symbol('s-more')}</button></nav><div popover id="others">${ways('')}</div></header>`
   const chooser = `<div class="results" hidden></div><div class="names minor" id="names">${names(null, true)}</div>`
 
-  const pagesOut = {
-    'index.html': shell({
-      title: t('Design – Guide for personal and open-source projects'), description: summary, url: front, raw: `/${design.file}`, wait: 'names',
-      body: `${skip}${sprite}
-  ${bar(front, `<a class="scripted" href="#about" aria-expanded="false" aria-label="${t('About')}"><span class="swap"><span>${t('About')}</span><span>${t('Close')}</span></span></a>`)}
-  ${scripts}
-  <main class="home" id="reading" tabindex="-1">
+  const folder = ko ? 'ko/' : ''
+  const home = `<main class="home" id="reading" tabindex="-1">
   <div class="layers">
   <div class="layer">
   <header><h1>${t('Clean, restrained personal design guidelines tailored to each platform')}</h1>${field}</header>
@@ -463,11 +474,22 @@ const edition = (ko, first) => {
   </div>
   <section class="layer told" id="told" aria-label="${t('About')}" tabindex="-1" inert>${told}</section>
   </div>
-  </main>${foot(front)}` }),
+  </main>`
+  const landing = { title: t('Design – Guide for personal and open-source projects'), description: summary, url: front, raw: `/${design.file}` }
+  out_[`${folder}home.json`] = JSON.stringify({ ...landing, other: other(front), home: spoken(home) })
+  out_[`${folder}book.json`] = JSON.stringify({ book: spoken(book(null, '', '')) })
+
+  const pagesOut = {
+    'index.html': shell({
+      ...landing, wait: 'names',
+      body: `${skip}${sprite}
+  ${bar(true)}
+  ${scripts}
+  ${home}${foot(front)}` }),
     '404.html': shell({
       title: t('Design – Page not found'), description: t('Check the address, or find the page here.'), url: `${base_}/404`, index: false,
       body: `${skip}${sprite}
-  ${bar(front)}
+  ${bar(false)}
   ${scripts}
   <main class="home" id="reading" tabindex="-1"><header><div class="detail"><h1>${t('Page not found')}</h1><p>${t('Check the address, or find the page here.')}</p></div></header>${field}${chooser}</main>${foot(front)}` }),
   }
@@ -477,10 +499,10 @@ const edition = (ko, first) => {
   pagesOut['preview/index.html'] = shell({
     title: t('Design – Samples'), description: t('Finished web pages that run, with real text and all their states.'), url: `${base_}/preview`,
     body: `${skip}${sprite}
-  ${bar(`${base_}/preview`)}
+  ${bar(false)}
   ${scripts}
   <main class="home samples" id="reading" tabindex="-1"><header><div class="detail"><h1>${t('Samples')}</h1><p>${t('They run, and their words are Korean.')} <a href="${base_}/start-here#samples">${t('Where to start')}</a></p></div></header>
-  <div class="shelf">${shown.map(name => { const title = samples[name] ? t(samples[name]) : name.replace(/\.html$/, '').replace(/^./, first => first.toUpperCase()); return `<section><h2><a href="/preview/${name}">${title}</a></h2><iframe src="/preview/${name}" title="${t('{0}, a sample', title)}" loading="lazy" tabindex="-1"></iframe></section>` }).join('')}</div></main>${foot(`${base_}/preview`)}`,
+  <div class="shelf">${shown.map(name => { const title = samples[name] ? t(samples[name]) : name.replace(/\.html$/, '').replace(/^./, first => first.toUpperCase()); return `<section><h2><a href="${sampleUrl(name)}">${title}</a></h2><iframe src="${sampleUrl(name)}" title="${t('{0}, a sample', title)}" loading="lazy" tabindex="-1"></iframe></section>` }).join('')}</div></main>${foot(`${base_}/preview`)}`,
   })
   for (const page of order) pagesOut[`${page.id}.html`] = chapterPage(page)
   pages.set(front, new Set(['about', 'reading']))
@@ -491,7 +513,6 @@ const edition = (ko, first) => {
   const named = found.filter(([kind]) => kind !== TEXT)
   const index = JSON.stringify({ pages: kinds, found: named.map(entry) })
   const inside = JSON.stringify({ texts: named.map(([kind, name, , , text]) => kind === RULE && text !== name ? text : 0), found: found.filter(([kind]) => kind === TEXT).map(one => [...entry(one).slice(0, 4), one[4] === one[1] ? '' : one[4]]) })
-  const folder = ko ? 'ko/' : ''
   out_[`${folder}search.json`] = index
   out_[`${folder}search-text.json`] = inside
   for (const [name, html] of Object.entries(pagesOut)) out_[folder + name] = html.replace('INDEX', stamp(index)).replace('TEXT', stamp(inside))
@@ -514,7 +535,12 @@ cpSync(join(root, 'DESIGN.md'), join(out, 'DESIGN.md'))
 cpSync(join(root, 'DESIGN.ko.md'), join(out, 'DESIGN.ko.md'))
 for (const name of ['docs/agents.md', 'docs/ko/agents.md']) cpSync(join(root, name), join(out, name))
 cpSync(join(root, 'skills'), join(out, 'skills'), { recursive: true, filter: path => !/\/\.[^/]+$/.test(path) })
-cpSync(join(root, 'preview'), join(out, 'preview'), { recursive: true, filter: path => !/\/\.[^/]+$/.test(path) })
+// The gallery in each language already has the site navigation. Only copy the samples.
+for (const name of readdirSync(join(root, 'preview'))) {
+  if (name === 'index.html' || !/\.(js|html)$/.test(name)) continue
+  const source = load(`preview/${name}`)
+  writeFileSync(join(out, 'preview', name), name.endsWith('.html') ? source.replaceAll('href="index.html"', 'href="/preview"').replace('<meta charset="utf-8">', '<meta charset="utf-8">' + favicon) : source)
+}
 const list = ({ listed }) => listed.map(([name, pages]) => `## ${name}\n\n${pages.map(page => `- [${page.title}](${site}${page.file ? `/${page.file}` : '/dist/tokens.json'}): ${page.description}`).join('\n')}`).join('\n\n')
 writeFileSync(join(out, 'llms.txt'), `# Design\n\n> ${english.summary}\n\nEvery page is Markdown, too. Start with DESIGN.md: it says which chapter to read for a task. The same in Korean: ${site}/ko/llms.txt\n\n${list(english)}\n`)
 writeFileSync(join(out, 'ko/llms.txt'), `# Design\n\n> ${korean.summary}\n\n모든 페이지를 Markdown으로도 볼 수 있습니다. DESIGN.ko.md부터 읽으세요. 작업마다 읽을 장이 적혀 있습니다. English: ${site}/llms.txt\n\n${list(korean)}\n`)
@@ -530,10 +556,11 @@ const broken = []
 for (const [from, to] of links) {
   if (/^[a-z]+:/.test(to)) continue
   const [path, hash] = (to.startsWith('#') ? from + to : to).split('#'), ids = pages.get(path)
-  if (ids ? hash && !ids.has(hash) : !existsSync(join(out, path, path.endsWith('/') ? 'index.html' : ''))) broken.push(`${from}: ${to}`)
+  if (ids ? hash && !ids.has(hash) : !existsSync(join(out, path)) && !existsSync(join(out, `${path}.html`))) broken.push(`${from}: ${to}`)
 }
 for (const [name, html] of Object.entries(out_)) {
   if (!name.endsWith('.html')) continue
+  if (readFileSync(join(out, name), 'utf8') !== html) broken.push(`${name}: overwritten after generation`)
   for (const [, to] of html.matchAll(/(?:href|src|srcset)="(\/[^"#?]*)/g)) if (!pages.has(to) && to !== '/' && !existsSync(join(out, to, to.endsWith('/') ? 'index.html' : '')) && !existsSync(join(out, `${to}.html`)) && !existsSync(join(out, to, 'index.html'))) broken.push(`${name}: ${to}`)
   const ids = [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id), twice = ids.filter((id, n) => ids.indexOf(id) !== n)
   if (twice.length) broken.push(`${name}: the id ${twice[0]} is there twice`)

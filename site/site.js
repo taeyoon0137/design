@@ -9,14 +9,14 @@
     'Copied': '복사됨', 'Could not copy': '복사하지 못함', 'Could not copy.': '복사하지 못했습니다.', '{0} in light, {1} in dark': '라이트 {0}, 다크 {1}', 'Step {0}': '{0}단계',
   }[text] || text).replace(/\{(\d)\}/g, (_, n) => parts[n])
   const store = { get: key => { try { return JSON.parse(sessionStorage.getItem(key)) } catch { return null } }, set: (key, value) => { try { value === null ? sessionStorage.removeItem(key) : sessionStorage.setItem(key, JSON.stringify(value)) } catch {} } }
-  const wide = () => matchMedia('(width >= 56rem)').matches
+  const wide = () => matchMedia('(width >= 56rem) and (height >= 30rem)').matches
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, came = performance.getEntriesByType('navigation')[0]?.type
 
   /* ---------- Search ---------- */
 
   // The names come first and are searched at once. The text of the chapters follows.
   let guide = null, asking = null, reading = null
-  const load = address => fetch(address).then(answer => { if (!answer.ok) throw answer; return answer.json() }), entry = ([kind, name, page, hash, text]) => ({ kind, name, page, hash, text, low: even(name), all: even(text) })
+  const load = (address, signal) => fetch(address, { signal }).then(answer => { if (!answer.ok) throw answer; return answer.json() }), entry = ([kind, name, page, hash, text]) => ({ kind, name, page, hash, text, low: even(name), all: even(text) })
   const ask = () => asking ??= load(document.body.dataset.index).then(({ pages, found }) => { guide = { pages, found: found.map(entry), whole: false } }).catch(() => { asking = null; throw 0 })
   const askText = () => reading ??= Promise.all([load(document.body.dataset.text), ask()]).then(([{ texts, found }]) => {
     texts.forEach((text, n) => { if (text) { guide.found[n].text = text; guide.found[n].all = even(text) } })
@@ -132,37 +132,43 @@
     return { input, show, names, results }
   }
 
-  /* ---------- The chapters beside the text ---------- */
+  const mount = () => {
+    const events = new AbortController()
+    const on = (type, listen, options) => addEventListener(type, listen, { ...options, signal: events.signal })
+    /* ---------- The chapters beside the text ---------- */
 
-  const side = $('.chapters')
-  if (side) {
-    const finder = equip($('.find', side)), kept = store.get('search'), place = store.get('chapters'), row = $('[aria-current="true"]', side)
-    // The results stay beside the text for who opened one of them, and for who comes back to them. Any other way leads to the chapters.
-    const here = () => location.pathname + location.hash, open = kept?.text && (kept.to === here() || came === 'back_forward' && history.state?.search === kept.text)
-    const point = () => { for (const row of $$('a', finder.results)) row.getAttribute('href') === here() ? row.setAttribute('aria-current', 'true') : row.removeAttribute('aria-current') }
-    if (open) { finder.input.value = kept.text; finder.results.innerHTML = kept.html; finder.results.hidden = false; finder.names.hidden = true; point(); side.scrollTop = kept.top }
-    else {
-      store.set('search', null)
-      if (row) {
-        const from = place?.to === location.pathname ? place.at : null
-        if (from !== null) side.scrollTop = row.offsetTop - from; else if (place) side.scrollTop = place.top
-        const box = row.getBoundingClientRect(), high = $('.head', side).offsetHeight
-        if (box.top < high + 8 || box.bottom > innerHeight - 40) side.scrollTop = row.offsetTop - innerHeight / 3
+    const side = $('.chapters')
+    let refreshSearch
+    if (side) {
+      const finder = equip($('.find', side)), kept = store.get('search'), place = store.get('chapters'), row = $('[aria-current="true"]', side)
+      // The results stay beside the text for who opened one of them, and for who comes back to them. Any other way leads to the chapters.
+      const here = () => location.pathname + location.hash, open = kept?.text && (kept.to === here() || came === 'back_forward' && history.state?.search === kept.text)
+      const point = () => { for (const row of $$('a', finder.results)) row.getAttribute('href') === here() ? row.setAttribute('aria-current', 'true') : row.removeAttribute('aria-current') }
+      if (open) { finder.input.value = kept.text; finder.results.innerHTML = kept.html; finder.results.hidden = false; finder.names.hidden = true; point(); side.scrollTop = kept.top }
+      else {
+        store.set('search', null)
+        if (row) {
+          const from = place?.to === location.pathname ? place.at : null
+          if (from !== null) side.scrollTop = row.offsetTop - from; else if (place) side.scrollTop = place.top
+          const box = row.getBoundingClientRect(), high = $('.head', side).getBoundingClientRect().bottom
+          if (box.top < high + 8 || box.bottom > innerHeight - 40) side.scrollTop = row.offsetTop - innerHeight / 3
+        }
       }
+      finder.results.addEventListener('click', event => { const to = event.target.closest('a')?.getAttribute('href'); if (to) store.set('search', { text: finder.input.value.trim(), html: finder.results.innerHTML, to, top: side.scrollTop }) })
+      refreshSearch = () => { if (!finder.input.value) return; if (store.get('search')?.to === here()) point(); else if (document.activeElement !== finder.input) { finder.input.value = ''; finder.show(); store.set('search', null) } }
+      on('hashchange', refreshSearch)
+      side.addEventListener('click', event => { const to = event.target.closest('.names a:not(.part)'); if (to) store.set('chapters', { to: to.pathname, at: to.offsetTop - side.scrollTop, top: side.scrollTop }) })
+      on('pagehide', () => { const last = store.get('chapters'); store.set('chapters', { ...(last?.to && last.at !== undefined ? last : {}), top: side.scrollTop }) })
     }
-    finder.results.addEventListener('click', event => { const to = event.target.closest('a')?.getAttribute('href'); if (to) store.set('search', { text: finder.input.value.trim(), html: finder.results.innerHTML, to, top: side.scrollTop }) })
-    addEventListener('hashchange', () => { if (!finder.input.value) return; if (store.get('search')?.to === here()) point(); else if (document.activeElement !== finder.input) { finder.input.value = ''; finder.show(); store.set('search', null) } })
-    side.addEventListener('click', event => { const to = event.target.closest('.names a:not(.part)'); if (to) store.set('chapters', { to: to.pathname, at: to.offsetTop - side.scrollTop, top: side.scrollTop }) })
-    addEventListener('pagehide', () => { const last = store.get('chapters'); store.set('chapters', { ...(last?.to && last.at !== undefined ? last : {}), top: side.scrollTop }) })
-  }
-
-  /* ---------- When the page is there ---------- */
-
-  addEventListener('DOMContentLoaded', () => {
-    const text = $('#reading')
 
     // The section people read, beside the text and in the sheet
-    const parts = $$('.chapters .part, #sections a'), heads = $$('.read > h2[id]')
+    let parts, heads
+    const scan = () => {
+      parts = $$('.chapters .outline:not([inert]) .part, #sections a')
+      heads = $$('.read > h2[id]')
+      present = null
+      jumped = true
+    }
     let present = null, waiting = false, jumped = true // a link has led here, and the page can be too short to bring its section up
     const mark = () => {
       waiting = false
@@ -171,12 +177,13 @@
       if ((aimed || now) === present) return
       present = aimed || now
       for (const part of parts) part.hash.slice(1) === present ? part.setAttribute('aria-current', part.matches('.part') ? 'location' : 'true') : part.removeAttribute('aria-current')
-      const row = side && $('.part[aria-current]', side)
-      if (row && wide()) { const box = row.getBoundingClientRect(), high = $('.head', side).offsetHeight; if (box.top < high + 8) side.scrollTop -= high + 60 - box.top; else if (box.bottom > innerHeight - 24) side.scrollTop += box.bottom - innerHeight + 90 }
+      const row = side && $('.outline:not([inert]) .part[aria-current]', side)
+      if (row && wide()) { const box = row.getBoundingClientRect(), high = $('.head', side).getBoundingClientRect().bottom; if (box.top < high + 8) side.scrollTop -= high + 60 - box.top; else if (box.bottom > innerHeight - 24) side.scrollTop += box.bottom - innerHeight + 90 }
     }
-    for (const type of ['wheel', 'touchmove', 'keydown']) addEventListener(type, () => { jumped = false }, { passive: true })
-    addEventListener('hashchange', () => { jumped = true; mark() })
-    if (heads.length) { addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(mark) } }, { passive: true }); mark() }
+    for (const type of ['wheel', 'touchmove', 'keydown']) on(type, () => { jumped = false }, { passive: true })
+    on('hashchange', () => { jumped = true; mark() })
+    scan()
+    if (side) { on('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(mark) } }, { passive: true }); mark() }
 
     // A rule that is gone leads to its section, and a section that is gone to the beginning.
     const aim = () => {
@@ -186,7 +193,7 @@
       history.replaceState(history.state, '', document.getElementById(section) ? `#${section}` : location.pathname)
       document.getElementById(section)?.scrollIntoView()
     }
-    aim(); addEventListener('hashchange', aim)
+    aim(); on('hashchange', aim)
 
     // The sheets of a phone
     const sections = $('#sections'), finder = $('#finder')
@@ -197,9 +204,9 @@
     }
     if (finder) {
       drag(finder)
-      $('.names', finder).append(...$$('.chapters .names > .list').map(list => { const copy = list.cloneNode(true); for (const part of $$('.part', copy)) part.remove(); return copy }))
+      $('.names', finder).append(...$$('.chapters .names > .list').map(list => { const copy = list.cloneNode(true); $('.outline', copy)?.remove(); return copy }))
       const { input } = equip($('.find', finder))
-      $('[data-search]').addEventListener('click', () => { finder.showModal(); input.focus() })
+      on('click', event => { if (event.target.closest('[data-search]')) { finder.showModal(); input.focus() } })
       finder.addEventListener('click', event => { if (event.target.closest('a')) finder.close() })
     }
     const first = $('main.home .find')
@@ -210,17 +217,17 @@
       if (back && history.state?.search) { input.value = history.state.search; const place = scrollY; ask().then(() => { show(); scrollTo(0, place) }, () => show(true)) }
     }
     const field = () => { if (first) return $('input', first); if (side && wide()) return $('.find input', side); if (finder && !finder.open) finder.showModal(); return finder && $('input', finder) }
-    addEventListener('keydown', event => { if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey) { const input = field(); if (input) { event.preventDefault(); if (location.hash === '#about') history.back(); input.focus(); input.select() } } })
+    on('keydown', event => { if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey) && !event.shiftKey && !event.altKey) { const input = field(); if (input) { event.preventDefault(); if (location.hash === '#about') $('[data-about]').click(); input.focus(); input.select() } } })
 
     /* ---------- About ---------- */
 
-    const button = $('a[href="#about"][aria-expanded]')
+    const button = $('[data-about][aria-expanded]')
     if (button) {
       const [names, told] = $$('.home > .layers > *')
       const turn = (open, still) => {
         if (open === (button.getAttribute('aria-expanded') === 'true')) return
         button.setAttribute('aria-expanded', open)
-        button.setAttribute('aria-label', t(open ? 'Close' : 'About'))
+        button.setAttribute('aria-label', open ? 'Close' : 'About')
         if (open) { scrollTo(0, 0); root.classList.add('telling') } else root.classList.remove('telling')
         if (still) { names.inert = open; told.inert = !open } else {
           open ? giveWay(names, told) : giveWay(told, names, true)
@@ -234,12 +241,13 @@
         if (open && !still) told.focus({ preventScroll: true })
       }
       const close = () => { if (history.state?.about) history.back(); else { history.replaceState(null, '', base || '/'); turn(false) } }
-      button.addEventListener('click', event => {
+      on('click', event => {
+        if (!button.contains(event.target) || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
         event.preventDefault()
         if (location.hash === '#about') close(); else { history.pushState({ about: true }, '', '#about'); turn(true) }
       })
-      addEventListener('popstate', () => turn(location.hash === '#about'))
-      addEventListener('keydown', event => { if (event.key === 'Escape' && location.hash === '#about') { close(); button.focus({ focusVisible: false }) } })
+      on('popstate', () => turn(location.hash === '#about'))
+      on('keydown', event => { if (event.key === 'Escape' && location.hash === '#about') { close(); button.focus({ focusVisible: false }) } })
       told.addEventListener('click', event => { if (event.target === told && !getSelection().toString()) close() })
       if (location.hash === '#about') turn(true, true)
     }
@@ -247,7 +255,7 @@
     /* ---------- The other language ---------- */
 
     // The same section of the page in the other language, with nothing left over from the search in this one
-    for (const link of $$('[data-language]')) link.addEventListener('click', () => { store.set('search', null); link.hash = location.hash })
+    on('click', event => { if (event.target.closest('[data-language]')) store.set('search', null) })
 
     /* ---------- Copying ---------- */
 
@@ -256,7 +264,7 @@
     const copy = async (words, done) => {
       try { await navigator.clipboard.writeText(words); say.textContent = ''; requestAnimationFrame(() => { say.textContent = t('Copied') }); done(true) } catch { say.textContent = t('Could not copy.'); done(false) }
     }
-    addEventListener('click', event => {
+    on('click', event => {
       const here = event.target.closest('.here'), from = event.target.closest('[data-copy]')
       if (here) {
         const sign = $('span', here)
@@ -290,41 +298,148 @@
       }
     }
     const sizes = new ResizeObserver(all => show(all.map(one => one.target)))
-    for (const row of $$('.shots.row')) {
-      const way = $('div', row), [back, next] = $('.turn', row).children
-      const go = by => way.scrollBy({ left: by * (way.children[1].offsetLeft - way.children[0].offsetLeft), behavior: calm ? 'auto' : 'smooth' })
-      back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1))
-      way.addEventListener('scroll', () => show([way]), { passive: true }); sizes.observe(way)
-    }
-
-    /* ---------- Examples ---------- */
-
-    for (const play of $$('[data-play]')) play.addEventListener('click', () => $('.way', play.parentElement).classList.toggle('on'))
-    for (const choices of $$('.pick .choices')) choices.addEventListener('click', event => { const one = event.target.closest('button'); if (one) choose(one) })
-    for (const turn of $$('[data-focus]')) turn.addEventListener('click', () => {
-      const open = turn.getAttribute('aria-expanded') !== 'true', [line, told] = turn.previousElementSibling.children
-      turn.setAttribute('aria-expanded', open)
-      open ? giveWay(line, told) : giveWay(told, line, true)
-    })
-
-    /* ---------- Tokens ---------- */
-
-    const slider = $('[data-steps]')
-    if (slider) {
-      const all = JSON.parse(slider.dataset.steps), row = $('#gray-step'), set = () => root.dataset.designGray ?? 'blue'
-      const step = () => {
-        const n = +slider.value, [light, dark] = all[set() === 'neutral' ? '-neutral' : 'blue'][n - 1]
-        $('output', row).textContent = `gray-${n}`
-        for (const ramp of $$('.grays .ramp')) [...ramp.children].forEach((one, at) => one.classList.toggle('on', at === n - 1))
-        $('small', row).textContent = t('{0} in light, {1} in dark', light, dark)
-        for (const cell of $$('.cell', row)) cell.style.setProperty('--hue', `var(--design-gray-${n})`)
-        const button = $('[data-copy]', row); button.dataset.copy = `--design-gray-${n}`
-        slider.setAttribute('aria-valuetext', t('Step {0}', n))
+    const prepare = () => {
+      sizes.disconnect()
+      for (const row of $$('.shots.row')) {
+        const way = $('div', row), [back, next] = $('.turn', row).children
+        const go = by => way.scrollBy({ left: by * (way.children[1].offsetLeft - way.children[0].offsetLeft), behavior: calm ? 'auto' : 'smooth' })
+        back.addEventListener('click', () => go(-1)); next.addEventListener('click', () => go(1))
+        way.addEventListener('scroll', () => show([way]), { passive: true }); sizes.observe(way)
       }
-      slider.addEventListener('input', step)
-      for (const ramp of $$('.grays .ramp')) ramp.addEventListener('click', event => { slider.value = [...ramp.children].indexOf(event.target.closest('.ramp > i')) + 1; step() })
-      $('#grays').addEventListener('change', event => blend(() => { if (event.target.value === 'neutral') root.dataset.designGray = 'neutral'; else delete root.dataset.designGray; step() }))
-      step()
+
+      /* ---------- Examples ---------- */
+
+      for (const play of $$('[data-play]')) play.addEventListener('click', () => $('.way', play.parentElement).classList.toggle('on'))
+      for (const choices of $$('.pick .choices')) choices.addEventListener('click', event => { const one = event.target.closest('button'); if (one) choose(one) })
+      for (const turn of $$('[data-focus]')) turn.addEventListener('click', () => {
+        const open = turn.getAttribute('aria-expanded') !== 'true', [line, told] = turn.previousElementSibling.children
+        turn.setAttribute('aria-expanded', open)
+        open ? giveWay(line, told) : giveWay(told, line, true)
+      })
+
+      /* ---------- Tokens ---------- */
+
+      const slider = $('[data-steps]')
+      if (slider) {
+        const all = JSON.parse(slider.dataset.steps), row = $('#gray-step'), set = () => root.dataset.designGray ?? 'blue'
+        const step = () => {
+          const n = +slider.value, [light, dark] = all[set() === 'neutral' ? '-neutral' : 'blue'][n - 1]
+          $('output', row).textContent = `gray-${n}`
+          for (const ramp of $$('.grays .ramp')) [...ramp.children].forEach((one, at) => one.classList.toggle('on', at === n - 1))
+          $('small', row).textContent = t('{0} in light, {1} in dark', light, dark)
+          for (const cell of $$('.cell', row)) cell.style.setProperty('--hue', `var(--design-gray-${n})`)
+          const button = $('[data-copy]', row); button.dataset.copy = `--design-gray-${n}`
+          slider.setAttribute('aria-valuetext', t('Step {0}', n))
+        }
+        slider.addEventListener('input', step)
+        for (const ramp of $$('.grays .ramp')) ramp.addEventListener('click', event => { slider.value = [...ramp.children].indexOf(event.target.closest('.ramp > i')) + 1; step() })
+        $('#grays').addEventListener('change', event => blend(() => { if (event.target.value === 'neutral') root.dataset.designGray = 'neutral'; else delete root.dataset.designGray; step() }))
+        step()
+      }
     }
+    prepare()
+
+    return {
+      redraw(row, links) {
+        refreshSearch()
+        unfold(side, row, links)
+        prepare()
+        scan()
+      },
+      settle() { aim(); mark() },
+      remove() { events.abort(); sizes.disconnect(); say.remove() },
+    }
+  }
+
+  // A direct visit still works without scripts. Once here, load just the new
+  // text, and the chapter list only when coming from the front page.
+  const fragment = html => {
+    const template = document.createElement('template')
+    template.innerHTML = html
+    return template.content
+  }
+  const describe = (url, page) => {
+    document.title = page.title
+    for (const meta of $$('meta[name="description"], meta[property="og:description"]')) meta.content = page.description
+    $('meta[property="og:title"]').content = page.title
+    $('meta[property="og:type"]').content = page.home ? 'website' : 'article'
+    const canonical = $('link[rel="canonical"]')
+    canonical.pathname = url.pathname
+    $('meta[property="og:url"]').content = canonical.href
+    for (const link of $$('link[hreflang]')) link.pathname = (link.hreflang === 'ko') === korean ? url.pathname : page.other
+    $('.foot [data-language]').href = page.other
+    $('link[type="text/markdown"]')?.remove()
+    if (page.raw) document.head.append(Object.assign(document.createElement('link'), { rel: 'alternate', type: 'text/markdown', title: 'Markdown', href: page.raw }))
+  }
+
+  addEventListener('DOMContentLoaded', () => {
+    let screen = mount(), current = location.pathname
+    if (!window.navigation || !$('.book, #told')) return
+    const front = base || '/', chapters = new Set($$('.names a:not(.part)').map(row => row.pathname))
+    const change = (url, page, frame) => {
+      $('#others:popover-open')?.hidePopover()
+      const switching = !!(frame || page.home)
+      if (switching) {
+        screen.remove()
+        root.classList.remove('telling')
+        const about = $('[data-about]')
+        about.setAttribute('aria-label', 'About')
+        if (page.home) about.setAttribute('aria-expanded', 'false')
+        else about.removeAttribute('aria-expanded')
+        $('#sections')?.remove()
+        $('#finder')?.remove()
+        $('main').replaceWith(fragment(page.home || frame.book))
+      }
+      const main = $('main')
+      if (!page.home) {
+        const article = fragment(page.article).querySelector('article')
+        if (frame) main.append(article)
+        else $('#reading').replaceWith(article)
+        barTitle($('.top', article))
+        const nav = $('#sections nav')
+        nav.innerHTML = page.sections
+        let selected
+        for (const link of $$('.names a:not(.part)')) {
+          if (link.pathname === url.pathname) {
+            link.setAttribute('aria-current', 'true')
+            if (link.closest('.chapters')) selected = link
+          } else link.removeAttribute('aria-current')
+        }
+        if (frame) {
+          const outline = document.createElement('div')
+          outline.className = 'list outline'
+          outline.innerHTML = page.sections
+          for (const link of outline.children) link.className = 'part'
+          selected.after(outline)
+        } else screen.redraw(selected, nav.children)
+      }
+      if (switching) {
+        screen = mount()
+        watchLists()
+      }
+      describe(url, page)
+      current = url.pathname
+      if (!reduced()) (page.home ? main : $('#reading')).classList.add('opening')
+    }
+    navigation.addEventListener('navigate', event => {
+      const url = new URL(event.destination.url), home = url.pathname === front
+      if (event.navigationType === 'reload' || !event.canIntercept || event.downloadRequest != null || event.formData || url.origin !== location.origin) return
+      if (current === url.pathname || !home && !chapters.has(url.pathname)) return
+      event.intercept({ handler: async () => {
+        try {
+          const [page, frame] = await Promise.all([
+            load(home ? base + '/home.json' : url.pathname + '.json', event.signal),
+            current === front && load(base + '/book.json', event.signal),
+          ])
+          if (event.signal.aborted) return
+          delete root.dataset.designGray
+          change(url, page, frame)
+          event.scroll()
+          screen.settle()
+        } catch {
+          if (!event.signal.aborted) location.reload()
+        }
+      } })
+    })
   })
 }

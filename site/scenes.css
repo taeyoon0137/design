@@ -10,17 +10,6 @@
 .arrives :is(.site, .chapters) { animation: come .45s ease-out backwards }
 .arrives .comes { animation: come .45s ease-out var(--turn) backwards }
 
-/* The title of the group gets as dark as the names while people point into it, so they see where they are. */
-.home .names h2 { transition: color var(--design-motion-fade) }
-@media (hover: hover) { .home .names section:has(a:hover) h2 { color: var(--design-text) } }
-.home .names section:has(a:focus-visible) h2 { color: var(--design-text) }
-
-/* The end of the page goes with the rest when About opens, where the window shows it. About is as high as the window and would push it out. */
-@media (prefers-reduced-motion: no-preference) and (width >= 56rem) and (height >= 48rem) {
-  .foot { transition: opacity .2s ease-out, filter .2s ease-out, display .2s allow-discrete }
-  .telling .foot { opacity: 0; filter: blur(var(--design-blur-change)); translate: 0 -100% }
-}
-
 /* ---------- From one page to the next, and another gray ---------- */
 
 /* build.mjs allows the first in the page itself, because the browser asks before the last style sheet is there. With less motion there is none. */
@@ -34,7 +23,20 @@
 @keyframes come { from { opacity: 0; filter: blur(10px) } }
 ::view-transition-old(root) { animation: away .1s ease-out both }
 ::view-transition-new(root) { animation: come .2s ease-out .08s both }
-@media (width >= 56rem) { .book > .chapters { view-transition-name: chapters } }
+.site .name { view-transition-name: brand }
+.site nav { view-transition-name: menu }
+.rights > p { view-transition-name: copyright }
+.rights > span { view-transition-name: links }
+::view-transition-group(brand), ::view-transition-group(menu),
+::view-transition-group(copyright), ::view-transition-group(links) { animation-duration: .4s; animation-timing-function: cubic-bezier(.6, 0, .4, 1) }
+::view-transition-old(brand), ::view-transition-old(menu), ::view-transition-old(copyright), ::view-transition-old(links) { display: none }
+::view-transition-new(brand), ::view-transition-new(menu), ::view-transition-new(copyright), ::view-transition-new(links) { animation: none }
+@media (prefers-reduced-motion: no-preference) {
+  .site, .foot { transition: max-width .4s cubic-bezier(.6, 0, .4, 1) }
+  .opening { animation: open-chapter var(--design-motion-enter) }
+  @keyframes open-chapter { from { opacity: .4; filter: blur(var(--design-blur-change)) } }
+}
+@media (width >= 56rem) and (height >= 30rem) { .book > .chapters { view-transition-name: chapters } }
 ::view-transition-old(chapters) { display: none } ::view-transition-new(chapters) { animation: none }
 ::view-transition-old(chapters):only-child { display: block; animation: gone .1s ease-out both } ::view-transition-new(chapters):only-child { animation: come .2s ease-out .08s both }
 @keyframes gone { to { opacity: 0; filter: blur(10px) } }
