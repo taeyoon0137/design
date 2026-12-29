@@ -10,23 +10,23 @@ license: MIT
 
 Use this folder. Never search for another copy. For screen work use the steps, [common rules](#rules-for-every-screen) and matching files in `rules/` below. Reuse the same sections if already read in this version of DESIGN.md. A status, checklist or document alone calls for no screen work. A plan alone needs no build or capture. Start here for [questions](#questions), [reviews](#reviews) or [unfinished work](#returning-to-work).
 
-Guide ID `04e6dc1377e9`. Honor the project's pinned copy first. When the `design` MCP tools or the project's `design.pyz` show this same ID, they can read these same files. Use `find_rules` for a missing route, `read_card` for one full card, `read_reference` for a chapter, review or code and `find_tokens` for exact values. Pass this ID as `revision` when reading through MCP. On a mismatch or missing tool use this folder. Search hits are pointers. Read every applicable card and exception at its step. Follow all pages of a needed section. Never load a second copy of text already in view.
+Guide ID `7ee260acb615`. Honor the project's pinned copy first. When the `design` MCP tools or the project's `design.pyz` show this same ID, they can read these same files. Use `find_rules` for a missing route, `read_card` for one full card, `read_reference` for a chapter, review or code and `find_tokens` for exact values. Pass this ID as `revision` when reading through MCP. On a mismatch or missing tool use this folder. Search hits are pointers. Read every applicable card and exception at its step. Follow all pages of a needed section. Never load a second copy of text already in view.
 
 If `user-perspective` already settled the need, reuse that decision in step 1. Otherwise use the matching card when needed and resume here. Revisit the decision only if the goal, evidence or constraints change. Keep every required review.
 
 ## Work in this order
 
-1. **Before reading code, describe the usual visit in 2–3 sentences.** Where are people? What just happened? What are their hands doing? Give the first question, leading answer and next press. Mark additions “assumed” and gaps “unknown”. Use **user-perspective** for unclear needs.
+1. **Describe the most common visit in 2–3 sentences before reading code.** Include the setting, preceding event, use of hands, initial question, primary answer and next action. Label assumptions “assumed” and gaps “unknown”. Use **user-perspective** if the need is unclear.
 
-2. **Trace the way in and back.** Find the names, layouts and parts in use. Before editing, reuse matching [whole screens](review.md) or capture missing states.
+2. **Trace entry and return paths.** Identify existing names, layouts and components. Before editing, reuse matching [full-screen captures](review.md) and capture only missing states.
 
-3. **Plan paths with plan and its matches.** Before controls, trace each request, place, press, result, failure and return. Plan a test per outcome. Would another visit change the first answer? Compare open layouts with **better**. Choose before UI edits or handoff. Name a visible failure.
+3. **Plan each path using plan and related cards.** Before choosing controls, map each request to its location, action, result, failure and return. Specify a test per outcome. Check whether another goal changes the first answer. Compare open layouts with **better**. Choose before implementation or delegation and define a visible failure.
 
 4. **Build one path at a time with the requested content.** Check the full relevant section at each decision. Use a value only where its reason holds. Record why the rule or its closest exception applies. Link each rule to its part, test or picture.
 
 5. **[Check the whole screen](review.md) after each visible change.** Refresh changed web states. Group related app edits in one build. Try the paths and show pictures side by side. Plans and passing checks cannot prove quality.
 
-6. **Adapt for accessibility last, once everything else is perfect.** Layout changes can undo this work. In earlier steps defer only rules specific to assistive technology or accessibility settings such as large text. Log each with its source. Open **accessibility**, reread and apply every deferred rule. Repeat every path and picture comparison with enlarged text. Verify the usual view is unchanged.
+6. **Complete accessibility adaptations after the rest of the screen meets all criteria.** Layout changes can invalidate this work. Defer only rules specific to assistive technology or accessibility settings such as large text. Record each source. Open **accessibility**, reread and apply all deferred rules. Repeat every path and comparison with enlarged text. Verify the default view is unchanged.
 
 Keep the plan and links to the request, files and pictures in the work log. After each path and before stopping, record the goal, decision, reason, exception, evidence and open cases. Give the next test with its starting state, action and expected result.
 
@@ -106,10 +106,10 @@ Read matches in full with a tool, one at a time. Reuse current text in view. Che
 
 ## Rules for every screen
 
-- Let the visit decide the layout. Never copy a finished screen. All facts in good order are useless if people came for something else.
-- Make the first answer stand out by its place and the room around it. Keep the text at reading size. Align the content along a few edges. Leave the largest open space on one side. Never fill a page with a picture, large letters or gray.
+- Base the layout on the purpose of the visit. Never copy a finished screen. Even well-ordered information can miss the user’s goal.
+- Use placement and space to emphasize the primary answer. Keep text at reading size. Align content to a few shared edges and concentrate open space on one side. Never add images, oversized text or gray fills just to occupy space.
 - Show what people need to choose or compare. If space runs out, show all answers to the question that rules out the most options. Then show only the options that fit the chosen answer.
-- Keep each row or block to what people need now. Leave further details where they open the item. If the screen feels crowded, remove what nobody would miss. Never add a line, box or heading to solve crowding.
+- Limit each row or block to what the current task requires. Show details when the item opens. Reduce crowding by removing redundant content. Never add dividers, boxes or headings to solve crowding.
 - If groups still merge with the spacing on **page**, widen the gap between them. Check again by eye.
 - Keep a name closest to its own value. In a phone row with a button, put name and value at the start and the button at the end.
 - Make controls look different from what people only read. A [tag](https://github.com/taeyoon0137/design/blob/main/guide/controls.md#a-tag-is-not-a-button) describes a state with an adjective. It never acts as a button.

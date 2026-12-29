@@ -1,6 +1,6 @@
 # 에이전트
 
-프로젝트 폴더에서 두 스킬을 설치하세요. 압축을 풀기 전에 기존 설치를 확인하세요. 두 폴더는 같은 버전으로 유지하세요.
+압축을 풀기 전에 기존 설치 여부를 확인하세요. 프로젝트 폴더에서 두 스킬을 설치하고 같은 버전으로 유지하세요.
 
 ## 스킬 추가하기
 
@@ -31,7 +31,7 @@ codex mcp add design -- python3 -I "$PWD/design.pyz" mcp
 claude mcp add --scope user --transport stdio design -- python3 -I "$PWD/design.pyz" mcp
 ```
 
-명령줄에서도 인터넷 연결 없이 같은 도구 네 개를 쓸 수 있습니다. 한국어나 영어로 할 일을 찾고 해당하는 카드를 하나씩 끝까지 읽으세요. 카드는 영어로 썼습니다. 국문판과 영문판의 각 장에는 이유와 예외, 출처 링크가 있습니다. 경로는 `read_reference index`, 작업 순서는 `read_reference skill`로 확인하세요. 화면을 살펴보기 전에는 `read_reference review`를 읽으세요.
+명령줄 도구 네 개는 모두 오프라인에서 작동합니다. 한국어나 영어로 작업을 검색하고 해당 영문 카드를 끝까지 읽으세요. 각 장의 영문판과 국문판에 근거, 예외, 출처가 있습니다. 경로는 `read_reference index`, 작업 순서는 `read_reference skill`로 확인하세요. 화면을 검토하기 전에는 `read_reference review`를 읽으세요.
 
 ```sh
 python3 -I design.pyz find_rules 검색

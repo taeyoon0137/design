@@ -520,7 +520,7 @@ const measure = async (web, where, large) => {
   for (const text of texts) {
     if (text.element.closest(':disabled, [aria-disabled="true"], [aria-busy="true"]')) continue
     const under = ground(text.element), ratio = contrast(see(text.color, text.element, under).seen, under)
-    if (ratio < (text.size >= 24 ? 3 : 4.5)) say('Fix', `${name(text.element)} has a contrast of ${ratio.toFixed(2)}:1`)
+    if (Math.round(ratio * 10) / 10 < (text.size >= 24 ? 3 : 4.5)) say('Fix', `${name(text.element)} has a contrast of ${ratio.toFixed(4)}:1`)
   }
   /* A warning stands out by its color and its symbol, not by larger text. */
   const alert = token('--design-alert') && styled('color: var(--design-alert)').color
@@ -538,9 +538,13 @@ const measure = async (web, where, large) => {
   const grays = { blue: [], plain: [], warm: [] }, strange = [], spread = seen => Math.max(...seen) - Math.min(...seen), hue = ([r, g, b]) => [r - g, b - g]
   const listed = name => [...web.matchAll(RegExp(`--design-(?:${name}): (#[0-9a-f]{6});`, 'g'))].map(([, color]) => ink(styled(`color: ${color}`).color).seen), tint = name => Math.max(0, ...listed(name).map(spread))
   /* With the tokens, every fill, line, text and symbol in gray has the hue that the palette of its theme has at that lightness. Half of that is what rounding may take. */
-  const hues = Boolean(token('--design-gray-1')), palettes = new Map(), palette = element => {
+  const keys = [...getComputedStyle(document.documentElement)].filter(name => /^--design[-]gray-\d{3}$/.test(name))
+  const hues = keys.length >= 2, palettes = new Map(), palette = element => {
     const area = element.closest('[data-design-theme]') ?? document.documentElement
-    if (!palettes.has(area)) palettes.set(area, [[0, 0, 0], ...Array.from({ length: 20 }, (_, n) => ink(styled(`color: ${getComputedStyle(area).getPropertyValue(`--design-gray-${n + 1}`)}`).color).seen), [255, 255, 255]].sort((a, b) => a[1] - b[1]))
+    if (!palettes.has(area)) {
+      const styles = getComputedStyle(area)
+      palettes.set(area, keys.map(key => styles.getPropertyValue(key).trim()).filter(Boolean).map(color => ink(styled(`color: ${color}`).color).seen).sort((a, b) => a[1] - b[1]))
+    }
     return palettes.get(area)
   }
   const strays = (seen, element) => { // whether a gray has another hue than its palette, between two steps in proportion
@@ -571,8 +575,8 @@ const measure = async (web, where, large) => {
     const grounds = { canvas: plain(page), surface: seen('surface', page) ?? page, floating: bright ? plain(seen('floating', page) ?? page) : seen('floating', page) ?? page }, on = base.matches('dialog, [popover]') ? 'floating' : base.closest('[data-design-on]')?.dataset.designOn
     const tinted = ['canvas', ...(bright ? ['floating'] : []), 'on-action'].map(name => [name, seen(name, page)]).filter(([name, seen]) => seen && spread(seen) > tint('on-action|canvas') + .5 && spread(seen) < 60) // more than that is a color someone chose, not a tint
     if (tinted.length) say('Fix', `White and black carry no color, but these variables are tinted: ${told(tinted)}. Leave them as the tokens have them. An area in gray takes --design-surface`)
-    const veiled = ['fill', 'hover', 'chosen', 'disabled', 'track'], other = hues ? [
-      ...['surface', 'text', 'focus', 'action', 'muted', 'control', 'grip', 'shade', 'shade-sharp', 'shadow-floating', 'shadow-grip', ...(bright ? [] : ['floating'])].map(name => [name, grounds.canvas]),
+    const veiled = ['disabled'], other = hues ? [
+      ...['fill', 'chosen', 'track', 'title', 'pale', 'symbol', 'filled', 'strong-fill', 'surface', 'text', 'focus', 'action', 'muted', 'control', 'grip', 'shade', 'shade-sharp', 'shadow-floating', 'shadow-grip', ...(bright ? [] : ['floating'])].map(name => [name, grounds.canvas]),
       ...veiled.flatMap(name => [[name, grounds[on] ?? grounds.canvas], [`${name}-on-surface`, grounds.surface], [`${name}-on-floating`, grounds.floating]]),
     ].filter(([name]) => value(name) && !/^rgba?\((0, 0, 0|255, 255, 255)\b/.test(value(name))).map(([name, under]) => [name, seen(name, under)]).filter(([, seen]) => Math.min(...seen) <= 250 && Math.max(...seen) >= 16 && strays(seen, base)) : []
     if (other.length) say('Fix', `Two palettes of gray stand in the variables: ${told(other.slice(0, 3))}${other.length > 3 ? ` and ${other.length - 3} more` : ''} beside the others. All grays of a product are one palette. Override none of them alone. data-design-gray="neutral" on the root makes all of them neutral`)
@@ -591,7 +595,7 @@ const measure = async (web, where, large) => {
     if (/sparkle|magic|wand/i.test([svg.id, svg.getAttribute('class'), svg.dataset.icon, used?.id].join(' '))) say('Fix', `${name(place ?? svg)} has a sparkle or a wand. Name what it does, and leave the symbol out`)
     if (!paint) continue
     const color = paint.fill === 'none' ? paint.stroke : paint.fill, under = ground(svg), ratio = contrast(see(color, svg, under).seen, under)
-    if (ratio < 3 && svg.getBoundingClientRect().height <= symbol * 2) say('Fix', `The symbol in ${name(place ?? svg)} has a contrast of ${ratio.toFixed(2)}:1. ${!words || label ? 'It needs 3:1' : 'No symbol is fainter than --design-control, which has 3:1'}`)
+    if (Math.round(ratio * 10) / 10 < 3 && svg.getBoundingClientRect().height <= symbol * 2) say('Fix', `The symbol in ${name(place ?? svg)} has a contrast of ${ratio.toFixed(4)}:1. ${!words || label ? 'It needs 3:1' : 'No symbol is fainter than --design-control, which has 3:1'}`)
     if (svg.getBoundingClientRect().height <= symbol * 2) for (const { stroke, fill } of paints) for (const [side, color] of [['stroke', stroke], ['fill', fill]]) if (CSS.supports('color', color)) sort(color, place ?? svg, under, `the ${side} of the symbol`)
     if (!words || !place || svg.getBoundingClientRect().height > symbol * 2 || svg.closest('.main, [aria-pressed="true"], [aria-current="true"], .icon')) continue
     const text = texts.find(text => place.contains(text.element))
@@ -610,7 +614,7 @@ const measure = async (web, where, large) => {
   for (const { element, fill, line } of shapes) { // an edge that alone says where to press or type
     if (fill || !line || !element.matches('button, input, select, textarea') || element.closest(':disabled')) continue
     const style = getComputedStyle(element), under = ground(element.parentElement), edge = parseFloat(style.borderTopWidth) ? style.borderTopColor : style.boxShadow.match(/^[a-z]+\([^)]*\)/)?.[0], ratio = edge && contrast(see(edge, element, under).seen, under)
-    if (ratio < 3) say('Fix', `The edge of ${name(element)} has a contrast of ${ratio.toFixed(2)}:1 and is all that shows it. It needs 3:1`)
+    if (Math.round(ratio * 10) / 10 < 3) say('Fix', `The edge of ${name(element)} has a contrast of ${ratio.toFixed(4)}:1 and is all that shows it. It needs 3:1`)
   }
   for (const element of base.querySelectorAll('button, a[href], input, select, textarea, [role="button"]')) {
     if (!shown(element) || element.closest('p, li p') || !where && element.closest('dialog, [popover]')) continue

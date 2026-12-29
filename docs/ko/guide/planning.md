@@ -1,22 +1,22 @@
 # 화면 설계
 
-형태를 정하기 전에 사용자가 무엇을 하러 왔는지, 무엇을 알아야 하는지, 한 단계에서 다음 단계로 어떻게 넘어가는지부터 정합니다.
+화면을 구성하기 전에 사용자의 목표, 필요한 정보, 작업 순서를 정하세요.
 
-계획이 없으면 화면은 차분해 보여도 정작 사용자가 찾는 내용이 빠질 수 있습니다.
+계획 없이 구성한 화면은 단순해 보여도 필수 정보가 빠질 수 있습니다.
 
-이 장을 마치면 글로 쓴 계획이 나옵니다. 계획에는 배치의 이름만 적고 크기, 색, 컴포넌트는 적지 않습니다. 형태는 [레이아웃](layout.md#choose-an-arrangement)에서 정합니다.
+이 장 끝의 계획서에는 배치만 명시합니다. 크기, 색, 컴포넌트는 [레이아웃](layout.md#choose-an-arrangement) 단계에서 정합니다.
 
 ## 모범 사례
 
-**먼저 글로 계획하세요.** 화면을 계획하는 일과 꾸미는 일에는 서로 다른 능력이 필요하므로, 사용자가 어디를 보고 무엇을 해야 하는지는 따로 떼어 충분히 생각합니다. 무엇이든 그리기 전에 [계획](#specifications)을 채우고, `Layout` 줄은 맨 마지막에 쓰세요.
+**먼저 글로 계획하세요.** 시각적 표현을 정하기 전에 사용자의 시선과 필요한 행동을 검토하세요. 화면을 그리기 전에 [계획](#specifications)을 작성하고 `Layout`은 마지막에 채우세요.
 
-**해결책이 아니라 문제를 적으세요.** [필요한 것을 적을 때는 해결책을 말하지 않습니다](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). "시간 칸 고르기"에는 이미 격자가 들어 있습니다. "두 일정 사이에 낄 시간 찾기"라고 쓰면 레이아웃을 아직 정하지 않은 채로, 끝나는 시각도 중요하다는 점까지 알 수 있습니다.
+**문제를 구체적으로 쓰세요.** [해결 방법을 미리 정하지 마세요](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). “시간 칸 고르기”는 격자를 전제로 합니다. “두 일정 사이에 가능한 시간 찾기”는 배치를 열어 두면서 종료 시각도 중요하다는 점을 드러냅니다.
 
-**앱 화면 바깥까지 계획하세요.** 경험은 앱의 첫 화면이 아니라 사용자가 앱을 열려고 하는 곳에서 시작되며, 시스템과 기기도 그 일부입니다. 레이아웃을 정하기 전에 [기기별 질문](devices.md#answer-these-before-the-layout)에 답하세요.
+**기기와 시스템도 계획에 포함하세요.** 사용자 경험은 첫 화면이 나타나기 전, 앱을 열려는 순간부터 시작됩니다. 레이아웃을 정하기 전에 [기기별 질문](devices.md#answer-these-before-the-layout)에 답하세요.
 
-**필요한 것은 남기고 나머지는 빼세요.** [꼭 필요한 것만](https://developer.apple.com/design/human-interface-guidelines/design-principles) 보여 줍니다. 단순하게 만든다는 것이 최소한만 남긴다는 뜻은 아닙니다. [더 넣은 정보는 하나하나가 중요한 정보와 경쟁하므로](https://www.nngroup.com/articles/ten-usability-heuristics/) 없어도 되는 정보는 뺍니다. 필요한 정보는 남깁니다. 실제 화면 900개를 조사한 연구에서는 [찾는 대상이 화면에 있는지](https://jyx.jyu.fi/jyx/Record/jyx_123456789_101939)가 화면의 복잡함보다 찾는 시간에 더 큰 영향을 주었습니다.
+**필수 정보는 빠짐없이 보여 주세요.** [필요한 정보만](https://developer.apple.com/design/human-interface-guidelines/design-principles) 남기세요. [부가 정보가 많으면 정작 중요한 정보가 눈에 덜 띄지만](https://www.nngroup.com/articles/ten-usability-heuristics/) 필요한 내용까지 빼면 찾는 시간이 늘어날 수 있습니다. 실제 화면 900개를 조사한 연구에서 [찾는 대상이 화면에 있는지](https://jyx.jyu.fi/jyx/Record/jyx_123456789_101939)가 시각적 복잡성보다 검색 시간에 더 큰 영향을 미쳤습니다.
 
-**가정한 내용은 표시하세요.** 사용자에게 무엇이 필요한지에 관한 의견은 [조사로 확인하기 전까지 가정입니다](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). 요청에도 프로젝트에도 근거가 없는 답이라면 옆에 "가정"이라고 적으세요.
+**가정을 표시하세요.** 사용자에게 필요한 사항은 [조사로 확인하기 전까지 가정입니다](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). 요청이나 프로젝트에서 근거를 찾을 수 없는 답에는 “가정”이라고 표시하세요.
 
 ## 할 일 찾기
 
@@ -29,9 +29,9 @@
 
 ## 생각의 흐름 따라가기
 
-할 일은 사용자가 무엇을 원하는지 알려 줍니다. 하지만 화면이 열릴 때 무슨 생각을 하는지, 화면에서 어떻게 마음을 정하는지는 알려 주지 않습니다. 정보보다 이것을 먼저 계획하세요. 오래가는 디자인은 [사람이 생각하고 느끼고 세상을 대하는 방식](https://developer.apple.com/design/human-interface-guidelines/design-principles)에 바탕을 둡니다.
+목표만으로는 사용자가 화면을 열 때 무엇을 기대하고 어떻게 결정할지 알기 어렵습니다. 정보를 고르기 전에 두 가지를 먼저 검토하세요. 오래 쓰이는 디자인은 [사람이 생각하고 느끼고 세상과 상호작용하는 방식](https://developer.apple.com/design/human-interface-guidelines/design-principles)을 반영합니다.
 
-정보가 모두 있고 차분해 보이는 화면도 사용자를 불편하게 할 수 있습니다. 화면이 사용자의 결정이 아니라 데이터에 맞춰 나뉘어 있기 때문입니다. 날짜와 시간이 데이터에서는 서로 다른 두 값이지만, 퇴근길의 사용자에게는 "퇴근하고 가도 될까?"라는 질문 하나입니다.
+화면이 단순하고 정보가 충분해도 데이터 구조를 그대로 따르면 결정하기 어려울 수 있습니다. 날짜와 시각은 별도 항목이지만 퇴근길 사용자에게는 “퇴근하고 가도 될까?”라는 한 가지 질문입니다.
 
 ### 화면에 들어온 순간
 
@@ -46,7 +46,7 @@
 
 ### 첫 생각에서 결정까지
 
-사용자가 하는 생각을 사용자의 말로, 한 줄에 하나씩 적으세요. 여정 지도에도 단계마다 [생각, 질문, 동기, 필요한 정보](https://www.nngroup.com/articles/journey-mapping-101/)를 적습니다. 그런 다음 생각마다 화면에서 보여 줄 답을 정하세요.
+사용자의 생각을 사용자의 말로 한 줄에 하나씩 기록하세요. 여정 지도처럼 단계별로 [생각, 질문, 동기, 필요한 정보](https://www.nngroup.com/articles/journey-mapping-101/)를 정리하고 각각에 답할 화면 내용을 정하세요.
 
 1. **"제대로 찾아왔나?"** 제목과 첫 줄에서 사용자가 찾던 것을 보여 주어 답합니다. [현재 상태를 알아야 행동할 수 있습니다](https://www.nngroup.com/articles/two-ux-gulfs-evaluation-execution/).
 2. **"그냥 이걸로 하면 되나?"** 크게 중요하지 않은 선택이라면 사람들은 [이만하면 됐다 싶은 첫 선택지](https://www.nngroup.com/articles/satisficing/)를 고르고 넘어갑니다. 그러니 대부분에게 맞는 답이 하나 있다면 미리 골라 두세요. [적절한 기본값](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices)이 있으면 결정할 일이 줄어듭니다. 한 번만 보고도 좋다고 할 수 있도록 기본값을 완성된 답으로 보여 주세요.
@@ -55,36 +55,36 @@
 5. **"잘못 고르면 어떡하지?"** 버튼을 누르기 전에 걱정을 덜어 주세요. 다음에 무슨 일이 일어나는지, 비용은 얼마인지, 언제까지 바꿀 수 있는지 알려 주세요. [되돌릴 수 있다](https://developer.apple.com/design/human-interface-guidelines/design-principles#Agency)는 것을 알면 더 편하게 결정합니다.
 6. **"이걸 누르면 정확히 어떻게 되는 거지?"** 버튼에 사용자가 고른 값과 함께 [결과를 적으세요](writing.md#best-practices).
 
-모든 화면에 여섯 가지가 다 있는 것은 아닙니다. 읽기만 하는 화면은 첫 번째에서 끝날 수도 있습니다.
+화면마다 필요한 답은 다릅니다. 읽기 화면은 여섯 가지 중 첫 번째 답만 필요할 수 있습니다.
 
-**기본값은 사용자에게 이로운 것으로 고르세요.** 기본값은 효과가 있습니다. [데이터 세트 58개](https://www.cambridge.org/core/product/identifier/S2398063X1800043X/type/journal_article)를 종합한 결과, 미리 골라 둔 선택지는 뚜렷하게 더 많이 선택되었습니다. 사용자에게 해로운 쪽으로도 똑같이 효과가 있으므로 조심해야 합니다. 가장 비싼 선택지를 기본값으로 두면 [제품이 신뢰를 잃습니다](https://www.nngroup.com/articles/the-power-of-defaults/).
+**사용자에게 이로운 기본값을 선택하세요.** [데이터 세트 58개](https://www.cambridge.org/core/product/identifier/S2398063X1800043X/type/journal_article)를 종합한 결과, 미리 선택된 항목을 고르는 비율이 뚜렷하게 높았습니다. 사용자에게 불리한 기본값도 선택률이 높아질 수 있습니다. 가장 비싼 항목을 기본값으로 정하면 [제품의 신뢰도가 떨어집니다](https://www.nngroup.com/articles/the-power-of-defaults/).
 
-**서로 영향을 주는 선택은 함께 두세요.** 단계를 나누었을 때 [여러 단계를 오가야](https://www.nngroup.com/articles/progressive-disclosure/) 한다면 문제입니다. 날짜에 따라 가능한 시간이 달라진다면 둘 다 보이게 두고, 하나를 바꾸어도 다른 하나는 되도록 그대로 유지하세요.
+**서로 영향을 주는 선택지는 함께 배치하세요.** 단계를 분리하면 사용자가 [여러 단계를 오가야](https://www.nngroup.com/articles/progressive-disclosure/) 할 수 있습니다. 날짜에 따라 가능한 시간이 달라지면 두 항목을 함께 표시하고, 하나를 바꿔도 가능하면 다른 선택은 유지하세요.
 
-**사용자가 고른 것을 다른 것으로 바꾸지 마세요.** 다른 이유로 그 선택이 불가능해지면 더는 고를 수 없다고 보여 주고 다시 고르게 하세요. 기본값은 아무도 고른 것이 아니므로 저절로 바뀌어도 됩니다.
+**사용자의 선택을 임의로 바꾸지 마세요.** 선택한 항목을 더 이상 이용할 수 없으면 그 사실을 알리고 다시 선택하게 하세요. 사용자가 직접 선택하지 않은 기본값만 자동으로 변경할 수 있습니다.
 
-**결정의 무게에 맞게 시간을 주세요.** 되돌릴 수 있는 일은 한눈에 결정할 수 있게 하세요. 비용이 크거나 오래 영향을 주는 일에는 비교할 정보와 [확인할 기회](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html)를 주세요. 앞의 결정을 늦추지도, 뒤의 결정을 재촉하지도 마세요.
+**결정의 영향에 맞춰 검토 시간을 주세요.** 되돌릴 수 있는 일은 한눈에 결정하게 하세요. 비용이 크거나 영향이 오래가는 일은 결정을 재촉하지 말고 비교할 정보와 [확인할 기회](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html)를 제공하세요.
 
-**생각과 맞지 않으면 화면을 바꾸세요.** 사용자가 화면의 선택지를 자기 질문으로 바꾸어 생각해야 한다면, 화면이 데이터에 맞춰 나뉘어 있는 것입니다. 꾸미기 전에 묶음부터 다시 나누세요. 면이나 선, 색을 더 좋게 바꾸어도 잘못된 질문은 고쳐지지 않습니다.
+**사용자의 질문에 맞춰 선택지를 묶으세요.** 사용자가 원하는 답을 얻으려고 선택지를 재해석해야 한다면 화면이 데이터 구조를 따르고 있는지 확인하세요. 면이나 선, 색을 바꿔도 의미가 달라지지는 않으므로 시각적 표현을 정하기 전에 묶음을 다시 구성하세요.
 
 ### 누르는 수고와 정보량 견주기
 
-생각을 적어 보면 사용자가 무엇을 떠올리는지는 알 수 있지만, 한 번에 얼마나 보여 주어야 하는지는 알 수 없습니다. 여기서는 하나를 얻으면 하나를 잃습니다. 화면에 보이는 것에는 읽고 비교하는 수고가 듭니다. 숨긴 것에는 한 번 더 누르는 수고가 들고, 어디에 있는지 헤매고 기억하는 수고도 듭니다. 둘은 합쳐서 하나의 수고로 봅니다. 목표에 이르기까지 드는 [정신적 수고와 신체적 수고의 합](https://www.nngroup.com/articles/interaction-cost-definition/)입니다.
+사용자가 무엇을 고려하는지 파악한 뒤에는 한 번에 보여 줄 정보량을 정하세요. 보이는 항목은 읽고 비교해야 하고, 숨긴 항목은 위치를 찾아 열고 기억해야 합니다. 작업 전반에 드는 [정신적 부담과 신체적 부담을 함께](https://www.nngroup.com/articles/interaction-cost-definition/) 평가하세요.
 
-그러므로 어느 한쪽의 수를 줄이는 것이 목표는 아닙니다. 누르는 횟수를 줄이려고 모두 보여 주면 사용자는 [길고 어수선한 메뉴에 압도됩니다](https://www.nngroup.com/articles/flat-vs-deep-hierarchy/). 차분해 보이려고 모두 숨기면 무엇이 있는지 알아보려고 일일이 열어야 합니다. 누르는 횟수에도 정답은 없습니다. [세 번을 한도로 삼을 근거가 되는 연구는 발표된 적이 없습니다](https://www.nngroup.com/articles/3-click-rule/). 전체 수고가 가장 적은 쪽을 찾으세요.
+전체 수고를 줄이세요. 누르는 횟수를 줄이려고 모두 보여 주면 [메뉴가 길고 복잡해집니다](https://www.nngroup.com/articles/flat-vs-deep-hierarchy/). 단순하게 보이려고 모두 숨기면 내용을 확인하려고 일일이 열어야 합니다. 적정 횟수는 정해져 있지 않으며 [세 번으로 제한할 근거를 제시한 연구도 없습니다](https://www.nngroup.com/articles/3-click-rule/).
 
-누르는 일도, 보이는 항목도 수고가 다 같지는 않습니다.
+행동과 항목에 따라 필요한 수고가 다릅니다.
 
 | | 가벼움 | 무거움 |
 | --- | --- | --- |
 | **누르기** | 무엇이 나올지 알고 있고, 바로 나오며, 보고 있던 것이 그대로 남습니다 | 무엇이 있는지 알아보려고 누르거나, 기다려야 하거나, 가려진 것을 기억해야 합니다 |
 | **보이는 항목** | 날짜, 시간, 이름처럼 이미 아는 순서로 놓여 있어 원하는 것을 바로 찾습니다 | 하나를 읽고 이해해야 다음 것과 비교할 수 있습니다 |
 
-1. **사용자가 고르거나 비교하러 온 것부터 시작하세요.** 숨긴 것을 비교하려면 [기억하고 있어야](https://www.nngroup.com/articles/working-memory-external-memory/) 하므로 계속 보이게 두세요. 팝업 버튼은 [모든 선택지를 늘 볼 필요가 없을 때](https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons#Best-practices) 알맞습니다.
-2. **한눈에 보기에 너무 많다면 사용자가 나누어 생각하는 대로 나누세요.** 선택지를 가장 많이 걸러 내는 질문을 고르세요. 그 답은 모두 보여 주고, 다음 단계는 고른 답에 딸린 것만 보여 주세요. 오래 찾는 대신 가볍게 한 번 누르면 됩니다.
-3. **숨기기 전에 남은 것부터 가볍게 만드세요.** 고를 수 없는 것은 빼세요. 나머지는 이미 아는 순서로 놓고, 묶고, 기본값을 골라 두세요.
-4. **이번 방문에서 쓸 사람이 적은 것은 숨기세요.** [드물게 쓰는 선택지는 두 번째 단계에](https://www.nngroup.com/articles/progressive-disclosure/) 두고, 그 안에 무엇이 있는지 이름으로 알려 주세요.
-5. **있을 법한 방문을 따라가며 양쪽을 모두 적으세요.** 무엇을 누르는지와 무엇을 읽어야 하는지입니다. 평소의 방문, 원하는 것이 다른 방문, 처음 원한 것이 불가능한 방문을 하나씩 살펴보세요. 한 번 덜 누르게 했지만 읽을 것이 그 이상으로 늘었다면 되돌리세요. 반대의 경우도 마찬가지입니다.
+1. **선택하거나 비교할 항목을 먼저 표시하세요.** 숨긴 항목은 [기억해야 비교할 수 있으므로](https://www.nngroup.com/articles/working-memory-external-memory/) 계속 보이게 두세요. [모든 선택지를 항상 볼 필요가 없다면](https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons#Best-practices) 팝업 버튼을 쓰세요.
+2. **한눈에 보기 어렵다면 사용자의 기준에 따라 나누세요.** 선택지를 가장 많이 걸러 내는 질문부터 시작하세요. 답을 모두 보여 주고 다음 단계에서는 선택한 답에 해당하는 항목만 표시하세요. 한 번의 간단한 조작으로 검색 시간을 줄일 수 있습니다.
+3. **숨기기 전에 선택지를 정리하세요.** 선택할 수 없는 항목은 빼고 나머지는 익숙한 순서로 정렬한 뒤 묶음과 기본값을 정하세요.
+4. **이번 작업에 드물게 쓰는 항목은 나중에 보여 주세요.** [자주 쓰지 않는 선택지는 두 번째 단계에](https://www.nngroup.com/articles/progressive-disclosure/) 두고 내용을 알 수 있는 이름을 붙이세요.
+5. **상황별로 눌러야 할 항목과 읽어야 할 내용을 적으세요.** 일반적인 작업, 목적이 다른 경우, 첫 선택이 불가능한 경우를 확인하세요. 한 번 덜 누르는 이점보다 읽는 부담이 더 커지거나 그 반대라면 변경을 되돌리세요.
 
 수고의 크기는 [사용자에 따라 다르므로](https://www.nngroup.com/articles/interaction-cost-definition/) 알맞은 균형도 달라집니다. 화면이 작거나, 급하거나, 처음 온 경우에는 한 번에 보여 주는 양을 줄입니다. 창이 크거나 매일 같은 일을 하는 사용자라면 한 번에 더 많이 볼 수 있고, 한 번 더 누르는 일도 번거롭게 느낍니다.
 
@@ -107,7 +107,7 @@
 
 ## 질문을 정보로 바꾸기
 
-사용자가 행동하기 전에 하는 질문을 나열하고, 질문마다 답이 되는 정보를 적으세요. 그런 다음 분류하세요. [가장 중요한 것을 먼저 보여 주고 나머지는 차례로 드러내세요](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy).
+행동 전에 떠올릴 질문과 답이 되는 정보를 짝지어 중요도순으로 정리하세요. [가장 중요한 정보부터 보여 주고 나머지는 차례로 공개하세요](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy).
 
 | 정보의 종류 | 둘 곳 |
 | --- | --- |
@@ -123,7 +123,7 @@
 
 ## 답의 순서 정하기
 
-**첫 번째 답**은 가장 많은 방문에서 묻는 질문의 답입니다. 사람들은 위에서 아래로, 시작 쪽에서 끝 쪽으로 읽으므로 [위쪽의 시작 쪽](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy) 가까이에 놓으세요. [가장 작은 레이아웃과 가장 큰 레이아웃](https://developer.apple.com/design/human-interface-guidelines/layout#Adaptability)에서 확인하세요. 그런 다음 두 번째와 세 번째를 정하세요.
+**첫 번째 답**은 가장 흔한 방문 목적에 맞추세요. 읽는 순서에 따라 [화면 상단의 시작 쪽](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy)에 배치하세요. [가장 작고 큰 레이아웃](https://developer.apple.com/design/human-interface-guidelines/layout#Adaptability)에서 확인한 뒤 두 번째와 세 번째 답을 정하세요.
 
 - **사진이나 문서처럼 콘텐츠가 곧 답이라면** 콘텐츠에 자리를 내주세요. 보는 동안에는 [바가 물러나도 됩니다](https://developer.apple.com/design/human-interface-guidelines/going-full-screen#Best-practices).
 - **다시 돌아온 사용자는 멈춘 곳으로 데려가세요.** [스크롤 위치도 되살립니다](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices).
@@ -142,7 +142,7 @@
 
 ## 동작마다 계획하기
 
-누를 수 있는 것마다 한 줄씩 적으세요. *누르기 전에 알려 주는 것 → 일어나는 일 → 잘되었는지 보이는 곳 → 되돌리는 방법과, 되돌린 것이 보이는 곳*
+누를 수 있는 요소마다 한 줄씩 적으세요. *누르기 전 단서 → 결과 → 성공 여부를 확인할 위치 → 되돌리는 방법과 결과를 확인할 위치*
 
 **누르기 전.** 누르거나 입력할 수 있다는 것을 알려 주는 [표시](controls.md#best-practices)를 적습니다. [모바일 화면을 조사한 연구](https://arxiv.org/abs/1902.11247)에서 사람들은 누를 수 없는 것의 39%를 누를 수 있다고 여겼습니다.
 
@@ -164,7 +164,7 @@
 
 ## 상태 계획하기
 
-생길 수 있는 상태마다 무슨 일이 있었는지, 무엇이 남아 있는지, 지금 무엇을 할 수 있는지 계획에 적습니다. 오류 메시지도 마찬가지입니다. [무슨 일이 있었고 어떻게 해결하는지 알리고, 입력한 내용은 모두 남깁니다](https://design-system.service.gov.uk/components/error-message/).
+상태별로 발생한 일, 이용 가능한 항목, 다음에 할 수 있는 일을 기록하세요. 오류가 발생하면 [원인과 해결 방법을 설명하고 입력한 내용을 모두 유지하세요](https://design-system.service.gov.uk/components/error-message/).
 
 | 상태 | 정할 것 |
 | --- | --- |
@@ -200,7 +200,7 @@
 
 ### 한 가지 일에 기기 두 대
 
-휴대폰을 컴퓨터에 연결할 때처럼 한 가지 일에 기기 두 대가 필요하다면 두 화면을 표 하나에 계획하세요. 순간마다 행을 하나씩 두고, 각 기기가 무엇을 보여 주는지와 누가 무엇을 하는지 적습니다. 그러지 않으면 화면 하나하나는 맞아도 두 화면 사이에서 어디를 보아야 할지 알 수 없습니다. 행마다 답할 질문은 [온보딩](onboarding.md#when-two-devices-take-part)에 있고, 전체 예는 [스캔 사례](cases/scan.md)에 있습니다. 다른 사람이 해 주어야 하는 단계가 있다면 [그 사람에게 보내는 메시지](onboarding.md#when-someone-else-has-to-help)도 계획하세요.
+휴대폰과 컴퓨터를 연결할 때처럼 두 기기를 함께 쓰는 작업은 화면 두 개를 표 하나에 정리하세요. 시점별로 행을 나눠 각 기기에 표시할 내용과 누가 무엇을 할지 적으세요. 화면마다 문제가 없어도 어느 쪽을 봐야 할지 헷갈릴 수 있습니다. 행별 질문은 [온보딩](onboarding.md#when-two-devices-take-part), 전체 예는 [스캔 사례](cases/scan.md)를 참고하세요. 다른 사람이 행동해야 한다면 [그 사람에게 보낼 메시지](onboarding.md#when-someone-else-has-to-help)도 계획하세요.
 
 ### 최상위 단계 정하기
 
@@ -254,7 +254,7 @@
 
 ## 대안 제시하기
 
-대안은 아직 정하지 않은 선택을 위한 것입니다. [서로 다른 방향을 살펴볼 수 있어서](https://www.nngroup.com/articles/parallel-and-iterative-design/) 도움이 됩니다.
+아직 결정하지 않은 사항은 대안을 비교해 [서로 다른 방향을 검토하세요](https://www.nngroup.com/articles/parallel-and-iterative-design/).
 
 1. **대안마다 고유한 아이디어를 담으세요.** 배치가 같고 그림만 다른 두 안은 하나의 대안입니다.
 2. **변형을 새 대안으로 세지 마세요.** 앞의 대안을 조금 바꾼 것은 또 하나의 대안이 아닙니다.
@@ -266,7 +266,7 @@
 
 ## 계획 시험하기
 
-1. 할 일마다 한 단계씩 따라가 보세요. 단계마다 [인지적 워크스루](https://www.nngroup.com/articles/cognitive-walkthroughs/)의 네 가지 질문에 답합니다. 사용자가 이 일을 하려고 할까요? 할 수 있다는 것을 알아챌까요? 그 동작이 원하는 것과 이어진다고 생각할까요? 한 걸음 나아갔다는 것을 알 수 있을까요?
+1. 작업별로 단계를 따라가며 [인지적 워크스루](https://www.nngroup.com/articles/cognitive-walkthroughs/)의 네 가지 질문에 답하세요. 사용자가 이 행동을 시도할까요? 가능하다는 점을 알아챌까요? 목적에 맞는 행동임을 알까요? 진행 상황을 확인할 수 있을까요?
 2. 필요한 정보가 어디에 있는지 하나씩 짚어 보세요.
 3. [가장 작은 레이아웃과 가장 큰 레이아웃](https://developer.apple.com/design/human-interface-guidelines/layout#Adaptability), 가장 긴 언어, 가장 큰 글자로 되풀이하세요. 레이아웃이 좁아져도 [정보와 기능은 하나도 빠지지 않아야 합니다](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
 
@@ -278,7 +278,7 @@
 
 ## 사양
 
-계획은 다음 형식으로 씁니다. 요청한 사람이 바란 결과가 [마지막에 확인할 목록](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories)이 되므로 요청부터 적습니다.
+다음 형식에 따라 요청부터 적으세요. 요청한 결과가 [최종 확인 목록](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories)이 됩니다.
 
 ```text
 Request:    요청의 모든 문장을 그대로 → 화면에서의 자리 → 사용자가 누르는 것 → 그때 보이는 것

@@ -2,31 +2,31 @@
 
 # Devices
 
-Plan how people open the app on each device, how they hold and use it, what interrupts them, and how they leave and come back.
+Plan for each device’s launch and return paths, grip, interaction methods, interruptions and exit behavior.
 
-People on a Mac typically [run more than one app at a time and switch between windows as they work](https://developer.apple.com/design/human-interface-guidelines/multitasking#macOS), and people on iPhone [like to switch between apps frequently](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios).
+Mac users often [work in several apps and switch between windows](https://developer.apple.com/design/human-interface-guidelines/multitasking#macOS). iPhone users [frequently switch apps](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios).
 
-The rules here come from the documents they link to. What windows, tabs and screens hold is in [Structure](structure.md).
+Links identify the sources of these rules. See [Structure](structure.md) for the contents of windows, tabs and screens.
 
 ## Best practices
 
-**Open what people pressed.** A [widget](https://developer.apple.com/design/human-interface-guidelines/widgets#Adding-interactivity) and a [Live Activity](https://developer.apple.com/design/human-interface-guidelines/live-activities#Offering-interactivity) open the app at the details they show, so that people do not have to look for them. When people tap a [notification](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions), they expect related content.
+**Open the content users selected.** Link a [widget](https://developer.apple.com/design/human-interface-guidelines/widgets#Adding-interactivity) or [Live Activity](https://developer.apple.com/design/human-interface-guidelines/live-activities#Offering-interactivity) directly to the details it displays. Tapping a [notification](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions) should open related content.
 
-**Let people finish without the app where the system has a place for it.** [Controls](https://developer.apple.com/design/human-interface-guidelines/controls#Best-practices) are for actions that help most without opening the app. A [notification button](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions) that only opens the app is one too many.
+**Support tasks outside the app.** Use [Controls](https://developer.apple.com/design/human-interface-guidelines/controls#Best-practices) for actions most useful without launching the app. Omit [notification buttons](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions) that only open the app.
 
-**Launch at once, and bring people back to where they were.** Sometimes people do not want to wait [more than a couple of seconds](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices). When the app starts again, it restores as much detail as possible, such as the scroll position and the state and place of windows.
+**Launch promptly and restore the previous state.** Some users will wait only [a couple of seconds](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices). Restore as much detail as possible, including scroll position, window state and placement.
 
-**Be ready to be left at any moment.** You cannot know when people will switch, so the app is [always prepared to save and restore](https://developer.apple.com/design/human-interface-guidelines/multitasking#Best-practices) what they were doing. Pause what needs their attention. Finish what they started, such as a download.
+**Prepare for interruptions at any time.** Keep work ready to [save and restore](https://developer.apple.com/design/human-interface-guidelines/multitasking#Best-practices) whenever users switch apps. Pause tasks that require attention and finish ongoing tasks such as downloads.
 
-**Give what can be hidden another way in.** People can hide or change a [toolbar](https://developer.apple.com/design/human-interface-guidelines/toolbars), and the system hides [menu bar extras](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar) regularly. Items of a [context menu](https://developer.apple.com/design/human-interface-guidelines/context-menus) also belong in the main interface. [Drag and drop](https://developer.apple.com/design/human-interface-guidelines/drag-and-drop) needs an alternative.
+**Provide alternatives for hidden controls.** Users can customize or hide a [toolbar](https://developer.apple.com/design/human-interface-guidelines/toolbars), and the system often hides [menu bar extras](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar). Include [context menu](https://developer.apple.com/design/human-interface-guidelines/context-menus) actions in the main interface and provide alternatives to [drag and drop](https://developer.apple.com/design/human-interface-guidelines/drag-and-drop).
 
-**Hide private facts where others can see them.** Notifications [leave them out](https://developer.apple.com/design/human-interface-guidelines/notifications#Best-practices), because you cannot predict what people are doing when one arrives, and others may see it. The [Always On display](https://developer.apple.com/design/human-interface-guidelines/always-on#Best-practices) redacts them, and the [picture in the app switcher](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background#Prepare-your-UI-for-the-app-snapshot) is taken without them.
+**Protect private information on visible surfaces.** [Omit it from notifications](https://developer.apple.com/design/human-interface-guidelines/notifications#Best-practices) because delivery can occur in view of others. Redact it on the [Always On display](https://developer.apple.com/design/human-interface-guidelines/always-on#Best-practices) and exclude it from [app switcher snapshots](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background#Prepare-your-UI-for-the-app-snapshot).
 
 ## Start with the press
 
-**The experience begins with the press, and it goes on from there without a break.** Plan the press, the opening and the first screen as one experience, for every way in.
+**Plan each entry path as a continuous transition from the initial press through launch to the first screen.**
 
-An icon on the Home Screen is only one of them, and the same press can mean different things:
+The Home Screen icon is one entry point. The same press can have different meanings.
 
 | Device | People press | They get |
 | --- | --- | --- |
@@ -36,11 +36,11 @@ An icon on the Home Screen is only one of them, and the same press can mean diff
 | [Apple Vision Pro](#apple-vision-pro) | An icon | A window [beside those of other apps](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos), where [the system places it](https://developer.apple.com/design/human-interface-guidelines/windows#visionOS) |
 | [Apple TV](#apple-tv-and-carplay) | An icon, with the remote | A launch screen that [does not move](https://developer.apple.com/design/human-interface-guidelines/launching#tvOS), then the first screen |
 
-What stands between the press and the first screen is in [Onboarding](onboarding.md#start-at-the-icon). It also says how the symbol people pressed goes on into the first screen. The documents read for this chapter do not say how an app should continue the movement of its icon.
+[Onboarding](onboarding.md#start-at-the-icon) covers the launch sequence and how the selected symbol carries into the first screen. The sources reviewed here do not specify how to continue the icon’s motion.
 
 ## Answer these before the layout
 
-The system and the device are part of the design from the start. So answer these questions for each device the app runs on.
+Address these questions for every supported device and operating system before design begins.
 
 | Moment | Ask |
 | --- | --- |
@@ -53,7 +53,7 @@ The system and the device are part of the design from the start. So answer these
 
 ## Mac
 
-People mostly use a keyboard and a pointing device and [stay in one place, often with the Mac on a desk](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos), for minutes or for hours. [Desktop](desktop.md) builds the window itself. On a Mac with a touch display, they tend to use touch for brief actions.
+Mac users primarily use a keyboard and pointer, often [at a desk](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) for minutes or hours. Touch displays typically serve brief interactions. See [Desktop](desktop.md) for window design.
 
 **Reach and open**
 
@@ -83,10 +83,10 @@ People mostly use a keyboard and a pointing device and [stay in one place, often
 
 People [hold it, lay it down or put it on a stand](https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados), and often mix fingers, keyboard, pointer and Apple Pencil.
 
-- **The first width is not yours to choose.** People decide in Settings whether apps fill the screen or stand in windows, and the app [is not told](https://developer.apple.com/design/human-interface-guidelines/multitasking#iPadOS).
+- **Support varying initial widths.** Users choose full-screen or windowed mode in Settings. The app [cannot read this preference](https://developer.apple.com/design/human-interface-guidelines/multitasking#iPadOS).
 - **The width can change while the app is open,** because people resize and arrange windows to suit their needs. The app [adapts](https://developer.apple.com/design/human-interface-guidelines/multitasking#iPadOS).
 - **Make room for the window controls.** They appear at the start of the toolbar and [can cover buttons](https://developer.apple.com/design/human-interface-guidelines/windows#iPadOS), so move those inward.
-- **Do not count on the menu bar.** It is [hidden until people call it](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar), so every function is also in the interface.
+- **Make all functions available outside the menu bar.** The menu bar [remains hidden until requested](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar).
 - **Put controls within easy reach,** but [not in the way](https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados).
 - **Treat the pointer as an addition to touch.** Make a difference between the two [only if it helps](https://developer.apple.com/design/human-interface-guidelines/pointing-devices).
 - **Let people stay with Apple Pencil.** If it marks, it [does so from the moment it touches](https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble), and controls respond to it too. Avoid placing them where either hand may cover them.
@@ -162,7 +162,7 @@ People hold it in one or both hands, turn it as needed and use it [for a minute 
 ## Apple Vision Pro
 
 - **Consider beginning in a window,** even if the app is [fully immersive](https://developer.apple.com/design/human-interface-guidelines/launching#visionOS). People choose when to go further.
-- **Let the hands rest.** People look at a thing and [gesture with their hands in their lap](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos#Best-practices). Direct touch is for [close, specific interaction](https://developer.apple.com/design/human-interface-guidelines/gestures#visionOS).
+- **Let the hands rest.** Users look at an object and [gesture with their hands in their lap](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos#Best-practices). Direct touch is for [close, specific interaction](https://developer.apple.com/design/human-interface-guidelines/gestures#visionOS).
 - **Leave room between things people look at.** Give each a margin of at least 16 pt, or place [their centers at least 60 pt apart](https://developer.apple.com/design/human-interface-guidelines/eyes#Making-items-easy-to-see).
 - **In the Shared Space, closing the window does not quit the app.** It [goes to the background](https://developer.apple.com/design/human-interface-guidelines/multitasking#visionOS).
 
@@ -173,7 +173,7 @@ People hold it in one or both hands, turn it as needed and use it [for a minute 
 
 ## Where the sources are silent
 
-For these questions, no answer was found in the documents read for this chapter, so it gives none.
+The sources reviewed for this chapter leave these questions open.
 
 - which Mac apps should quit with their last window
 - how long after leaving an app should still restore the old place
@@ -181,7 +181,7 @@ For these questions, no answer was found in the documents read for this chapter,
 
 ## Check
 
-Each question repeats a rule from above.
+Use these checks to verify the preceding rules.
 
 - Does each widget, notification and link open what it showed? ([Open what people pressed](#best-practices))
 - Can people do everything without the menu bar on iPad, the toolbar on a Mac, a context menu or a drag? ([Another way in](#best-practices))

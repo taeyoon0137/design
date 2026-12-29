@@ -1,32 +1,32 @@
 # 레이아웃
 
-정보와 컨트롤은 무엇에 속하고 무엇과 비교할 수 있는지가 위치에서 드러나도록 놓으세요.
+위치만으로 정보와 컨트롤의 소속과 비교 관계가 드러나게 배치하세요.
 
-[가까이 있는 것](https://www.nngroup.com/articles/gestalt-proximity/)과 [비슷해 보이는 것](https://www.nngroup.com/articles/gestalt-similarity/)은 한 묶음처럼 보이고, 같은 선에 놓인 것은 [관련이 있는 것으로 읽힙니다](https://developer.apple.com/design/human-interface-guidelines/layout). 위치가 실제 관계와 다르면 사람들은 [필요한 것을 지나치거나](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/) 숫자를 외운 채 화면을 오가야 합니다. 먼저 [계획](planning.md)에서 어떤 정보가 필요한지 정합니다. 그런 다음 배치, 묶음, 간격, 선의 순서로 정하세요.
+사용자는 [가까이 있거나](https://www.nngroup.com/articles/gestalt-proximity/) [모양이 비슷하거나](https://www.nngroup.com/articles/gestalt-similarity/) [같은 선에 놓인](https://developer.apple.com/design/human-interface-guidelines/layout) 요소를 한 묶음으로 봅니다. 배치가 이와 어긋나면 [필요한 정보를 놓치거나](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/) 다른 곳의 수치를 외워야 합니다. [계획](planning.md)에 필요한 정보를 적고 배치, 묶음, 간격, 정렬 순으로 정하세요.
 
-`코드`로 표시한 말은 토큰이거나 [색](color.md#specifications)과 [타이포그래피](typography.md#specifications)에 나오는 역할입니다. *컴포넌트*는 [웹 파일](../DESIGN.md#web-files)에 만들어 둔 완성품입니다.
+`코드`는 토큰이나 [색](color.md#specifications)과 [타이포그래피](typography.md#specifications)의 역할을 나타냅니다. *컴포넌트*는 [웹 파일](../DESIGN.md#web-files)에서 제공하는 요소입니다.
 
 ## 모범 사례
 
-**사람들이 보려는 것에 맞춰 배치를 고르세요.** [차트의 표현 방식](https://developer.apple.com/design/human-interface-guidelines/charts)을 고를 때도 같습니다. 사람들은 [길이와 위치](https://www.nngroup.com/articles/dashboards-preattentive/)를 빠르고 정확하게 비교합니다. 시작 시각만 격자로 늘어놓으면 일정이 얼마나 이어지는지도, 사이가 얼마나 비는지도 보이지 않습니다.
+**사용자가 확인할 정보에 맞춰 배치와 [차트의 표시 방식](https://developer.apple.com/design/human-interface-guidelines/charts)을 고르세요.** 사람들은 [길이와 위치](https://www.nngroup.com/articles/dashboards-preattentive/)를 빠르고 정확하게 비교합니다. 시작 시각만 나열한 격자로는 일정의 길이나 빈 시간을 파악하기 어렵습니다.
 
-**비교할 것은 한 화면에 함께 보여 주세요.** 스크롤하거나 전환하거나 무언가를 여는 동안 [값을 기억해야](https://www.nngroup.com/articles/data-tables/) 한다면 배치가 오히려 방해가 됩니다.
+**비교할 값은 한 화면에 모으세요.** 스크롤하거나 화면을 전환하거나 항목을 여는 동안 [값을 외울](https://www.nngroup.com/articles/data-tables/) 필요가 없어야 합니다.
 
-**가장 중요한 것을 앞에 두세요.** [위쪽과 시작 쪽 가까이](https://developer.apple.com/design/human-interface-guidelines/layout)가 좋습니다. 사람들은 보통 그곳부터 읽습니다. 오른쪽에서 왼쪽으로 쓰는 언어에서는 [레이아웃을 좌우로 뒤집으세요](https://developer.apple.com/design/human-interface-guidelines/right-to-left).
+**핵심 정보는 [위쪽의 시작 지점에](https://developer.apple.com/design/human-interface-guidelines/layout) 놓으세요.** 사용자는 대개 여기서부터 읽습니다. 오른쪽부터 읽는 언어에서는 [배치를 좌우로 뒤집으세요](https://developer.apple.com/design/human-interface-guidelines/right-to-left).
 
-**관련 있는 것끼리 묶으세요.** 무엇이 한 묶음이고 무엇이 아닌지는 [여백이나 컨테이너, 선](https://developer.apple.com/design/human-interface-guidelines/layout)으로 보여 줄 수 있습니다. 무엇이 묶음인지 알아야 간격으로 나타낼 수 있으므로 이 장에서는 묶음부터 정합니다.
+**간격을 정하기 전에 관련 요소를 묶으세요.** 묶음의 범위가 명확해야 [여백, 컨테이너, 선](https://developer.apple.com/design/human-interface-guidelines/layout)으로 경계를 표시할 수 있습니다.
 
-**사람들 눈에 하나로 보이는 것이 묶음입니다.** 상자를 넣는 것도 빼는 것도 목표가 아닙니다. 화면에서 묶음이 보이는지가 중요합니다.
+**각 묶음이 하나로 보이는지 확인하세요.** 테두리 유무만으로는 묶음을 구분할 수 없습니다.
 
-**숫자가 아니라 관계를 고르세요.** [다섯 가지 관계](#group-with-space) 가운데 하나를 고르면 토큰이 정해집니다. 토큰을 쓰면 제품이 [일관됩니다](https://atlassian.design/foundations/spacing).
+**요소 간 관계로 간격 토큰을 고르세요.** [다섯 가지 관계](#group-with-space)에 맞는 토큰을 쓰면 제품 전체의 간격이 [일관됩니다](https://atlassian.design/foundations/spacing).
 
-**묶음을 보여 주는 단서는 묶음이 분명히 보일 만큼만 쓰세요.** [여백만으로](https://www.nngroup.com/articles/common-region/) 충분할 때가 많습니다. 그래도 하나로 보이지 않으면 [컨테이너나 선](#when-space-is-not-enough)을 더하세요. [상자 안에 상자](https://developer.apple.com/design/human-interface-guidelines/boxes)는 피하세요.
+**묶음을 구분하는 표시는 최소화하세요.** 먼저 [여백만](https://www.nngroup.com/articles/common-region/) 쓰세요. 부족하면 [컨테이너나 선](#when-space-is-not-enough)을 추가하고 [상자를 겹쳐 넣는 일](https://developer.apple.com/design/human-interface-guidelines/boxes)은 피하세요.
 
-**너비가 달라져도 기능은 그대로 두세요.** 너비가 넉넉하면 [한 번에 더 많이 보여 줄](https://developer.apple.com/design/human-interface-guidelines/layout) 수 있지만, 할 수 있는 일은 같아야 합니다.
+**모든 너비에서 같은 기능을 제공하세요.** 넓은 화면에서는 [더 많은 내용을 한 번에](https://developer.apple.com/design/human-interface-guidelines/layout) 보여 줄 수 있습니다.
 
 ## 배치 고르기
 
-사람들이 하려는 일에 맞는 행을 고르세요.
+작업에 맞는 배치를 고르세요.
 
 | 하려는 일 | 배치 |
 | --- | --- |
@@ -47,13 +47,13 @@
 | 설정 바꾸기 | [제목이 있는 묶음](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables)으로 나눈 행. 한 작업에만 쓰는 옵션은 [그 작업의 화면](https://developer.apple.com/design/human-interface-guidelines/settings)에 둡니다 |
 | 단계 따라가기 | [필요한 순서대로](https://design-system.service.gov.uk/patterns/step-by-step-navigation/) 놓은 단계. 단계마다 [상태](https://design-system.service.gov.uk/components/task-list/)를 보여 줍니다 |
 
-표의 두 행이 모두 맞으면 [배치](arrangements.md#when-two-arrangements-fit)를 참고해 정하세요.
+두 행이 모두 해당하면 [배치](arrangements.md#when-two-arrangements-fit)를 참고하세요.
 
 <!-- figure: layout-same-data -->
 
 ## 묶음 정하기
 
-간격을 고르기 전에 묶음부터 글로 정해 [계획](planning.md#specifications)의 `Groups` 줄에 적으세요. 화면에 바로 놓인 묶음은 구역이라고도 합니다.
+간격을 정하기 전에 [계획](planning.md#specifications)의 `Groups`에 묶음을 적으세요. 화면에 직접 놓이는 최상위 묶음을 구역이라고도 합니다.
 
 1. **함께 쓰는 것을 함께 두세요.** [같은 흐름이나 동작](https://atlassian.design/foundations/spacing)에 속한 것은 가까이 둡니다. 컨트롤은 [영향을 주는 대상 가까이](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/)에 둡니다.
 2. **묶음마다 이름을 붙이세요.** 화면에 이름이 보이지 않아도 붙입니다. 눈에 묶음으로 보이는 것은 [코드에서도 묶음](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html)이어야 화면 읽기 프로그램이 알려 줄 수 있습니다.
@@ -61,7 +61,7 @@
 4. **같은 것은 한 번만 보여 주세요.** 같은 것이 여러 묶음에 있으면 차이를 찾으려고 읽고 또 읽게 됩니다. 가장 많은 것을 알려 주는 형태를 남기고, 비게 된 묶음은 빼세요.
 5. **작업을 마치는 버튼을 마지막에 두세요.** [질문 페이지](https://design-system.service.gov.uk/patterns/question-pages/)가 그 예입니다. 휴대폰에서는 [손이 닿기 쉬운](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios) 아래쪽 바에 둘 수 있습니다. 넓은 창에서는 마지막 묶음 바로 뒤에 둡니다. [대상에서 멀리 떨어진](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/) 버튼은 지나치기 쉽기 때문입니다. 단계가 바뀌어도 버튼은 [같은 자리](onboarding.md#hold-the-frame)에 있어야 합니다.
 
-간격은 세 수준을 나타냅니다. 값은 다음과 같습니다.
+간격은 세 단계로 구분합니다.
 
 | 수준 | 담는 것 | 담긴 것 사이의 간격 |
 | --- | --- | --- |
@@ -69,7 +69,7 @@
 | 묶음 | 함께 쓰는 것 | `gap-group`. 한 목록의 항목은 `gap-item`, 행은 행의 높이 |
 | 화면 | 묶음 | 제목이 있든 없든 `gap-part` |
 
-**묶음 안에서는 간격을 되풀이하고, 묶음 사이에서는 바꾸세요.** 묶음 안의 간격이 같으면 [중요도가 같다](https://atlassian.design/foundations/spacing)는 뜻이고, [더 넓은 간격](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/)에서 다음 묶음이 시작됩니다. 화면의 간격이 모두 같으면 무엇이 한 묶음인지 알 수 없습니다.
+**묶음 안에서는 간격을 일정하게 유지하고 묶음 사이는 넓히세요.** 같은 간격은 [같은 중요도](https://atlassian.design/foundations/spacing)를, [더 넓은 간격](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/)은 새 묶음의 시작을 나타냅니다. 화면 전체의 간격이 같으면 경계가 모호해집니다.
 
 ### 모든 단서가 같은 묶음을 가리키게 하기
 
@@ -82,7 +82,7 @@
 
 ### 머리글은 짧게 쓰기
 
-머리글에는 화면 제목을 두고, 날짜처럼 꼭 필요한 설명을 하나까지만 더합니다. 그다음에는 바로 내용이 시작됩니다. 위에 놓인 것은 모두 사람들이 보러 온 내용을 아래로 밀어내고, [정보가 하나 늘 때마다](https://www.nngroup.com/articles/aesthetic-minimalist-design/) 나머지 정보와 시선을 다투기 때문입니다.
+머리글에는 화면 제목과 날짜 같은 필수 설명을 하나까지만 두세요. 그 아래에서 바로 본문을 시작하세요. 정보가 늘수록 본문이 밀려나고 [주의가 분산됩니다](https://www.nngroup.com/articles/aesthetic-minimalist-design/).
 
 1. **두 번째 제목이나 요약을 넣지 마세요.** `오늘 배송` 아래에 크게 쓴 `배송 4건`은 행을 보면 아는 개수를 다시 셀 뿐입니다.
 2. **숫자는 그 자체가 내용일 때만 두세요.** 이번 달에 쓴 돈이 그렇습니다. 이때는 숫자가 머리글이고 [가장 큰 글자](hierarchy.md#give-each-rank-its-look)가 됩니다.
@@ -132,7 +132,7 @@
 
 바탕이 되는 생각은 널리 쓰입니다. [관련 있는 것은 더 가까이 있고](https://fluent2.microsoft.design/layout), [같은 간격](https://carbondesignsystem.com/elements/spacing/overview/)은 같은 관계를 뜻하며, [더 넓은 여백](https://atlassian.design/foundations/spacing)은 서로 더 독립적이라는 뜻입니다.
 
-묶음을 정했으면 버튼을 포함해 이웃한 둘을 살펴보세요. 그 자리에 [정해진 답](#fixed-answers)이 있으면 그대로 씁니다. 없으면 질문을 위에서부터 차례로 읽고, 처음으로 맞는 곳에서 멈추세요. 웹에서는 표의 마지막 열에 있는 요소에 간격이 들어 있으므로 따로 쓰지 않습니다. 완성된 컨트롤이나 행의 안쪽 간격은 그대로 둡니다.
+묶음을 정한 뒤 버튼을 포함해 이웃한 두 요소에 [지정된 간격](#fixed-answers)이 있으면 그대로 쓰세요. 없으면 아래 질문 중 처음 해당하는 것을 적용하세요. 웹에서는 마지막 열의 요소에 간격이 포함됩니다. 컴포넌트와 행 내부의 간격도 유지하세요.
 
 | 둘은 어떤 관계인가요? | 토큰 | 예 | 넣을 곳 |
 | --- | --- | --- | --- |
@@ -142,7 +142,7 @@
 | **한 목록**의 항목이라 자리를 바꾸거나 빼도 됩니다 | `gap-item` | 필터, 글머리 기호 항목, 한 사람이 잇달아 보낸 메시지. 선택지는 [그리드](#put-it-on-a-grid)에 놓고 가로세로 모두 `gap-column`만큼 띄웁니다 | `.items`, `.filters` |
 | **한 묶음**에 있지만 하나씩 보아도 뜻이 통합니다 | `gap-group` | 두 입력란, 필터와 결과, 두 문단, 사진과 그 주변의 글 | `header`, `.group`, `.fields` |
 
-**새 요소는 자리부터 정하세요.** 종류마다 따로 정해진 간격은 없습니다. 기사 속의 사진은 앞뒤 문단과 같은 제목 아래에 있으므로 문단끼리의 간격과 똑같이 띄웁니다.
+**새 요소의 위치부터 정하세요.** 요소 종류만으로 간격이 정해지지는 않습니다. 글에서 그림과 주변 문단이 같은 제목에 속하면 그림에도 문단 사이와 같은 간격을 쓰세요.
 
 **묶음에 꼭 제목이 있어야 하는 것은 아닙니다.** 다만 제목이 [도움이 될](https://www.nngroup.com/articles/form-design-white-space/) 수는 있습니다. 웹에서 제목 없는 묶음은 `main` 바로 아래에 놓인 `.group`이나 `.fields`입니다. 첫 묶음은 `header`에 넣습니다.
 
@@ -159,9 +159,9 @@
 
 ### 정해진 답
 
-질문을 따라가지 말고 여기에 있는 답을 쓰세요.
+다음 경우에는 앞의 질문 대신 지정된 값을 쓰세요.
 
-**다음은 위의 질문과 확인에서 나온 답입니다.** 놓치기 쉬워 따로 적습니다.
+**다음은 앞의 질문과 간격 검사에서 놓치기 쉬운 경우입니다.**
 
 - **작업 화면의 제목은** 화면 전체의 이름이므로 첫 내용은 더 넓은 `gap-group`만큼 띄웁니다. 둘 다 `header`에 넣습니다.
 - **그 내용이 양식의 입력란처럼 안의 것끼리 `gap-group`씩 떨어진 묶음이면** `main`에 넣고, 이때도 첫 묶음은 `gap-group`만큼 띄웁니다. 그다음 묶음은 `gap-part`만큼 띄웁니다.
@@ -174,7 +174,7 @@
 - **기사에서는** 머리글 안의 것을 모두 `gap-title`만큼 띄우고, 본문은 `gap-part`만큼 띄워 시작합니다. 뒤에 나오는 제목도 `gap-part`만큼 띄우되, 다른 제목 바로 아래에 올 때는 예외입니다. 목록을 소개하는 문장은 첫 항목만이 아니라 모든 항목에 딸린 것입니다. 그래서 첫 항목과의 간격도 항목 사이와 같은 `gap-item`입니다.
 - **닫기처럼 화면 전체에 딸린 버튼은** 새 묶음의 시작이 아닙니다. 그 아래에 오는 것은 `gap-group`만큼 띄웁니다.
 
-**다음은 묶음 관계가 아닌 다른 이유로 정한 답입니다.**
+**다음 간격은 묶음 외의 조건으로 정합니다.**
 
 - **화면의 위아래 끝은** 첫 요소와 마지막 요소에서 `gap-part`에 [안전 영역](https://developer.apple.com/design/human-interface-guidelines/layout)을 더한 만큼 띄웁니다. 끝에 바가 있으면 바에 간격이 들어 있습니다.
 - **시트나 대화상자의 네 변은** 함께 정합니다. 네 변 모두 `inset-edge`입니다. 직접 그린다면 어느 한 변에만 여백을 더 주지 마세요. 화면 가장자리와 만나는 방식은 [컨트롤](controls.md#sheets-and-menus)에 있습니다.
@@ -186,7 +186,7 @@
 
 ### 간격은 한 요소에서만 정하기
 
-간격은 더해집니다. 요소에 자기 바깥 여백이 있고 페이지에서 여백을 또 더하면 아무도 고르지 않은 간격이 생깁니다. 그러니 간격마다 한 요소에서만 정하고, 요소 [주변의 여백은 부모에 맡기세요](https://carbondesignsystem.com/elements/spacing/overview/).
+간격 하나는 요소 하나에서만 정하세요. 컴포넌트 여백과 페이지 여백이 더해지므로 [컴포넌트 바깥 여백은 부모 요소에서 정하세요](https://carbondesignsystem.com/elements/spacing/overview/).
 
 - **간격은 둘을 모두 담은 가장 가까운 부모에서 정합니다.** 웹에서는 부모의 `gap`, SwiftUI에서는 스택의 `spacing`입니다.
 - **요소에는 바깥 여백을 넣지 않습니다.** 채움이나 가장자리가 없는 상자의 안쪽 여백도 바깥 여백으로 봅니다. 누를 수 있는 영역을 넓히려고 더한 만큼은 다시 빼서, 높은 버튼 때문에 이름과 값이 벌어지지 않게 합니다.
@@ -214,9 +214,9 @@
 | 종류 | 단서 |
 | --- | --- |
 | 읽거나 고르는 행 | [여백만](#pairs-on-one-line) 씁니다. 그래도 붙어 보이면 두 행 사이에 이름이 시작하는 곳부터 끝까지 1px `line`을 긋습니다 |
-| 나란히 놓인 선택지 | 달력의 날짜를 빼고 하나마다 `fill` |
+| 나란히 놓인 선택지 | 달력의 날짜를 빼고 하나마다 `compact-fill` |
 | 설정, 또는 무언가를 여는 행 하나 | 선 없이 묶음 전체에 `fill` 하나. 시트에서는 선이 있는 행 |
-| 글자를 쓰는 입력란 | 하나마다 `fill`, 이름은 그 위에. [입력란은 면입니다](controls.md#a-field-is-a-surface)를 참고하세요 |
+| 글자를 쓰는 입력란 | 하나마다 `compact-fill`, 이름은 그 위에. [입력란은 면입니다](controls.md#a-field-is-a-surface)를 참고하세요 |
 | 읽는 글 | 여백만 씁니다. 인용문에만 옆에 막대를 둡니다 |
 
 시트는 이미 컨테이너입니다. [상자 안에 상자](https://developer.apple.com/design/human-interface-guidelines/boxes)를 넣지 않는 것처럼, 시트의 내용도 필요 없는 [컨테이너](shape-and-depth.md#layers)에 다시 넣지 마세요.
@@ -234,11 +234,11 @@
 
 ## 그리드에 놓기
 
-시작하는 선은 가장자리에서 어디부터 시작할지를 정하고, 그리드는 너비 안에서 어디서 시작하고 끝날지를 정합니다. 그리드는 [열, 열 사이의 거터, 바깥 여백](https://www.nngroup.com/articles/using-grids-in-interface-designs/)으로 이루어집니다. 바깥 여백은 `inset-edge`, 거터는 `gap-column`입니다.
+바깥쪽은 시작선에 맞추고 안쪽은 [열, 열 사이 간격, 여백](https://www.nngroup.com/articles/using-grids-in-interface-designs/)으로 구성한 그리드에 맞춥니다. 바깥쪽 여백은 `inset-edge`, 열 사이 간격은 `gap-column`을 씁니다.
 
 **같은 너비의 열 네 개를 쓰세요.** [가장 작은 화면에도 네 열이 들어갑니다](https://carbondesignsystem.com/elements/2x-grid/overview/). 네 열은 반으로, 다시 반으로 나눌 수 있습니다. 하나이면 네 열을 모두 쓰고, 둘이면 두 열씩, 넷이면 한 열씩 씁니다. 어떻게 나눠도 이미 있는 가장자리에 맞습니다.
 
-**도움이 되는 이유:** 다음 것이 어디서 시작할지 예상할 수 있으면 [화면을 훑어보기 쉽습니다](https://www.nngroup.com/articles/using-grids-in-interface-designs/). 그리드가 없으면 묶음마다 너비를 따로 나눕니다. 그러면 버튼 두 개, 시간 네 개, 선택지 세 개의 가장자리가 몇 픽셀씩 어긋나서, 묶음 하나하나는 단정해도 화면은 허술해 보입니다.
+**공통 그리드는 시작 위치를 예측할 수 있어 [훑어보기 쉽습니다](https://www.nngroup.com/articles/using-grids-in-interface-designs/).** 묶음마다 너비를 따로 나누면 버튼 두 개, 시각 네 개, 선택지 세 개가 각각 정렬돼도 묶음 간에는 몇 픽셀씩 어긋날 수 있습니다.
 
 다음 순서로 정하세요.
 
@@ -256,7 +256,7 @@
 - **떠 있거나 한가운데에 홀로 있는 것.** 목록 위의 둥근 버튼이나 빈 화면의 아이콘이 그렇습니다. 너비는 내용만큼입니다.
 - **시스템이 그리는 것.** 탭 바나 키보드가 그렇습니다.
 
-그리드가 묶음을 만들지는 않습니다. [간격](#group-with-space)으로 이미 묶은 것을 정렬할 뿐입니다. 그리드를 화면에 그리지 말고, 열을 채우려고 억지로 늘리지도 마세요.
+[간격](#group-with-space)으로 구분한 묶음을 그리드에 맞추세요. 그리드 선은 표시하지 말고 열을 채우려고 요소를 늘리지 마세요.
 
 웹에서는 `.choices`, 시트의 두 버튼, 네 개를 놓은 비교가 저절로 그리드에 맞습니다. 그 밖의 것은 `.grid`에 넣고 `.half`나 `.quarter`를 붙이세요. SwiftUI에서는 유연한 열 네 개를 둔 `LazyVGrid`에 `gap-column`을 간격으로 주면 같습니다.
 
@@ -266,9 +266,9 @@
 
 ### 영역마다 그리드를 따로 두기
 
-한 창에 사이드바, 목록, 열린 항목이 나란히 있을 수 있습니다. 그리드는 이 가운데 한 영역에 속하며 창 전체에 걸치지 않습니다. Apple 플랫폼의 프레임워크도 [가장 가까운 컨테이너를 기준으로 재며](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe%28_:count:span:spacing:alignment:%29), 분할 보기의 한 열이 그 컨테이너가 될 수 있습니다. [옆 내비게이션과 패널](https://atlassian.design/foundations/grid)은 그리드에 넣지 않습니다.
+사이드바, 목록, 열린 항목이 나란히 있는 창에서는 콘텐츠 영역별로 그리드를 적용하세요. Apple 프레임워크는 분할 보기의 열처럼 [가장 가까운 컨테이너](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe%28_:count:span:spacing:alignment:%29)를 기준으로 측정합니다. [측면 내비게이션과 패널](https://atlassian.design/foundations/grid)은 그리드에서 제외하세요.
 
-**이유:** 사람들은 영역의 너비 안에서 내용을 봅니다. 같은 창이라도 사이드바가 열리면 영역은 훨씬 좁아집니다. 창을 기준으로 정하면 한 행에 놓인 네 개가 사이드바 옆에서 비좁아집니다. 영역을 기준으로 정하면 사이드바가 있든 없든, 좁은 창이든 휴대폰이든, 너비가 같은 내용은 언제나 같아 보입니다.
+**영역 너비에 그리드를 맞추세요.** 사이드바가 열리면 사용 가능한 너비가 줄어 한 행의 항목 네 개가 비좁아질 수 있습니다. 영역이 기준이면 사이드바 유무와 관계없이 좁은 창과 휴대폰에서도 내용 너비가 같을 때 배치가 같습니다.
 
 **열의 수는 바깥 여백을 뺀 영역의 너비로 정하세요.**
 
@@ -323,11 +323,11 @@
 
 ## 좁은 화면과 넓은 화면
 
-**가장 좁은 레이아웃과 가장 넓은 레이아웃부터 시험하세요.** 그러면 [시험이 빨라집니다](https://developer.apple.com/design/human-interface-guidelines/layout). 그다음에는 가장 큰 글자로 시험하세요. 글자가 커져도 공간이 더 필요합니다.
+**가장 좁은 배치와 가장 넓은 배치부터 확인하세요.** [검사 시간을 단축할 수 있습니다](https://developer.apple.com/design/human-interface-guidelines/layout). 이어서 공간이 더 필요한 최대 글자 크기로 확인하세요.
 
-**배치는 쓸 수 있는 공간에 맞춰 바꾸세요.** [기기의 종류](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes)나 방향에 맞추지 마세요. 큰 화면에서도 창은 좁을 수 있습니다.
+**사용 가능한 공간에 맞춰 배치를 바꾸세요.** [기기 종류](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes)와 방향만으로는 배치를 정할 수 없습니다. 큰 화면에서도 창은 좁을 수 있습니다.
 
-**높이도 확인하세요.** 가로로 돌린 휴대폰은 두 영역을 놓을 만큼 넓지만 [그러기에는 높이가 낮습니다](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes). 키보드가 열렸을 때처럼 높이가 모자라면 여백, 답을 바꾸지 않는 설명, 나중에 써도 되는 버튼의 순서로 빼세요. 질문과 입력란, 보내는 방법 하나는 남깁니다.
+**높이도 확인하세요.** 가로로 놓은 휴대폰은 두 영역을 나란히 놓을 너비가 충분해도 [높이가 부족합니다](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes). 키보드가 열려 공간이 부족할 때는 여백, 답에 영향을 주지 않는 설명, 나중에 써도 되는 버튼 순으로 줄이세요. 질문과 입력란, 제출 방법 하나는 유지하세요.
 
 좁은 화면에서는 이렇게 하세요.
 
@@ -347,13 +347,13 @@
 - **모든 행에 글쓴이와 날짜처럼 똑같이 짧은 정보가 두세 개 있을 때:** 둘째 줄에 넣지 말고 정보마다 [제목이 있는 열](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables)을 줍니다. 행이 더 많이 들어가고, 한 가지 정보만 훑어 내릴 수 있습니다. 표도 약 40rem까지만 넓힙니다. 그보다 넓으면 짧은 글자들이 서로 멀어집니다. 좁은 화면에서는 정보를 다시 이름 아래에 둡니다.
 - **양식, 이름만 있는 목록, 짧은 비교처럼 어디에도 해당하지 않을 때:** 한 열로 두고, 이름과 값과 버튼이 서로 멀어지기 전에 더 넓어지지 않게 합니다. 사람들은 [대상에서 멀리 떨어진 버튼을 지나칩니다](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/). 한도는 약 40rem입니다. 더 넓은 페이지에서도 행은 이 한도를 지킵니다. 가장 짧은 이름과 그 행의 버튼으로 확인하세요. 더는 한 줄로 읽히지 않으면 열을 좁히세요. 문장에는 [따로 정한 한도](typography.md#line-length-and-wrapping)가 있습니다.
 
-남는 곳은 비워 두세요. 채우려고 간격을 넓히지 말고, 양옆을 채울 요약이나 차트, 사진을 더하지 마세요. 한 열이 전부라면 [처음 열리는 창](https://developer.apple.com/documentation/swiftui/scene/defaultwindowplacement%28_:%29)의 너비를 그 열과 바깥 여백을 더한 정도로 하고, 사람들이 넓힐 수 있게 하세요. 브라우저에서는 창의 크기를 사용자가 정합니다.
+남은 공간은 비워 두세요. 간격을 늘리거나 양옆에 요약, 차트, 그림을 추가하지 마세요. 한 열이면 [처음 창](https://developer.apple.com/documentation/swiftui/scene/defaultwindowplacement%28_:%29)을 열 너비에 바깥 여백을 더한 크기로 열고 사용자가 넓힐 수 있게 하세요. 브라우저에서는 사용자가 창 크기를 정합니다.
 
 <!-- figure: layout-widths -->
 
 ### 페이지, 창, 스택
 
-웹사이트, 데스크톱 앱, 휴대폰 앱은 화면을 담는 방식이 서로 다릅니다. 한 화면에 무엇을 담고 뒤로 가면 어떻게 되는지는 [구조](structure.md#how-the-structures-differ)에 있습니다. 레이아웃에서는 다음을 지키세요.
+웹사이트, 데스크톱 앱, 휴대폰 앱은 화면 구성이 다릅니다. 한 화면의 내용과 뒤로 가기 동작은 [구조](structure.md#how-the-structures-differ)를 참고하고 다음 배치 기준을 적용하세요.
 
 - **비교해야 하는 것을 탭이나 스택으로 나누지 마세요.** [한 화면에 나란히](https://www.nngroup.com/articles/comparison-tables/) 두세요. 스택에서는 [가장 최근 화면만](https://developer.apple.com/documentation/swiftui/navigationstack) 보입니다.
 - **넓은 레이아웃이 좁아지면 열을 스택으로 바꾸세요.** Apple 플랫폼의 분할 보기는 [저절로 이렇게 바뀝니다](https://developer.apple.com/documentation/swiftui/navigationsplitview).
@@ -368,11 +368,11 @@
 
   원인은 대개 화면과 색이 같은 바입니다. 뒤에 있는 것은 가려지는데 바는 보이지 않습니다. 바에 눈에 보이는 면을 주거나, 색을 빼고 내용이 바 아래에서 페이드되게 하세요. 컨트롤도 같습니다. [아래에 불투명하거나 반투명한 색을 깔지 말고 스크롤 가장자리 효과를 쓰세요](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy). SwiftUI에서는 바를 배경이 있는 `safeAreaInset`이 아니라 이 효과가 들어 있는 [`safeAreaBar`](https://developer.apple.com/documentation/swiftui/view/safeareabar%28edge:alignment:spacing:content:%29-9hwgb)에 넣으세요. 웹 파일에서는 `.top`과 `.bar`에 이렇게 되어 있습니다. 직접 그리는 순서는 [상단 바](#the-bar-at-the-top)에 따로 있습니다.
 
-  내용이 짧으면 바에 닿지 않아 문제가 보이지 않을 뿐, 문제는 그대로 있습니다. 그러니 가장 긴 내용과 가장 큰 글자로, 스크롤하는 도중에 모든 가장자리를 살펴보세요.
+  내용이 짧아 바에 닿지 않으면 문제가 드러나지 않을 수 있습니다. 가장 긴 내용과 가장 큰 글자로 중간까지 스크롤한 뒤 각 가장자리를 확인하세요.
 
 <!-- figure: layout-no-cut -->
 
-  **제자리에 남는 것에 따라 고르세요.** 어디에서나 더 나은 방법은 없습니다.
+  **고정되는 요소에 따라 효과를 고르세요.**
 
   | 남는 것 | 나머지가 사라지는 방법 | 이유 |
   | --- | --- | --- |

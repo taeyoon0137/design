@@ -1,32 +1,36 @@
 # Desktop
 
-How to build a Mac window: its sidebar, its toolbar, a list beside what is open, the pointer, menus and shortcuts, settings, a quick search and the first size.
+This chapter covers Mac window sizing, sidebars, toolbars, lists alongside open items, pointer interactions, menus, shortcuts, settings and quick search.
 
-A Mac window is not a large phone screen. People [sit in front of it](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) for minutes or hours, use a keyboard and a pointer, and have other windows beside it. So it shows [more at once, in fewer levels](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos), and its frame is so quiet that people see only what they work on.
+On a Mac, people [work for minutes or hours](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) with a keyboard and pointer, often in several windows. Compared with a phone, show [more content at fewer levels](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) and keep the frame unobtrusive so the work stands out.
 
-The rules come from the documents they link to. How people open a Mac app, leave it and return is in [Devices](devices.md#mac), when something gets a window of its own in [Structure](structure.md#in-a-desktop-app). Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
+Links identify the sources of each rule. See [Devices](devices.md#mac) for opening, leaving and returning to Mac apps and [Structure](structure.md#in-a-desktop-app) for when to open a separate window. Terms in `code` denote tokens or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
 
 ## Work it out in this order
 
-1. **Name what people look at longest.** That is the main pane. It gets the space, and everything else is measured by what it takes away from it.
-2. **Count the levels above it.** For each pane, ask: *Do people go back and forth here while they work?* If not, it gets no pane. Choose what fits: a group that closes, a menu, a window of its own, or a sheet for one short task.
-3. **Fill it with real content,** long names included. That gives [the widths](#a-list-beside-what-is-open) and then [the first size](#the-first-size-of-a-window).
+1. **Identify the content users view longest.** Give it priority in the main pane. Assess other panes by how much they reduce that space.
+2. **Count the levels above the main pane.** Reserve panes for levels users revisit during a task. For the rest, use a collapsible group, a menu, a separate window or a sheet for one short task.
+3. **Use real content, including long names.** Determine [pane widths](#a-list-beside-what-is-open) first, then [initial window size](#the-first-size-of-a-window).
 4. **List every action.** Each goes into [the menu bar](#menus-and-shortcuts). Then decide which few also stand in the window.
-5. **Take the pointer away, then the keyboard.** Each job still works with the other one.
+5. **Test each task with the keyboard alone and with the pointer alone.** Both must support the entire task.
 
-**Let the system draw the frame.** Windows that people know [look and behave in a known way](https://developer.apple.com/design/human-interface-guidelines/windows#Best-practices), and a copy that is not perfect feels broken. In SwiftUI, begin with a [`NavigationSplitView`](https://developer.apple.com/documentation/swiftui/navigationsplitview), a `List` in the [style `sidebar`](https://developer.apple.com/documentation/swiftui/liststyle/sidebar), the toolbar and a [`Settings`](https://developer.apple.com/documentation/swiftui/settings) scene. They bring materials, heights, the change between an active and an inactive window, and the keyboard. The rest of this chapter is about what they leave to you.
+**Use the system window frame.** Users expect [familiar appearance and behavior](https://developer.apple.com/design/human-interface-guidelines/windows#Best-practices). Small deviations in a custom frame can look like defects. In SwiftUI, start with [`NavigationSplitView`](https://developer.apple.com/documentation/swiftui/navigationsplitview), a `List` with the [`sidebar` style](https://developer.apple.com/documentation/swiftui/liststyle/sidebar), a toolbar and a [`Settings`](https://developer.apple.com/documentation/swiftui/settings) scene. These provide standard materials, heights, active and inactive states and keyboard support. The following sections cover the remaining choices.
 
 <!-- figure: desktop-window | one Mac window with recipes, with its parts named in small words at the side: a sidebar whose symbols and names stand on two straight lines, a list with one chosen row, the open recipe, one title on the height of the window controls, no line below the toolbar, two symbols at the trailing end. Shows that the open recipe is the only strong thing -->
 
 ## The sidebar
 
-A sidebar answers *Where can I go?* It is read by its first letters, so everything that is not a name steps back.
+Users scan the first letters of sidebar labels to find a destination. Give labels priority over other elements.
 
-- **Put places into it, not actions that belong to one item.** It is for [areas of the app or collections at the top level](https://developer.apple.com/design/human-interface-guidelines/sidebars).
+**Keep destinations in one column.** Place the workspace name once above the actions, the scrolling groups in the middle and the account at the bottom. Keep a rarely used archive in the top menu. Align headings, symbols and the avatar on one edge. Use one row rhythm. Add space between two-line items so that the second line stays with its title. Fade only the ends that have more to show.
+
+**Keep the split view draggable.** On Mac use the system material with [sidebar tint](color.md#component-colors) at 82% in light and 92.5% in dark. With Reduce Transparency or on an opaque pane use `component-sidebar-background` at full opacity. Keep the system divider and its drag area. Check resizing, hiding and reopening. No second seam should appear.
+
+- **List destinations in the sidebar.** Include [top-level areas or collections](https://developer.apple.com/design/human-interface-guidelines/sidebars). Keep actions specific to one item out of the sidebar.
 - **In general, at most [two levels](https://developer.apple.com/design/human-interface-guidelines/sidebars#Best-practices).** A third one becomes a list in a pane of its own.
-- **Two straight lines hold it together:** one for the symbols, one for the names. A row below another begins [on the line of the names](layout.md#align), so it needs no lines or branches to show where it belongs. If the rows of a group have no symbol, all their names start on the line of the symbols.
+- **Align icons and names in separate columns.** Start child rows [at the parent’s name](layout.md#align) to show hierarchy without branch lines. If a group has no icons, align its names with the icon column.
 - **The titles of groups are [quiet](hierarchy.md#choose-the-title-of-a-group),** because people look for a name and not for the group. They are [short](https://developer.apple.com/design/human-interface-guidelines/sidebars#Best-practices).
-- **Few rows have something [at the end](layout.md#pairs-on-one-line):** a count, or a dot where something is new. Whatever people can do with a row [appears under the pointer](#the-pointer).
+- **Use [trailing indicators](layout.md#pairs-on-one-line) sparingly.** Reserve them for counts and dots marking new content. Show row actions [on hover](#the-pointer).
 - **The chosen row says where people are.** It [stays marked](https://developer.apple.com/design/human-interface-guidelines/split-views#Best-practices), also if the item was opened from somewhere else, such as a search or a menu.
 - **Nothing important [at the bottom](https://developer.apple.com/design/human-interface-guidelines/sidebars#macOS).** People often move a window until its lower edge is off the screen. An account or a state may stand there if there is a second way to it, such as **Settings** in the app menu.
 - **Long names:** let people make the sidebar wider. If names still get cut off, find out [what tells them apart](typography.md#line-length-and-wrapping), and show the whole name in a tooltip.
@@ -38,30 +42,30 @@ A sidebar answers *Where can I go?* It is read by its first letters, so everythi
 
 ## The title and the toolbar
 
-The strip at the top holds the window controls, the title and a few actions. It is the frame and not the content.
+The toolbar is part of the window frame. It holds window controls, the title and a few actions.
 
 - **The title names what is open,** in [a few words](https://developer.apple.com/design/human-interface-guidelines/toolbars#Titles), and never the app. It also has to [tell two windows apart](structure.md#in-a-desktop-app). It appears once: if the content begins with the same words, leave the title [off the toolbar](https://developer.apple.com/design/human-interface-guidelines/toolbars#Titles). The window still has it for [the Window menu and screen readers](https://developer.apple.com/documentation/swiftui/customizing-window-styles-and-state-restoration-behavior-in-macos).
 - **Three places:** what leads back and the button of the sidebar [at the leading edge](https://developer.apple.com/design/human-interface-guidelines/toolbars#Item-groupings), then the title. Common tools in the center. At the trailing end, what has to stay in sight at any width: search, the inspector, the main action.
 - **Take the few actions [people use most often](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions)** with what is open. For each other one, the menu bar is enough. In general, stay within [three groups](https://developer.apple.com/design/human-interface-guidelines/toolbars#Item-groupings), or the toolbar looks cluttered. If something does not fit, [the system puts it into a menu](https://developer.apple.com/design/human-interface-guidelines/toolbars#Best-practices). [`visibilityPriority`](https://developer.apple.com/documentation/swiftui/toolbarcontent/visibilitypriority%28_:%29) says what goes last.
 - **Symbols [without a border](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions),** each with [a tooltip](icons.md#give-it-a-name). An action no symbol says well, such as **Edit**, is [a word](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions).
 - **No background and no line of your own.** Only the one main action, such as **Done**, is filled, with the system's [prominent style](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions). What scrolls below [goes out of focus](shape-and-depth.md#blur). In several panes, that effect has [the same height](https://developer.apple.com/design/human-interface-guidelines/scroll-views), so the panes line up. The system does this for its toolbar. [Layout](layout.md#scroll) has the reason, and the way for a bar you draw yourself.
-- **Keep it something to grab.** People move a window by its frame. If you hide the toolbar, give that area a [`WindowDragGesture`](https://developer.apple.com/documentation/swiftui/windowdraggesture).
+- **Keep a draggable area in the frame.** If you hide the toolbar, add a [`WindowDragGesture`](https://developer.apple.com/documentation/swiftui/windowdraggesture) there so users can still move the window.
 
 ## A list beside what is open
 
-People choose at the left and read at the right, without losing either. That is the gain over a phone, so protect both sides.
+A Mac window can keep the list and selected item visible together. Let users select on the left and read on the right.
 
 - **Give each pane the width of its content.** For the list: its longest usual name, and what stands at the end of the row. For the open item: a [line that is comfortable to read](typography.md#line-length-and-wrapping), with its margins. [Layout](layout.md#each-pane-has-its-own-grid) says which pane gives way first.
 - **Set how narrow and how wide each pane can get,** so that people can drag the divider and [never lose it](https://developer.apple.com/design/human-interface-guidelines/split-views#macOS). In SwiftUI, [`navigationSplitViewColumnWidth`](https://developer.apple.com/documentation/swiftui/view/navigationsplitviewcolumnwidth%28min:ideal:max:%29) takes the smallest, the usual and the largest width. Keep [the thin divider](https://developer.apple.com/design/human-interface-guidelines/split-views#macOS).
 - **When the window grows, the open item takes the room,** and its text stops at `measure`. Text beside empty space is fine, a line across the whole window is not. What is no text, such as rows with a value at the end, bars and pictures, ends as far from the trailing edge as it begins from the leading one. If all of it stops only a little earlier, the side looks forgotten: let it reach the margin, or leave clearly more room.
 - **The first line of a pane begins below its title.** The system sets [that margin](layout.md#each-pane-has-its-own-grid), so it wins over `inset-edge` here.
 - **Choosing shows at once.** One click or an arrow key marks the row and [changes the pane beside it](https://developer.apple.com/documentation/swiftui/navigationsplitview). If the content needs a moment, its title comes first, so people see that the right thing is opening.
-- **A double click does the main thing,** such as opening the item in [a window of its own](https://developer.apple.com/documentation/swiftui/view/contextmenu%28forselectiontype:menu:primaryaction:%29).
+- **Double-click to perform the primary action**, such as opening the item in [a separate window](https://developer.apple.com/documentation/swiftui/view/contextmenu%28forselectiontype:menu:primaryaction:%29).
 - **Usually something is open:** at the start what was open last, the first time the first row, after a deletion the next row. If opening changes something, such as marking a message as read, nothing opens by itself. If nothing can be, the pane says in one line [what to choose](writing.md#empty-screens).
 - **If several rows are chosen, the pane says how many** and shows only what works for all of them.
 - **Details about the item go into [an inspector](https://developer.apple.com/documentation/swiftui/view/inspector%28ispresented:content:%29)** at the trailing side. It is closed until people ask for it, unless they need it for every item.
 
-**The chosen row has three looks.** The system [draws them](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices). If you draw a row yourself, you owe all three:
+**Support all three selection states.** The system [renders them automatically](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices). Custom rows must reproduce each state.
 
 | The list | The chosen row |
 | --- | --- |
@@ -121,18 +125,18 @@ A window for what people [set once and rarely change](https://developer.apple.co
 
 ## A quick search over the window
 
-A small panel for people who know where they want to go: they press a shortcut, type three letters and press Return. It covers the window for a few seconds, and their place behind it does not change.
+Quick search lets users jump to a known destination by pressing a shortcut, typing three letters and pressing Return. The small panel covers the window briefly and preserves the underlying position.
 
 **Decide whether you need one.** The field in the toolbar is [the known place](search.md#choose-the-place). A panel is worth it if people often jump between far places of the app, or if the sidebar is usually hidden. It never replaces the field or the menus, because nobody can see that it exists. So **Quick Search…** stands in a menu with its shortcut.
 
-- **It lies over the window and is no window of its own.** [A floating panel is no place for fields to type into](https://developer.apple.com/design/human-interface-guidelines/panels#Best-practices), and a quick search belongs to one window.
+- **Overlay quick search on the current window.** Search applies to that window alone, and [floating panels are unsuitable for text input](https://developer.apple.com/design/human-interface-guidelines/panels#Best-practices).
 - **Only its own words can be read.** A menu is small, but this panel lies in the middle of a window full of words, and lines cut off at its edge read on into its rows. So its ground is `floating` and opaque, and the window behind it goes out of focus, as [behind a sheet](shape-and-depth.md#blur). In a picture, read along the edge of the panel: no word outside it can be read. One field stands across its top, the results below. The words in the field and the names in the rows start on one line, and the fill of the chosen row [reaches outward](layout.md#align).
 - **The field never moves.** The panel hangs from a fixed line in the upper part of the window and grows downward with its results. If it were centered, the field would jump with each letter.
 - **Its width comes from the longest usual row,** and ends at `measure`. In a narrow window, it keeps `inset-edge` from both sides. If one of its edges falls on the divider of a pane, or almost, change the width: two edges on one line look like one thing.
 - **Its height ends above the lower edge of the smallest window.** What does not fit scrolls, and [a row that is cut off](layout.md#scroll) shows that there is more.
-- **It is useful before the first letter.** It shows [what was opened last](search.md#the-moments-of-a-search). The first row that is not the place where people already are is chosen.
+- **Show [recent items](search.md#the-moments-of-a-search) before typing begins.** Select the first row other than the current destination.
 - **One line for each row,** and at its end only what tells two rows apart, such as a folder or a day. So it finds names and what stands at the end of the row, not words inside the content. Those belong to the field in the toolbar. If this panel is the only search, it finds those words too, below all names. The [order](search.md#order-the-results) and the [color of the match](search.md#show-why-a-result-is-there) are those of every search.
-- **It is there at once.** People open it many times a day, so it gets no scene, only [the usual way in](motion.md#specifications).
+- **Open search immediately.** Frequent use calls for [the standard entrance](motion.md#specifications) without extra effects.
 
 | Key | What it does |
 | --- | --- |
@@ -145,7 +149,7 @@ A small panel for people who know where they want to go: they press a shortcut, 
 
 ## The first size of a window
 
-The first size is seen once, because the system [restores the one people chose](https://developer.apple.com/documentation/swiftui/scene/defaultsize%28width:height:%29). It decides the first impression, and people judge by it what kind of app this is. So calculate it from the content and not from your own display:
+The system [restores the user’s window size](https://developer.apple.com/documentation/swiftui/scene/defaultsize%28width:height:%29) after the first launch. The initial size shapes users’ first impression of the app. Base it on the content, independently of your display size.
 
 1. **Width:** the usual widths of all panes that are open at first, one beside the other. For the main one, that is `measure` with its margins.
 2. **Height:** the first answer and enough below it that people see how it goes on. A list that ends exactly at the edge [looks finished](https://www.nngroup.com/articles/illusion-of-completeness/).

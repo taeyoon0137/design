@@ -1,8 +1,8 @@
 # 다른 저장소에 적용하기
 
-개인 프로젝트나 오픈소스 라이브러리에서 필요한 부분만 골라 쓰세요. 지침만 참조해도 됩니다. CSS와 도구는 선택 사항입니다.
+개인 프로젝트와 오픈소스 라이브러리에서는 지침을 직접 참조하고 필요한 부분만 적용하세요. CSS와 도구는 선택 사항입니다.
 
-지침은 시작 문서인 [DESIGN.md](../../DESIGN.ko.md)와 두 가지 형태의 글로 이루어집니다. 시작 문서에는 작업 순서, 어떤 화면에서든 지킬 규칙, 최종 점검 목록이 있고, 어떤 카드를 열지 나와 있습니다. [스킬](../../skills/design/SKILL.md)은 에이전트가 읽습니다. 작업 순서와 할 일별 카드, [검토 지침](../../skills/design/review.md)이 들어 있습니다. [guide/](../../guide/ko)에는 이유와 출처와 그림을 갖춘 장이 있으며 사람이 읽습니다. 시작 문서의 링크는 상대 경로이므로, 모두 같은 태그에서 함께 가져오고 폴더 구조를 바꾸지 마세요.
+[DESIGN.md](../../DESIGN.ko.md)에서 작업 순서, 공통 규칙, 카드 선택 방법과 최종 점검 항목을 확인하세요. 에이전트용 [스킬](../../skills/design/SKILL.md)에는 작업 순서, 작업별 카드와 [검토 지침](../../skills/design/review.md)이 있습니다. [각 장](../../guide/ko)은 근거를 출처와 그림으로 설명합니다. 상대 경로 링크가 유지되도록 같은 태그에서 모든 파일을 가져오고 폴더 구조를 유지하세요.
 
 지침이나 CSS를 복사해 배포할 때는 같은 태그의 [MIT 고지](../../LICENSE)를 함께 보관하세요.
 
@@ -26,12 +26,12 @@
   --secondary: var(--design-fill); --secondary-foreground: var(--design-text);
   --muted: var(--design-surface); --muted-foreground: var(--design-muted);
   --accent: var(--design-hover); --accent-foreground: var(--design-text);
-  --destructive: var(--design-alert);
+  --destructive: var(--design-destructive);
   --border: var(--design-line); --input: var(--design-control); --ring: var(--design-focus);
 }
 ```
 
-`--sidebar-*`도 같은 역할로 연결하세요. `outline` 버튼에는 `control` 테두리를 줍니다. 위의 `--input`이 이 테두리의 색입니다. 입력란은 테두리 없이 `fill`로 채우고 이름을 위에 둡니다. 오류가 있으면 `alert` 테두리를, 대비 증가를 켜면 `control` 테두리를 더합니다. 대화상자와 시트에는 `floating` 배경을, 그 뒤를 덮는 디머에는 `shade`를 줍니다. 대화상자, 시트, 메뉴에는 `data-design-on="floating"`을, 사이드바처럼 `surface`를 깐 영역에는 `data-design-on="surface"`를 지정합니다. 그래야 그 위의 `fill`과 `hover`가 [다른 회색과 같은 세트](../../guide/ko/color.md#두-가지-회색-팔레트)로 보입니다. `.dark` 클래스로 테마를 바꾼다면 같은 요소의 `data-design-theme`도 `light`나 `dark`로 함께 바꿉니다.
+사이드바 바탕과 선택 영역은 `--design-component-sidebar-background`와 `--design-component-sidebar-selection`에 연결하세요. `outline` 버튼에는 `control` 테두리를 줍니다. 위의 `--input`이 이 테두리의 색입니다. 입력란은 테두리 없이 `compact-fill`로 채우고 이름을 위에 둡니다. 오류가 있으면 `alert` 테두리를, 대비 증가를 켜면 `control` 테두리를 더합니다. 대화상자와 시트에는 `floating` 배경을, 그 뒤를 덮는 디머에는 `shade`를 줍니다. 대화상자, 시트, 메뉴에는 `data-design-on="floating"`을, 사이드바처럼 `surface`를 깐 영역에는 `data-design-on="surface"`를 지정합니다. 그래야 그 위의 `disabled`가 [다른 회색과 같은 세트](../../guide/ko/color.md#두-가지-회색-팔레트)로 보입니다. `.dark` 클래스로 테마를 바꾼다면 같은 요소의 `data-design-theme`도 `light`나 `dark`로 함께 바꿉니다.
 
 ## 새 버전 확인하고 적용하기
 

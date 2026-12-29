@@ -15,7 +15,7 @@ Show more to save steps. Keep the system frame. Test keys and pointer separately
 | List | One click or arrow key marks the row and updates the adjacent pane at once, title first if slow. Double-click for the main action. |
 | Several chosen rows | Show the count and only actions that work for all. |
 | Details of an item | Keep the trailing `inspector` closed until requested unless every item needs it. |
-| Custom selected row | Read `backgroundProminence`. If the list has focus, use light text throughout on the accent. If another pane has focus, fill with [`chosen`](color.md) and change only step 15 text to `muted`. Inactive windows gray the selection and dim the sidebar. |
+| Custom selected row | Read `backgroundProminence`. If the list has focus, use light text throughout on the accent. If another pane has focus, fill with [`chosen`](color.md) and change only `pale` text to `muted`. Inactive windows gray the selection and dim the sidebar. |
 | App accent | For Multicolor use `action` as `AccentColor` or the nearest legible gray. Test buttons, selections and sidebar icons in both themes. Honor user accents. Keep meaningful sidebar colors. |
 | App preferences | Restore the last [Settings](settings.md) pane. For one pane use the app name plus Settings as title and no toolbar. Disable minimize and zoom. Fit the longest name, control and margins in one width. |
 | Window title | Name the open item once. If content repeats it, hide only the toolbar title. Keep it for speech and menus. |

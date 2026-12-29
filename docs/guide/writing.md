@@ -1,20 +1,20 @@
 # Writing
 
-The words on a screen name what is there, say what a press will do and help when something goes wrong.
+Interface text identifies content, explains what actions do and helps users resolve problems.
 
-People [scan a screen](https://www.nngroup.com/articles/how-users-read-on-the-web/) and pick out single words. So most of the work is choosing few words, and the right ones. [The general rules](https://developer.apple.com/design/human-interface-guidelines/writing) hold in every language, and [Korean](#korean) adds its own. Where they differ, the general rules come first, and the text says why.
+People [scan screens](https://www.nngroup.com/articles/how-users-read-on-the-web/) for individual words. Choose a few precise terms. [General rules](https://developer.apple.com/design/human-interface-guidelines/writing) apply to all languages, with additional guidance for [Korean](#korean). If the rules differ, the general rules take precedence. Each difference is explained.
 
 ## Best practices
 
-**Begin with the person and the moment.** Ask [what people are doing](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started) when they read this, and what they want to know next. Write that, with the most important part first.
+**Start with the user's task.** Consider [what users are doing](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started) when they read the text and what they need to know next. Lead with the most important information.
 
-**Fix the name before you add an explanation.** Label a setting [as practically as you can](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices), and explain it only if the label is not enough.
+**Refine the label first.** Give settings [practical labels](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices). Add a description only if the label is insufficient.
 
-**Say each thing once.** A line that repeats the title is [an empty sentence](https://toss.tech/article/8-writing-principles-of-toss). [Say it once](#say-it-once) shows how to find it.
+**Avoid repetition.** A sentence that repeats the title [adds no information](https://toss.tech/article/8-writing-principles-of-toss). See [Say it once](#say-it-once) for how to identify redundant text.
 
-**Give one thing one name.** [Keep a list of the terms you use](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started) and stay with them. If a list is called **Trips**, its button is **New trip**, not **Add journey**. If people have to press something on another device, write its name exactly as it stands there. Use [the words people know](https://www.nngroup.com/articles/ten-usability-heuristics/), not the one in the code.
+**Use consistent terminology.** [Maintain a glossary](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started) and follow it. For a list called **Trips**, label the button **New trip** instead of **Add journey**. When referring to a control on another device, copy its label exactly. Prefer [familiar terms](https://www.nngroup.com/articles/ten-usability-heuristics/) to internal code names.
 
-**Names are phrases, explanations are sentences.** Titles and other names are phrases, and descriptions are complete sentences. Names end without punctuation and sentences with a period, as [in alerts](https://developer.apple.com/design/human-interface-guidelines/alerts#Content). Korean orthography, too, [leaves the period out of titles](https://korean.go.kr/kornorms/m/m_regltn.do).
+**Use phrases for labels and full sentences for descriptions.** As [in alerts](https://developer.apple.com/design/human-interface-guidelines/alerts#Content), omit end punctuation from titles and other labels. End sentences with a period. Korean spelling rules also [omit periods from titles](https://korean.go.kr/kornorms/m/m_regltn.do).
 
 **Put what differs first.** In a list, people see [about the first two words](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/) of each line. `March invoice` and `April invoice` differ at once. `Invoice for March` and `Invoice for April` do not.
 
@@ -26,7 +26,7 @@ People [scan a screen](https://www.nngroup.com/articles/how-users-read-on-the-we
 
 ## One voice, a tone for each moment
 
-The voice is who speaks, and it [stays the same](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). The tone is how it speaks, and it [follows the situation](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). Choose the voice for the product, from [who uses it](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). If the project has not chosen one, write calmly, exactly and briefly.
+A product’s voice [stays consistent](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). Its tone [adapts to the situation](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). Choose a voice that suits [the audience](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). If the project has no established voice, write calmly, precisely and briefly.
 
 | The moment | What people need | So write | Example |
 | --- | --- | --- | --- |
@@ -38,25 +38,25 @@ The voice is who speaks, and it [stays the same](https://developer.apple.com/des
 
 ## Say it once
 
-A title is often followed by a line that says the same in other words, because the place looked empty. That is [a reason to delete the sentence](https://toss.tech/article/8-writing-principles-of-toss), not to write one. An alert, too, gets a text [only if it adds something](https://developer.apple.com/design/human-interface-guidelines/alerts#Content).
+[Remove text that merely repeats a title](https://toss.tech/article/8-writing-principles-of-toss), even if the space looks empty. Include a description in an alert [only if it adds information](https://developer.apple.com/design/human-interface-guidelines/alerts#Content).
 
-1. Cover the line below the title. Is a fact gone that people need here? If not, delete the line.
-2. Look at the content below. Does it already show what the line says, such as a count of three rows? Delete the line.
-3. If the title is too vague without the line, correct the title.
-4. What is left is a condition, a consequence or a time that nothing else on the screen shows. Write it as one sentence.
+1. Hide the line below the title. Delete it if no essential information disappears.
+2. Delete details already visible below, such as a count of three when all three rows are visible.
+3. If the title alone is unclear, revise it.
+4. Use one sentence for any condition, consequence or time absent elsewhere on the screen.
 
 | Title | *Poor* line below | *Better* |
 | --- | --- | --- |
 | `Bookings` · `예약` | `Your 3 bookings at a glance` · `예약 3건을 한눈에 확인하세요` | No line. The three rows are in sight |
 | `Cancel booking` · `예약 취소` | `You can cancel your booking here.` · `여기에서 예약을 취소할 수 있어요.` | `Free of charge until Friday.` · `금요일까지 무료로 취소할 수 있습니다.` |
 
-An empty place is a question of [layout](layout.md), not of words. [Hierarchy](hierarchy.md#let-each-title-do-a-job) says which titles a screen needs at all.
+Resolve empty space through [layout](layout.md). See [Hierarchy](hierarchy.md#let-each-title-do-a-job) for when a title is necessary.
 
 <!-- figure: say-it-once | left (Avoid): "Bookings", below it "Your 3 bookings at a glance", then three rows; right (Prefer): "Bookings" and the same three rows; shows that the line took room and said nothing -->
 
 ## Introduce the product
 
-The title of a front page and the description of a repository tell someone who has never heard of the product what it is.
+The home page title and repository description should identify the product for newcomers.
 
 - **[Begin with what it is and what it does](https://www.ycombinator.com/blog/how-to-pitch-your-company/),** not with the reason it was made.
 - **Put a fact in the place of praise.** Turn the sentence into its opposite. If [nobody would say that](https://www.nngroup.com/articles/tagline-blues-whats-the-site-about/) of their own product, the sentence says nothing.
@@ -84,11 +84,11 @@ Check [every word](#replace-words-nobody-uses) for its exact meaning: `goes easy
 - **States, groups, totals and buttons take the established word of a screen,** not a piece of conversation: `이동 중`, `도착 예상`, `합계`, `주소 등록`, not `지금 가고 있어요`, `곧 와요`, `다 더하면`, `주소 적기`. In English `In transit`, not `It is on its way`. People find such a word while scanning. In Korean, [look the word up](#replace-words-nobody-uses).
 - English names [capitalize only the first word and proper nouns](https://www.carbondesignsystem.com/building-blocks/foundations/content). Keep [one style for each kind of element](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices).
 
-**A setting is named by what is on.** Say the name and add [`on` or `off`](https://www.nngroup.com/articles/toggle-switch-guidelines/). If that makes no sense, change the name. Write `Read receipts`, not `Hide read receipts`. A description says [what happens while it is on](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices).
+**Name a setting for the feature it enables.** Read the label with [`on` and `off`](https://www.nngroup.com/articles/toggle-switch-guidelines/). Revise it if either sounds unclear. Prefer `Read receipts` to `Hide read receipts`. Explain [what happens when enabled](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices).
 
-**Link to a setting you mention.** A [button that leads there](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices) is better than a description of the way.
+**Link directly to settings.** When mentioning a setting, provide [a button to open it](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices) instead of directions.
 
-**A field keeps its name.** A placeholder [disappears when people type](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices), so it shows an example or a format, and the name stands outside: `홈페이지` with `example.com` inside, not only `홈페이지를 입력하세요` inside.
+**Keep field labels visible.** Placeholders [disappear during input](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices). Put the label outside the field and an example or format inside. Use the label `홈페이지` with `example.com` inside instead of just `홈페이지를 입력하세요`.
 
 ## Buttons
 
@@ -96,8 +96,8 @@ Check [every word](#replace-words-nobody-uses) for its exact meaning: `goes easy
 
 | If | Write | Example |
 | --- | --- | --- |
-| The title above already names the thing | The verb | **Save** in the sheet **New contact** |
-| It is [unclear what it applies to](https://primer.style/product/ui-patterns/saving/) | The verb and the thing | **Save as template** |
+| The title above already names the object | The verb | **Save** in the sheet **New contact** |
+| It is [unclear what it applies to](https://primer.style/product/ui-patterns/saving/) | Verb and object | **Save as template** |
 | It leads to a payment or a loss | The verb and [what will happen](https://www.nngroup.com/articles/confirmation-dialog/) | **Pay $42.00**, **Delete 3 files** |
 | Something is missing first | [What to do](controls.md#when-the-button-cannot-work-yet) | **Choose a time** |
 
@@ -109,7 +109,7 @@ Check [every word](#replace-words-nobody-uses) for its exact meaning: `goes easy
 
 ## Questions before a deletion
 
-[Controls](controls.md#deleting-and-undoing) says when to ask at all.
+See [Controls](controls.md#deleting-and-undoing) for when to request confirmation.
 
 - **Title:** [what this is about](https://developer.apple.com/design/human-interface-guidelines/alerts#Content), as a phrase. `Delete all records` · `전체 내역 삭제`
 - **Text:** [what is lost and how much](https://www.nngroup.com/articles/confirmation-dialog/), and that it cannot come back, if it cannot. `128 expenses will be gone. This cannot be undone.` · `지출 내역 128건이 삭제됩니다. 되돌릴 수 없습니다.` What people can simply do again, such as a booking, needs no such warning. Leave out [what the buttons do](https://developer.apple.com/design/human-interface-guidelines/alerts#Content).
@@ -121,7 +121,7 @@ Check [every word](#replace-words-nobody-uses) for its exact meaning: `goes easy
 
 ## Words that are not yours
 
-If a question of the product repeats what a website, an AI or a stranger wrote, put these words in quotation marks: `The assistant wants to press “Book now”.` Remove quotation marks inside them, and show characters that are normally invisible. Otherwise somebody could write words that read like yours, and people would agree to something else. The product asks first, and a reason that somebody else gives comes after it. A value on a line of its own needs no quotation marks if the text above says whose it is.
+If a question of the product repeats what a website, an AI or a stranger wrote, put these words in quotation marks: `The assistant wants to press “Book now”.` Remove quotation marks inside them, and show characters that are normally invisible. Otherwise a user could write words that read like yours, and people would agree to something else. The product asks first, and a reason supplied by another person comes after it. A value on a line of its own needs no quotation marks if the text above says whose it is.
 
 ## Empty screens
 
@@ -142,7 +142,7 @@ A short name can stand above the sentence, and the button stands with them. In S
 
 ## Errors
 
-An error says [what happened and how to fix it](https://design-system.service.gov.uk/components/error-message/). Before you write one, see whether [the step can avoid it](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices). If many people meet the same error, change the step, not the words.
+An error message explains [what happened and how to resolve it](https://design-system.service.gov.uk/components/error-message/). First check whether [the step can prevent the error](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices). If many users encounter it, redesign the step rather than rewording the message.
 
 | Cause | Write | English | Korean |
 | --- | --- | --- | --- |
@@ -152,11 +152,11 @@ An error says [what happened and how to fix it](https://design-system.service.go
 | Something could not be done | [What, and the next step](https://design-system.service.gov.uk/components/file-upload/) | `The photo could not be uploaded. Try again.` | `사진을 올리지 못했습니다. 다시 시도하세요.` |
 | The cause is unknown | [Only what you know](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error#design-concepts) | `The page could not be opened. Try again.` | `페이지를 열지 못했습니다. 다시 시도하세요.` |
 
-- **[Say which field you mean](https://design-system.service.gov.uk/components/error-message/).** The message has to make sense when it is heard alone.
+- **[Identify the field](https://design-system.service.gov.uk/components/error-message/).** The message must make sense when heard in isolation.
 - **[Do not blame](https://design-system.service.gov.uk/components/error-message/).** Avoid `invalid`, `forbidden` and `you forgot`, in Korean `잘못된` and `유효하지 않은`. Leave out [`oops`](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices), `앗`, too.
-- **Apologize rarely.** In a field, `sorry` [does not help to fix the problem](https://design-system.service.gov.uk/components/error-message/). It fits where [the harm is serious](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error), such as lost data, or where [the whole service is down](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/). Then say it once, and go on to what people can do.
+- **Use apologies sparingly.** In a form field, `sorry` [does not help resolve the issue](https://design-system.service.gov.uk/components/error-message/). For [serious harm](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error) such as data loss or [a service-wide outage](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/), apologize once and explain what users can do next.
 - **Say what is not possible, then what is.** Do not hide a limit behind friendly words, and do not [mask how serious something is](https://developer.apple.com/design/human-interface-guidelines/alerts#Content). `이 파일은 열 수 없습니다. PDF로 변환하면 열 수 있습니다.`
-- **Never guess a cause.** If you do not know why, [saying so is better](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error#design-concepts) than a reason that may be wrong. Say what you saw and what people can check: `The computer does not answer. Check that it is on.`
+- **Never speculate about the cause.** If the cause is unknown, [acknowledge that uncertainty](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error#design-concepts). Describe what happened and what to check. `The computer does not answer. Check that it is on.`
 - **[Keep codes out of the message](https://www.nngroup.com/articles/error-message-guidelines/).** Show one only where support needs it, as text people [can copy](https://developer.apple.com/design/human-interface-guidelines/labels#Best-practices).
 
 ## Notifications
@@ -198,11 +198,11 @@ A screen before the system's question has one button, **Continue**, `계속`, an
 
 ## Korean
 
-Names stay names, as in [the table above](#names-and-explanations). This section is about sentences, and [its search for made-up words](#replace-words-nobody-uses) covers names too.
+Use phrases for labels as in [the table above](#names-and-explanations). This section covers sentences. The [check for invented words](#replace-words-nobody-uses) also applies to labels.
 
 ### Choose the ending once
 
-Choose one of two patterns for the ending of a Korean sentence, by the character the brand is meant to have:
+Choose one of two sentence-ending patterns to match the brand’s voice.
 
 | Pattern | Sounds | What to watch | From |
 | --- | --- | --- | --- |
@@ -227,7 +227,7 @@ Choose one of two patterns for the ending of a Korean sentence, by the character
 | --- | --- | --- | --- |
 | Honorifics only where needed | `파일을 5개까지 올리실 수 있으십니다.` | `파일을 5개까지 올릴 수 있습니다.` | [Karrot](https://seed-design.io/foundations/writing) |
 | No word for the person where the sentence is clear without it | `당신의 사진을 선택하세요.` | `사진을 선택하세요.` | [Microsoft](https://aka.ms/korean-styleguide) |
-| Active, if somebody acts | `파일이 삭제되었습니다.` | `파일을 삭제했습니다.` | [Apple](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices), [Toss](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide.md) |
+| Active voice for a human action | `파일이 삭제되었습니다.` | `파일을 삭제했습니다.` | [Apple](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices), [Toss](https://developers-apps-in-toss.toss.im/design/consumer-ux-guide.md) |
 | No double passive | `나에게만 보여지는 메모입니다.` | `나에게만 보이는 메모입니다.` | [Karrot](https://seed-design.io/foundations/writing) |
 | No translated phrases, such as `-에 대해서`, `-에 의해서`, `-에 있어서` | `관리자에 의해 변경된 설정입니다.` | `관리자가 변경한 설정입니다.` | [National Institute of Korean Language](https://korean.go.kr/common/download.do?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=guide.pdf) |
 | No row of three nouns or more | `예약 취소 수수료 발생 안내` | `지금 취소하면 수수료가 부과됩니다.` | [The same](https://korean.go.kr/common/download.do?c_file_name=901b4032-ae19-4457-87b7-e0f61c04378e.pdf&file_path=etcData&o_file_name=guide.pdf) |
@@ -248,7 +248,7 @@ A text can keep every rule above and still sound odd, because it was thought in 
 
 ### Introduce it in Korean
 
-In Korean, everything that describes a thing stands in front of it. A translated phrase piles up there, and people learn what it is only at the last word.
+Korean modifiers precede the noun. Long strings of translated modifiers can obscure the subject until the final word.
 
 | Check | *Poor* | *Better* |
 | --- | --- | --- |
@@ -277,12 +277,12 @@ Let [the system format them](https://developer.apple.com/design/human-interface-
 
 ## Work the product does by itself
 
-Where people ask for the work in a chat, [Conversation](conversation.md#while-it-works) says where each of these words stands.
+For products that accept requests in chat, see [Conversation](conversation.md#while-it-works) for where to place each message.
 
 - [Say where the product uses AI](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Transparency), and never let people take it for a person.
 - While it runs, say [what it is doing](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Outputs): `Reading 12 files`, `파일 12개 읽는 중`, not `Processing`, `처리 중`.
 - Put [ways to undo, edit or repeat](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Outputs) next to the result.
-- Say how sure a result is [in words people can act on](https://developer.apple.com/design/human-interface-guidelines/machine-learning#Confidence). A percentage helps only where people expect statistics.
+- Describe certainty [in actionable terms](https://developer.apple.com/design/human-interface-guidelines/machine-learning#Confidence). Use percentages only where users expect statistics.
 - Say [what a suggestion is based on](https://developer.apple.com/design/human-interface-guidelines/machine-learning#Attribution), if that helps people to judge it.
 - When it cannot do something, [help people to ask differently](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Outputs).
 
@@ -296,7 +296,7 @@ Where people ask for the work in a chat, [Conversation](conversation.md#while-it
 
 ## Translation
 
-- **Keep a sentence whole.** Do not [build it from pieces](https://www.w3.org/International/articles/composite-messages/), because word order differs between languages.
+- **Translate complete sentences.** Word order varies across languages, so avoid [assembling sentences from fragments](https://www.w3.org/International/articles/composite-messages/).
 - **Translate the meaning, then forget the original.** Rewrite it [as if you were the author](https://aka.ms/korean-styleguide), and read it aloud. Idioms and jokes are [hard to translate](https://developer.apple.com/design/human-interface-guidelines/inclusion#Welcoming-language).
 - **Give each [plural its own form](https://cldr.unicode.org/index/cldr-spec/plural-rules).** Languages have between one and six. `1 file(s)` fits none.
 - **Format dates, times and money [for the region people chose](https://developer.apple.com/design/human-interface-guidelines/inclusion#Languages).** It can differ from their language.
@@ -317,7 +317,7 @@ Do these in order.
 1. Cover each line below a title. Is anything lost?
 2. Read only the titles and buttons. Do they say what this screen does?
 3. Can each dialog be answered from its buttons alone?
-4. Does each error say what happened and what to do next? Read it as someone who did nothing wrong.
+4. Does each error identify the problem and next step? Read it from the perspective of someone who did nothing wrong.
 5. Do an empty list, a search without a match and a failed load say different things?
 6. Search for each term of your list. Does each thing have the same name everywhere, and each state the same word?
 7. Do names have no closing punctuation, and sentences a period?

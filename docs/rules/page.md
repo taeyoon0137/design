@@ -8,7 +8,7 @@ Group related items. Space similar pairs equally. Put controls by what they chan
 | A number people came for, such as what they spent | Replace the screen title with it. Use [`title`](text.md), the largest text. |
 | The top of the screen | Show at most one title and one needed remark. Then show content without a second title, count or summary. |
 | A screen title | Name the answer, such as `Wednesday, December 23`, never just `Date` or the app. For one step of a larger task put the task name quietly above the step title. |
-| A group of rows | Hide the title for a lone or obvious group. If people look for the group first, use `heading` in `muted`. If they seek a name first, use medium `caption` in [gray step 15](color.md) (`main.minor`). Match titles of equal rank. |
+| A group of rows | Hide the title for a lone or obvious group. If people look for the group first, use `heading` in `muted`. If they seek a name first, use medium `caption` in [`pale`](color.md) (`main.minor`). Match titles of equal rank. |
 | A group title | Cover the group title in the picture. If nothing is lost, hide it but name the group in code. Mark a pressable title with `button` and `.more`. |
 | Groups on the page | Blur the picture until the words are unreadable. Check groups against the plan. Separate groups with space first. Mixed groups or fixed gaps may need a fill or line. Draw lines between rows or between groups, never both. See [settings](settings.md). |
 | Titles, rows and controls | Keep native list and pane margins. Otherwise use [`inset-edge`](../tokens.yaml) on both sides except for lone centered items. Indent only what belongs to the row above. |

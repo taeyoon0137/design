@@ -2,21 +2,21 @@
 
 # 데스크톱
 
-Mac의 창을 만드는 방법입니다. 사이드바, 툴바, 목록과 열린 항목을 나란히 두는 법, 포인터, 메뉴와 단축키, 설정, 빠른 검색, 창의 처음 크기를 다룹니다.
+Mac 창의 초기 크기, 사이드바, 툴바, 목록과 열린 항목의 배치, 포인터 동작, 메뉴, 단축키, 설정, 빠른 검색을 다룹니다.
 
-Mac의 창은 크게 늘린 휴대폰 화면이 아닙니다. 사람들은 몇 분에서 몇 시간씩 [그 앞에 앉아](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) 키보드와 포인터를 쓰고, 옆에 다른 창도 띄워 둡니다. 그래서 창은 [더 적은 단계로 더 많은 것을 한 번에](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) 보여 주고, 틀은 작업하는 내용만 눈에 들어올 만큼 차분합니다.
+Mac에서는 [몇 분에서 몇 시간씩](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) 키보드와 포인터로 여러 창을 나란히 띄워 작업합니다. 휴대폰보다 [적은 단계로 더 많은 내용](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos)을 보여 주고 창의 틀은 작업 내용보다 덜 눈에 띄게 합니다.
 
-규칙은 링크한 문서에서 가져왔습니다. Mac 앱을 열고, 떠나고, 돌아오는 과정은 [기기](devices.md#mac)에, 언제 별도의 창을 여는지는 [구조](structure.md#데스크톱-앱에서)에 있습니다. `코드`로 쓴 말은 토큰이거나 [색](color.md#사양)과 [타이포그래피](typography.md#사양)에서 정한 역할입니다.
+각 규칙의 출처는 링크로 표시합니다. Mac 앱 실행과 이탈, 복귀는 [기기](devices.md#mac)에서, 별도 창을 여는 기준은 [구조](structure.md#데스크톱-앱에서)에서 다룹니다. `코드`는 토큰이나 [색](color.md#사양)과 [타이포그래피](typography.md#사양)의 역할을 나타냅니다.
 
 ## 설계 순서
 
-1. **가장 오래 보는 것을 정하세요.** 그 자리가 주요 영역입니다. 공간은 주요 영역에 주고, 나머지는 주요 영역의 공간을 얼마나 빼앗는지로 판단합니다.
-2. **그 위에 단계가 몇 개인지 세어 보세요.** 영역마다 이렇게 물어보세요. *작업하는 동안 이곳을 오가나요?* 그렇지 않다면 영역으로 만들지 않습니다. 접히는 묶음, 메뉴, 별도의 창, 짧은 작업 하나를 위한 시트 중에서 맞는 것을 고르세요.
-3. **실제 내용으로 채우세요.** 긴 이름도 빼지 마세요. 그러면 [영역의 너비](#목록과-열린-항목-나란히-두기)가 정해지고, 이어서 [처음 크기](#창의-처음-크기)가 정해집니다.
+1. **가장 오래 보는 내용을 주요 영역에 배치하세요.** 이 영역에 공간을 우선 배정하고 다른 영역이 차지할 공간을 검토하세요.
+2. **주요 영역 위의 단계를 세어 보세요.** 작업 중 자주 오가는 단계에만 별도 영역을 두세요. 나머지는 접을 수 있는 묶음, 메뉴, 별도 창, 짧은 작업용 시트 중에서 고르세요.
+3. **긴 이름을 포함한 실제 내용을 넣으세요.** [영역의 너비](#목록과-열린-항목-나란히-두기)를 먼저 정하고 [처음 크기](#창의-처음-크기)를 정하세요.
 4. **할 수 있는 동작을 모두 적으세요.** 모든 동작을 [메뉴 막대](#메뉴와-단축키)에 넣고, 그중 창에도 둘 몇 가지를 고르세요.
-5. **포인터 없이, 그다음에는 키보드 없이 써 보세요.** 어느 한쪽만으로도 모든 일을 할 수 있어야 합니다.
+5. **키보드만으로, 이어서 포인터만으로 각 작업을 수행해 보세요.** 두 경우 모두 모든 단계를 마칠 수 있어야 합니다.
 
-**틀은 시스템이 그리게 하세요.** 사람들이 아는 창은 [모양과 동작이 정해져 있어서](https://developer.apple.com/design/human-interface-guidelines/windows#Best-practices), 조금이라도 다르게 흉내 내면 고장 난 것처럼 느껴집니다. SwiftUI에서는 [`NavigationSplitView`](https://developer.apple.com/documentation/swiftui/navigationsplitview), [`sidebar` 스타일](https://developer.apple.com/documentation/swiftui/liststyle/sidebar)의 `List`, 툴바, [`Settings`](https://developer.apple.com/documentation/swiftui/settings) 장면으로 시작하세요. 재질과 높이, 창이 활성화되거나 비활성화될 때의 변화, 키보드 조작이 갖춰져 있습니다. 이 장의 나머지는 시스템에 맡길 수 없는 부분을 다룹니다.
+**시스템 창의 틀을 사용하세요.** [익숙한 모양과 동작](https://developer.apple.com/design/human-interface-guidelines/windows#Best-practices)을 조금만 다르게 구현해도 오류처럼 보일 수 있습니다. SwiftUI에서는 [`NavigationSplitView`](https://developer.apple.com/documentation/swiftui/navigationsplitview), [`sidebar` 스타일](https://developer.apple.com/documentation/swiftui/liststyle/sidebar)의 `List`, 툴바, [`Settings`](https://developer.apple.com/documentation/swiftui/settings) 장면을 사용하세요. 기본 재질과 높이, 활성·비활성 상태 전환, 키보드 조작을 지원합니다. 이후 절에서는 직접 정할 사항을 다룹니다.
 
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="figures/desktop-window-narrow-dark.png">
@@ -29,13 +29,17 @@ Mac의 창은 크게 늘린 휴대폰 화면이 아닙니다. 사람들은 몇 �
 
 ## 사이드바
 
-사이드바는 한 가지 질문에 답합니다. *어디로 갈 수 있나요?* 사람들은 첫 글자를 훑으며 읽으므로, 이름이 아닌 것은 모두 눈에 덜 띄게 합니다.
+사용자는 사이드바에서 이름의 첫 글자를 훑어 이동할 곳을 찾습니다. 이름을 다른 요소보다 강조하세요.
 
-- **장소를 넣고, 한 항목에만 쓰는 동작은 빼세요.** 사이드바는 [앱의 최상위 영역이나 모음](https://developer.apple.com/design/human-interface-guidelines/sidebars)을 위한 자리입니다.
+**이동할 곳은 한 열에 모으세요.** 작업 공간 이름은 동작 위에 한 번만 두고, 스크롤하는 묶음은 가운데에, 계정은 아래에 둡니다. 자주 쓰지 않는 보관함은 상단 메뉴에 둡니다. 묶음 제목과 아이콘, 아바타의 시작선을 맞추세요. 행 간격을 일정하게 두되 두 줄짜리 항목 사이는 더 벌려 둘째 줄이 자기 제목에 붙어 보이게 하세요. 더 볼 내용이 있는 끝만 서서히 흐리세요.
+
+**영역 사이를 드래그할 수 있게 두세요.** Mac에서는 시스템 소재 위에 [사이드바 색](color.md#컴포넌트-색)을 라이트 82%, 다크 92.5%의 불투명도로 덧입힙니다. 투명도 줄이기를 켰거나 불투명한 영역이라면 `component-sidebar-background`를 불투명하게 씁니다. 시스템 구분선과 드래그 영역을 유지하세요. 너비를 바꾸고 가렸다가 다시 열어도 경계선이 두 겹으로 보이지 않아야 합니다.
+
+- **사이드바에는 이동할 곳을 나열하세요.** [앱의 최상위 영역이나 모음](https://developer.apple.com/design/human-interface-guidelines/sidebars)을 넣고 특정 항목에만 쓰는 동작은 제외하세요.
 - **일반적으로 [두 단계](https://developer.apple.com/design/human-interface-guidelines/sidebars#Best-practices)까지만 둡니다.** 세 번째 단계는 별도 영역의 목록으로 만드세요.
-- **두 개의 곧은 선이 사이드바의 정렬 기준이 됩니다.** 하나는 아이콘의 선, 하나는 이름의 선입니다. 하위 행은 [이름의 선에서](layout.md#정렬하기) 시작하므로 어디에 속하는지 보여 줄 선이나 가지가 필요 없습니다. 묶음의 행에 아이콘이 없으면 이름은 모두 아이콘의 선에서 시작합니다.
+- **아이콘과 이름의 시작선을 각각 맞추세요.** 하위 행은 [상위 행의 이름 위치에서](layout.md#정렬하기) 시작해 연결선 없이 위계를 표시하세요. 묶음에 아이콘이 없으면 이름을 아이콘 시작선에 맞추세요.
 - **묶음의 제목은 [작은 제목](hierarchy.md#묶음의-제목-고르기)으로 씁니다.** 사람들은 묶음이 아니라 이름을 찾기 때문입니다. 제목은 [짧게](https://developer.apple.com/design/human-interface-guidelines/sidebars#Best-practices) 씁니다.
-- **[행의 끝](layout.md#한-줄에-함께-놓기)에 무언가 있는 행은 많지 않아야 합니다.** 개수나, 새로운 것이 있음을 알리는 작은 점 정도입니다. 행으로 할 수 있는 동작은 [포인터를 올렸을 때 나타납니다](#포인터).
+- **[행 끝의 표시](layout.md#한-줄에-함께-놓기)는 꼭 필요할 때만 쓰세요.** 개수나 새 내용을 알리는 점만 두세요. 행 동작은 [포인터를 올릴 때](#포인터) 표시하세요.
 - **선택된 행은 지금 어디에 있는지 알려 줍니다.** 검색이나 메뉴처럼 다른 곳에서 항목을 열었어도 [선택 표시를 유지합니다](https://developer.apple.com/design/human-interface-guidelines/split-views#Best-practices).
 - **[맨 아래](https://developer.apple.com/design/human-interface-guidelines/sidebars#macOS)에는 중요한 것을 두지 마세요.** 사람들은 창의 아래쪽이 화면 밖으로 나가도록 옮겨 둘 때가 많습니다. 계정이나 상태는 앱 메뉴의 **설정**처럼 다른 방법으로도 볼 수 있을 때만 둘 수 있습니다.
 - **긴 이름이 있으면** 사이드바의 너비를 넓힐 수 있게 하세요. 그래도 잘린다면 [이름을 구별하는 부분](typography.md#줄-길이와-줄바꿈)이 어디인지 알아보고, 툴팁에 전체 이름을 보여 주세요.
@@ -47,30 +51,30 @@ Mac의 창은 크게 늘린 휴대폰 화면이 아닙니다. 사람들은 몇 �
 
 ## 제목과 툴바
 
-창 위쪽의 띠에는 창 조절 버튼, 제목, 몇 가지 동작이 있습니다. 이곳은 틀이지 내용이 아닙니다.
+툴바는 창 틀의 일부로, 창 조절 버튼과 제목, 자주 쓰는 동작 몇 가지를 담습니다.
 
 - **제목은 열린 것의 이름입니다.** [몇 단어로](https://developer.apple.com/design/human-interface-guidelines/toolbars#Titles) 쓰고, 앱 이름은 쓰지 않습니다. 제목으로 [두 창을 구별할 수 있어야](structure.md#데스크톱-앱에서) 합니다. 제목은 한 번만 보여 줍니다. 내용이 같은 말로 시작하면 [툴바에서는 제목을 빼세요](https://developer.apple.com/design/human-interface-guidelines/toolbars#Titles). 창의 제목은 [윈도우 메뉴와 화면 읽기 프로그램](https://developer.apple.com/documentation/swiftui/customizing-window-styles-and-state-restoration-behavior-in-macos)을 위해 그대로 남습니다.
 - **자리는 셋입니다.** [시작 쪽 가장자리](https://developer.apple.com/design/human-interface-guidelines/toolbars#Item-groupings)에는 뒤로 가는 버튼과 사이드바 버튼, 그다음에 제목을 둡니다. 가운데에는 자주 쓰는 도구를 둡니다. 끝 쪽에는 너비와 상관없이 늘 보여야 하는 검색, 인스펙터, 주요 동작을 둡니다.
 - **열린 것으로 [가장 자주 하는 동작](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) 몇 가지만 고르세요.** 나머지는 메뉴 막대에 있으면 충분합니다. 일반적으로 [세 묶음](https://developer.apple.com/design/human-interface-guidelines/toolbars#Item-groupings)을 넘기면 툴바가 어수선해 보입니다. 다 들어가지 않으면 [시스템이 메뉴로 옮기며](https://developer.apple.com/design/human-interface-guidelines/toolbars#Best-practices), 무엇을 마지막까지 남길지는 [`visibilityPriority`](https://developer.apple.com/documentation/swiftui/toolbarcontent/visibilitypriority%28_:%29)로 정합니다.
 - **아이콘은 [테두리 없이](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) 쓰고,** 모두 [툴팁](icons.md#이름-붙이기)을 답니다. **편집**처럼 아이콘으로 뜻이 잘 전해지지 않는 동작은 [글자](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions)로 씁니다.
 - **배경이나 선을 직접 넣지 마세요.** **완료** 같은 주요 동작 하나만 시스템의 [눈에 띄는 스타일](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions)로 채웁니다. 툴바 아래로 스크롤되는 내용은 [흐려집니다](shape-and-depth.md#블러). 영역이 여럿이면 이 효과의 [높이를 같게](https://developer.apple.com/design/human-interface-guidelines/scroll-views) 해서 영역이 나란히 맞게 합니다. 시스템 툴바에서는 저절로 됩니다. 이유와 바를 직접 그릴 때의 방법은 [레이아웃](layout.md#스크롤)에 있습니다.
-- **창을 잡을 곳을 남기세요.** 창은 틀을 잡고 옮깁니다. 툴바를 숨긴다면 그 자리에 [`WindowDragGesture`](https://developer.apple.com/documentation/swiftui/windowdraggesture)를 넣으세요.
+- **창 틀에 끌 수 있는 영역을 남기세요.** 툴바를 숨길 때는 그 자리에 [`WindowDragGesture`](https://developer.apple.com/documentation/swiftui/windowdraggesture)를 추가해 창을 옮길 수 있게 하세요.
 
 ## 목록과 열린 항목 나란히 두기
 
-사람들은 왼쪽에서 고르고 오른쪽에서 읽으며, 둘 다 계속 볼 수 있습니다. 휴대폰보다 나은 점이 이것이므로 양쪽을 모두 지키세요.
+Mac에서는 왼쪽 목록에서 항목을 선택하고 오른쪽에서 내용을 읽는 동안 양쪽이 모두 보이게 하세요.
 
 - **영역의 너비는 내용에 맞추세요.** 목록은 흔히 나오는 이름 중 가장 긴 것과 행 끝에 있는 것이 들어갈 너비입니다. 열린 항목은 [읽기 편한 줄 길이](typography.md#줄-길이와-줄바꿈)에 바깥 여백을 더한 너비입니다. 어느 영역부터 자리를 내주는지는 [레이아웃](layout.md#영역마다-그리드를-따로-두기)에 있습니다.
 - **영역마다 최소 너비와 최대 너비를 정하세요.** 그래야 구분선을 끌 수 있으면서도 [구분선을 잃어버리지 않습니다](https://developer.apple.com/design/human-interface-guidelines/split-views#macOS). SwiftUI에서는 [`navigationSplitViewColumnWidth`](https://developer.apple.com/documentation/swiftui/view/navigationsplitviewcolumnwidth%28min:ideal:max:%29)에 최소, 기본, 최대 너비를 넣습니다. [가는 구분선](https://developer.apple.com/design/human-interface-guidelines/split-views#macOS)을 그대로 쓰세요.
 - **창이 커지면 열린 항목이 그 공간을 차지하고,** 글은 `measure`에서 멈춥니다. 글 옆이 비어 있는 것은 괜찮지만, 한 줄이 창 전체에 걸치는 것은 안 됩니다. 값이 끝에 있는 행, 바, 그림처럼 글이 아닌 것은 시작 쪽 가장자리에서 띄운 만큼 끝 쪽 가장자리에서도 띄웁니다. 모두 그보다 조금만 일찍 끝나면 끝 쪽을 잊고 비워 둔 것처럼 보입니다. 바깥 여백까지 채우거나, 확실히 넓게 비우세요.
 - **영역의 첫 줄은 영역의 제목 아래에서 시작합니다.** [이 여백](layout.md#영역마다-그리드를-따로-두기)은 시스템이 정하므로, 여기서는 `inset-edge`보다 우선합니다.
 - **고르면 바로 보여 주세요.** 한 번 클릭하거나 화살표 키를 누르면 행이 선택되고 [옆 영역이 바뀝니다](https://developer.apple.com/documentation/swiftui/navigationsplitview). 내용을 불러오는 데 시간이 걸리면 제목을 먼저 보여 줘서 맞는 것이 열리고 있음을 알게 하세요.
-- **두 번 클릭하면 주요 동작을 합니다.** 항목을 [별도의 창](https://developer.apple.com/documentation/swiftui/view/contextmenu%28forselectiontype:menu:primaryaction:%29)에서 여는 것이 한 예입니다.
+- **두 번 클릭하면 주요 동작을 실행하세요.** 예를 들어 항목을 [별도 창](https://developer.apple.com/documentation/swiftui/view/contextmenu%28forselectiontype:menu:primaryaction:%29)에서 엽니다.
 - **보통은 무언가 열려 있습니다.** 앱을 시작할 때는 마지막에 열었던 것, 처음 쓸 때는 첫 행, 삭제한 다음에는 그다음 행을 엽니다. 열면 메시지가 읽음으로 바뀌는 것처럼 무언가 달라진다면 저절로 열지 않습니다. 아무것도 열어 둘 수 없으면 [무엇을 골라야 하는지](writing.md#빈-화면) 영역에 한 줄로 알려 줍니다.
 - **행을 여러 개 골랐으면 영역에 몇 개인지 보여 주고,** 모두에 쓸 수 있는 동작만 보여 줍니다.
 - **항목의 세부 정보는 끝 쪽의 [인스펙터](https://developer.apple.com/documentation/swiftui/view/inspector%28ispresented:content:%29)에 넣으세요.** 항목마다 꼭 필요한 정보가 아니라면 사용자가 열 때까지 닫아 둡니다.
 
-**선택된 행의 모양은 세 가지입니다.** 시스템 목록에서는 [시스템이 그려 줍니다](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices). 행을 직접 그린다면 세 가지를 모두 만들어야 합니다.
+**선택 행의 세 가지 상태를 모두 지원하세요.** 시스템 목록은 [각 상태를 자동으로 표시합니다](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices). 행을 직접 그릴 때도 세 상태를 모두 구현하세요.
 
 | 목록 | 선택된 행 |
 | --- | --- |
@@ -130,18 +134,18 @@ SwiftUI에서는 [`CommandMenu`](https://developer.apple.com/documentation/swift
 
 ## 창 위에 뜨는 빠른 검색
 
-어디로 갈지 이미 아는 사람을 위한 작은 패널입니다. 단축키를 누르고, 세 글자를 입력하고, Return 키를 누릅니다. 패널은 몇 초 동안만 창을 덮고, 뒤에 있는 화면의 위치는 그대로입니다.
+빠른 검색은 목적지를 알 때 단축키를 누르고 세 글자를 입력한 뒤 Return 키로 이동하는 기능입니다. 작은 패널이 몇 초간 창을 덮는 동안 기존 화면의 위치는 유지됩니다.
 
 **필요한지부터 정하세요.** 사람들에게 [익숙한 자리](search.md#자리-고르기)는 툴바의 검색란입니다. 사람들이 앱에서 서로 멀리 떨어진 곳을 자주 오가거나 사이드바를 보통 가려 둔다면 패널을 만들 만합니다. 패널이 있다는 것은 눈에 보이지 않으므로 검색란이나 메뉴를 대신할 수는 없습니다. 그래서 메뉴에 **빠른 검색…** 항목을 단축키와 함께 넣습니다.
 
-- **창 위에 놓이며 별도의 창이 아닙니다.** [떠 있는 패널은 글을 입력하는 곳이 아니고](https://developer.apple.com/design/human-interface-guidelines/panels#Best-practices), 빠른 검색은 한 창에 속하기 때문입니다.
+- **현재 창 위에 빠른 검색을 표시하세요.** 검색 범위는 현재 창이고 [떠 있는 패널은 글을 입력하기에 적합하지 않습니다](https://developer.apple.com/design/human-interface-guidelines/panels#Best-practices).
 - **패널의 글만 읽혀야 합니다.** 메뉴는 작지만 이 패널은 글로 가득한 창 한가운데에 놓입니다. 패널 가장자리에서 잘린 줄은 패널의 행과 이어져 읽힙니다. 그래서 바탕은 불투명한 `floating`이고, 뒤의 창은 [시트 뒤에서처럼](shape-and-depth.md#블러) 흐려집니다. 화면을 캡처해 패널의 가장자리를 따라 읽어 보세요. 패널 밖의 글은 한 단어도 읽히지 않아야 합니다. 입력란 하나가 위쪽을 가로지르고 결과는 그 아래에 있습니다. 입력란의 글과 행의 이름은 한 선에서 시작하고, 선택된 행의 채움은 [그 선보다 바깥으로 나갑니다](layout.md#정렬하기).
 - **입력란은 움직이지 않습니다.** 패널은 창 위쪽의 정해진 선에 매달려 있고, 결과가 늘면 아래로 커집니다. 가운데에 두면 한 글자 입력할 때마다 입력란이 위아래로 움직입니다.
 - **너비는 흔히 나오는 행 중 가장 긴 것에 맞추고,** `measure`를 넘기지 않습니다. 좁은 창에서는 양옆에 `inset-edge`를 남깁니다. 패널의 가장자리가 영역의 구분선과 겹치거나 거의 겹치면 너비를 바꾸세요. 한 선에 놓인 두 가장자리는 하나로 보입니다.
 - **높이는 가장 작은 창의 아래쪽 가장자리보다 위에서 끝납니다.** 다 들어가지 않는 것은 스크롤하고, [중간에서 잘린 행](layout.md#스크롤)으로 더 있음을 알려 줍니다.
-- **첫 글자를 입력하기 전에도 쓸모가 있습니다.** [최근에 연 것](search.md#검색의-단계)이 보이고, 지금 있는 곳을 뺀 첫 행이 선택되어 있습니다.
+- **입력 전에 [최근에 연 항목](search.md#검색의-단계)을 보여 주세요.** 현재 위치를 제외한 첫 행을 선택하세요.
 - **결과마다 한 줄만 쓰고,** 끝에는 폴더나 날짜처럼 두 행을 구별하는 것만 둡니다. 그래서 이 패널에서는 이름과 행 끝에 있는 것을 찾고, 내용 속의 단어는 찾지 않습니다. 그런 단어는 툴바의 검색란에서 찾습니다. 검색이 이 패널뿐이라면 내용 속의 단어도 찾되 모든 이름 아래에 보여 줍니다. [순서](search.md#결과의-순서-정하기)와 [찾은 글자의 색](search.md#결과가-나온-이유-보여-주기)은 다른 검색과 같습니다.
-- **바로 나타납니다.** 하루에도 여러 번 여는 것이므로 연출을 넣지 말고 [일반적인 등장 방식](motion.md#사양)만 쓰세요.
+- **빠른 검색은 즉시 여세요.** 자주 쓰는 기능이므로 별도 효과 없이 [일반적인 등장 방식](motion.md#사양)을 쓰세요.
 
 | 키 | 하는 일 |
 | --- | --- |
@@ -177,7 +181,7 @@ SwiftUI에서는 [`CommandMenu`](https://developer.apple.com/documentation/swift
 
 ## 창의 처음 크기
 
-처음 크기는 한 번만 보입니다. 그다음부터는 [사용자가 정한 크기로 시스템이 되돌려 주기](https://developer.apple.com/documentation/swiftui/scene/defaultsize%28width:height:%29) 때문입니다. 하지만 첫인상을 정하고, 사람들은 첫인상으로 어떤 앱인지 판단합니다. 그러니 자기 디스플레이가 아니라 내용을 보고 계산하세요.
+첫 실행 이후에는 시스템이 [사용자가 정한 창 크기를 복원합니다](https://developer.apple.com/documentation/swiftui/scene/defaultsize%28width:height:%29). 초기 크기는 앱의 첫인상을 좌우하므로 개발에 쓰는 디스플레이 크기와 관계없이 내용에 맞춰 정하세요.
 
 1. **너비:** 처음에 열려 있는 모든 영역의 기본 너비를 나란히 더한 값입니다. 주요 영역의 너비는 `measure`에 바깥 여백을 더한 값입니다.
 2. **높이:** 첫 번째 답이 들어가고, 그 아래로 내용이 이어진다는 것을 알 만큼 더 보이는 높이입니다. 창의 끝에서 딱 맞게 끝나는 목록은 [더 없는 것처럼 보입니다](https://www.nngroup.com/articles/illusion-of-completeness/).

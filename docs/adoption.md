@@ -1,8 +1,8 @@
 # Adopt the guide in another repository
 
-A personal project or an open-source library takes only the parts it needs. It is enough to refer to the guide. The CSS and the tools are optional.
+Personal projects and open-source libraries can reference the guide directly. Adopt only the parts you need. CSS and tools are optional.
 
-The guide has an entry, [DESIGN.md](../DESIGN.md), and two forms. The entry holds the order of work, the rules for every screen and the final check, and says which card to open. The [skill](../skills/design/SKILL.md) gives agents the order of work, cards for each task and [review instructions](../skills/design/review.md). [guide/](../guide) has the chapters with reasons, sources and pictures, for people. The entry links to them by relative paths, so take all of them from the same tag and keep the folders as they are.
+[DESIGN.md](../DESIGN.md) covers the workflow, common rules, card selection and final checks. The [skill](../skills/design/SKILL.md) provides agents with the workflow, task cards and [review instructions](../skills/design/review.md). The [chapters](../guide) explain the rationale with sources and illustrations. To preserve relative links, use the same tag for all files and retain the directory structure.
 
 When you copy the guide or the CSS and pass it on, keep the [MIT notice](../LICENSE) of the same tag with it.
 
@@ -26,12 +26,12 @@ Put this mapping after the `:root` and `.dark` blocks that shadcn/ui made. Keep 
   --secondary: var(--design-fill); --secondary-foreground: var(--design-text);
   --muted: var(--design-surface); --muted-foreground: var(--design-muted);
   --accent: var(--design-hover); --accent-foreground: var(--design-text);
-  --destructive: var(--design-alert);
+  --destructive: var(--design-destructive);
   --border: var(--design-line); --input: var(--design-control); --ring: var(--design-focus);
 }
 ```
 
-Map `--sidebar-*` to the same roles. Give `outline` buttons an edge in `control`. `--input` above is the color of that edge. A field has no edge: fill it with `fill` and put its name above it. Add an edge in `alert` when it has an error, and one in `control` when more contrast is on. Give dialogs and sheets the background `floating`, and the overlay behind them `shade`. Set `data-design-on="floating"` on dialogs, sheets and menus, and `data-design-on="surface"` on areas that lie on `surface`, such as a sidebar. Only then do `fill` and `hover` on them look like [the same set as the other grays](../guide/color.md#two-palettes-of-gray). If you change the theme with the class `.dark`, also change `data-design-theme` on the same element to `light` or `dark`.
+Map the sidebar background and selection to `--design-component-sidebar-background` and `--design-component-sidebar-selection`. Give `outline` buttons an edge in `control`. `--input` above is the color of that edge. A field has no edge: fill it with `compact-fill` and put its name above it. Add an edge in `alert` when it has an error, and one in `control` when more contrast is on. Give dialogs and sheets the background `floating`, and the overlay behind them `shade`. Set `data-design-on="floating"` on dialogs, sheets and menus, and `data-design-on="surface"` on areas that lie on `surface`, such as a sidebar. This keeps `disabled` in [the same set as the other grays](../guide/color.md#two-palettes-of-gray). If you change the theme with the class `.dark`, also change `data-design-theme` on the same element to `light` or `dark`.
 
 ## Find and take an update
 

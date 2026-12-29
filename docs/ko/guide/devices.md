@@ -1,30 +1,30 @@
 # 기기
 
-기기마다 사람들이 앱을 어떻게 열고, 기기를 어떻게 들고 쓰고, 무엇에 방해받고, 어떻게 떠났다가 돌아오는지 계획하세요.
+기기별로 앱 실행과 복귀, 기기를 쥐는 방식과 조작법, 작업 중단과 종료를 고려해 설계하세요.
 
-Mac을 쓰는 사람은 대개 [앱을 둘 이상 켜 두고 창을 오가며 일합니다](https://developer.apple.com/design/human-interface-guidelines/multitasking#macOS). iPhone을 쓰는 사람은 [앱을 자주 바꿔 가며 쓰기를 좋아합니다](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios).
+Mac 사용자는 주로 [여러 앱을 실행하고 창을 전환하며 작업합니다](https://developer.apple.com/design/human-interface-guidelines/multitasking#macOS). iPhone 사용자는 [앱을 자주 전환합니다](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios).
 
-여기에 있는 규칙은 링크한 문서에서 가져온 것입니다. 창, 탭, 화면에 무엇을 담는지는 [구조](structure.md)에서 설명합니다.
+규칙의 출처는 링크로 표시합니다. 창, 탭, 화면에 담을 내용은 [구조](structure.md)를 참고하세요.
 
 ## 모범 사례
 
-**누른 것을 여세요.** [위젯](https://developer.apple.com/design/human-interface-guidelines/widgets#Adding-interactivity)과 [실시간 현황](https://developer.apple.com/design/human-interface-guidelines/live-activities#Offering-interactivity)을 누르면 앱에서 그 세부 내용이 바로 열려야 합니다. 그래야 다시 찾지 않아도 됩니다. [알림](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions)을 탭한 사람은 관련된 콘텐츠를 기대합니다.
+**선택한 내용을 바로 여세요.** [위젯](https://developer.apple.com/design/human-interface-guidelines/widgets#Adding-interactivity)과 [실시간 현황](https://developer.apple.com/design/human-interface-guidelines/live-activities#Offering-interactivity)은 표시한 정보의 상세 화면으로 바로 연결하세요. [알림](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions)을 탭하면 관련 내용을 여세요.
 
-**시스템에 마련된 자리가 있다면 앱을 열지 않고도 끝낼 수 있게 하세요.** [제어 항목](https://developer.apple.com/design/human-interface-guidelines/controls#Best-practices)은 앱을 열지 않고 할 때 가장 쓸모 있는 동작에 씁니다. 앱을 열기만 하는 [알림 버튼](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions)은 없는 편이 낫습니다.
+**앱을 열지 않고도 작업을 마칠 수 있게 하세요.** 앱 밖에서 실행할 때 특히 유용한 동작은 [컨트롤](https://developer.apple.com/design/human-interface-guidelines/controls#Best-practices)로 제공하세요. 앱을 열기만 하는 [알림 버튼](https://developer.apple.com/design/human-interface-guidelines/notifications#Notification-actions)은 생략하세요.
 
-**곧바로 실행하고, 있던 곳에서 이어 가게 하세요.** 사람들은 [1~2초 넘게](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices) 기다리고 싶어 하지 않을 때가 있습니다. 앱이 다시 시작되면 스크롤 위치, 창의 상태와 위치 같은 세부 사항을 되도록 많이 되살립니다.
+**즉시 실행하고 이전 상태를 복원하세요.** [1~2초 넘게](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices) 기다리기 어려운 사용자도 있습니다. 스크롤 위치, 창의 상태와 위치 등 가능한 한 세부적인 정보까지 복원하세요.
 
-**언제 떠나도 괜찮게 준비하세요.** 언제 다른 앱으로 옮겨 갈지 알 수 없으므로, 앱은 하던 일을 [항상 저장하고 되살릴 수 있어야](https://developer.apple.com/design/human-interface-guidelines/multitasking#Best-practices) 합니다. 주의를 기울여야 하는 것은 멈추고, 다운로드처럼 사람들이 시작한 일은 끝까지 마칩니다.
+**언제든 작업이 중단될 수 있습니다.** 앱을 전환하는 즉시 작업을 [저장하고 복원할](https://developer.apple.com/design/human-interface-guidelines/multitasking#Best-practices) 수 있게 하세요. 주의가 필요한 작업은 일시 정지하고 다운로드처럼 이미 시작한 작업은 끝까지 진행하세요.
 
-**숨겨질 수 있는 것에는 다른 길을 마련하세요.** [툴바](https://developer.apple.com/design/human-interface-guidelines/toolbars)는 사용자가 숨기거나 바꿀 수 있고, [메뉴 막대 추가 항목](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar)은 시스템이 자주 숨깁니다. [컨텍스트 메뉴](https://developer.apple.com/design/human-interface-guidelines/context-menus)의 항목은 주 인터페이스에도 있어야 합니다. [끌어서 놓기](https://developer.apple.com/design/human-interface-guidelines/drag-and-drop)에도 다른 방법이 필요합니다.
+**숨겨질 수 있는 컨트롤에는 다른 접근 방법을 제공하세요.** 사용자는 [툴바](https://developer.apple.com/design/human-interface-guidelines/toolbars)를 바꾸거나 숨길 수 있고 시스템은 [메뉴 막대 추가 항목](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar)을 자주 숨깁니다. [컨텍스트 메뉴](https://developer.apple.com/design/human-interface-guidelines/context-menus)의 동작을 기본 화면에도 넣고 [끌어서 놓기](https://developer.apple.com/design/human-interface-guidelines/drag-and-drop)의 대안을 제공하세요.
 
-**남이 볼 수 있는 곳에서는 사적인 내용을 숨기세요.** 알림에는 [사적인 내용을 넣지 않습니다](https://developer.apple.com/design/human-interface-guidelines/notifications#Best-practices). 알림이 도착할 때 무엇을 하고 있을지 알 수 없고, 다른 사람이 볼 수도 있기 때문입니다. [상시표시형 디스플레이](https://developer.apple.com/design/human-interface-guidelines/always-on#Best-practices)에서는 가리고, [앱 전환기에 쓰는 화면 이미지](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background#Prepare-your-UI-for-the-app-snapshot)에서는 찍히기 전에 뺍니다.
+**다른 사람이 볼 수 있는 곳에서는 개인정보를 숨기세요.** 언제 어디서 알림이 올지 모르므로 [알림에 개인정보를 넣지 마세요](https://developer.apple.com/design/human-interface-guidelines/notifications#Best-practices). [상시표시형 디스플레이](https://developer.apple.com/design/human-interface-guidelines/always-on#Best-practices)에서는 가리고 [앱 전환기 이미지](https://developer.apple.com/documentation/uikit/preparing-your-ui-to-run-in-the-background#Prepare-your-UI-for-the-app-snapshot)에서도 제외하세요.
 
 ## 누르는 순간부터 시작하기
 
-**경험은 누르는 순간 시작되고, 거기서부터 끊기지 않고 이어집니다.** 들어오는 길마다 누르기, 열리는 과정, 첫 화면을 하나의 경험으로 계획하세요.
+**진입 경로마다 누르는 순간부터 앱 실행과 첫 화면까지 자연스럽게 이어지도록 설계하세요.**
 
-홈 화면의 아이콘은 앱으로 들어오는 여러 길 가운데 하나일 뿐이고, 똑같이 눌러도 결과가 다를 수 있습니다.
+홈 화면 아이콘은 여러 진입점 중 하나입니다. 같은 방식으로 눌러도 의도는 다를 수 있습니다.
 
 | 기기 | 누르는 것 | 나타나는 것 |
 | --- | --- | --- |
@@ -34,11 +34,11 @@ Mac을 쓰는 사람은 대개 [앱을 둘 이상 켜 두고 창을 오가며 �
 | [Apple Vision Pro](#apple-vision-pro) | 아이콘 | [다른 앱의 창 옆에](https://developer.apple.com/design/human-interface-guidelines/designing-for-visionos) 열리는 창. 위치는 [시스템이 정합니다](https://developer.apple.com/design/human-interface-guidelines/windows#visionOS) |
 | [Apple TV](#apple-tv-and-carplay) | 리모컨으로 고른 아이콘 | [움직이지 않는](https://developer.apple.com/design/human-interface-guidelines/launching#tvOS) 실행 화면, 이어서 첫 화면 |
 
-누른 뒤 첫 화면이 나올 때까지 무엇이 있는지는 [온보딩](onboarding.md#start-at-the-icon)에서 설명합니다. 누른 심벌을 첫 화면까지 이어 가는 방법도 거기에 있습니다. 이 장을 쓰면서 읽은 문서에는 아이콘의 움직임을 앱에서 어떻게 이어 가야 하는지 나와 있지 않습니다.
+[온보딩](onboarding.md#start-at-the-icon)에서는 앱 실행 과정과 선택한 심벌을 첫 화면에 연결하는 방법을 다룹니다. 이 장에서 검토한 자료는 아이콘의 움직임을 이어 가는 방법까지 명시하지 않습니다.
 
 ## 레이아웃 전에 답할 질문
 
-시스템과 기기는 처음부터 디자인의 일부입니다. 그러니 앱을 쓸 수 있는 기기마다 다음 질문에 답하세요.
+설계 단계부터 지원하는 기기와 운영체제별로 다음 사항을 확인하세요.
 
 | 순간 | 질문 |
 | --- | --- |
@@ -51,7 +51,7 @@ Mac을 쓰는 사람은 대개 [앱을 둘 이상 켜 두고 창을 오가며 �
 
 ## Mac
 
-Mac은 주로 키보드와 포인팅 장치로 쓰고, [한자리에 머물며 흔히 책상 위에 놓고](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) 몇 분에서 몇 시간까지 씁니다. 창 자체를 만드는 방법은 [데스크톱](desktop.md)에 있습니다. 터치 디스플레이가 있는 Mac에서는 짧은 동작에 터치를 쓰는 편입니다.
+Mac에서는 주로 [책상 등 한자리에서](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) 몇 분에서 몇 시간씩 키보드와 포인터를 씁니다. 터치 화면에서는 주로 짧은 동작에 터치를 씁니다. 창 설계는 [데스크톱](desktop.md)을 참고하세요.
 
 **들어오기와 열기**
 
@@ -81,10 +81,10 @@ Mac은 주로 키보드와 포인팅 장치로 쓰고, [한자리에 머물며 �
 
 iPad는 [손에 들거나 눕혀 놓거나 스탠드에 세워](https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados) 쓰고, 손가락과 키보드, 포인터, Apple Pencil을 자주 섞어 씁니다.
 
-- **처음 너비는 앱이 정하지 못합니다.** 앱을 전체 화면으로 볼지 창으로 볼지는 사용자가 설정에서 정하며, 앱에는 [알려 주지 않습니다](https://developer.apple.com/design/human-interface-guidelines/multitasking#iPadOS).
+- **다양한 초기 너비를 지원하세요.** 사용자는 설정에서 전체 화면이나 창 모드를 선택하며 앱은 [이 설정을 알 수 없습니다](https://developer.apple.com/design/human-interface-guidelines/multitasking#iPadOS).
 - **앱이 열려 있는 동안에도 너비가 바뀔 수 있습니다.** 사람들이 필요에 따라 창의 크기를 바꾸고 배치하기 때문입니다. 앱이 [그에 맞춰야 합니다](https://developer.apple.com/design/human-interface-guidelines/multitasking#iPadOS).
 - **창 조절 버튼이 들어갈 자리를 비워 두세요.** 툴바의 시작 쪽에 나타나 [앱의 버튼을 가릴 수 있으므로](https://developer.apple.com/design/human-interface-guidelines/windows#iPadOS) 앱의 버튼은 안쪽으로 옮깁니다.
-- **메뉴 막대에 기대지 마세요.** [불러내기 전에는 숨어 있으므로](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar) 모든 기능이 인터페이스에도 있어야 합니다.
+- **메뉴 막대 밖에서도 모든 기능을 제공하세요.** 메뉴 막대는 [사용자가 불러올 때까지 숨겨져 있습니다](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar).
 - **컨트롤은 손이 쉽게 닿는 곳에 두되,** [방해가 되지 않게](https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados) 하세요.
 - **포인터는 터치에 더해지는 것으로 여기세요.** 둘의 동작은 [도움이 될 때만](https://developer.apple.com/design/human-interface-guidelines/pointing-devices) 다르게 만듭니다.
 - **Apple Pencil을 계속 쥐고 쓸 수 있게 하세요.** Apple Pencil로 쓰거나 그리는 앱이라면 [화면에 닿는 순간부터 그려져야](https://developer.apple.com/design/human-interface-guidelines/apple-pencil-and-scribble) 하고, 컨트롤도 Apple Pencil에 반응해야 합니다. 왼손으로 쥐든 오른손으로 쥐든 손에 가릴 만한 곳에는 컨트롤을 두지 마세요.
@@ -142,7 +142,7 @@ iPhone은 한 손이나 두 손으로 들고, 필요하면 돌려 가며 [1분�
 
 ## 문서에 답이 없는 것
 
-다음 질문은 이 장을 쓰면서 읽은 문서에서 답을 찾지 못했으므로 여기에서도 답하지 않습니다.
+이 장에서 검토한 자료에는 다음 질문의 답이 없습니다.
 
 - 어떤 Mac 앱이 마지막 창을 닫을 때 함께 종료돼야 하는지
 - 앱을 떠난 뒤 얼마 동안 이전 위치를 되살려야 하는지
@@ -150,7 +150,7 @@ iPhone은 한 손이나 두 손으로 들고, 필요하면 돌려 가며 [1분�
 
 ## 확인하기
 
-질문마다 위의 규칙을 되짚습니다.
+다음 항목으로 앞의 기준을 확인하세요.
 
 - 위젯, 알림, 링크를 누르면 저마다 보여 주던 내용이 열리나요? ([누른 것 열기](#best-practices))
 - iPad의 메뉴 막대, Mac의 툴바, 컨텍스트 메뉴, 끌기 없이도 모든 일을 할 수 있나요? ([다른 길](#best-practices))

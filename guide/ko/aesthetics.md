@@ -2,23 +2,23 @@
 
 # 심미성
 
-틀린 곳이 없는 화면을 공들인 화면으로 다듬는 방법을 다룹니다. 절제되고, 비례가 좋고, 한 사람이 만든 것처럼 보이게 합니다.
+기능을 갖춘 화면을 다듬을 때는 불필요한 요소를 줄이고 비례와 일관성을 조정하세요.
 
-필요한 답이 모두 있는 화면도 엉성해 보일 수 있습니다. 사람들은 눈에 보이는 것으로 [얼마나 공들였는지 판단합니다](https://developer.apple.com/design/human-interface-guidelines/design-principles). 이 장에서는 잘못된 곳을 알아보고, 무엇이 문제인지 말하고, 원인을 고치는 방법을 다룹니다. 값과 값을 쓰는 규칙은 다른 장에 있습니다.
+필요한 정보를 모두 제공해도 사용자는 [화면의 모양으로 완성도를 판단합니다](https://developer.apple.com/design/human-interface-guidelines/design-principles). 이 장에서는 시각적 문제를 구체적으로 파악하고 원인을 바로잡는 방법을 다룹니다. 수치와 규칙은 각 주제의 장을 참고하세요.
 
 ## 모범 사례
 
 **더하기 전에 덜어 내세요.** 불필요한 것이 하나 늘 때마다 [중요한 것이 덜 보입니다](https://www.nngroup.com/articles/aesthetic-minimalist-design/). 다만 필요한 것까지 없애기 전에 멈추세요. 단순한 화면에서도 [중요한 것은 가까이에 있어야](https://developer.apple.com/design/human-interface-guidelines/design-principles) 합니다.
 
-**한 가지를 중심으로 두세요.** 그렇다고 [나머지가 눈에 들어오지 않을 만큼](https://www.nngroup.com/articles/principles-visual-design/) 강하면 안 됩니다. 무엇을 중심으로 둘지는 [위계](hierarchy.md#위계-단계마다-모양-정하기)에 있습니다.
+**한 요소를 강조하되 [다른 요소도 보이게](https://www.nngroup.com/articles/principles-visual-design/) 하세요.** 강조 대상은 [위계](hierarchy.md#위계-단계마다-모양-정하기)에 따라 정하세요.
 
-**같게 하거나 확실히 다르게 하세요.** [눈에 띄는 차이](https://www.nngroup.com/articles/principles-visual-design/)는 둘이 서로 다르다는 뜻입니다.
+**차이를 명확하게 표현하세요.** 동등한 요소는 일치시키고 구별해야 하는 요소에는 [눈에 띄는 차이](https://www.nngroup.com/articles/principles-visual-design/)를 두세요.
 
-**한번 정한 것은 되풀이하세요.** 같은 것은 제품 [어디에서나 똑같이](https://developer.apple.com/design/human-interface-guidelines/design-principles) 보이고 똑같이 작동해야 합니다.
+**같은 기준을 일관되게 적용하세요.** 같은 요소는 [제품 어디에서나](https://developer.apple.com/design/human-interface-guidelines/design-principles) 모양과 동작이 같아야 합니다.
 
-**실제 내용으로 디자인하세요.** 화면에 가장 잘 들어맞는 내용이 아니라 [실제로 나올 만한 양과 길이](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/)로 해 보세요.
+**실제 내용으로 설계하세요.** 화면에 잘 들어맞지 않는 경우까지 포함해 [실제 분량과 길이](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/)로 확인하세요.
 
-**눈으로 하는 보정은 마지막에, 조금만 하세요.** 토큰에서 시작하고, 어색해 보이는 곳만 [조금 고치세요](https://atlassian.design/foundations/spacing). [해 보고, 비교하고, 효과가 없으면 버리세요](https://developer.apple.com/design/human-interface-guidelines/design-principles).
+**눈으로 보정하는 작업은 마지막에 조금만 하세요.** 토큰을 먼저 적용하고 필요한 부분만 [미세 조정하세요](https://atlassian.design/foundations/spacing). [여러 안을 비교하고](https://developer.apple.com/design/human-interface-guidelines/design-principles) 효과 없는 변경은 버리세요.
 
 <!-- a row -->
 
@@ -47,9 +47,9 @@
 3. **빼면 필요한 것이 사라지나요?** 그렇다면 남깁니다. [너무 적게](https://www.nngroup.com/articles/aesthetic-minimalist-design/) 보여 줘도 쓰기 불편합니다.
 4. **필요하지만 너무 두드러지나요?** 그렇다면 빼지 말고 [채도를 낮추는](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) 식으로 누그러뜨립니다.
 
-**절제는 아무것도 남기지 않는 것이 아닙니다.** [종류나 상태, 누를 수 있는 곳을 알려 주는](https://developer.apple.com/design/human-interface-guidelines/color) 색은 남깁니다. 색을 다듬는 방법은 [색](color.md#모범-사례)에 있습니다.
+**정보를 전달하는 색은 유지하세요.** 색은 [종류, 상태, 누를 수 있는 요소를 구별하는 데](https://developer.apple.com/design/human-interface-guidelines/color) 유용합니다. 조정 방법은 [색](color.md#모범-사례)을 참고하세요.
 
-**그래픽에는 이 화면에 맞는 뜻이 있어야 합니다.** 화면에 있는 말을 아주 크게 키운 것은 그래픽이 아니고, 뜻 없는 추상 도형은 도움이 되지 않습니다. 그래픽이 될 수 있는 것의 예는 [온보딩](onboarding.md#그래픽이-없을-때)에 있습니다.
+**화면의 내용과 관련 있는 그래픽을 고르세요.** 화면의 글자를 키우기만 해서는 그래픽 역할을 할 수 없습니다. 의미 없는 추상적인 모양도 정보를 전달하지 못합니다. 예시는 [온보딩](onboarding.md#그래픽이-없을-때)을 참고하세요.
 
 **좋은 예:** 계정 페이지의 행을 여백으로 나누고, 설정 묶음 하나만 채움 위에 두었습니다. **나쁜 예:** 같은 페이지에서 모든 부분에 상자를 둘렀습니다. 제목과 여백으로 이미 나뉘어 있으니 상자는 [어수선하게 할 뿐입니다](https://www.nngroup.com/articles/common-region/). **이것도 나쁜 예:** 같은 페이지에서 현재 값을 뺐습니다. 무엇으로 설정되어 있는지 알려면 눌러 봐야 하니, 절제한 것이 아니라 빈 것입니다.
 
@@ -65,17 +65,17 @@
 
 ## 리듬
 
-요소와 요소 사이의 여백은 [리듬을 만들어](https://atlassian.design/foundations/spacing) 화면을 훑는 시선을 이끕니다.
+요소와 간격이 만드는 [리듬](https://atlassian.design/foundations/spacing)은 화면을 훑는 순서를 안내합니다.
 
 - **같은 것끼리는 간격을 똑같이 두세요.** 목록이나 표가 그렇습니다. 간격이 같으면 [중요한 정도가 같다](https://atlassian.design/foundations/spacing)는 뜻이 되고, 다음에 어디를 볼지도 알 수 있습니다.
 - **뜻이 달라지는 곳에서 간격을 바꾸세요.** 간격이 달라지면 [눈길이 갑니다](https://atlassian.design/foundations/spacing). 어디에서 바꿀지는 [묶음](layout.md#묶음-정하기)이 정합니다.
 - **글이 늘어나면 행도 따라 커지게 하세요.** [글자를 키웠을 때](https://developer.apple.com/design/human-interface-guidelines/layout)도 마찬가지입니다.
 
-리듬을 확인하려면 위에서 아래로 내려가며 간격마다 어떤 관계인지 토큰의 이름으로 적어 보세요. *title, item, item, part, title, detail*처럼 적습니다. 관계 다섯 가지는 [레이아웃](layout.md#여백으로-묶기)에 있습니다. 모든 간격은 다섯 가지 가운데 하나에서 나오며, 따로 정하는 간격은 없습니다. 이름이 같은 두 간격이 다르게 보이면 [두 요소가 준 간격이 더해진 것](layout.md#간격은-한-요소에서만-정하기)일 때가 많습니다.
+위에서 아래로 각 간격에 [레이아웃](layout.md#여백으로-묶기)의 다섯 관계 중 하나를 토큰 이름으로 적으세요. 예를 들어 *title, item, item, part, title, detail* 순입니다. 모든 간격은 관계로 정하세요. 이름이 같은데 간격이 다르면 [두 요소의 여백이 더해졌는지](layout.md#간격은-한-요소에서만-정하기) 확인하세요.
 
 ## 빈 공간
 
-빈 공간에는 [목적이 있습니다](https://www.nngroup.com/articles/aesthetic-minimalist-design/). 하는 일은 세 가지 가운데 하나입니다.
+여백의 [용도](https://www.nngroup.com/articles/aesthetic-minimalist-design/)는 세 가지입니다.
 
 | 하는 일 | 뜻 | 물어볼 것 |
 | --- | --- | --- |
@@ -112,7 +112,7 @@
 
 ## 하나로 어울리게 하기
 
-같은 일을 하는 것끼리 [모양이 같고](https://www.nngroup.com/articles/gestalt-similarity/) 다른 일을 하는 것은 모양이 다르면, 한 사람이 만든 화면처럼 보입니다.
+같은 기능에는 [같은 모양](https://www.nngroup.com/articles/gestalt-similarity/)을 쓰고 다른 기능은 시각적으로 구분하세요.
 
 1. 화면에 보이는 글자 크기, 굵기, 회색, 간격, 모서리, 테두리, 그림자, 아이콘 스타일, 컨트롤 높이에서 서로 다른 값을 모두 적습니다.
 2. 값마다 하는 일을 적습니다.
@@ -123,7 +123,7 @@
 
 ## 시각 보정
 
-[눈에 느껴지는 무게가 다르기](https://atlassian.design/foundations/spacing) 때문에, 재면 똑같은 것도 눈에는 달라 보일 때가 있습니다. 흔한 경우는 다음과 같습니다.
+요소마다 [시각적 무게가 달라](https://atlassian.design/foundations/spacing) 치수가 같아도 다르게 보일 수 있습니다. 대표적인 경우는 다음과 같습니다.
 
 | 보이는 모습 | 이유 | 보정 |
 | --- | --- | --- |
@@ -134,13 +134,13 @@
 | 큰 제목이 아래 행보다 안쪽에서 시작함 | 첫 글자에 빈 공간이 들어 있습니다. 빈 공간의 크기는 서체와 글자마다 다릅니다 | 아래 글의 첫 획에서 위로 선을 긋고, 제목의 첫 획이 선에 닿을 때까지 제목을 바깥으로 옮깁니다. 첫 글자를 여러 가지로 바꿔 보고, 옮길 거리를 글자 크기의 일정한 비율로 하나만 정합니다. 웹 파일에는 눈으로 보고 정한 비율이 들어 있습니다. 서체를 바꾸면 다시 확인합니다 |
 | 모서리가 둥근 묶음이 위의 글보다 좁아 보임 | 둥근 모서리는 더 일찍 끝나는 것처럼 보입니다. 한 실험에서는 타원이 [직사각형보다 좁아 보였습니다](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497920/) | 더 작은 모서리를 써 봅니다 |
 
-이런 보정은 [아주 조금만](https://developer.apple.com/design/human-interface-guidelines/icons) 합니다. 간격이 토큰보다 넓어 보이는 것은 이 표로 보정할 문제가 아닙니다. 대개 다른 요소의 간격이 [더해진 것](layout.md#간격은-한-요소에서만-정하기)입니다.
+시각적 보정은 [최소화하세요](https://developer.apple.com/design/human-interface-guidelines/icons). 간격이 토큰 값보다 넓어 보이면 이 표를 적용하기 전에 [다른 여백이 더해졌는지](layout.md#간격은-한-요소에서만-정하기) 확인하세요.
 
-**계산도 하세요.** 높이가 거의 같은 두 막대처럼 작은 차이는 [눈으로 구별하기 어렵습니다](https://deardeer.github.io/pub/VIS21_LSD.pdf). 같아야 하는 가장자리와 간격은 정말 같은지 재 보세요.
+**수치로도 확인하세요.** 높이가 비슷한 두 바의 차이는 [눈으로 구분하기 어렵습니다](https://deardeer.github.io/pub/VIS21_LSD.pdf). 일치해야 하는 가장자리와 간격을 직접 측정하세요.
 
 ## 마무리
 
-아무도 그려 두지 않은 상태를 살펴보세요.
+시안에서 빠진 상태도 확인하세요.
 
 - **큰 글자와 긴 이름.** 글이 잘리지 않고 행이 [커지나요](https://developer.apple.com/design/human-interface-guidelines/layout)?
 - **아직 아무것도 없을 때.** [다음에 할 일](https://developer.apple.com/design/human-interface-guidelines/writing)을 알려 주나요?
@@ -151,7 +151,7 @@
 
 ## 스스로 비평하기
 
-비평은 디자인이 마음에 드는지가 아니라 [목표에 맞는지](https://www.nngroup.com/articles/design-critiques/) 묻는 일입니다. AI 모델에 문제를 찾으라고 하면 [흠이 없는 화면에서도 문제를 찾아냅니다](https://arxiv.org/abs/2611.10234). 두 페이지 가운데 하나를 고르게 하면 하나씩 점수를 매길 때보다 [전문가와 더 자주 일치했지만](https://arxiv.org/abs/2510.18560), 그림만 보고 고르게 했을 때 일치한 쌍은 60% 정도였습니다. 그러니 여러 번에 나눠 살펴보고, 끝나면 [화면을 완성된 예제와 나란히 놓고 비교하세요](../../DESIGN.ko.md#완성된-예제와-비교하기). 한 번에 질문을 하나만 두고, 끝날 때마다 결과를 적습니다.
+개인 취향과 별개로 디자인이 [목표를 충족하는지](https://www.nngroup.com/articles/design-critiques/) 평가하세요. AI 모델은 문제를 찾으라는 요청에 [결함이 없는 화면에서도 문제를 지적했습니다](https://arxiv.org/abs/2611.10234). 개별 채점보다 두 화면을 비교할 때 [전문가와 더 자주 일치했지만](https://arxiv.org/abs/2510.18560), 이미지만 제시하면 일치율은 약 60%였습니다. 한 번에 한 질문만 검토하고 결과를 기록한 뒤 [완성된 예제와 화면을 비교하세요](../../DESIGN.ko.md#완성된-예제와-비교하기).
 
 1. **흐리게 보기.** 글을 막 읽을 수 없게 될 때까지만 [그림을 흐리게 합니다](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/). 더 흐리게 하지는 않습니다. 블러 반경은 그림의 크기에 따라 다릅니다. *무엇이 눈에 띄고, 어떤 묶음이 남나요?* 둘 다 [계획](planning.md)과 비교합니다.
 2. **강한 글자만 보기.** *[여기에 무엇이 있는지 알 수 있나요](https://www.nngroup.com/articles/layer-cake-pattern-scanning/)?*
@@ -161,7 +161,7 @@
 6. **가려 보기.** *[없어도 되는 것](https://www.nngroup.com/articles/aesthetic-minimalist-design/)은 무엇인가요?*
 7. **써 보기.** *[누를 때마다](https://developer.apple.com/design/human-interface-guidelines/buttons) 반응이 있나요?* 멈춘 그림으로는 알 수 없습니다. 보는 방법은 [모션](motion.md#확인하기)에 있습니다.
 
-그런 다음 원인을 고치고, 잘못되지 않은 것은 그대로 두세요. 고치기 전과 후를 비교해서 [효과가 없는 것은 버리세요](https://developer.apple.com/design/human-interface-guidelines/design-principles). 나라면 다르게 했을 [선택](../../DESIGN.ko.md#수준과-선택)은 잘못이 아닙니다.
+문제의 원인만 바로잡으세요. 수정 전후를 비교하고 [효과가 없는 변경은 버리세요](https://developer.apple.com/design/human-interface-guidelines/design-principles). [디자인 선택](../../DESIGN.ko.md#수준과-선택)이 취향과 다르다는 이유만으로 오류로 판단하지 마세요.
 
 **시안이 둘이라고 아이디어가 둘인 것은 아닙니다.** 정말로 다른 대안을 찾는 방법은 [화면 설계](planning.md#대안-제시하기)에 있습니다.
 

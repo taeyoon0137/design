@@ -2,27 +2,27 @@
 
 # Typography
 
-Typography gives every text a size, a weight and a line height that suit how it is read.
+Set type size, weight and line height according to how users read each text.
 
-With a few roles, used the same way everywhere, people recognize a title, a row or a hint at once. Build on such a set. On Apple platforms, its roles are called [text styles](https://developer.apple.com/design/human-interface-guidelines/typography).
+A small, consistent set of roles makes titles, rows and hints instantly recognizable. On Apple platforms, these roles are called [text styles](https://developer.apple.com/design/human-interface-guidelines/typography).
 
-[Hierarchy](hierarchy.md) decides which rank a text has. This chapter says how each role looks and how to set it.
+See [Hierarchy](hierarchy.md) for ranking text. This chapter covers each role’s appearance and use.
 
 ## Best practices
 
-**Choose a role, never a size.** A role [joins size, weight and line height](https://developer.apple.com/design/human-interface-guidelines/typography). Its values change together for touch, for a mouse and for the text size people set. On the web a role is one value: `font: var(--design-type-body)`. In a native app, use the text style in the last column of the [table](#specifications).
+**Choose a type role instead of specifying a size.** A role [combines size, weight and line height](https://developer.apple.com/design/human-interface-guidelines/typography). These values adapt together to touch, mouse and user text settings. Use `font: var(--design-type-body)` on the web for the body role. In native apps, use the text style in the last column of the [table](#specifications).
 
-**Use few sizes, and give the most important text the largest.** [Two or three sizes](https://www.nngroup.com/articles/principles-visual-design/) on a screen are enough to show what counts most. What stands on [one line](hierarchy.md#give-each-rank-its-look) keeps one size, a number and its unit too.
+**Reserve the largest type for the most important text.** [Two or three sizes](https://www.nngroup.com/articles/principles-visual-design/) usually suffice per screen. Keep [each line](hierarchy.md#give-each-rank-its-look) at one size, including numbers and their units.
 
-**Let the way a text is read set its line height.** Give [more space between lines](https://developer.apple.com/design/human-interface-guidelines/typography) in wide columns and long passages, because it helps people keep their place, and less where height is scarce, as in a row of a list.
+**Match line height to reading conditions.** [Increase line spacing](https://developer.apple.com/design/human-interface-guidelines/typography) in wide columns and long passages so readers can follow lines. Reduce it where height is limited, as in list rows.
 
-**Leave letter spacing alone.** The system font [adjusts it at every size](https://developer.apple.com/design/human-interface-guidelines/typography), and the right value [differs from font to font](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing). As a rule, set no `letter-spacing`, `tracking` or `kerning`.
+**Keep default letter spacing.** System fonts [adjust spacing by size](https://developer.apple.com/design/human-interface-guidelines/typography), and optimal values [vary by typeface](https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing). Generally leave `letter-spacing`, `tracking` and `kerning` unset.
 
-**Let text grow and wrap.** Text has to work [at twice its size](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), and a translation is [often longer](https://www.w3.org/International/articles/article-text-size) than the original. A row [grows in height](https://developer.apple.com/design/human-interface-guidelines/layout) with its text.
+**Allow text to scale and wrap.** Support [twice the original size](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html) and [longer translations](https://www.w3.org/International/articles/article-text-size) by letting rows [grow with the text](https://developer.apple.com/design/human-interface-guidelines/layout).
 
 **When text grows, let what matters grow first.** People who choose a larger size want to read the content, [not every word on the screen](https://developer.apple.com/design/human-interface-guidelines/typography) at that size. Keep the ranks as they are at every size, and enlarge symbols that carry meaning with their text. A title or a symbol in a bar may stop growing, because a larger bar [takes the room from the content](https://developer.apple.com/documentation/swiftui/view/accessibilityshowslargecontentviewer%28%29). Wherever you stop it, let people hold it to see it large, in SwiftUI with `accessibilityShowsLargeContentViewer`. That never replaces growing text, so a list, a question and an answer always grow. At the largest sizes, a field at the bottom grows by fewer lines, so that what people answer stays in sight.
 
-**Use the system font on Apple platforms, and Pretendard only where it is missing.** The [typeface](#typeface) section says why and in which order.
+**Use Apple system fonts where available.** Fall back to Pretendard only when they are unavailable. See [Typeface](#typeface) for the rationale and fallback order.
 
 ## Typeface
 
@@ -43,7 +43,7 @@ On the web, `--design-font-family` already holds the order. Name no font anywher
 
 ## Choose the role
 
-For a title, a main number and the name of a field or a value, [the rank gives the role](hierarchy.md#give-each-rank-its-look). For all other text, take the first row that fits. The rows say what each role was made for:
+For titles, key numbers and field or value labels, [choose the role by rank](hierarchy.md#give-each-rank-its-look). For other text, use the first applicable row.
 
 | The text | Role |
 | --- | --- |
@@ -52,24 +52,25 @@ For a title, a main number and the name of a field or a value, [the rank gives t
 | Is a sentence, or can run over more than two lines | `body` |
 | Is anything else: a row, a button, what people type | `label` |
 
+- **For web body text, use 14 CSS px on desktop and 16 CSS px on mobile.** Check ordinary paragraphs at the default zoom. Keep the separate reading size for articles and conversations.
 - **`read` is one size for touch and for a mouse, 17 px,** with more air than `body`. Text to read needs [at least 16 px](https://designsystem.digital.gov/components/typography/), and more line height the longer it is.
 - **`label` and `body` have the same size** and differ only in line height. From three lines on, [avoid close lines](https://developer.apple.com/design/human-interface-guidelines/typography), so a longer text is a `body`.
 - **`caption` is for what only adds.** [Larger text is noticed first](https://www.nngroup.com/articles/principles-visual-design/), so the smallest role suits what matters less. [A warning](hierarchy.md#emphasize-rarely) beside a `caption` is an exception, and so is the text on a time axis. An entry is only as long as it lasts, so a smaller role lets more of its words fit. It matters as much as other content and keeps the color `text`.
 - **`caption` is the smallest role.** In an app, use [no less than 11 points on iOS and 10 on the Mac](https://developer.apple.com/design/human-interface-guidelines/typography).
 
-Code, commands and keys have no role of their own. They use the platform's [monospaced font](#set-code-a-little-smaller), in the role of the text around them.
+Set code, commands and keys in the platform’s [monospaced font](#set-code-a-little-smaller). Keep the surrounding text role.
 
 ### Set code a little smaller
 
 **Set a monospaced font a little smaller than the text around it.** At the same size, it looks larger and takes the attention from the words. Fonts are not equally large at one size, and where two are mixed, [one can look much larger](https://developer.chrome.com/docs/modern-web-guidance/guides/visual-design/visually-stable-mixed-fonts) than the other. Others do the same: GitHub sets code inside a line at [93%](https://github.com/primer/primitives/blob/main/src/tokens/functional/typography/typography.json5) and in its documents at [85%](https://github.com/primer/css/blob/main/src/markdown/code.scss).
 
-**Take the size from the two fonts, not from habit.** Find it this way:
+**Determine size by measuring both fonts.**
 
 1. Set the same words in both fonts at the same size, and compare how high an `x` is and how long the line is.
 2. Work out at which size each of the two would match. The smaller result is the lower limit, 100% the upper one.
 3. Take the middle, and judge it by eye. In a sentence, a word of code must neither stand out nor look like a note.
 
-We measured the fonts of Apple platforms this way. Their small letters are equally high, but every letter of the monospaced one takes the same width, so a line is about a fifth longer. The height asks for 100% and the width for a little over 80%, so code gets **90%** of the text around it. In the web files that is `.9em` on `code`, `kbd`, `samp` and `pre`. If your code has another font, measure again.
+Our measurements of Apple fonts found equal lowercase heights. Fixed character widths made monospaced lines about a fifth longer. Matching height suggests 100% and matching width just over 80%, so code uses **90%** of the surrounding size. The web files set `.9em` on `code`, `kbd`, `samp` and `pre`. Measure again if the code font changes.
 
 - **This keeps the rule of [one size on a line](hierarchy.md#give-each-rank-its-look).** The correction makes the two fonts look alike. It gives no rank.
 - **Count it once.** `code` inside `pre` takes the size of the `pre`, otherwise it shrinks twice.
@@ -80,13 +81,13 @@ We measured the fonts of Apple platforms this way. Their small letters are equal
 
 There are three weights for general use. Regular is for content, strong (600) for the [few things that may stand out](hierarchy.md#emphasize-rarely), bold (700) only for `title`. A fourth, medium (500), has one use, the [quiet title of a group](hierarchy.md#choose-the-title-of-a-group), and no token: write `font-weight: 500`, in SwiftUI `.fontWeight(.medium)`. Used [sparingly](https://atlassian.design/foundations/typography), a heavier weight keeps its effect and can [add a level](https://developer.apple.com/design/human-interface-guidelines/typography).
 
-**How strong the weights are is a choice.** What follows is the default. If the project chose another character, such as lighter titles, follow it in every screen and report no fault. What holds for every choice: when the picture is blurred, the title and the names still come first, and no rank hangs on a weight that people can hardly tell from the next.
+**Follow the project’s weight choices consistently.** The defaults below allow alternatives such as lighter titles. Respect them in reviews. In a blurred image, titles and names must still stand out. Never rely on barely distinguishable weights to convey rank.
 
 **By default, titles are [semibold or bold](https://fluent2.microsoft.design/typography),** on the web and on iOS. The text styles of Apple platforms set titles regular by default and offer a heavier form of each. The tokens have no medium, though [it would also be legible](https://developer.apple.com/design/human-interface-guidelines/typography). In Korean it is harder to tell from regular than in English, so it never carries a rank alone. The quiet title of a group also has its size, its gray and the space above it. If a font has no semibold, a browser [takes the next heavier one](https://www.w3.org/TR/css-fonts-4/#font-style-matching), so the title stays a title.
 
-**Go no lighter than regular.** Avoid [light weights](https://developer.apple.com/design/human-interface-guidelines/typography), which are hard to see at small sizes. Prefer weights from regular to bold.
+**Use regular through bold.** Avoid [lighter weights](https://developer.apple.com/design/human-interface-guidelines/typography), which are hard to see at small sizes.
 
-**Inside a sentence, make only a few words strong.** [Long passages in bold](https://designsystem.digital.gov/components/typography/) are harder to read.
+**Emphasize only a few words per sentence.** [Long bold passages](https://designsystem.digital.gov/components/typography/) are harder to read.
 
 **Do not use italics or capitals for rank.** Fonts for Korean [seldom have italics](https://developer.mozilla.org/en-US/docs/Web/CSS/font-synthesis), and a slant made by the browser can harm reading. Avoid [all capitals](https://fluent2.microsoft.design/typography), too.
 
@@ -110,7 +111,7 @@ In English, 500 is already heavier and wider than 400. At 600 the title stands o
 
 ## Line height
 
-Line height is a percentage of the text size, so it [grows with the text](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height). In CSS, a number without a unit is usually [the preferred way](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height) to write it. In Korean, too, line spacing [can be given in proportion](https://www.w3.org/TR/klreq/) to the letters.
+Set line height as a proportion of type size so it [scales with the text](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height). CSS generally [favors unitless values](https://developer.mozilla.org/en-US/docs/Web/CSS/line-height). Korean text also supports [proportional line spacing](https://www.w3.org/TR/klreq/).
 
 | Text | Line height | Why |
 | --- | --- | --- |

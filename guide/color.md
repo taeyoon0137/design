@@ -2,25 +2,25 @@
 
 # Color
 
-Using black, white and one palette of grays, faintly blue or neutral, so that color means something when it appears.
+Choose one gray palette for the product. Use lightness to rank text, define boundaries and emphasize the next action. Reserve hue for categories, states and content such as photos.
 
-In this guide, lightness ranks text, shows where things end and marks the next action. Color is left free for what lightness cannot say: which kind, which state, whose picture.
+Start with the [role](#choose-a-gray) or [component](#component-colors). To trace a color from its HEX value to the UI, use the [step table](#the-steps).
 
 ## Best practices
 
-**Restraint is not absence.** Used sparingly, color [shows a state and helps people understand](https://developer.apple.com/design/human-interface-guidelines/color) what they see. Keep it where it does a job:
+**Use color selectively.** Color can [communicate state](https://developer.apple.com/design/human-interface-guidelines/color) and help people interpret content. Keep it in three cases.
 
-- it lets people recognize a kind of thing in a long list, always together with a shape or a word. In [a test with 96 people](https://www.nngroup.com/articles/visual-indicators-differentiators/), color and symbol together were found about 37% faster than words alone,
-- it reports a state or something that needs attention soon,
-- it belongs to the content, such as a photo, a logo or a color people chose.
+- Identify categories in long lists. Pair color with a shape or label. In a [study of 96 participants](https://www.nngroup.com/articles/visual-indicators-differentiators/), people found items about 37% faster with colors and symbols than with text alone.
+- Indicate status or a need for prompt attention.
+- Preserve content colors, including photos, logos and user selections.
 
-Then control its amount: a small area, a softer tone, one meaning for each color. Strong colors [stand out and soft ones step back](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/). So if a color is seen before the name, reduce its area or its strength before you think of removing it. Too much color [can be overwhelming](https://developer.apple.com/design/human-interface-guidelines/color), but turning everything gray is no answer either.
+Limit each color to one meaning. If a color draws attention before the label, [reduce its intensity](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) or area first. This avoids [visual overload](https://developer.apple.com/design/human-interface-guidelines/color) while retaining useful cues.
 
-**Do not take away color without saying so.** When you change an existing screen, say which color you remove and why.
+**Document removals.** When revising a screen, identify each color you remove and explain why.
 
-**Choose a color by its role.** Ask what the thing does, then take the role from the [table](#specifications). Do this even when two roles share a value, because they differ in dark mode or with more contrast. Define a color [by its purpose, not by its appearance](https://developer.apple.com/design/human-interface-guidelines/color), and write the [role instead of a copied value](https://design-system.service.gov.uk/styles/colour/).
+**Choose a semantic role.** Use the [role table](#specifications) to select colors by [purpose](https://developer.apple.com/design/human-interface-guidelines/color). [Reference the role](https://design-system.service.gov.uk/styles/colour/) even when two values match. Their values may diverge in dark mode or at higher contrast.
 
-**Rank with lightness.** What differs more from its background [is seen first](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), and with more than three such steps nothing stands out. So text has three grays on every screen: `text`, `muted` and step 15. [Hierarchy](hierarchy.md#rank-with-gray-first) says which text takes which.
+**Limit text to three levels of emphasis.** Higher contrast [draws attention first](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/). Use `text`, `muted` and `pale` so readers can distinguish [primary and supporting information](hierarchy.md#rank-with-gray-first).
 
 **Give the dark fill to one button.** `action` marks [the most likely action](https://developer.apple.com/design/human-interface-guidelines/buttons) in the view. With several of them, people [cannot tell which one comes next](https://design-system.service.gov.uk/components/button/). One is the default of this guide. A project may allow two in a view, but [only one in a toolbar](https://developer.apple.com/design/human-interface-guidelines/toolbars). If more than two are equally likely, [none of them is dark](https://fluent2.microsoft.design/components/web/react/core/button/usage).
 
@@ -28,7 +28,7 @@ Then control its amount: a small area, a softer tone, one meaning for each color
 
 **Say it without color, too.** A state has a word, a symbol, an edge or a shape [in addition to its color](https://developer.apple.com/design/human-interface-guidelines/color). WCAG [requires](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) this for information that color carries.
 
-**Measure on what lies underneath.** Contrast counts [between the text and the background](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) people see. `fill`, `hover` and `chosen` are see-through, so the same gray text is weaker on them than on the page. Where two of them overlap, measure the mixed color.
+**Measure on what lies underneath.** Contrast counts [between the text and the background](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) people see. `hover` and `pressed` are see-through, so the same gray text is weaker on them than on the page. Where two of them overlap, measure the mixed color.
 
 <!-- a row -->
 
@@ -50,51 +50,113 @@ Grays chosen by their role need no explanation, and with one dark button people 
 
 ## Choose a gray
 
-The tables say what each role was made for. On Apple platforms, the system colors have roles of the same kind, such as [label, secondary label and separator](https://developer.apple.com/design/human-interface-guidelines/color). For text and symbols, take the first row that fits:
+For text and icons, use the first matching role. Apple’s [label, secondary label and separator](https://developer.apple.com/design/human-interface-guidelines/color) follow the same principle.
 
-| It | Color |
-| --- | --- |
-| Lies on `action` | `on-action` |
-| Reports an error or deletes something | `alert`, with words |
-| Cannot be used now, and nobody needs to read it | `disabled` |
-| Is what people look for or decide by, such as a name, a price or a size | `text` |
-| Is read once or right after the name, such as the line below a title or the value of a setting | `muted` |
-| Only adds to the line right above it, or is done | Step 15 |
-| Is a symbol beside a word | See [Icons](icons.md) |
+| Element | Role | Rationale |
+| --- | --- | --- |
+| Text or icons on the main action | `on-action` | Contrast with the button fill, even when the theme reverses. |
+| Errors or unexpected loss | `alert` | Name the problem so the warning remains clear without color. |
+| Destructive action | `destructive` | Name the object in the label. Reserve warning color for unexpected loss. |
+| Page or workspace name | `title` | Maximum separation from the page helps readers identify their location. |
+| Unavailable controls with nonessential labels | `disabled` | Reduce emphasis only when the information is dispensable. |
+| Names, prices, sizes and other decision criteria | `text` | Keep the information people scan for easy to locate. |
+| Subtitles or settings values read after a label | `muted` | Supporting text stays legible without competing with the label. |
+| Brief notes below a line or completed items | `pale` | Keep attention on active items. Check contrast on the actual fill. |
+| Supporting [icons](icons.md) beside text | `symbol`, `filled` | Use `symbol` for outlines and `filled` for solid shapes. A solid icon covers more area, so it needs less contrast for similar emphasis. |
+| Essential symbol or control edge | `control` | The shape alone may identify the control. Check for 3:1 against its background. |
 
-For areas and edges:
+Backgrounds, boundaries and states
 
-| You want to show | Use |
-| --- | --- |
-| Where a button, a field, a choice, a group, an entry or the passage being played ends | `fill` |
-| That it is pressed, or that its content is open | `chosen` |
-| A whole area that only serves the main one, such as a sidebar | `surface` |
-| Something that floats over content, such as a menu or a field on a map | `floating`, because a see-through `fill` would let the content show |
-| A division between rows or panes | `line` |
-| A line that comes back many times and only guides the eye, at each hour of a time axis or between the facts of a comparison | Step 4, and `line` when people ask for more contrast. |
+| Element | Role | Rationale |
+| --- | --- | --- |
+| Page | `canvas` | Provides the reference background for text and overlays. |
+| Sidebar or other secondary pane | `surface`, `material` | Use an opaque surface or tint the system material. Either separates panes without a second divider. |
+| Button, choice, group or calendar entry | `fill` | A shared background marks the extent of one item or group. |
+| Field, message bubble, chip or settings card | `compact-fill` | A subtle fill separates repeated shapes without outlining each one. |
+| Small control or avatar in a filled row | `strong-fill` | The inner shape needs to remain distinct from the row. |
+| Pointer, press and current row | `hover`, `pressed`, `chosen` | Keep the current row stronger than hover. Use a temporary overlay for the press. |
+| Selected text | `selection` | Overlay the selection so text and existing highlights remain visible. |
+| Sheet, floating control or menu | `floating`, `menu` | Give sheets and controls a separate background. A menu can then change independently. |
+| Behind a sheet or dialog | `shade`, `shade-sharp` | Dim the inactive page. Use the stronger cover with reduced transparency. |
+| Rows, panes and secondary boundaries | `line`, `outline` | Separate adjacent items with a line. Use an outline to show the perimeter of one object. |
+| Hourly guides or comparison tables | `guide` | Repeated lines can overpower the values. Use `line` at higher contrast. |
+| Primary action | `action` | A single prominent fill directs attention to the most likely next step. |
+| Keyboard focus | `focus` | A ring identifies the next keyboard target independently of selection. |
+| Switch off or on | `track`, `active-track` | Pair the track color with the knob position so the state remains clear without color. |
+| Selected segment | `grip` | The raised fill identifies the active option within a shared track. |
+| Search results | `match`, `current-match` | Emphasize the current match more strongly so users can resume scanning there. |
+| Meter | `meter-base`, `meter-ink` | Show the full range even at zero. The filled length represents the measured value. |
 
 - **A `fill` says where something ends.** It does not say that it can be pressed. Words, a familiar symbol or the place do. Where an edge is the only sign of a field or a button, WCAG [asks for 3:1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
 - **Add no gray ground without a reason.** A gray area has a job from the table. On a watch, [color a background only to communicate something](https://developer.apple.com/design/human-interface-guidelines/color).
 - **`line` only separates.** Use a color [as it is meant](https://developer.apple.com/design/human-interface-guidelines/color): it is too faint to be the edge of a field or button.
-- **Step 15 is the palest gray for reading.** In light and in dark mode, the next step toward the ground comes close to the [4.5:1](#contrast) that text needs, or falls below it on a gray area.
-- **`disabled` is no quiet text.** WCAG lets only text of a part that [cannot be used](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) be this faint. A past date or someone else's name still has to be readable, so it takes step 15 or a darker gray, as the first table says.
+- **Use `pale` for short notes.** Check [4.5:1](#contrast) on the actual background. Use `muted` on a selection or a gray area in a dark sheet.
+- **Reserve `disabled` for unavailable controls.** WCAG lets only text of a part that [cannot be used](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) be this faint. A past date or someone else's name still has to be readable, so it takes `pale` or a darker gray, as the first table says.
 - **Avoid a fill on a fill.** Show parts of a group with space and alignment, because [boxes in boxes](https://developer.apple.com/design/human-interface-guidelines/boxes) can make a screen busy. In the web files, a tag and the track of a segmented control still lie on the fill of their group.
 
-**Good:** in a list of invoices, the number and the amount are `text`, and "Paid on March 3" below the number is step 15.
+**Good:** in a list of invoices, the number and the amount are `text`, and "Paid on March 3" below the number is `pale`.
 
 **Bad:** the amount is `muted` because the row looked calmer that way. People open this list to find an amount, and [pale text is easily missed](https://www.nngroup.com/articles/low-contrast/). Lower the date instead.
+
+## Component colors
+
+**Use the component token for the element.** Each palette step has a fixed color. A semantic role selects a step for each theme and contrast setting. Components reference roles. In CSS, prefix the names below with `--design-`.
+
+For example, `component-message-bubble` and `component-field-background` both reference `compact-fill`. In cool gray at normal contrast, that maps to `007` (`#f7f7f9`) in light mode and `086` (`#161719`) in dark mode. Higher contrast uses `015` and `075` respectively. Change the field reference to update only fields, or edit the shared role to update both.
+
+**Let the container supply the background.** A page starts on `canvas`. A sidebar uses `surface` and a sheet uses `floating`. A cover, top fade or bottom bar continues the nearest painted surface. Scroll a line underneath each one. The line should fade without leaving a strip of another gray. Hover the row beside the current one. The selection must still stand out.
+
+| Token | Role |
+| --- | --- |
+| `component-page-title` | `title` |
+| `component-sidebar-background` | `surface` |
+| `component-sidebar-tint` | `material` |
+| `component-sidebar-wordmark` | `title` |
+| `component-sidebar-selection` | `chosen` |
+| `component-field-background` | `compact-fill` |
+| `component-field-border` | `control` |
+| `component-message-text` | `text` |
+| `component-message-bubble` | `compact-fill` |
+| `component-message-border` | `control` |
+| `component-message-code` | `compact-fill` |
+| `component-composer-text` | `text` |
+| `component-composer-prompt` | `muted` |
+| `component-composer-chip` | `compact-fill` |
+| `component-composer-action` | `action` |
+| `component-composer-icon` | `on-action` |
+| `component-search-icon` | `control` |
+| `component-search-clear` | `symbol` |
+| `component-search-text` | `text` |
+| `component-search-match` | `match` |
+| `component-search-current` | `current-match` |
+| `component-avatar-background` | `strong-fill` |
+| `component-meter-track` | `meter-base` |
+| `component-meter-value` | `meter-ink` |
+| `component-segment-selected` | `grip` |
+| `component-settings-card` | `compact-fill` |
+| `component-settings-separator` | `line` |
+| `component-floating-control` | `floating` |
+| `component-menu-background` | `menu` |
+| `component-switch-on` | `active-track` |
+| `component-button-background` | `fill` |
+| `component-button-primary` | `action` |
+| `component-button-label` | `on-action` |
+| `component-button-delete` | `destructive` |
+| `component-icon-stroke` | `symbol` |
+| `component-icon-solid` | `filled` |
+| `component-focus-ring` | `focus` |
 
 ## Two palettes of gray
 
 There are two palettes of gray: one with a faint blue, which this guide recommends, and a neutral one. **Choose one for the whole product, and never mix them.** Gray areas, lines, text and the dark button all come from [one gray scale](https://www.radix-ui.com/colors/docs/palette-composition/composing-a-palette). Look at a new area beside the grays that are already there, such as the sidebar. If one is neutral and the other bluish, correct the one that is not from the palette. A bar that the system draws [follows what lies behind it](#platform-considerations).
 
-**Take eight for everyday use:** white, black and six of the steps, marked in the [table](#the-steps). They were chosen by what the grays of well-known systems are used for, not by even distances. Most of the roles above take their grays from them. Three do not: the third gray for text is step 15 in both modes, and in dark mode `control` is step 15 and `grip` step 12. Where a role fits, take the role. Take another of the twenty steps only where the six are too coarse, such as in a chart. The steps have numbers and no names, because a step can have more than one use.
+**Choose from the [fixed scale](#the-steps).** Use multiples of five from white `000` to black `100` in both themes. Only cool gray has four extra steps. Use `002` for translucent sidebar tint, `007` and `086` for small fills and `092` for a dark pane. In the neutral palette the corresponding roles use `000`, `010`, `085` and `090`. Never insert a step to preserve an old color. Change the pairing when contrast falls short. Reproduce a step with the [palette formula](#how-the-palette-is-calculated).
 
-**The numbers are not evenly far apart, but they should look it.** Near the ground, people tell small differences apart that they miss further away. So the steps follow [a curve of how bright people see a gray](https://pubmed.ncbi.nlm.nih.gov/1455722/) on a white or a black ground: close together at the ground, wider apart in the middle. That is why you never find a gray between two steps by taking the middle of their numbers, and why light and dark have steps of their own.
+**Compare colors at their actual size and on their intended background.** In [Whittle’s experiment (1992)](https://pubmed.ncbi.nlm.nih.gov/1455722/), observers needed smaller luminance differences near the background luminance to see equal brightness intervals. A numerical midpoint can look off-center.
 
-**The blue is strongest in the middle.** With the same blue everywhere, the light and the dark grays look bluish, but those between them look neutral. So it [grows toward the middle](https://www.radix-ui.com/colors) and [fades toward both ends](https://tailwindcss.com/docs/colors). How strong it is was chosen by eye, for light and dark apart. White and black stay without a hue in both palettes.
+**Reduce the tint near black and white.** A constant blue offset can make the extremes look more tinted than the middle. The cool palette [varies the tint](https://www.radix-ui.com/colors) and [tapers it at both ends](https://tailwindcss.com/docs/colors). The strength was judged visually in light and dark appearances. Both palettes use pure white and black.
 
-If you make a gray yourself, such as for a picture, take a step. If it has to be see-through, look at what people see on the ground: does it have the hue of the steps around it? [Web files in full](web-files.md#the-grays) says how to choose a palette on the web and what see-through grays need there.
+For illustrations, use a defined step. For translucent fills, compare the composite with adjacent grays. See [web palette settings](web-files.md#the-grays).
 
 ## The dark button
 
@@ -103,20 +165,20 @@ Find it by finishing this sentence: *After reading this screen, most people pres
 | Screen | Dark |
 | --- | --- |
 | A product page | **Add to cart** |
-| Three plans side by side, each with a button | [None of the three](https://fluent2.microsoft.design/components/web/react/core/button/usage). Later the one that continues |
+| Three plans side by side, each with a button | [None of the three](https://fluent2.microsoft.design/components/web/react/core/button/usage). Emphasize Continue in the next step |
 | A player | Play or pause |
-| A question before a deletion | [Not the deletion](https://developer.apple.com/design/human-interface-guidelines/buttons). It has `alert` words |
-| A page behind an open sheet with its own dark button | Nothing. The button in the sheet has it |
+| A question before a deletion | [Not the deletion](https://developer.apple.com/design/human-interface-guidelines/buttons). Use `destructive` for deletion and `alert` for unexpected loss |
+| A page behind an open sheet with its own dark button | None. Emphasize the action in the sheet |
 
-- **It is what this screen is for, not what is possible on it.** On a list of what still needs somebody, **I’ll take it** is the job, and adding one more thing is rare. A dark bar for **Add** would be the first thing people see. Give a rare action a quiet button or a symbol at the top. Where people fill the list on this very screen, such as what to pack, adding is the job, and a dark round button may float over the list. If every row has its own button, the screen has no dark one.
-- **Size does not replace it.** The [style, not the size](https://developer.apple.com/design/human-interface-guidelines/buttons), tells the preferred button from the others. Buttons of one size look like a set.
+- **Emphasize the primary task.** On a list of unassigned tasks, emphasize **I’ll take it**. A dark **Add** bar would distract from that action. Use a secondary button or top icon for rare actions. When adding items is the task, as on a packing list, a dark circular button may float above the list. Omit the dark button if each row has its own action.
+- **Keep button sizes consistent.** Equal sizes group related actions. Use [style](https://developer.apple.com/design/human-interface-guidelines/buttons) to distinguish the preferred action.
 - **A checkbox or a switch that is on is dark, too,** and so are the person's own entries on [a time axis](arrangements.md#time-on-an-axis). This shows a state and does not count as an action. A checkmark or the place of the knob [says the same without color](https://developer.apple.com/design/human-interface-guidelines/toggles).
-- **A dangerous action never gets it,** even when it is the likely one. People may press a prominent button [without reading it](https://developer.apple.com/design/human-interface-guidelines/buttons).
-- **A button that cannot be used yet has no dark fill.** The web files show it with `fill` and `disabled`.
+- **Never use the primary fill for a dangerous action,** even if it is the likely next step. People may press a prominent button [without reading it](https://developer.apple.com/design/human-interface-guidelines/buttons).
+- **Remove the dark fill from disabled actions.** The web files show it with `fill` and `disabled`.
 
 ## Color with a meaning
 
-**`alert` is for errors, deletions and what has already gone wrong,** such as a delivery that is late or failed. What may still go wrong, such as a likely delay, stays gray. The web files also draw the line of now on [a time axis](arrangements.md#time-on-an-axis) in it. Bright red is [best kept for warnings and errors](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/). A button that destroys data [is red](https://developer.apple.com/design/human-interface-guidelines/buttons), and so are [an error and its field](https://design-system.service.gov.uk/components/error-message/). A value outside its limits says so [in words](accessibility.md#put-every-fact-into-words-or-structure).
+**`alert` is for errors, unexpected loss and what has already gone wrong,** such as a delivery that is late or failed. What may still go wrong, such as a likely delay, stays gray. The web files also draw the line of now on [a time axis](arrangements.md#time-on-an-axis) in it. Bright red is [best kept for warnings and errors](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/). A native destructive button [can be red](https://developer.apple.com/design/human-interface-guidelines/buttons), and so are [an error and its field](https://design-system.service.gov.uk/components/error-message/). A value outside its limits says so [in words](accessibility.md#put-every-fact-into-words-or-structure).
 
 **Show a state as a tag.** If it helps people to know that something is overdue, likely late or failed, give it a [tag](https://design-system.service.gov.uk/components/tag/). It is [an adjective, never a button](https://design-system.service.gov.uk/components/tag/). Start with as few states as you need. Sometimes one is enough, because people understand what its absence means. It must [not look like a button](https://design-system.service.gov.uk/components/tag/), so it is lower than any: strong `caption` text on a small `chosen` fill, 24 px high. What has gone wrong has `alert` words on a faint fill of the same hue. In the web files these are `.tag` and `.tag.alert`. [Layout](layout.md#pairs-on-one-line) has its place in a row.
 
@@ -127,15 +189,15 @@ Find it by finishing this sentence: *After reading this screen, most people pres
 
 **Success may be [green](https://design-system.service.gov.uk/components/notification-banner/), with a word.** The tokens have no green, so the project adds one with a value for both themes.
 
-**Every other color has a job, too.** There are three:
+**Use other colors for three purposes.**
 
 1. It belongs to content, such as a photo, a cover, a flag or a company's icon. Then it keeps its own colors, and the controls around it stay plain. The same holds [for bars over colorful content](https://developer.apple.com/design/human-interface-guidelines/toolbars). [Never recolor](https://fluent2.microsoft.design/iconography) the icon of a product.
-2. It tells people a state or a kind of thing. A few such colors are allowed, each with one meaning, a value for both themes and a [second sign](https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators).
+2. It indicates a state or category. A few such colors are allowed, each with one meaning, a value for both themes and a [second sign](https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators).
 3. It is the color of the brand. Used too widely, it [loses its effect](https://developer.apple.com/design/human-interface-guidelines/branding), so keep it off most controls.
 
 **In a chart, let the series people came for stand out.** Give it `text` or a color with a meaning, and the others `control`, because [neutral colors suit what matters less](https://atlassian.design/foundations/color/data-visualization-color). Tell series apart with [shapes or patterns, too](https://developer.apple.com/design/human-interface-guidelines/charts), and leave a gap between areas that touch.
 
-**A bar that shows how full something is follows the same rule.** The filled part is `control`, the rest `fill`. The `progress` of the web files is dark, because it shows a running job. For how full something is, set its filled part to `control`. In a list, only the one that needs attention may be stronger: [its fill changes](https://developer.apple.com/design/human-interface-guidelines/gauges#macOS) when a value gets very low or very high. The number stands beside it in words, because nobody reads an amount from a bar. Give each kind a color only if one bar holds several of them. If each kind has a row, its name already tells them apart.
+**Show how much is left even when the value is zero.** Use `meter-ink` on `meter-base`. In a list, only the one that needs attention may be stronger: [its fill changes](https://developer.apple.com/design/human-interface-guidelines/gauges#macOS) when a value gets very low or very high. Place the exact value beside the bar so readers need not estimate it. Give each kind a color only if one bar holds several of them. If each kind has a row, its name already tells them apart.
 
 **Text on a picture** needs help, because the picture changes behind it. Give the words [a layer of their own or a shadow](https://developer.apple.com/design/human-interface-guidelines/image-views), or [darken or blur the picture](https://www.nngroup.com/articles/text-over-images/) behind them. Check that the words [contrast with the picture](https://developer.apple.com/design/human-interface-guidelines/image-views).
 
@@ -151,11 +213,11 @@ Dark mode is the same set of roles with other values, [not an inversion](https:/
 
 ## Contrast
 
-Text needs 4.5:1, or 3:1 from 24 px. Symbols people need, required edges and focus rings need 3:1. These are requirements of WCAG 2.2 for [text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and for [everything else](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html), and 2.99 fails. The tokens meet them on `canvas`, `surface` and `floating`. `text` and `muted` also meet them on `fill` and `chosen`. Step 15 does on a `fill` that lies on the page, but not on `chosen` or on a gray area in a dark sheet. There, take `muted`. `alert` is too weak on `chosen`, so a deletion keeps `fill` while it is pressed.
+Text needs 4.5:1, or 3:1 from 24 px. Symbols people need, required edges and focus rings need 3:1. These are requirements of WCAG 2.2 for [text](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and for [everything else](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). WCAG compares the original ratio. This guide rounds at the second decimal place to one decimal for its own checks. For example, 4.49:1 becomes 4.5:1 here and still fails WCAG. Check `text` and `muted` on `canvas`, `surface`, `floating`, `fill` and `chosen`. Keep `alert` off `chosen`.
 
-Passing is not yet comfortable. With colors of your own, [aim for 7:1](https://developer.apple.com/design/human-interface-guidelines/dark-mode), above all in small text. Step 15 stays below that, so long or important small text takes `muted` or `text`.
+Passing is not yet comfortable. With colors of your own, [aim for 7:1](https://developer.apple.com/design/human-interface-guidelines/dark-mode), above all in small text. `pale` stays below that, so long or important small text takes `muted` or `text`.
 
-When people ask for more contrast, `muted`, step 15 in text and `control` turn into `text` and `line` gets darker. [Such a set is needed](https://developer.apple.com/design/human-interface-guidelines/accessibility) where the normal colors are weaker. It works only for colors that come from the tokens.
+For higher contrast, use the [stronger pairs](https://developer.apple.com/design/human-interface-guidelines/accessibility) for the same roles. Check both themes. Raw steps stay fixed.
 
 Look at the screen [in bright and in dim light](https://developer.apple.com/design/human-interface-guidelines/color) and on more than one device. Outside, colors look darker and duller.
 
@@ -170,10 +232,10 @@ The previews and times have the color disabled, which is not made for reading. T
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="figures/contrast-prefer-dark.png">
-  <img src="figures/contrast-prefer.png" width="420" alt="Prefer. The same messages. The senders have the color text, and the previews and times are in step 15. They still step back, and all of them can be read.">
+  <img src="figures/contrast-prefer.png" width="420" alt="Prefer. The same messages. The senders have the color text, and the previews and times are in pale. They still step back, and all of them can be read.">
 </picture>
 
-The senders have the color text, the previews step 15. The previews stay quiet and can still be read.
+The senders have the color text, the previews pale. The previews stay quiet and can still be read.
 
 <!-- end of the row -->
 
@@ -188,52 +250,102 @@ The senders have the color text, the previews step 15. The previews stay quiet a
 
 | Role | Light | Dark | Neutral, light | Neutral, dark | Use for | On Apple platforms |
 | --- | --- | --- | --- | --- | --- | --- |
-| `canvas` | `#ffffff` | `#000000` | `#ffffff` | `#000000` | Main background | System background |
-| `surface` | `#f4f5f6` | `#1a1c1f` | `#f5f5f5` | `#1c1c1c` | Secondary area | The gray of your palette, not Secondary background |
-| `floating` | `#ffffff` | `#1a1c1f` | `#ffffff` | `#1c1c1c` | What floats above the page, such as sheets, dialogs and menus | Built into sheets, menus and alerts |
-| `fill` | `#081e35` 4.5% | `#d5e3fe` 11.2% | `#1e1e1e` 4.5% | `#e7e7e7` 11% | The one soft gray. Shows where a button, a choice, a group or an entry ends | The gray of your palette, not System fill |
-| `hover` | `#081e35` 4.5% | `#d5e3fe` 11.2% | `#1e1e1e` 4.5% | `#e7e7e7` 11% | Fill under the pointer | Built into system controls |
-| `chosen` | `#121e37` 8% | `#dbe7ff` 17% | `#1e1e1e` 8% | `#e7e7e7` 17% | What is being pressed, and the open item in navigation | Built into system controls |
-| `shade` | `#171e31` 8% | `#000000` 28% | `#1e1e1e` 8% | `#000000` 28% | Covers the screen behind a sheet or dialog | Built into sheets and alerts |
-| `shade-sharp` | `#161e2c` 32.5% | `#000000` 60% | `#1e1e1e` 32.5% | `#000000` 60% | The same where people turn off transparency, so nothing behind it is blurred | Built into sheets and alerts |
-| `text` | `#1d1e1f` | `#e6e7e9` | `#1e1e1e` | `#e7e7e7` | Titles, body, values | `primary` |
-| `muted` | `#4b4d52` | `#a7aab1` | `#4d4d4d` | `#aaaaaa` | Supporting text people still need to read | The gray of your palette, not `secondary` |
-| `disabled` | `#161e2b` 38% | `#dde7f9` 38% | `#1e1e1e` 38% | `#e7e7e7` 38% | Text of what cannot be used now | Built into system controls |
-| `line` | `#d4d6d9` | `#3b3e44` | `#d6d6d6` | `#3e3e3e` | Between the rows of a list, and between panes | The gray of your palette, not Separator |
-| `control` | `#7f8288` | `#868a92` | `#828282` | `#8a8a8a` | Filled symbols that help a text, and the edge of a checkbox, a circle to choose and a switch that is off | Built into system controls |
-| `track` | `#7d828a` 55% | `#777c87` 55% | `#828282` 55% | `#7c7c7c` 55% | The track of a switch that is off | Built into system controls |
-| `grip` | `#ffffff` | `#60646c` | `#ffffff` | `#646464` | The part of .segmented that marks the chosen one | Built into system controls |
-| `focus` | `#1d1e1f` | `#e6e7e9` | `#1e1e1e` | `#e7e7e7` | Keyboard focus ring | System focus ring |
-| `action` | `#1d1e1f` | `#e6e7e9` | `#1e1e1e` | `#e7e7e7` | Fill of the strongest action | Prominent button style |
-| `on-action` | `#ffffff` | `#000000` | `#ffffff` | `#000000` | Text and icons on the action fill | Set by the button style |
-| `alert` | `#d70015` | `#ff6961` | `#d70015` | `#ff6961` | Errors, deletions and what has already gone wrong, such as a late delivery. The one color among the roles | `role: .destructive` on buttons. For text you draw, this value, because small text in System red misses 4.5:1 in light |
+| `canvas` | `#ffffff` | `#070708` | `#ffffff` | `#070707` | Main background | Custom color |
+| `surface` | `#fafafc` | `#0c0c0d` | `#fafafa` | `#101010` | Secondary area | The gray of your palette, not Secondary background |
+| `floating` | `#ffffff` | `#0c0c0d` | `#ffffff` | `#101010` | What floats above the page, such as sheets, dialogs and menus | Built into sheets, menus and alerts |
+| `fill` | `#f7f7f9` | `#161719` | `#f2f2f2` | `#181818` | Default control background | The gray of your palette, not System fill |
+| `hover` | `#101011` 4% | `#ffffff` 4% | `#101010` 4% | `#ffffff` 4% | Fill under the pointer | Built into system controls |
+| `chosen` | `#e6e7ea` | `#202124` | `#e7e7e7` | `#212121` | Current row or selection | Built into system controls |
+| `shade` | `#121e38` 8% | `#000000` 28% | `#1e1e1e` 8% | `#000000` 28% | Covers the screen behind a sheet or dialog | Built into sheets and alerts |
+| `shade-sharp` | `#1b1e2b` 32.5% | `#000000` 60% | `#1e1e1e` 32.5% | `#000000` 60% | The same where people turn off transparency, so nothing behind it is blurred | Built into sheets and alerts |
+| `text` | `#37383c` | `#f1f2f5` | `#383838` | `#f2f2f2` | Body, names and values | `primary` |
+| `muted` | `#54565b` | `#989aa0` | `#565656` | `#9a9a9a` | Supporting text people still need to read | The gray of your palette, not `secondary` |
+| `disabled` | `#1b1e2b` 38% | `#e2e7f3` 38% | `#1e1e1e` 38% | `#e7e7e7` 38% | Text of what cannot be used now | Built into system controls |
+| `line` | `#e6e7ea` | `#2b2c30` | `#e7e7e7` | `#2c2c2c` | Between the rows of a list, and between panes | The gray of your palette, not Separator |
+| `control` | `#75777c` | `#86888e` | `#777777` | `#888888` | Essential symbols and control edges | Built into system controls |
+| `track` | `#75777c` | `#86888e` | `#777777` | `#888888` | The track of a switch that is off | Built into system controls |
+| `grip` | `#ffffff` | `#37383c` | `#ffffff` | `#383838` | The part of .segmented that marks the chosen one | Built into system controls |
+| `focus` | `#37383c` | `#f1f2f5` | `#383838` | `#f2f2f2` | Keyboard focus ring | System focus ring |
+| `action` | `#17181a` | `#e6e7ea` | `#181818` | `#e7e7e7` | Fill of the strongest action | Prominent button style |
+| `on-action` | `#ffffff` | `#101011` | `#ffffff` | `#101010` | Text and icons on the action fill | Set by the button style |
+| `alert` | `#d70015` | `#ff6961` | `#d70015` | `#ff6961` | Errors, unexpected loss and what has already gone wrong, such as a late delivery. The one color among the roles | `role: .destructive` on buttons. For text you draw, this value, because small text in System red misses 4.5:1 in light |
+| `compact-fill` | `#f7f7f9` | `#161719` | `#f2f2f2` | `#181818` | Fields, bubbles, chips and small cards | Custom color |
+| `title` | `#000000` | `#ffffff` | `#000000` | `#ffffff` | Page title or wordmark | Custom color |
+| `pale` | `#64666b` | `#86888e` | `#666666` | `#888888` | Short notes on a plain background | Custom color |
+| `symbol` | `#75777c` | `#86888e` | `#777777` | `#888888` | Supporting outline symbols | Custom color |
+| `filled` | `#86888e` | `#75777c` | `#888888` | `#777777` | Supporting solid symbols | Custom color |
+| `strong-fill` | `#d9dade` | `#2b2c30` | `#dadada` | `#2c2c2c` | Small controls or avatars inside a filled area | Custom color |
+| `outline` | `#d9dade` | `#45464a` | `#dadada` | `#464646` | Secondary boundaries | Custom color |
+| `guide` | `#f1f2f5` | `#17181a` | `#f2f2f2` | `#181818` | Repeated guides in tables and timelines | Custom color |
+| `material` | `#fdfdfe` 82% | `#0c0c0d` 92.5% | `#ffffff` 82% | `#101010` 92.5% | Tint over sidebar material | Custom color |
+| `match` | `#d9dade` | `#37383c` | `#dadada` | `#383838` | Search matches | Custom color |
+| `current-match` | `#aaabb0` | `#54565b` | `#ababab` | `#565656` | Current search match | Custom color |
+| `meter-base` | `#75777c` | `#75777c` | `#777777` | `#777777` | Empty part of a meter | Custom color |
+| `meter-ink` | `#17181a` | `#e6e7ea` | `#181818` | `#e7e7e7` | Measured part of a meter | Custom color |
+| `active-track` | `#17181a` | `#86888e` | `#181818` | `#888888` | Active switch track below a white knob | Custom color |
+| `menu` | `#ffffff` | `#0c0c0d` | `#ffffff` | `#101010` | Menu over the page | Custom color |
+| `destructive` | `#37383c` | `#f1f2f5` | `#383838` | `#f2f2f2` | Destructive actions identified by their words | Custom color |
+| `pressed` | `#101011` 10% | `#ffffff` 20% | `#101010` 10% | `#ffffff` 20% | Feedback while pressed | Custom color |
+| `selection` | `#101011` 14% | `#f1f2f5` 24% | `#101010` 14% | `#f2f2f2` 24% | Overlay on selected text | Custom color |
+
+### How the palette is calculated
+
+The step number controls spacing. The conversion to sRGB determines the channel values. The curve and tint coefficients are design choices for this palette. The standards below define the color conversion.
+
+1. **Set the lightness.** Read the three digits as a decimal number. Divide by 100 to get `t`. The smoothstep curve `S` flattens at both ends. Mixing 25% linear spacing with 75% smoothstep keeps subtle differences near the backgrounds and larger differences in the middle. From `000` to `005`, lightness falls by about 1.79 units. From `045` to `050`, it falls by 6.86.
+2. **Convert lightness to light output.** [Newhall, Nickerson and Judd (1943)](https://opg.optica.org/josa/abstract.cfm?uri=josa-33-7-385) used visual estimates to relate Munsell value to measured luminance factors. [CIELAB](https://cie.co.at/eilvterm/17-23-076) approximates perceived lightness with `L*`. Invert its lightness function to obtain relative luminance `Y`, with white set to 1. The linear branch near black joins the cubic branch at `L* = 8`.
+3. **Encode neutral gray.** For a neutral color, the three linear channels equal `Y`. Apply the [sRGB transfer function](https://www.w3.org/TR/css-color-4/#color-conversion-code), multiply by 255 and round to the nearest integer. At `L* = 50`, this gray has about 18.4% of white’s luminance (`Y ≈ 0.184`). The encoded channel is 119.
+4. **Apply the cool tint.** Keep green at `g`. The sine term in `k` tapers the tint to zero at both ends. The fifth power favors the lighter half. The extra blue term `h` rises from `000` to `005`, holds through `030` and fades out at `065`. Use radians. Round the red and blue adjustments separately before applying them. The target lightness refers to the neutral color before tinting.
+
+```text
+t = step / 100
+u(x) = min(1, max(0, x))
+S(x) = u(x)² × (3 − 2u(x))
+L* = 100 × (1 − 0.25t − 0.75S(t))
+Y = L* × 27 / 24389                 if L* ≤ 8
+    ((L* + 16) / 116)³             otherwise
+c = 12.92Y                         if Y ≤ 0.0031308
+    1.055 × Y^(1/2.4) − 0.055     otherwise
+g = round(255c)
+k = sin(πt) × (1 + 0.2(1 − 2t)⁵)
+h = S(t / 0.05) × S((0.65 − t) / 0.35)
+gray = (g, g, g)
+coolGray = (g − round(1.6k), g, g + round(5k + h))
+```
+
+At `050`, `L* = 50`, `g = 119`, `k = 1` and `h ≈ 0.394`. The offsets round to 2 and 5. Neutral gray is `(119, 119, 119)` or `#777777`. Cool gray is `(117, 119, 124)` or `#75777c`.
 
 ### The steps
 
-Light counts from white, dark from black.
+Read across a step to find its roles in the cool palette. The last two columns show higher contrast. Percentages indicate opacity before compositing. A dash indicates no step or no direct assignment. For the neutral substitutions see [palette selection](#two-palettes-of-gray). For background-dependent tints and error colors see [role values](#specifications).
 
-| Step | Light | Dark | Neutral, light | Neutral, dark | Everyday |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `#fafbfc` | `#0f1012` | `#fbfbfb` | `#101010` |  |
-| 2 | `#f4f5f6` | `#151619` | `#f5f5f5` | `#161616` | light |
-| 3 | `#eeeff1` | `#1a1c1f` | `#efefef` | `#1c1c1c` | dark |
-| 4 | `#e7e8ea` | `#202226` | `#e8e8e8` | `#222222` | light |
-| 5 | `#dee0e3` | `#26282c` | `#e0e0e0` | `#282828` |  |
-| 6 | `#d4d6d9` | `#2d2f34` | `#d6d6d6` | `#2f2f2f` | light and dark |
-| 7 | `#caccd0` | `#33363b` | `#cccccc` | `#363636` |  |
-| 8 | `#bfc1c5` | `#3b3e44` | `#c1c1c1` | `#3e3e3e` | dark |
-| 9 | `#b2b5ba` | `#43464c` | `#b5b5b5` | `#464646` |  |
-| 10 | `#a6a9ae` | `#4c4f56` | `#a9a9a9` | `#4f4f4f` |  |
-| 11 | `#999ca2` | `#555960` | `#9c9c9c` | `#595959` |  |
-| 12 | `#8c8f95` | `#60646c` | `#8f8f8f` | `#646464` |  |
-| 13 | `#7f8288` | `#6b6f77` | `#828282` | `#6f6f6f` | light |
-| 14 | `#71747a` | `#787c84` | `#747474` | `#7c7c7c` | dark |
-| 15 | `#64676d` | `#868a92` | `#676767` | `#8a8a8a` |  |
-| 16 | `#575a5f` | `#9599a1` | `#5a5a5a` | `#999999` |  |
-| 17 | `#4b4d52` | `#a7aab1` | `#4d4d4d` | `#aaaaaa` | light and dark |
-| 18 | `#3d3f43` | `#b9bcc2` | `#3f3f3f` | `#bcbcbc` |  |
-| 19 | `#2e3033` | `#cfd1d5` | `#303030` | `#d1d1d1` |  |
-| 20 | `#1d1e1f` | `#e6e7e9` | `#1e1e1e` | `#e7e7e7` | light and dark |
+| Step | Cool gray | Neutral gray | Light | Dark | `light-more` | `dark-more` |
+| --- | --- | --- | --- | --- | --- | --- |
+| 000 | `#ffffff` | `#ffffff` | `canvas`, `floating`, `grip`, `on-action`, `menu` | `hover` 4%, `title`, `pressed` 20% | `canvas`, `surface`, `floating`, `grip`, `on-action`, `material` 82%, `menu` | `hover` 4%, `text`, `focus`, `action`, `alert`, `title`, `meter-ink`, `destructive`, `pressed` 20%, `selection` 30% |
+| 002 | `#fdfdfe` | — | `material` 82% | — | — | — |
+| 005 | `#fafafc` | `#fafafa` | `surface` | — | — | — |
+| 007 | `#f7f7f9` | — | `fill`, `compact-fill` | — | — | — |
+| 010 | `#f1f2f5` | `#f2f2f2` | `guide` | `text`, `focus`, `destructive`, `selection` 24% | — | — |
+| 015 | `#e6e7ea` | `#e7e7e7` | `chosen`, `line` | `action`, `meter-ink` | `fill`, `compact-fill` | — |
+| 020 | `#d9dade` | `#dadada` | `strong-fill`, `outline`, `match` | — | `chosen` | — |
+| 025 | `#cbccd1` | `#cccccc` | — | — | `strong-fill`, `match` | `muted`, `pale` |
+| 030 | `#bbbcc1` | `#bcbcbc` | — | — | — | `symbol`, `filled` |
+| 035 | `#aaabb0` | `#ababab` | `current-match` | — | — | — |
+| 040 | `#989aa0` | `#9a9a9a` | — | `muted` | `current-match` | — |
+| 045 | `#86888e` | `#888888` | `filled` | `control`, `track`, `pale`, `symbol`, `active-track` | — | `line`, `control`, `track`, `outline`, `guide`, `meter-base` |
+| 050 | `#75777c` | `#777777` | `control`, `track`, `symbol`, `meter-base` | `filled`, `meter-base` | `line`, `control`, `track`, `outline`, `guide`, `meter-base` | `active-track` |
+| 055 | `#64666b` | `#666666` | `pale` | — | — | `current-match` |
+| 060 | `#54565b` | `#565656` | `muted` | `current-match` | `symbol`, `filled` | — |
+| 065 | `#45464a` | `#464646` | — | `outline` | — | `grip`, `strong-fill`, `match` |
+| 070 | `#37383c` | `#383838` | `text`, `focus`, `destructive` | `grip`, `match` | `muted`, `pale` | `chosen` |
+| 075 | `#2b2c30` | `#2c2c2c` | — | `line`, `strong-fill` | — | `fill`, `compact-fill` |
+| 080 | `#202124` | `#212121` | — | `chosen` | — | — |
+| 085 | `#17181a` | `#181818` | `action`, `meter-ink`, `active-track` | `guide` | — | — |
+| 086 | `#161719` | — | — | `fill`, `compact-fill` | — | — |
+| 090 | `#101011` | `#101010` | `hover` 4%, `pressed` 10%, `selection` 14% | `on-action` | — | — |
+| 092 | `#0c0c0d` | — | — | `surface`, `floating`, `material` 92.5%, `menu` | — | — |
+| 095 | `#070708` | `#070707` | — | `canvas` | — | — |
+| 100 | `#000000` | `#000000` | `title` | — | `hover` 4%, `text`, `focus`, `action`, `alert`, `title`, `meter-ink`, `active-track`, `destructive`, `pressed` 10%, `selection` 20% | `canvas`, `surface`, `floating`, `on-action`, `material` 92.5%, `menu` |
 
 ## Check
 

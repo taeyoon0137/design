@@ -1,17 +1,17 @@
 # Tokens on each platform
 
-What the tokens mean, and how to use them on the web, in SwiftUI, in Compose and everywhere else.
+Apply design tokens on the web, in SwiftUI, in Compose and on other platforms.
 
-[DESIGN.md](../DESIGN.md#tokens) begins with the tokens most screens need. This page has the rest, and how each platform takes them.
+[DESIGN.md](../DESIGN.md#tokens) lists common tokens. The tables below cover additional values and platform mappings.
 
 ## Read the tokens
 
-Choose by what a thing does, never by the value. For colors, the comments at the start of DESIGN.md say it. For the others, the chapters do: [text](typography.md#specifications), [distances and sizes](layout.md#specifications), [corners](shape-and-depth.md#specifications).
+Select tokens by purpose. See [color roles](color.md#choose-a-gray), [component colors](color.md#component-colors), [typography](typography.md#specifications), [spacing and sizes](layout.md#specifications) and [corners](shape-and-depth.md#specifications).
 
 - **Units.** 1 px is 1 CSS px, 1 pt on Apple platforms and 1 dp on Android. A line height is a multiple of the text size. The text sizes are for the web and for what has no system styles, see [below](#use-them).
 - **Groups.** `light` and `dark` are faintly blue, `light-neutral` and `dark-neutral` neutral. [Take one pair for the whole product](color.md#two-palettes-of-gray). `cursor` is for a mouse or trackpad, `reading` for [a screen people read](layout.md#working-or-reading), `-more` for people who ask for more contrast. What a group leaves out stays as it is.
 - **See-through colors.** `rgb(8 30 53 / 4.5%)` is red 8, green 30, blue 53 of 255 in sRGB and an opacity of 0.045. On `surface`, on a fill and on `floating` in dark, take the one in `on-surface` if there is one. So a part you build has to be told what it lies on.
-- **`gray`** has the steps of the palette. Take one only where no role fits, such as [step 15](color.md#choose-a-gray) for a third gray people read. With more contrast, take `text` instead.
+- **`gray`** holds fixed steps. Prefer [roles](color.md#choose-a-gray) for text. The `component` group gives resolved colors in tokens.json. The `components` section in tokens.yaml gives the references.
 
 {{table rest}}
 
@@ -23,7 +23,7 @@ Set for the whole product, or not at all. The error color is the same in both se
 
 ### More contrast
 
-What changes when people ask for more contrast. Everything else stays as it is.
+Use the following overrides for increased contrast. All other values remain unchanged.
 
 {{table contrast}}
 

@@ -1,28 +1,28 @@
 # Hierarchy
 
-Hierarchy decides what people read first, what they read next and what waits until they need it.
+Visual hierarchy guides reading order and defers secondary information until needed.
 
-It [guides the eye](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) by place, size, weight, color and space. Titles alone do not do that.
+Position, size, weight, color and spacing [direct attention](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) together. Titles alone cannot establish hierarchy.
 
-The [plan](planning.md) names the first, second and third answer. This chapter turns that order into ranks. Words in `code` are roles from [Typography](typography.md#specifications) and [Color](color.md#specifications). *The parts* are the finished elements in the [web files](../DESIGN.md#web-files).
+Translate the first, second and third answers in the [plan](planning.md) into visual ranks. Terms in `code` denote roles from [Typography](typography.md#specifications) and [Color](color.md#specifications). *Components* are the ready-made elements in the [web files](../DESIGN.md#web-files).
 
 ## Best practices
 
-**Make the strongest text say something.** People who scan [read titles and skip the text below](https://www.nngroup.com/articles/layer-cake-pattern-scanning/), so a title has to make sense alone and be [specific](https://www.nngroup.com/articles/headings-pickup-lines/). `Status` or `Date` only names a kind of thing. `Due tomorrow` answers a question.
+**Make prominent text informative.** Users often [scan titles and skip the text below](https://www.nngroup.com/articles/layer-cake-pattern-scanning/). Write [specific](https://www.nngroup.com/articles/headings-pickup-lines/) titles that stand alone. `Status` and `Date` name categories, while `Due tomorrow` answers a question.
 
-**Put the most important first.** People usually begin [near the top, at the side where reading starts](https://developer.apple.com/design/human-interface-guidelines/layout), so place already gives rank.
+**Place key information first.** Users typically start reading [near the top on the leading side](https://developer.apple.com/design/human-interface-guidelines/layout), so position alone conveys priority.
 
-**Let only a few things stand out.** If [everything stands out](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), nothing does.
+**Limit emphasis.** [Emphasizing everything](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) obscures priorities.
 
-**Be careful when you quiet a fact people need.** Among brighter ones, dim symbols on a display were [found later](https://ntrs.nasa.gov/api/citations/20040082236/downloads/20040082236.pdf), and less contrast makes it [harder to read](https://www.nngroup.com/articles/principles-visual-design/).
+**Keep essential information visible.** Dim symbols among brighter ones were [detected later](https://ntrs.nasa.gov/api/citations/20040082236/downloads/20040082236.pdf). Lower contrast also [reduces readability](https://www.nngroup.com/articles/principles-visual-design/).
 
-**Match the strength to the importance.** What [people only look at when they need it](https://developer.apple.com/design/human-interface-guidelines/feedback) stays quiet. What warns them of a loss [has to reach them in time](https://developer.apple.com/design/human-interface-guidelines/feedback).
+**Match emphasis to importance.** De-emphasize [occasionally consulted details](https://developer.apple.com/design/human-interface-guidelines/feedback). Surface loss warnings [in time to act](https://developer.apple.com/design/human-interface-guidelines/feedback).
 
-**Give equal things an equal look.** Titles of one rank look the same. Things of one size and look seem [equally important and of one kind](https://www.nngroup.com/articles/gestalt-similarity/).
+**Style equal ranks consistently.** Keep titles at the same level visually identical. Similar size and appearance imply [equal importance and shared type](https://www.nngroup.com/articles/gestalt-similarity/).
 
-**Make titles strong or bold.** The [roles](typography.md#specifications) hold the sizes and weights. Only [the quiet title of a group](#choose-the-title-of-a-group) steps back.
+**Use strong or bold titles.** Follow the sizes and weights in the [roles](typography.md#specifications). Only [quiet group titles](#choose-the-title-of-a-group) take less emphasis.
 
-**Keep the order when the text grows.** With larger text, the [ranks stay](https://developer.apple.com/design/human-interface-guidelines/typography) and the most important things stay near the top.
+**Preserve [hierarchy](https://developer.apple.com/design/human-interface-guidelines/typography) at larger text sizes.** Keep key information near the top.
 
 <!-- figure: hierarchy-kind-or-answer | left: a library page whose strong words are Status, Branch and Shelf, with the values in gray | right: the same facts with "On the shelf in Central" as the strong title | the strong words carry the answer, not the name of a kind -->
 
@@ -38,7 +38,7 @@ The [plan](planning.md) names the first, second and third answer. This chapter t
    | Only frames, explains or adds | Supports |
 
 3. **Look for more than one leader.** [No more than two](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) things should be large on one screen.
-4. **Remove a text that nobody needs.** Every extra one [competes with those that matter](https://www.nngroup.com/articles/aesthetic-minimalist-design/).
+4. **Remove unnecessary text.** Every extra one [competes with those that matter](https://www.nngroup.com/articles/aesthetic-minimalist-design/).
 5. **Give each rank a look** with the [table below](#give-each-rank-its-look).
 
 Where a document settles what leads:
@@ -52,15 +52,15 @@ Where a document settles what leads:
 
 ## Let each title do a job
 
-**Cover each title** and ask what gets lost. If nothing does, you can take it off the screen, also in [a window whose title seems redundant](https://developer.apple.com/design/human-interface-guidelines/toolbars). Keep it [in the code](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) as the name of the group for screen readers.
+**Hide each title temporarily.** If no meaning is lost, omit the visible title, including [redundant window titles](https://developer.apple.com/design/human-interface-guidelines/toolbars). Keep the group name [in code](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) for screen readers.
 
-**What the title says, nothing below it needs to repeat.** Below `Unpaid`, a row leaves it out, in words and as a tag. The words of a task are an example: where the context makes their meaning clear, [use fewer](https://developer.apple.com/design/human-interface-guidelines/carekit#Tasks).
+**Avoid repeating a title below it.** Under `Unpaid`, omit that word from row labels and tags. Similarly, [shorten](https://developer.apple.com/design/human-interface-guidelines/carekit#Tasks) task descriptions when context makes the meaning clear.
 
-**Put no second title below the title of the screen,** and no summary that looks like one. A count or a word such as `Overview` only repeats what the title and the rows say. [Layout](layout.md#keep-the-head-short) says what may stand there.
+**Avoid a second title or title-like summary below the screen title.** Counts and labels such as `Overview` repeat information in the title and rows. See [Layout](layout.md#keep-the-head-short) for permitted content.
 
-**A title is not what makes a group.** [Layout](layout.md#decide-the-groups) decides the groups and their order.
+**Define groups and their order independently of titles.** Follow [Layout](layout.md#decide-the-groups).
 
-**Then let it say something.** Titles are nouns, not sentences. Keep them [short](https://developer.apple.com/design/human-interface-guidelines/toolbars). Take the first row that fits:
+**Write informative titles.** Use [short](https://developer.apple.com/design/human-interface-guidelines/toolbars) noun phrases. Choose the first matching row.
 
 | If | The title is | Example |
 | --- | --- | --- |
@@ -75,41 +75,41 @@ Where a document settles what leads:
 
 ### Choose the title of a group
 
-This is for groups of rows. Ask: *Do people look for the group first, or for a name?* Take the first row that fits:
+For groups of rows, determine whether users look for a group or an item name first. Apply the first matching row.
 
 | If | The title is | Such as |
 | --- | --- | --- |
 | There is only one group, or its rows already show what kind they are | Not on the screen. Space is enough | One list, folders with a symbol above notes without one |
 | People go to the group first and then look into it | Large: `heading` in `muted` | Deliveries by state, the months of a calendar |
-| People look for a name, and the group only helps | Quiet: `caption` in medium and step 15 | A sidebar, search results, a long list of files |
+| People look for a name, and the group only helps | Quiet: `caption` in medium and `pale` | A sidebar, search results, a long list of files |
 
-**One level of a screen has one kind.** Two kinds would say that one group contains the other.
+**Use one title style per level.** Different styles suggest that one group contains the other.
 
 **Check it with a real question,** such as *What is late?* or *Where is the note about taxes?* Answer it on the picture and notice what you read first, a title or a name. Then blur the picture: large titles appear before the names, quiet ones after them. If it is the other way around, take the other kind.
 
 ## Rank facts that contain each other
 
-A month contains days, and a day contains times. So a month, a day and a time do not have the same rank, and neither do a country and its cities, or an order and its items.
+Give parent and child items different ranks. Examples include months, days and times, countries and cities, and orders and their items.
 
 1. **Say what contains the others once,** at the place that holds them all. If every row repeats it, people read the same words again and again to find the part that differs.
 2. **Let the place show the rank.** What belongs to a line above it is [indented](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy), and what belongs together stands [closer than what does not](layout.md#one-owner-for-each-distance). Size and weight only support this. A bigger word above a flat list is not a rank yet.
 3. **Let the lowest rank carry only what is new in it.** Below a day, a row needs the time and not the date.
 
-4. **Then let gray follow what people need, not what contains what.** Place has shown the structure, so [the grays](#rank-with-gray-first) are free to show the order of reading. In a list of events, people look for a name or the number of a day, so both are `text`. They read the month once, so it is `muted`, though it contains everything, and still strong, because it is a title. The time and the weekday only add to what they found, so they take step 15. In a timetable people look for the time, so there the time is `text`.
+4. **Then let gray follow what people need, not what contains what.** Place has shown the structure, so [the grays](#rank-with-gray-first) are free to show the order of reading. In a list of events, people look for a name or the number of a day, so both are `text`. They read the month once, so it is `muted`, though it contains everything, and still strong, because it is a title. The time and the weekday only add to what they found, so they take `pale`. In a timetable people look for the time, so there the time is `text`.
 
 If people choose one of the values, the chosen one can be the title of its group, as in `Wednesday, December 23` above a row of days. It then holds the month. Choosing a day and choosing a time stay two parts.
 
-<!-- figure: hierarchy-contained | avoid: a list of events, each with its name and its whole date in the same look | prefer: the same events under the month and beside their day, with only the time in the row, all in one color | best: the same places, with the month in muted and the weekdays and times in the paler step 15, so that names and days are read first | place shows what belongs together, and gray shows what to read first -->
+<!-- figure: hierarchy-contained | avoid: a list of events, each with its name and its whole date in the same look | prefer: the same events under the month and beside their day, with only the time in the row, all in one color | best: the same places, with the month in muted and the weekdays and times in the paler `pale`, so that names and days are read first | place shows what belongs together, and gray shows what to read first -->
 
 ## Rank with gray first
 
-Do this on every screen, before you make anything larger or bolder. If all text is equally dark, people have to read all of it. Use [color beside size and weight](https://developer.apple.com/design/human-interface-guidelines/typography) to show the order, with paler steps for [secondary and tertiary content](https://developer.apple.com/design/human-interface-guidelines/color). Ask of each text when people need it:
+On every screen, determine when each text is needed before increasing size or weight. Uniform darkness forces users to read everything. Use [color alongside size and weight](https://developer.apple.com/design/human-interface-guidelines/typography) and lighter tones for [secondary and tertiary content](https://developer.apple.com/design/human-interface-guidelines/color).
 
 | People | Such as | Color |
 | --- | --- | --- |
 | Look for it, or decide by it | A name, the title of the screen, a value they compare | `text` |
 | Read it once, or right after the name | The large title of a group of rows, the line below the title of the screen, a hint below the title of a group, the value that belongs to a name | `muted` |
-| Read it only as an addition, or no longer need it | The remark below a name, a caption, the quiet title of a group, what is done | [Step 15](color.md#choose-a-gray) |
+| Read it only as an addition, or no longer need it | The remark below a name, a caption, the quiet title of a group, what is done | [`pale`](color.md#choose-a-gray) |
 
 - **A fact people need for a decision stays `text`.** If the deadline decides which order comes first, it does not belong in a pale remark.
 - **The same kind of fact has the same gray in every row.** Only what is done steps back, and then the whole row does, the name too.
@@ -117,9 +117,9 @@ Do this on every screen, before you make anything larger or bolder. If all text 
 
 ## Give each rank its look
 
-**First decide what takes `title`.** The role is made for one thing on a screen, or for one on each side of a split screen: the [largest text](https://www.nngroup.com/articles/principles-visual-design/) belongs to the most important thing. If a number is what people came for, such as what they spent this month or a temperature, the number is the `title` and the head of the screen. A count of the rows below it is not. Otherwise the title of the screen is, unless [nothing is lost without it](#let-each-title-do-a-job).
+**Assign `title` once per screen or split pane.** Reserve the [largest type](https://www.nngroup.com/articles/principles-visual-design/) for the most important content. When users primarily need a number such as monthly spending or temperature, make it the `title` and screen header. A row count does not qualify. Otherwise apply it to the screen title, unless [it adds no information](#let-each-title-do-a-job).
 
-Then give every other text its look. The parts use the roles like this:
+Use these component roles for the remaining text.
 
 | Rank | Look |
 | --- | --- |
@@ -128,7 +128,7 @@ Then give every other text its look. The parts use the roles like this:
 | The content | `label`, `body` or `read`, as [Typography](typography.md#choose-the-role) says |
 | A name and the value on the same line | `label` for both, the value in `muted`. If people compare the values, such as prices, they are `text` |
 | The name of a field | `caption` |
-| What only adds to a line, and the name above a single value or number | `caption` in step 15 |
+| What only adds to a line, and the name above a single value or number | `caption` in `pale` |
 
 - **Text on one line has one size.** If a part of it matters less, such as the `6 seats` after the name of a room, make it paler or lighter, never smaller. Small text stands only on a line of its own, such as a remark or the name of a field. A [tag](controls.md#a-tag-is-not-a-button) has a ground, so it is a mark beside the row and not a part of the line.
 - **A title the table does not cover takes the role of the content right below it, in strong.** On [macOS](https://developer.apple.com/design/human-interface-guidelines/typography), too, a headline and body text differ only in weight. So the third level of an article is `read` in strong. On a time axis, where the content is a `caption`, the name of a lane is a strong `caption`.
@@ -138,9 +138,9 @@ Then give every other text its look. The parts use the roles like this:
 
 [Too much bold](https://www.gov.uk/guidance/style-guide/a-to-z) hides what people should pay attention to. In an experiment, one colored word was [skipped less often](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0210900). With three, the effect was gone.
 
-**Keep strong text for what people have to find without reading the rest.** Titles are strong anyway. Beside them, that may be the current choice, the main button or the person's own entry. What qualifies depends on the screen. Read only the strong words. If one that is not a title can turn regular and people still find what they came for, make it regular.
+**Use strong text for information users must find at a glance.** Always emphasize titles. Depending on the screen, also consider the current selection, primary button or user’s own entry. Read only the strong text. Return non-title text to regular weight if users can still find what they need.
 
-**A warning keeps the size of the text around it.** A color and a symbol set it apart, not larger text. Its words [say it, too](https://developer.apple.com/design/human-interface-guidelines/color).
+**Keep warnings at the surrounding text size.** Distinguish them with color and an icon. [State the warning in words](https://developer.apple.com/design/human-interface-guidelines/color) as well.
 
 <!-- pending: decision | the color of a warning, and from when an expiry becomes one. See the same mark in color.md -->
 
@@ -163,7 +163,7 @@ Pale text still has to be [readable](color.md#contrast).
 
 ## Balance symbols and words
 
-A symbol is a compact dark shape, so it can outrank its word. **Lower the color of the symbol until the word comes first, never its size.** Both keep [the same weight](https://developer.apple.com/design/human-interface-guidelines/icons). [Icons](icons.md#lower-the-color) has the rule, the steps and the exceptions.
+A compact, dark icon can dominate its label. **Soften the icon color until the label stands out first. Keep its size unchanged.** Match [the label’s weight](https://developer.apple.com/design/human-interface-guidelines/icons). See [Icons](icons.md#lower-the-color) for steps and exceptions.
 
 ## Example: a book in a library
 

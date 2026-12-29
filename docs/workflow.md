@@ -19,7 +19,14 @@ git diff --check
 git diff --cached --check
 ```
 
-The build stops when a token breaks the format, light and dark or touch and cursor have different names, a color role misses its contrast in one of the two palettes of gray, a gray does not have the hue of its palette on one of its grounds, a theme, palette or contrast leaves out a variable that another one has, a line height leaves its range, a corner does not fit the size it belongs to, or a file names a variable, class, file or section that does not exist. It also stops when a chapter asks for a token that does not exist, links to a file of the repository outside the guide by a relative path or cannot be reached from DESIGN.md, when no card in docs/rules/ names a chapter, or when the task index misses a card or a built file exceeds its byte limit (24,000 for DESIGN.md, 15,000 for SKILL.md, 5,000 for review.md and 5,000 per card), and then lists every such place at once. It does not open links to other sites. `python3 scripts/build.py --check` writes nothing and also fails when DESIGN.md, guide/ or skills/ is not what tokens/ and docs/ produce, when a section of a chapter has changed and its cards in docs/rules/ were not compared with it, or when a Korean section has other links, tokens, pictures, lists, tables or rules than the English one, or was written from an older version of it. The Check workflow runs it, so commit both with the change.
+The build checks the following conditions and reports failures together. It does not open external links.
+
+- Validate token format and names across light and dark themes and touch and cursor inputs. Check contrast and gray tint on each background in both palettes. All variants must supply the same variables except palette-specific steps.
+- Check line heights, corner sizes and references to variables, classes, files, sections and tokens.
+- Every chapter must be reachable from DESIGN.md and listed on a card in docs/rules/. Use absolute links for repository files outside the guide. The task index must include every card.
+- Keep DESIGN.md within 24,000 bytes, SKILL.md within 15,000 and review.md within 5,000 and each card within 5,000.
+
+`python3 scripts/build.py --check` runs without writing files. It also compares DESIGN.md, guide/ and skills/ with the output from tokens/ and docs/. It fails if a changed section lacks a card review or its Korean translation is outdated or differs in links, tokens, figures, lists, tables or rules. The Check workflow runs this command. Commit the source and generated files together.
 
 For changes to tokens/ or src/, build the website and try the controls it shows in both themes at a wide width and at 320 CSS px, with touch, a mouse and the keyboard. At step 6 run `node src/check.mjs page.html` on a page that uses what changed to include 200% text. Review links for documentation changes. The Check workflow covers the tokens, DESIGN.md, guide/, skills/ and their links, JavaScript syntax and the link from CLAUDE.md to AGENTS.md. It also builds the website and fails on a broken link. It does not open a page.
 

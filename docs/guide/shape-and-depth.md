@@ -1,24 +1,24 @@
 # Shape and depth
 
-Using corners, layers, shadows and blur to show what kind of thing something is and what lies in front.
+Use corners, layers, shadows and blur to indicate element type and stacking order.
 
-Corners say [which things are of one kind](https://fluent2.microsoft.design/shapes). Depth says [what lies in front](https://atlassian.design/foundations/elevation) and has the attention now. Words in `code` are roles from [Color](color.md#specifications) or sizes from the [tables below](#specifications).
+Corners distinguish [element types](https://fluent2.microsoft.design/shapes). Depth identifies [foreground elements](https://atlassian.design/foundations/elevation) and directs attention. Terms in `code` refer to roles in [Color](color.md#specifications) or sizes in the [tables below](#specifications).
 
 ## Best practices
 
 **Start with a rounded square,** unless the project [chose another shape](#rounded-square-or-fully-round). Buttons, fields, choices and groups all have it. Fully round is kept for a [short list](#rounded-square-or-fully-round), so it can stand out. [Circles and pills serve only a few uses](https://fluent2.microsoft.design/shapes), and tags are not among them here: they are rounded squares. On Apple platforms, the controls of the system [are rounder](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass).
 
-**Give one kind of thing one corner.** Choose the corner [by what the thing is](https://atlassian.design/foundations/radius), not by its height. On the Mac, the taller buttons of the system, too, keep [the corner of the others](https://developer.apple.com/design/human-interface-guidelines/buttons), so they still look like one set.
+**Use a consistent corner radius for each [element type](https://atlassian.design/foundations/radius).** Keep it independent of height. On Mac, taller system buttons retain [the same corners](https://developer.apple.com/design/human-interface-guidelines/buttons) as other buttons so users recognize the set.
 
-**Keep the shape when something is chosen.** It changes its fill, edge or text, never its corners. The web files do the same for what is pressed or disabled.
+**Preserve shape on selection.** Change the fill, border or text. Keep corners unchanged, as the web files also do for pressed and disabled states.
 
-**Give a shadow to what lies over other content,** such as [a menu, a dialog or a floating button](https://atlassian.design/foundations/elevation). For a group on the page, [space or a line is enough](https://atlassian.design/foundations/elevation), or a [fill](layout.md#when-space-is-not-enough).
+**Reserve shadows for overlays** such as [menus, dialogs and floating buttons](https://atlassian.design/foundations/elevation). Separate groups on the page with [spacing or a line](https://atlassian.design/foundations/elevation), or use [a fill](layout.md#when-space-is-not-enough).
 
-**Use blur for "behind" and "changing".** Never blur what people should read. In a study, people [disliked looking at blurred things](https://www.cvast.tuwien.ac.at/sites/default/files/bibcite/168/kos_vissym2002.pdf), and its authors advise to keep everything important sharp.
+**Use blur to show depth and transitions.** Keep all readable content sharp. Study participants [disliked viewing blurred content](https://www.cvast.tuwien.ac.at/sites/default/files/bibcite/168/kos_vissym2002.pdf), and the researchers recommend keeping important elements in focus.
 
 ## Rounded square or fully round
 
-**This is a choice, not a level.** The table is the default of this guide. If the project chose another shape, such as round main buttons, follow it and report no fault. What holds for every choice: one job has one shape, [buttons side by side](#rounded-square-or-fully-round) share it, it stays when something is chosen, and corners inside each other [fit](#corners).
+**Shape reflects a design choice, independent of hierarchy.** The table gives defaults. Respect project choices such as round main buttons without flagging them as errors. Use one shape per function, match [adjacent buttons](#rounded-square-or-fully-round), preserve shape on selection and [fit nested corners together](#corners).
 
 Without another choice, take the first row that fits:
 
@@ -47,7 +47,7 @@ Without another choice, take the first row that fits:
 - **Save and Submit at the end of a form** are main buttons. Send belongs to a message, a comment or a post.
 - **A notice, a small player or a search field on a map** floats, but it is no button. It is a rounded square.
 
-**Buttons side by side share one shape.** If one of them would be round and the other not, the default decides: the whole row is rounded squares. Send is the exception: it stays round, whatever stands beside it.
+**Match adjacent button shapes.** When defaults conflict, use rounded squares throughout the row. Send always stays round.
 
 <!-- pending: decision | the shape of the buttons beside a round Send -->
 
@@ -55,7 +55,7 @@ Without another choice, take the first row that fits:
 
 ## Corners
 
-**A bar or a field that floats at the bottom of a round screen has its own steps.** There, the question is not how round it is but how far it stands from the edge. Go to [At the bottom of the screen](#at-the-bottom-of-the-screen).
+**Floating bars and fields at the bottom of a rounded screen require separate edge spacing.** See [At the bottom of the screen](#at-the-bottom-of-the-screen) for the placement rules.
 
 For everything else, decide in this order:
 
@@ -77,7 +77,7 @@ For everything else, decide in this order:
 
 ### At the bottom of the screen
 
-A bar or a text field at the bottom of a phone often stands further from the edge than the content above it. Four things decide how far. Ask each of them about your screen, because on another device or in another state some of them fall away:
+Bottom bars and text fields on phones often need more edge spacing than the content above. Check these four factors for each device and state. Some may not apply.
 
 | What acts on the bar | When it holds | What it asks for |
 | --- | --- | --- |
@@ -88,11 +88,11 @@ A bar or a text field at the bottom of a phone often stands further from the edg
 
 **Let the system place it if you can.** Put the button or the text field into the bottom toolbar of the system. Use [standard components](https://developer.apple.com/design/human-interface-guidelines/toolbars) there, and [no typed copies of their sizes](https://developer.apple.com/documentation/technologyoverviews/adopting-liquid-glass). The system then keeps the distance, also when the keyboard opens and on the next device. **If the toolbar can hold it, you are done:** write no distance at all and skip the steps.
 
-The steps below are only for a bar or a field that the system cannot place, and whose ends are half circles.
+Apply the following steps only to bars and fields with semicircular ends that the system cannot position.
 
 **[A card in the place of the field](conversation.md#ask-for-an-approval) takes the margin of the page,** the same at the side and below. It holds sentences and choices, so it needs the width. Its corners are no half circles and can [follow the corner of the screen](https://developer.apple.com/documentation/swiftui/concentricrectangle), so it does not have to move inward like a bar. The field and the card then have different widths in one place, each for its reason. For any other shape, set the distance by eye, as below.
 
-**Never take the distance from another app.** It is what came out for the height of that bar and for what lay beside it. Change one of the two, and the same distance is wrong. Take the way to it instead:
+**Calculate spacing for each bar.** The gap depends on bar height and adjacent elements. Reuse the method from another app, never its measurements.
 
 1. **Look at the edge it stands at.** At the top of an open keyboard, the bar belongs to the keyboard. That edge is straight, and the usual margin of the screen is enough, at the side and at the bottom. The next steps do not apply. While the keyboard opens and closes, let the gap move with it from one value to the other, so that it never jumps. For a screen with square corners, read [the part below](#a-screen-with-square-corners). In a round corner that margin is not enough: the screen curves toward the bar, and the ends of the bar are as round as they can be.
 2. **Make the distance at the side and at the bottom the same.** Keep [even margins](https://developer.apple.com/design/human-interface-guidelines/live-activities) between a rounded shape and the edge around it. If one of the two has to change, both change.
@@ -103,11 +103,11 @@ The steps below are only for a bar or a field that the system cannot place, and 
 
 #### A screen with square corners
 
-The iPhone SE has a Home button, and iOS 27 runs on it. Go through the four things again. Nothing in the corners narrows the gap. There is no gesture at the bottom edge to avoid. What is left is the content.
+The iPhone SE supports iOS 27 and has a Home button. Of the four factors, only content remains. Square corners leave the gap unchanged, and no bottom-edge gesture needs clearance.
 
 **So a bar or field you place yourself lines up with the content, and the gap below is as wide as the margin at the side.** This is the usual margin of the screen. A field that is narrower than everything above it would need a reason, and here there is none: people see an edge that almost lines up. The keyboard changes nothing at the sides, because the edge below was straight before it opened. The field only moves up.
 
-**Ask for the corner, not for the name of the device.** On an iPhone, a safe area of 0 at the bottom while the keyboard is closed means that there is no home indicator, and that the corners are square. So the same code has two cases: the steps above for a round screen, the usual margin for a square one and above the keyboard.
+**Check corner shape independently of device name.** On iPhone, a bottom safe area of 0 with the keyboard closed indicates square corners and no home indicator. Follow the steps above on rounded screens. Use the standard margin on square screens and above the keyboard.
 
 **A bar the system places stays where the system puts it.** On the iPhone SE, iOS keeps the wide gap of the round screens for its tab bar and its toolbar, and Messages does the same with its field. We looked at both on a square screen and chose the one that lines up. This differs from what iOS does. This holds as well when your field takes the place of a system bar. The two then have different widths, so let the change of the page carry the one into the other, and film it.
 
@@ -121,19 +121,19 @@ Measure from the edge of the screen, not from the safe area. SwiftUI adds the sa
 
 **See the third step in the bars of iOS.** The tab bar is high and stands close to the edge. The toolbar is lower and stands further away. The centers of their round ends lie on the same point.
 
-The documentation does not explain these distances. We measured them in iOS 27, on screens with four different corners, from square to very round. The system bars did not change with the corner. So they are not calculated from it, and the reasons above are ours: they explain the distances, but the real ones may differ. We read steps 1, 3 and 4 from the measurements. The field in Messages does not follow step 3: it is lower than the toolbar and keeps the toolbar's gap. For your own bars and fields, follow all four.
+The documentation does not explain these distances. In iOS 27, we measured four screen corner shapes from square to very round. System bar spacing remained constant, suggesting it does not depend on corner radius. The rationale above is our interpretation and may differ from the system’s. Measurements informed steps 1, 3 and 4. The Messages field is an exception to step 3. It sits lower than the toolbar but keeps the same gap. Apply all four steps to custom bars and fields.
 
 **Bad:** a low bar takes over the gap of the high one. The number is the same, and the center of its end has moved into the corner.
 
 **Bad:** the keyboard opens, and the field keeps the wide gap of the corner. It now floats over a straight edge with a space that nothing explains.
 
-To check it, run it on a screen with round corners and on an iPhone SE, with the keyboard closed and open. Then draw the circle of each round end into a picture of the screen. Do the centers of bars that take turns fall on one point? Is the gap at the side as wide as the one below? Then change the height of a bar that takes its center from another one. If its gap in the corner does not change, somebody typed the gap and not the center.
+Test rounded screens and iPhone SE with the keyboard open and closed. Overlay a circle on each rounded end in a screenshot. Verify that bars replacing each other share the same center and that side and bottom gaps match. Change the height of a bar aligned to another bar’s center. An unchanged corner gap indicates a hard-coded gap instead of center alignment.
 
 <!-- figure: screen-corner | left: a low field with the distance of the high bar, its center has moved into the corner; right: both bars with one center, the low one further from the edge | the distance follows from the center and the height -->
 
 ## Layers
 
-From back to front, a screen of the web files has at most these layers:
+The web files support at most the following layers, listed from back to front.
 
 | Layer | Background | What sets it apart |
 | --- | --- | --- |
@@ -150,7 +150,7 @@ From back to front, a screen of the web files has at most these layers:
 
 ## Shadows
 
-- **Wide and faint.** The tokens let it fall straight down. A [larger, softer shadow](https://fluent2.microsoft.design/elevation) says that a thing is far from what lies below, a sharp one that it is near.
+- **Wide and faint.** The tokens let it fall straight down. A [larger, softer shadow](https://fluent2.microsoft.design/elevation) indicates a large distance from the surface below, a sharp one that it is near.
 - **One light.** All shadows [fall the same way](https://fluent2.microsoft.design/elevation). More blur alone does not lift a thing. In an experiment, people judged height by [how far the shadow had moved](https://pmc.ncbi.nlm.nih.gov/articles/PMC8631054/).
 - **A dark button that floats has neither shadow nor hairline.** Its fill is far enough from the page to keep the edge, and a wide shadow around it looks like dirt.
 - **A hairline keeps the edge.** Half a pixel in `chosen` goes around anything else that floats. This line [takes the place of a sharp shadow](https://fluent2.microsoft.design/elevation). Controls on a map need [a thin line or a light shadow](https://developer.apple.com/design/human-interface-guidelines/maps).
@@ -161,13 +161,13 @@ From back to front, a screen of the web files has at most these layers:
 
 ## Blur
 
-Use blur often. The [table](#specifications) has the values.
+Use blur frequently at the strengths in the [table](#specifications).
 
 - **Under a bar.** Content that scrolls below a bar goes out of focus and gets paler, so that [the bar stays easy to read](https://developer.apple.com/design/human-interface-guidelines/materials). There is no line and no ground. [The bar at the top](layout.md#the-bar-at-the-top) says how much of it stays in sight. Use this only where [something scrolls below](https://developer.apple.com/design/human-interface-guidelines/scroll-views), and once in each view. It is no decoration. If you use the soft style, [test the bar over different content](https://developer.apple.com/design/human-interface-guidelines/scroll-views).
 - **Beside a pane that stays,** such as the names in a table that scrolls sideways. There, unlike under a bar, a line belongs to the edge. [Layout](layout.md#scroll) builds it in steps.
 - **Where pictures or tables scroll into the page margin.** See [Fade and blur at the sides](layout.md#fade-and-blur-at-the-sides).
 - **Behind a sheet.** The sheet becomes the only sharp thing, and sharp things among blurred ones are [found at a glance](https://www.cvast.tuwien.ac.at/sites/default/files/bibcite/168/kos_vissym2002.pdf). On the watch, the system [blurs what a sheet covers](https://developer.apple.com/design/human-interface-guidelines/sheets), too, and still keeps the context. On iPad and Mac, it dims it. A sheet of the system keeps what the system does. The blur is for one you draw yourself, and for [a panel that covers other words](desktop.md#a-quick-search-over-the-window). If people have to use the screen behind at the same time, take [a view that does not block it](https://developer.apple.com/design/human-interface-guidelines/sheets).
-- **Over content nobody may see,** as when people have to [sign in again](onboarding.md#keep-it-apart-from-the-working-screen). Here the blur has to hide everything, so `behind` is not made for it. A blur hides only from the eye: [Accessibility](accessibility.md#work-without-a-pointer) says what else it needs.
+- **To obscure protected content,** as when people have to [sign in again](onboarding.md#keep-it-apart-from-the-working-screen). Here the blur has to hide everything, so `behind` is not made for it. A blur hides only from the eye: [Accessibility](accessibility.md#work-without-a-pointer) says what else it needs.
 - **While something changes.** Two texts that swap places go out of focus as they do. A short text that people open to read can [come into focus word by word](motion.md#let-a-text-come-into-focus). [Motion](motion.md) has the timing. At rest, nothing in front is blurred.
 - **Blur has no ranks.** In [the same study](https://www.cvast.tuwien.ac.at/sites/default/files/bibcite/168/kos_vissym2002.pdf), people could tell two degrees of blur apart, but not say how blurred one thing was. Do not show importance with it.
 

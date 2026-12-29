@@ -26,7 +26,7 @@ For screen work wait until step 6. Check WCAG 2.2 AA.
 | Web or VoiceOver | Keep notices until dismissed and bars visible on scroll. Offer buttons for camera steps. Notices needing replies stay for everyone. |
 | Contrast | Test actual fills in both themes. Require 4.5:1 for text below 24 px and 3:1 for text from 24 px, needed symbols, essential edges and focus rings. |
 | Enlarged text | Allow zoom. Use `rem` or Dynamic Type. Grow text and meaningful symbols to 200% without loss. Stack adjacent items. Enlarge small bar items on hold. At 320 CSS px scroll sideways only inside tables, maps or axes. |
-| Higher contrast | Replace [`muted`, `control` and step 15](color.md) with the `text` color. Give buttons, groups and fields 1 px edges in `control`. |
+| Higher contrast | Use the [stronger role pairs](color.md). Give groups, fields and buttons 1 px edges in `control`. |
 | Forced colors | Show fields, selections and on states with outlines, checks or words. |
 | Less transparency | Make translucent layers opaque. |
 | Less [motion](motion.md) | Fade or switch without blur, zoom, bounce or travel. Follow drags directly. Show final counts. Pulse spinners slowly. |

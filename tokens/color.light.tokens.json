@@ -2,101 +2,389 @@
   "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
   "color": {
     "$type": "color",
-    "$description": "Choose a role by its purpose, not by its value. A color with an alpha is see-through and lies on canvas, surface or floating. A solid gray is a step of the palette. A see-through one is written without a hue, and scripts/build.py gives it the hue that the palette has where it shows.",
+    "$description": "Choose a role by purpose. An overlay takes its RGB from a palette step and its opacity from the extension. The build adjusts literal translucent grays for their backgrounds.",
     "canvas": {
-      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+      "$value": "{gray.000}",
       "$description": "Main background",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "System background" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
     },
     "surface": {
-      "$value": "{gray.light.2}",
+      "$value": "{gray.005}",
       "$description": "Secondary area",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "The gray of your palette, not Secondary background" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "The gray of your palette, not Secondary background"
+        }
+      }
     },
     "floating": {
-      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+      "$value": "{gray.000}",
       "$description": "What floats above the page, such as sheets, dialogs and menus",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into sheets, menus and alerts" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into sheets, menus and alerts"
+        }
+      }
     },
     "fill": {
-      "$value": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.045, "hex": "#1e1e1e" },
-      "$description": "The one soft gray. Shows where a button, a choice, a group or an entry ends",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "The gray of your palette, not System fill" } }
+      "$value": "{color.compact-fill}",
+      "$description": "Default control background",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "The gray of your palette, not System fill"
+        }
+      }
     },
     "hover": {
-      "$value": "{color.fill}",
+      "$value": "{gray.090}",
       "$description": "Fill under the pointer",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into system controls",
+          "opacity": 0.04
+        }
+      }
     },
     "chosen": {
-      "$value": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.08, "hex": "#1e1e1e" },
-      "$description": "What is being pressed, and the open item in navigation",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
+      "$value": "{gray.015}",
+      "$description": "Current row or selection",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into system controls"
+        }
+      }
     },
     "shade": {
-      "$value": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.08, "hex": "#1e1e1e" },
+      "$value": {"colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.08, "hex": "#1e1e1e"},
       "$description": "Covers the screen behind a sheet or dialog",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into sheets and alerts" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into sheets and alerts"
+        }
+      }
     },
     "shade-sharp": {
-      "$value": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.325, "hex": "#1e1e1e" },
+      "$value": {"colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.325, "hex": "#1e1e1e"},
       "$description": "The same where people turn off transparency, so nothing behind it is blurred",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into sheets and alerts" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into sheets and alerts"
+        }
+      }
     },
     "text": {
-      "$value": "{gray.light.20}",
-      "$description": "Titles, body, values",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "`primary`" } }
+      "$value": "{gray.070}",
+      "$description": "Body, names and values",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "`primary`"
+        }
+      }
     },
     "muted": {
-      "$value": "{gray.light.17}",
+      "$value": "{gray.060}",
       "$description": "Supporting text people still need to read",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "The gray of your palette, not `secondary`" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "The gray of your palette, not `secondary`"
+        }
+      }
     },
     "disabled": {
-      "$value": { "colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.38, "hex": "#1e1e1e" },
+      "$value": {"colorSpace": "srgb", "components": [0.118, 0.118, 0.118], "alpha": 0.38, "hex": "#1e1e1e"},
       "$description": "Text of what cannot be used now",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into system controls"
+        }
+      }
     },
     "line": {
-      "$value": "{gray.light.6}",
+      "$value": "{gray.015}",
       "$description": "Between the rows of a list, and between panes",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "The gray of your palette, not Separator" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "The gray of your palette, not Separator"
+        }
+      }
     },
     "control": {
-      "$value": "{gray.light.13}",
-      "$description": "Filled symbols that help a text, and the edge of a checkbox, a circle to choose and a switch that is off",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
+      "$value": "{gray.050}",
+      "$description": "Essential symbols and control edges",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into system controls"
+        }
+      }
     },
     "track": {
-      "$value": { "colorSpace": "srgb", "components": [0.51, 0.51, 0.51], "alpha": 0.55, "hex": "#828282" },
+      "$value": "{color.control}",
       "$description": "The track of a switch that is off",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into system controls"
+        }
+      }
     },
     "grip": {
-      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+      "$value": "{gray.000}",
       "$description": "The part of .segmented that marks the chosen one",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Built into system controls" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Built into system controls"
+        }
+      }
     },
     "focus": {
-      "$value": "{gray.light.20}",
+      "$value": "{color.text}",
       "$description": "Keyboard focus ring",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "System focus ring" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "System focus ring"
+        }
+      }
     },
     "action": {
-      "$value": "{gray.light.20}",
+      "$value": "{gray.085}",
       "$description": "Fill of the strongest action",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Prominent button style" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Prominent button style"
+        }
+      }
     },
     "on-action": {
-      "$value": { "colorSpace": "srgb", "components": [1, 1, 1], "hex": "#ffffff" },
+      "$value": "{gray.000}",
       "$description": "Text and icons on the action fill",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "Set by the button style" } }
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Set by the button style"
+        }
+      }
     },
     "alert": {
-      "$value": { "colorSpace": "srgb", "components": [0.843, 0, 0.082], "hex": "#d70015" },
-      "$description": "Errors, deletions and what has already gone wrong, such as a late delivery. The one color among the roles",
-      "$extensions": { "io.github.taeyoon0137.design": { "apple": "`role: .destructive` on buttons. For text you draw, this value, because small text in System red misses 4.5:1 in light" } }
+      "$value": {"colorSpace": "srgb", "components": [0.843, 0, 0.082], "hex": "#d70015"},
+      "$description": "Errors, unexpected loss and what has already gone wrong, such as a late delivery. The one color among the roles",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "`role: .destructive` on buttons. For text you draw, this value, because small text in System red misses 4.5:1 in light"
+        }
+      }
+    },
+    "compact-fill": {
+      "$value": "{level.compact}",
+      "$description": "Fields, bubbles, chips and small cards",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "title": {
+      "$value": "{gray.100}",
+      "$description": "Page title or wordmark",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "pale": {
+      "$value": "{gray.055}",
+      "$description": "Short notes on a plain background",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "symbol": {
+      "$value": "{gray.050}",
+      "$description": "Supporting outline symbols",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "filled": {
+      "$value": "{gray.045}",
+      "$description": "Supporting solid symbols",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "strong-fill": {
+      "$value": "{gray.020}",
+      "$description": "Small controls or avatars inside a filled area",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "outline": {
+      "$value": "{gray.020}",
+      "$description": "Secondary boundaries",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "guide": {
+      "$value": "{gray.010}",
+      "$description": "Repeated guides in tables and timelines",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "material": {
+      "$value": "{level.veil}",
+      "$description": "Tint over sidebar material",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color",
+          "opacity": 0.82
+        }
+      }
+    },
+    "match": {
+      "$value": "{gray.020}",
+      "$description": "Search matches",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "current-match": {
+      "$value": "{gray.035}",
+      "$description": "Current search match",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "meter-base": {
+      "$value": "{gray.050}",
+      "$description": "Empty part of a meter",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "meter-ink": {
+      "$value": "{gray.085}",
+      "$description": "Measured part of a meter",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "active-track": {
+      "$value": "{gray.085}",
+      "$description": "Active switch track below a white knob",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "menu": {
+      "$value": "{color.canvas}",
+      "$description": "Menu over the page",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "destructive": {
+      "$value": "{color.text}",
+      "$description": "Destructive actions identified by their words",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color"
+        }
+      }
+    },
+    "pressed": {
+      "$value": "{gray.090}",
+      "$description": "Feedback while pressed",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color",
+          "opacity": 0.1
+        }
+      }
+    },
+    "selection": {
+      "$value": "{gray.090}",
+      "$description": "Overlay on selected text",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "apple": "Custom color",
+          "opacity": 0.14
+        }
+      }
+    }
+  },
+  "contrast": {
+    "$type": "color",
+    "paper": { "$value": "{gray.000}" },
+    "ink": { "$value": "{gray.100}" },
+    "secondary": { "$value": "{gray.070}" },
+    "symbol": { "$value": "{gray.060}" },
+    "outline": { "$value": "{gray.050}" },
+    "fill": { "$value": "{gray.015}" },
+    "selected": { "$value": "{gray.020}" },
+    "strong": { "$value": "{gray.025}" },
+    "current": { "$value": "{gray.040}" },
+    "active": { "$value": "{gray.100}" },
+    "segment": { "$value": "{gray.000}" },
+    "selection": {
+      "$value": "{contrast.ink}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.2
+        }
+      }
+    },
+    "hover": {
+      "$value": "{contrast.ink}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.04
+        }
+      }
+    },
+    "pressed": {
+      "$value": "{contrast.ink}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.1
+        }
+      }
+    },
+    "material": {
+      "$value": "{contrast.paper}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.82
+        }
+      }
     }
   }
 }

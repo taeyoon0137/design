@@ -2,7 +2,7 @@
 
 # Web files
 
-People expect a control to work alike across pages. Reuse shared parts. Check class, token and function names in the files. Invented names silently lose styles.
+People expect a control to work alike across pages. Use 14 CSS px for desktop body text and 16 CSS px for mobile. Preserve the separate reading size in articles and conversations. Reuse shared parts. Check class, token and function names in the files. Invented names silently lose styles.
 
 | Situation | Rule |
 | --- | --- |
@@ -38,7 +38,7 @@ People expect a control to work alike across pages. Reuse shared parts. Check cl
 | A chart or part without a class | Distinguish chart series by shape or pattern too. Use variables like `--design-canvas`, `--design-line`, `--design-radius-sm` and `--design-type-body`. |
 | A custom gray area | Pair `background: var(--design-surface)` with `data-design-on="surface"` on the area or `body`. For floating areas use `var(--design-floating)` and `data-design-on="floating"`. For a `fill` put `data-design-on="surface"` on its contents so translucent grays adapt. |
 | Neutral grays | Set `data-design-gray="neutral"` on `html` for the whole product. Otherwise the grays are faintly blue. |
-| A custom gray for reading | Prefer a role like `--design-text`. Never lower opacity. For gray step 15 (`--design-gray-15`) set `color: var(--design-text)` under `@media (prefers-contrast: more)` because numbered steps stay unchanged. |
+| A custom gray for reading | Use `--design-text`, `--design-muted` or `--design-pale`. Keep full opacity. Check both themes and high contrast. |
 
 **Changes inside a page** follow reduced motion in `moves.js`.
 

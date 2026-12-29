@@ -69,7 +69,7 @@
 .rule::after { content: ""; position: absolute; z-index: -1; inset: calc(-1 * var(--design-space-3)) calc(-1 * var(--design-space-3)); border-radius: var(--design-radius-sm); pointer-events: none; transition: background-color var(--design-motion-fade) }
 .rule:is(:target, .lit)::after { background-color: var(--design-fill) }
 .rule:target::after { animation: lit 1.1s ease-out .1s backwards }
-@keyframes lit { 0%, 25% { background-color: var(--design-gray-5) } }
+@keyframes lit { 0%, 25% { background-color: var(--design-fill) } }
 .here > span { display: inline-block }
 
 /* ---------- Gray ---------- */

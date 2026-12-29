@@ -2,36 +2,36 @@
 
 # 온보딩
 
-온보딩은 제품을 연 사람이 쓸모 있는 첫 결과를 얻을 때까지 이끌어 주며, 그 결과에 필요한 것만 묻습니다.
+온보딩은 제품을 연 사용자가 처음으로 유용한 결과를 얻도록 돕는 과정입니다. 그 결과에 필요한 내용만 요청하세요.
 
-[써 보기만 해도](https://developer.apple.com/design/human-interface-guidelines/onboarding) 이해할 수 있는 제품이 가장 좋습니다. 시작할 때 도움이 필요하다면 빠르고 즐거운 과정으로 만들고, 원하는 사람만 거치게 하세요. 그러려면 먼저 단계를 덜어 냅니다. 이 장에서는 덜어 내고 남은 것을 두 부분으로 나눠 다룹니다.
+[직접 써 보며](https://developer.apple.com/design/human-interface-guidelines/onboarding) 익힐 수 있는 제품이 가장 좋습니다. 시작 안내가 필요하면 불필요한 단계를 줄이고, 원하는 사용자만 빠르고 즐겁게 진행하도록 구성하세요. 남은 과정은 두 부분으로 나눕니다.
 
-- **도입 장면**은 눈으로 보는 장면입니다. 컨트롤, 그래픽 요소, 실제 이미지가 절제된 모습으로 한데 어우러집니다. 완성도는 높아야 하지만 그래픽이 복잡할 필요는 없습니다.
-- **단계**는 해야 할 일입니다. 그 일을 끝내야 하는 사람의 입장에서 계획하세요.
+- **도입 장면**에는 컨트롤, 그래픽 요소, 실제 이미지를 절제된 구성으로 배치합니다. 그래픽이 복잡하지 않아도 완성도를 높일 수 있습니다.
+- **단계**는 하나의 작업을 이룹니다. 작업을 완료할 사용자의 관점에서 계획하세요.
 
 ## 모범 사례
 
-**먼저 온보딩 없이 시험해 보세요.** 처음 쓰는 사람에게 [온보딩을 뺀 제품](https://www.nngroup.com/articles/mobile-app-onboarding/)을 써 보게 하고, 막히는 곳의 디자인을 고치세요. [간단한 iPhone 앱 네 개를 살펴본 연구](https://www.nngroup.com/articles/mobile-tutorials/)에서 튜토리얼을 읽은 사람은 건너뛴 사람보다 과제를 더 잘 해내지 못했고, 과제를 더 어렵게 느꼈습니다. 복잡한 도구는 이 연구에서 다루지 않았습니다.
+**온보딩 없이 먼저 시험하세요.** 처음 쓰는 사용자에게 [안내가 없는 제품](https://www.nngroup.com/articles/mobile-app-onboarding/)을 제공하고 막히는 곳을 개선하세요. [간단한 iPhone 앱 네 개를 조사한 연구](https://www.nngroup.com/articles/mobile-tutorials/)에서 튜토리얼을 읽은 참가자는 건너뛴 참가자보다 과제를 더 잘 수행하지 못했고, 과제를 더 어렵게 평가했습니다. 복잡한 도구는 연구 대상에서 제외됐습니다.
 
-**제품을 여는 순간부터 시작하세요.** 경험은 아이콘을 누르거나 파일을 열거나 링크를 따라갈 때 시작되고, 거기서부터 끊기지 않고 이어집니다. 그래도 만드는 일은 둘로 나뉩니다. 온보딩은 실행의 일부가 아니라 [실행이 끝난 뒤에](https://developer.apple.com/design/human-interface-guidelines/onboarding) 오기 때문입니다. 기기마다 누른 뒤 첫 화면까지 무엇이 있는지는 [아이콘에서 시작하기](#아이콘에서-시작하기)에서 설명합니다.
+**제품을 여는 순간부터 계획하세요.** 아이콘을 누르거나 파일을 열거나 링크를 따라갈 때부터 제품 사용까지 자연스럽게 연결하세요. [온보딩은 실행 후에 시작되므로](https://developer.apple.com/design/human-interface-guidelines/onboarding) 두 과정은 따로 설계하세요. 기기별 실행 순서는 [아이콘에서 시작하기](#아이콘에서-시작하기)를 참고하세요.
 
-**온보딩을 작업 화면과 분리하세요.** 작업 화면 안, 곧 사이드바와 목록과 툴바 사이에는 절대 넣지 않습니다. 온보딩 대신 작업 화면에 무엇을 보여 줄지는 [작업 화면과 분리하기](#작업-화면과-분리하기)에서 설명합니다.
+**온보딩을 작업 화면과 분리하세요.** 사이드바, 목록, 툴바 사이에 온보딩을 넣지 마세요. 작업 화면에 표시할 내용은 [작업 화면과 분리하기](#작업-화면과-분리하기)를 참고하세요.
 
-**한 가지 요소로 단계를 이으세요.** 두 화면에 함께 있는 요소는 [화면이 바뀌는 과정을 더 매끄럽게](https://carbondesignsystem.com/elements/motion/choreography/) 합니다. 방법은 [장면 구성하기](#장면-구성하기)에 있습니다.
+**공통 요소로 단계를 연결하세요.** 두 화면에 같은 요소가 있으면 [전환이 자연스럽습니다](https://carbondesignsystem.com/elements/motion/choreography/). 방법은 [장면 구성하기](#장면-구성하기)를 참고하세요.
 
-**읽게 하지 말고 해 보게 하세요.** 사람들은 [직접 해 본 것](https://developer.apple.com/design/human-interface-guidelines/onboarding)을 더 잘 기억합니다. 잘못될 일이 없는 곳에서 실제 동작을 해 보게 하세요.
+**직접 연습할 기회를 주세요.** 사용자는 설명을 읽을 때보다 [직접 해 볼 때](https://developer.apple.com/design/human-interface-guidelines/onboarding) 더 잘 기억합니다. 안전한 환경에서 실제 동작을 시도하게 하세요.
 
-**긴 둘러보기보다 제자리에서 보여 주는 팁이 낫습니다.** 시작할 때 한꺼번에 안내하지 말고 [지금 하는 일에 맞는 팁](https://developer.apple.com/design/human-interface-guidelines/onboarding)을 보여 주세요. 안내가 먼저 나와야 한다면 짧게 만들고, 많은 것을 기억하게 하지 마세요.
+**긴 둘러보기보다 상황에 맞는 팁을 제공하세요.** [현재 작업에 필요한 팁](https://developer.apple.com/design/human-interface-guidelines/onboarding)을 해당 단계에서 보여 주세요. 시작 전에 안내해야 한다면 짧게 구성하고 기억할 내용을 줄이세요.
 
-**무엇을 위한 제품인지 알려 주세요.** 앱의 쓰임은 [처음부터 분명해야](https://developer.apple.com/design/human-interface-guidelines/design-principles) 하고, 온보딩에서 [전체 모습](https://developer.apple.com/design/human-interface-guidelines/launching)을 간략히 보여 줄 수 있습니다.
+**제품의 용도를 알리세요.** 용도는 [처음부터 분명해야](https://developer.apple.com/design/human-interface-guidelines/design-principles) 합니다. 온보딩에서 [제품 개요](https://developer.apple.com/design/human-interface-guidelines/launching)를 소개할 수 있습니다.
 
-**한 화면에는 한 가지 내용만 담으세요.** 한 화면에 두 가지 이상을 담았다면 [나누는 방법을 검토하고](https://developer.apple.com/design/human-interface-guidelines/writing), 화면의 순서도 생각해 보세요.
+**화면마다 한 가지 주제에 집중하세요.** 주제가 여럿이면 [화면 분리를 검토하고](https://developer.apple.com/design/human-interface-guidelines/writing) 순서도 점검하세요.
 
-**필요한 것만 물으세요.** 질문마다 [왜 묻는지](https://design-system.service.gov.uk/patterns/question-pages/), 받은 답을 어디에 쓸지 알고 있어야 합니다. [기본값을 잘 정하고](https://developer.apple.com/design/human-interface-guidelines/onboarding) 나머지는 나중으로 미루세요. 색처럼 제품의 모양을 정하는 설정은 첫 실행에 [어울리지 않습니다](https://www.nngroup.com/articles/mobile-app-onboarding/).
+**필수 항목만 질문하세요.** 질문마다 [묻는 이유](https://design-system.service.gov.uk/patterns/question-pages/)와 답을 활용할 방법을 정하세요. [적절한 기본값](https://developer.apple.com/design/human-interface-guidelines/onboarding)을 지정하고 나머지 결정은 미루세요. 색 등 화면 스타일 설정은 첫 실행에서 [제외하세요](https://www.nngroup.com/articles/mobile-app-onboarding/).
 
-**쉽게 빠져나갈 수 있게 하세요.** 안내 과정은 [쉽게 건너뛸 수](https://developer.apple.com/design/human-interface-guidelines/design-principles) 있어야 합니다. 다음에 실행할 때는 다시 나타나지 않지만, 도움말이나 설정에서 [다시 찾을 수 있습니다](https://developer.apple.com/design/human-interface-guidelines/onboarding).
+**안내는 선택 사항으로 제공하세요.** 사용자가 [쉽게 건너뛸 수 있게](https://developer.apple.com/design/human-interface-guidelines/design-principles) 하세요. 다음 실행 때 자동으로 표시하지 말고 도움말이나 설정에서 [다시 열 수 있게](https://developer.apple.com/design/human-interface-guidelines/onboarding) 하세요.
 
-**바로 쓸 수 있는 곳에서 끝내세요.** 마지막 단계를 마치면 [쉽게 시작할 수 있는 화면](https://m1.material.io/growth-communications/onboarding.html)으로 이어집니다.
+**작업을 시작할 화면에서 마무리하세요.** 마지막 단계에서 [첫 작업을 시작하기 쉬운 화면](https://m1.material.io/growth-communications/onboarding.html)으로 바로 이동하세요.
 
 ## 온보딩이 필요한지 정하기
 
@@ -57,7 +57,7 @@
 
 ## 아이콘에서 시작하기
 
-아이콘을 누르면 앱이 실행되고 첫 장면이 나옵니다. 이 과정은 쓰는 사람에게는 하나의 경험이지만 만드는 사람에게는 두 가지 일입니다. 실행은 [빠르게 느껴지기만](https://developer.apple.com/design/human-interface-guidelines/launching#Launch-screens) 하면 되고, 온보딩은 실행이 끝난 뒤에 시작됩니다. 무엇을 누르는지는 기기마다 다릅니다. 홈 화면의 아이콘일 수도 있고, Mac의 Dock이나 Spotlight일 수도 있고, 파일이나 알림, 링크일 수도 있습니다. 들어오는 길은 [기기](devices.md#누르는-순간부터-시작하기)에 정리돼 있습니다. 이 절에서는 누른 뒤 첫 화면이 나올 때까지 무엇이 있는지 설명합니다.
+사용자에게 앱 실행과 온보딩은 하나의 연속된 과정입니다. 실행은 [빠르게 느껴지도록](https://developer.apple.com/design/human-interface-guidelines/launching#Launch-screens) 하고 실행이 끝난 뒤 온보딩을 시작하세요. 홈 화면 아이콘, Mac의 Dock이나 Spotlight, 파일, 알림, 링크 등 기기별 진입 경로는 [기기](devices.md#누르는-순간부터-시작하기)에서 설명합니다. 이 절에서는 진입 후 첫 화면이 나타날 때까지의 과정을 다룹니다.
 
 | 기기 | 누른 뒤 첫 화면까지 | 준비할 것 |
 | --- | --- | --- |
@@ -157,7 +157,7 @@
 
 ## 작업 화면과 분리하기
 
-작업 화면의 메뉴와 도구 사이에 그래픽이 있으면 어디까지가 소개이고 무엇이 도구인지 구분할 수 없습니다. 이 지침이 첫 실행의 형태를 정한 것은 Mac에서 하는 경우와, iPhone에서 연결처럼 짧은 작업 하나를 하는 경우뿐입니다. 그 밖의 경우에도 작업 화면과 분리하되, 형태는 플랫폼의 지침을 따르고 그 선택을 [가정으로 표시하세요](planning.md#모범-사례).
+작업 화면의 메뉴와 도구 사이에 소개용 그래픽을 넣으면 조작할 수 있는 요소를 구별하기 어렵습니다. 여기서는 Mac의 첫 실행과 iPhone에서 기기 연결처럼 짧은 작업 하나를 수행하는 경우만 다룹니다. 그 밖의 경우에도 온보딩은 작업 화면과 분리하고 플랫폼 지침에 따라 형식을 선택한 뒤 [가정으로 표시하세요](planning.md#모범-사례).
 
 | 상황 | 보이는 것 |
 | --- | --- |
@@ -207,7 +207,7 @@
 
 ## 장면 구성하기
 
-첫 실행의 재료는 세 가지입니다. 셋이 한 장면에 자연스럽게 어우러지고, 전체는 절제된 모습을 유지합니다.
+첫 실행 화면에는 다음 세 요소를 자연스럽고 절제된 구성으로 배치하세요.
 
 - **인터페이스:** 버튼, 입력란, 행 등.
 - **그래픽 요소:** 반복, 잘라 내기, 위치 등.
@@ -217,9 +217,9 @@
 
 ### 이미지 고르기
 
-이미지마다 [초점을 하나](https://m1.material.io/growth-communications/onboarding.html) 두세요. 화면이 여러 개라면 [서로 이어지게 합니다](https://m1.material.io/growth-communications/onboarding.html). 예를 들어 돌아갈 페이지나 보낼 사진처럼 한 가지를 모든 화면에 보여 줍니다.
+이미지마다 [초점을 하나](https://m1.material.io/growth-communications/onboarding.html) 두세요. 여러 화면은 [공통 요소로 연결하세요](https://m1.material.io/growth-communications/onboarding.html). 예를 들어 돌아갈 페이지나 보낼 사진을 모든 화면에 표시하세요.
 
-**그림이 아니라 아이디어가 달라야 합니다.** 고를 수 있게 장면을 여러 개 제안한다면 [저마다 다른 아이디어](planning.md#대안-제시하기)를 담으세요.
+**대안마다 구상을 달리하세요.** 여러 장면을 제안할 때는 장면마다 [서로 다른 아이디어](planning.md#대안-제시하기)를 담으세요.
 
 ### 상황에 따라 고르기
 
@@ -232,15 +232,15 @@
 
 ### 절제하기
 
-- **아이디어에 필요한 것만 보여 주세요.** 이미지는 [꼭 필요한 것만 남깁니다](https://m1.material.io/growth-communications/onboarding.html). 말이 더 잘 전한다면 말로 쓰고 [첫 질문](#단계-하나-만들기)으로 넘어가세요. 크기를 정하는 방법은 [심미성](aesthetics.md#비례)에서 설명합니다.
-- **이유 없이 바탕을 깔지 마세요.** 회색 영역에는 [역할](color.md#회색-고르기)이 있어야 합니다. 온보딩의 한 단계라는 것만으로는 역할이 되지 않습니다.
-- **색은 절제하되 없애지는 마세요.** 역할이 있어 남겨야 하는 색은 [색](color.md#모범-사례)에서 설명합니다.
+- **핵심에 집중하세요.** 그림에는 [꼭 필요한 요소만 남기세요](https://m1.material.io/growth-communications/onboarding.html). 글이 더 명확하면 글로 설명하고 [첫 질문](#단계-하나-만들기)으로 넘어가세요. 크기를 정하는 방법은 [심미성](aesthetics.md#비례)을 참고하세요.
+- **바탕의 용도를 정하세요.** 회색 영역에는 온보딩 단계를 표시하는 것 외에 분명한 [역할](color.md#회색-고르기)이 필요합니다.
+- **색을 절제해 사용하세요.** [색](color.md#모범-사례)에서 설명하는 대로 역할이 있는 색은 유지하세요.
 - **계속 움직이는 것은 멈출 수 있어야 합니다.** 언제 필요한지는 [모션](motion.md#여러-움직임-함께-쓰기)에서 설명합니다.
 - **버튼은 나타나자마자 동작해야 합니다.** 되도록 [애니메이션이 끝나기를](https://developer.apple.com/design/human-interface-guidelines/motion) 기다리게 하지 않습니다.
 
 ### 단계에서 단계로 이어 가기
 
-두 단계에 함께 나타나는 것은 [두 단계를 이어 줍니다](https://carbondesignsystem.com/elements/motion/choreography/). 그래서 글이 바뀌는 동안 새 자리로 옮겨 갈 수 있고, 마지막 단계에서는 제품 안에 자리를 잡을 수 있습니다. [이미지, 글, 버튼의 스타일](https://m1.material.io/growth-communications/onboarding.html)은 처음부터 끝까지 같게 유지하세요. 움직임은 [화면 사이의 전환](motion.md#화면-사이의-전환)에 있습니다.
+공통 요소는 [두 단계를 연결합니다](https://carbondesignsystem.com/elements/motion/choreography/). 문구가 바뀔 때 새 위치로 옮기고 마지막 단계에서 제품 내의 원래 위치에 배치할 수 있습니다. [이미지, 글, 버튼의 스타일](https://m1.material.io/growth-communications/onboarding.html)은 일관되게 유지하세요. 전환 방법은 [화면 사이의 전환](motion.md#화면-사이의-전환)을 참고하세요.
 
 ### 그래픽이 없을 때
 
@@ -307,7 +307,7 @@
 
 ## 단계 하나 만들기
 
-[한 화면에 질문 하나로 시작하세요](https://design-system.service.gov.uk/patterns/question-pages/). 서로 관련된 입력란은 여러 개를 함께 둘 수 있습니다. 위에서부터 차례로 둡니다.
+[한 화면에 질문 하나를 기준으로 구성하세요](https://design-system.service.gov.uk/patterns/question-pages/). 관련 입력란은 함께 배치해도 됩니다. 요소는 위에서 아래로 다음 순서로 배치하세요.
 
 1. **뒤로 가기.** 모든 단계에 [돌아가는 방법](https://design-system.service.gov.uk/patterns/question-pages/)이 있어야 합니다.
 2. **제목.** 질문이나, 무엇에 관한 단계인지 말하는 [짧은 문구](https://design-system.service.gov.uk/patterns/question-pages/)입니다. 이 지침은 “공유 공간 이름”처럼 명사구로 쓰도록 정했습니다.
@@ -339,7 +339,7 @@
 
 ## 단계가 실패했을 때
 
-실패는 경고가 아니라 그 단계 안에서 보여 주세요. 제목은 [무슨 일이 일어났는지](https://design-system.service.gov.uk/components/error-message/) 말하고, 이유는 무엇을 하면 되는지 말하고, 주요 버튼은 그 일을 합니다. 셋은 원래 그 단계의 제목, 이유, 버튼이 있던 자리에 그대로 놓이므로, 사람들은 이미 보고 있던 곳에서 답을 찾습니다.
+오류는 별도 경고 대신 해당 단계 안에서 안내하세요. 제목에 [발생한 문제](https://design-system.service.gov.uk/components/error-message/)를 쓰고 본문에 해결 방법을 설명하세요. 주요 버튼으로 해결 방법을 실행하게 하세요. 사용자가 바로 찾도록 세 요소의 위치를 유지하세요.
 
 주요 버튼을 정하려면 이렇게 물어보세요. **지금 가진 것을 아직 쓸 수 있나요?**
 
@@ -358,7 +358,7 @@
 
 ## 다른 사람의 도움이 필요할 때
 
-코드나 키, 승인할 권한이 다른 사람에게 있을 때가 있습니다. 기다리는 사람이 상대가 할 일까지 설명하게 하지 마세요.
+다른 사람이 코드나 키, 승인 권한을 갖고 있다면 기다리는 사용자가 상대에게 절차를 설명할 필요가 없도록 안내하세요.
 
 1. **완성된 메시지를 준비하세요.** 버튼 하나로 시스템의 공유 시트를 엽니다. 메시지에는 무엇이 필요한지, 언제 해야 하는지, 다른 기기에서 할 일을 한 단계씩 적습니다. 메뉴 이름은 그 기기에 보이는 그대로 씁니다.
 2. **부탁했다는 것을 기억하세요.** 돌아온 사람에게도 같은 첫 페이지를 보여 주되, 문장은 받은 답으로 무엇을 하면 되는지 알려 주는 말로 바꾸고 답을 가져오는 방법도 바로 보이게 합니다. 메시지가 도착했다고 말하지는 마세요. 보냈다는 것만 알 수 있습니다.
@@ -367,7 +367,7 @@
 
 ## 두 기기를 함께 쓸 때
 
-사람들은 두 화면을 번갈아 보므로 둘을 한 장면으로 계획하세요. [코드를 스캔해 연결하기](cases/scan.md#두-화면에-보이는-것)처럼 순간마다 두 화면을 함께 보여 줍니다. 순간마다 다음을 확인하세요.
+사용자는 두 화면을 번갈아 보므로 [코드를 스캔해 연결하기](cases/scan.md#두-화면에-보이는-것)처럼 두 화면을 함께 계획하고 단계별로 나란히 제시하세요. 각 단계에서 다음을 확인하세요.
 
 1. **한 번에 한 기기만 물어봅니다.** 다른 기기는 누가 무엇을 해야 하는지 알려 줍니다.
 2. **같은 것은 같은 말로 부릅니다.** 휴대폰이 컴퓨터의 버튼을 기다린다면, 컴퓨터에 적힌 그대로 버튼 이름을 씁니다.
@@ -380,7 +380,7 @@
 
 ## 화면의 틀 유지하기
 
-단계가 바뀌면 질문과 답이 바뀌고, 단계를 잇는 것은 새 자리로 옮겨 갑니다. 나머지는 [사람들이 예상하는 자리에 그대로](https://developer.apple.com/design/human-interface-guidelines/design-principles) 있습니다. 옆으로 넘기는 캐러셀에서도 [버튼은 한자리에 있습니다](https://m1.material.io/growth-communications/onboarding.html).
+단계가 바뀌면 질문과 답을 바꾸고 공통 요소를 새 위치로 옮기세요. 나머지는 [예상할 수 있는 위치](https://developer.apple.com/design/human-interface-guidelines/design-principles)에 유지하세요. 캐러셀에서도 [버튼 위치를 고정하세요](https://m1.material.io/growth-communications/onboarding.html).
 
 | 부분 | 단계가 바뀔 때 | 움직임 |
 | --- | --- | --- |
@@ -420,7 +420,7 @@
 
 ## 진행 상황, 건너뛰기, 나가기
 
-- **진행 상황은 도움이 될 때만 보여 주세요.** [먼저 없이 시험해 봅니다](https://design-system.service.gov.uk/patterns/question-pages/). 필요하다면 “4단계 중 2단계” 같은 간단한 한 줄로 충분하고, 숫자가 정확할 때만 씁니다. [설정 과정이 길면](https://developer.android.com/design/ui/mobile/guides/patterns/onboarding) 진행 상황을 [보여 주는 것](https://www.nngroup.com/articles/wizards/)이 좋습니다.
+- **진행 상황은 도움이 될 때만 표시하세요.** [먼저 표시하지 않은 상태로 시험하세요](https://design-system.service.gov.uk/patterns/question-pages/). 필요하다면 단계 수가 정확할 때만 “4단계 중 2단계”처럼 한 줄로 표시하세요. [설정 과정이 길면](https://developer.android.com/design/ui/mobile/guides/patterns/onboarding) 진행 상황을 [표시하는 편](https://www.nngroup.com/articles/wizards/)이 좋습니다.
 - **건너뛰는 방법은 늘 보이게 하세요.** 둘러보기를 지나치는 방법은 [분명하게, 항상](https://developer.android.com/design/ui/mobile/guides/patterns/onboarding) 있어야 합니다. 답을 받지 않으면 아무것도 보여 줄 수 없는 질문은 둘러보기가 아니므로 [답을 받으세요](#온보딩이-필요한지-정하기).
 - **건너뛴 것은 실제로 쓰이는 자리에 남겨 두세요.** [빈 상태](https://www.nngroup.com/articles/empty-state-interface-design/)나 설정에 둡니다.
 - **나가도 답은 모두 남아 있어야 합니다.** [그만두었다가 나중에](https://www.nngroup.com/articles/wizards/) 같은 단계에서 이어 갈 수 있습니다.
@@ -430,7 +430,7 @@
 
 ## 한 가지를 직접 해 보며 익히게 하기
 
-[이런 과정이 필요 없다면](https://developer.apple.com/design/human-interface-guidelines/onboarding) 가장 좋습니다. [정말로 새로운](https://www.nngroup.com/articles/mobile-app-onboarding/) 것이 있다면 다음과 같이 하세요.
+[별도 설명 없이](https://developer.apple.com/design/human-interface-guidelines/onboarding) 쓸 수 있는 것이 가장 좋습니다. [생소한 기능](https://www.nngroup.com/articles/mobile-app-onboarding/)이라면 다음을 따르세요.
 
 1. 무엇을 하면 무엇을 얻는지 [한두 문장](https://developer.apple.com/design/human-interface-guidelines/offering-help)으로 말합니다. “탭을 아래로 끌면 보관됩니다.”
 2. 잘못될 일이 없는 곳에서 [실제 컨트롤로](https://developer.apple.com/design/human-interface-guidelines/onboarding) 해 보게 합니다. 글은 [컨트롤 가까이](https://developer.apple.com/design/human-interface-guidelines/onboarding)에 둡니다.
@@ -460,7 +460,7 @@
 
 ## 계정과 접근 권한은 늦게 요청하기
 
-**계정.** [로그인은 되도록 뒤로 미루세요](https://developer.apple.com/design/human-interface-guidelines/managing-accounts). 먼저 둘러보게 하고, 구매처럼 계정이 필요한 일을 하려 할 때 요청합니다. 시작부터 앞을 막는 것만큼 [사람들을 불쾌하게 하는 일](https://www.nngroup.com/articles/login-walls/)은 드뭅니다. 계정 없이는 아무것도 할 수 없다면 [그 화면에서](https://developer.apple.com/design/human-interface-guidelines/managing-accounts) 계정이 왜 필요한지 알려 주세요.
+**로그인은 [되도록 늦게 요청하세요](https://developer.apple.com/design/human-interface-guidelines/managing-accounts).** 사용자가 먼저 둘러보고 구매처럼 계정이 필요한 작업을 시작할 때 요청하세요. 처음부터 로그인을 요구하면 [사용자가 큰 불편을 느낍니다](https://www.nngroup.com/articles/login-walls/). 계정이 반드시 필요하다면 [로그인 화면에서](https://developer.apple.com/design/human-interface-guidelines/managing-accounts) 이유를 설명하세요.
 
 **접근 권한.** [기능을 쓸 때](https://developer.apple.com/design/human-interface-guidelines/privacy) 요청하세요. 그래야 왜 필요한지 압니다.
 
@@ -474,7 +474,7 @@
 
 ## 첫 화면 채우기
 
-빈 화면은 [다음에 할 일을 알려 주고](https://developer.apple.com/design/human-interface-guidelines/writing) 그 일을 하는 버튼을 보여 줍니다. 오류로 오해하지 않도록 [비어 있다는 것도](https://www.nngroup.com/articles/empty-state-interface-design/) 알려 줍니다. 빈 화면에는 다음을 보여 줄 수 있습니다.
+빈 화면에는 [다음에 할 일](https://developer.apple.com/design/human-interface-guidelines/writing)과 실행 버튼을 표시하세요. 오류로 오해하지 않도록 [비어 있다는 점](https://www.nngroup.com/articles/empty-state-interface-design/)도 명시하세요. 다음 내용을 보여 줄 수 있습니다.
 
 - **사용자의 콘텐츠.** 다른 곳에서 [가져오거나](https://developer.apple.com/design/human-interface-guidelines/entering-data) 답을 바탕으로 만듭니다.
 - **실제로 할 일 하나.** [가장 중요한 첫 동작](https://m1.material.io/growth-communications/onboarding.html)을 앞에 둡니다.

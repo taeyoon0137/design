@@ -3,24 +3,124 @@
   "color": {
     "$type": "color",
     "$description": "The same roles in dark. color.light.tokens.json says what each one is for.",
-    "canvas": { "$value": { "colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000" } },
-    "surface": { "$value": "{gray.dark.3}" },
-    "floating": { "$value": "{gray.dark.3}" },
-    "fill": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.11, "hex": "#e7e7e7" } },
-    "hover": { "$value": "{color.fill}" },
-    "chosen": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.17, "hex": "#e7e7e7" } },
-    "shade": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.28, "hex": "#000000" } },
-    "shade-sharp": { "$value": { "colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.6, "hex": "#000000" } },
-    "text": { "$value": "{gray.dark.20}" },
-    "muted": { "$value": "{gray.dark.17}" },
-    "disabled": { "$value": { "colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.38, "hex": "#e7e7e7" } },
-    "line": { "$value": "{gray.dark.8}" },
-    "control": { "$value": "{gray.dark.15}" },
-    "track": { "$value": { "colorSpace": "srgb", "components": [0.486, 0.486, 0.486], "alpha": 0.55, "hex": "#7c7c7c" } },
-    "grip": { "$value": "{gray.dark.12}" },
-    "focus": { "$value": "{gray.dark.20}" },
-    "action": { "$value": "{gray.dark.20}" },
-    "on-action": { "$value": { "colorSpace": "srgb", "components": [0.0, 0.0, 0.0], "hex": "#000000" } },
-    "alert": { "$value": { "colorSpace": "srgb", "components": [1, 0.412, 0.38], "hex": "#ff6961" } }
+    "canvas": { "$value": "{gray.095}" },
+    "surface": { "$value": "{level.pane-dark}" },
+    "floating": { "$value": "{level.pane-dark}" },
+    "fill": { "$value": "{color.compact-fill}" },
+    "hover": {
+      "$value": "{gray.000}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.04
+        }
+      }
+    },
+    "chosen": { "$value": "{gray.080}" },
+    "shade": {
+      "$value": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.28, "hex": "#000000"}
+    },
+    "shade-sharp": {
+      "$value": {"colorSpace": "srgb", "components": [0, 0, 0], "alpha": 0.6, "hex": "#000000"}
+    },
+    "text": { "$value": "{gray.010}" },
+    "muted": { "$value": "{gray.040}" },
+    "disabled": {
+      "$value": {"colorSpace": "srgb", "components": [0.906, 0.906, 0.906], "alpha": 0.38, "hex": "#e7e7e7"}
+    },
+    "line": { "$value": "{gray.075}" },
+    "control": { "$value": "{gray.045}" },
+    "track": { "$value": "{color.control}" },
+    "grip": { "$value": "{gray.070}" },
+    "focus": { "$value": "{color.text}" },
+    "action": { "$value": "{gray.015}" },
+    "on-action": { "$value": "{gray.090}" },
+    "alert": {
+      "$value": {"colorSpace": "srgb", "components": [1, 0.412, 0.38], "hex": "#ff6961"}
+    },
+    "compact-fill": { "$value": "{level.compact-dark}" },
+    "title": { "$value": "{gray.000}" },
+    "pale": { "$value": "{gray.045}" },
+    "symbol": { "$value": "{gray.045}" },
+    "filled": { "$value": "{gray.050}" },
+    "strong-fill": { "$value": "{gray.075}" },
+    "outline": { "$value": "{gray.065}" },
+    "guide": { "$value": "{gray.085}" },
+    "material": {
+      "$value": "{level.pane-dark}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.925
+        }
+      }
+    },
+    "match": { "$value": "{gray.070}" },
+    "current-match": { "$value": "{gray.060}" },
+    "meter-base": { "$value": "{gray.050}" },
+    "meter-ink": { "$value": "{gray.015}" },
+    "active-track": { "$value": "{gray.045}" },
+    "menu": { "$value": "{color.surface}" },
+    "destructive": { "$value": "{color.text}" },
+    "pressed": {
+      "$value": "{gray.000}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.2
+        }
+      }
+    },
+    "selection": {
+      "$value": "{gray.010}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.24
+        }
+      }
+    }
+  },
+  "contrast": {
+    "$type": "color",
+    "paper": { "$value": "{gray.100}" },
+    "ink": { "$value": "{gray.000}" },
+    "secondary": { "$value": "{gray.025}" },
+    "symbol": { "$value": "{gray.030}" },
+    "outline": { "$value": "{gray.045}" },
+    "fill": { "$value": "{gray.075}" },
+    "selected": { "$value": "{gray.070}" },
+    "strong": { "$value": "{gray.065}" },
+    "current": { "$value": "{gray.055}" },
+    "active": { "$value": "{gray.050}" },
+    "segment": { "$value": "{gray.065}" },
+    "selection": {
+      "$value": "{contrast.ink}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.3
+        }
+      }
+    },
+    "hover": {
+      "$value": "{contrast.ink}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.04
+        }
+      }
+    },
+    "pressed": {
+      "$value": "{contrast.ink}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.2
+        }
+      }
+    },
+    "material": {
+      "$value": "{contrast.paper}",
+      "$extensions": {
+        "io.github.taeyoon0137.design": {
+          "opacity": 0.925
+        }
+      }
+    }
   }
 }

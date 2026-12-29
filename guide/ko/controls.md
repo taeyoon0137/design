@@ -2,36 +2,36 @@
 
 # 컨트롤
 
-컨트롤은 무엇을 할 수 있는지 알려 주고, 누르면 반응하고, 되돌아갈 길을 남깁니다.
+컨트롤은 가능한 동작을 알리고 입력에 반응하며 결정을 되돌릴 방법을 제공합니다.
 
-컨트롤이 반응하지 않으면 사람들은 [입력이 받아들여졌는지 의심합니다](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). `code`처럼 표시한 말은 토큰이거나 [색](color.md#사양)과 [타이포그래피](typography.md#사양)에서 정한 역할입니다.
+컨트롤이 반응하지 않으면 [입력이 처리됐는지 알기 어렵습니다](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). `code`로 표시한 용어는 토큰이거나 [색](color.md#사양)과 [타이포그래피](typography.md#사양)에서 정한 역할입니다.
 
 ## 모범 사례
 
-**직접 그리기 전에 이미 있는 컨트롤을 쓰세요.** [익숙한 컴포넌트](https://developer.apple.com/design/human-interface-guidelines/branding#Best-practices)는 처음부터 편안하게 느껴지고, [네이티브 요소](https://www.w3.org/TR/using-aria/#rule1)에는 의미와 상태, 키보드 동작이 이미 들어 있습니다. 직접 만든 컨트롤에는 [눌린 상태도 필요합니다](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). 눌렸을 때의 표시와 SwiftUI용 스타일은 [누르기에 반응하기](motion.md#누르기에-반응하기)에 있습니다. 프로젝트의 공용 컴포넌트에 필요한 변형이 없으면, 화면에 복사본을 만들지 말고 공용 컴포넌트에 변형을 추가하세요.
+**기존 컨트롤을 먼저 쓰세요.** [익숙한 컴포넌트](https://developer.apple.com/design/human-interface-guidelines/branding#Best-practices)는 바로 알아볼 수 있고 [네이티브 컨트롤](https://www.w3.org/TR/using-aria/#rule1)은 의미, 상태, 키보드 동작을 기본으로 제공합니다. 직접 만든 컨트롤에도 [눌린 상태가 필요합니다](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). 반응 표시와 SwiftUI 스타일은 [누르기에 반응하기](motion.md#누르기에-반응하기)를 참고하세요. 필요한 변형은 화면마다 복사하지 말고 공용 컴포넌트에 추가하세요.
 
-**누를 수 있는 것은 누를 수 있게 보여야 합니다.** 무엇을 하는 컨트롤인지 [추측하거나 시험해 보게](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) 해서는 안 됩니다. [누를 곳을 찾아 헤매는 것도 힘이 듭니다](https://www.nngroup.com/articles/clickable-elements/). 동사, 익숙한 아이콘, 채움, 테두리가 누를 수 있다는 표시가 됩니다. 읽기만 하는 것은 [버튼처럼 보이지 않아야 하고](https://www.nngroup.com/articles/clickable-elements/), [태그](#태그는-버튼이-아닙니다)는 색 말고도 버튼과 다른 점이 있어야 합니다.
+**조작할 수 있는 요소를 명확히 표시하세요.** [추측하거나 시험하지 않아도](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) 컨트롤의 기능을 알 수 있어야 합니다. [조작할 곳을 찾는 데에도 노력이 듭니다](https://www.nngroup.com/articles/clickable-elements/). 동사, 익숙한 아이콘, 채움, 테두리로 동작을 표시하세요. 읽기 전용 콘텐츠는 [버튼처럼 보이지 않게](https://www.nngroup.com/articles/clickable-elements/) 하고 [태그](#태그는-버튼이-아닙니다)는 색 이외의 단서로도 버튼과 구별하세요.
 
-**사람들이 하러 온 일을 보여 주세요.** 화면의 주요 동작은 메뉴에 숨기지 않고 [쉽게 찾을 수 있게](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices) 둡니다. 값을 누르면 복사되는 경우에는 [누를 수 있다는 것을 보여 줍니다](https://www.nngroup.com/articles/clickable-elements/). [컨텍스트 메뉴](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices)에 있는 동작은 기본 화면에도 둡니다.
+**주요 동작을 화면에 표시하세요.** 메뉴 밖에서도 [쉽게 찾을 수 있게](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices) 하세요. 누르면 복사되는 값에는 [누를 수 있다는 표시](https://www.nngroup.com/articles/clickable-elements/)를 넣으세요. [컨텍스트 메뉴](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices)의 동작도 기본 화면에서 제공하세요.
 
-**누른 자리에서 바로 반응하세요.** [0.1초](https://www.nngroup.com/articles/response-times-3-important-limits/) 안에 반응하면 즉각적으로 느껴집니다. 결과는 [해당하는 대상 가까이에](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices) 보여 줍니다.
+**누른 자리에서 즉시 반응하세요.** [0.1초](https://www.nngroup.com/articles/response-times-3-important-limits/) 안에 반응하면 즉각적으로 느껴집니다. 결과는 [해당 항목 가까이에](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices) 표시하세요.
 
-**다음에 할 일 하나를 돋보이게 하세요.** [진한 버튼](color.md#진한-버튼)은 [누를 가능성이 가장 높은 버튼](https://developer.apple.com/design/human-interface-guidelines/buttons#Style)입니다. 바 하나에는 [하나만](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) 둡니다.
+**다음 동작 하나를 강조하세요.** [진한 버튼](color.md#진한-버튼)은 [누를 가능성이 가장 높은 동작](https://developer.apple.com/design/human-interface-guidelines/buttons#Style)에만 쓰세요. 바마다 [하나만](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) 두세요.
 
-**실수를 경고하기 전에, 실수해도 쉽게 되돌릴 수 있게 하세요.** 늘 나오는 확인 질문에는 사람들이 [읽지도 않고 확인을 누릅니다](https://www.nngroup.com/articles/confirmation-dialog/). [실행 취소](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo#Best-practices)가 있으면 하던 일을 계속하다가도 되돌아올 수 있습니다.
+**경고에 앞서 실수를 쉽게 되돌릴 수 있게 하세요.** 반복되는 확인 질문은 [읽지 않고 승인하기 쉽습니다](https://www.nngroup.com/articles/confirmation-dialog/). [실행 취소](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo#Best-practices)가 있으면 작업을 이어 가다가 나중에 실수를 되돌릴 수 있습니다.
 
-**입력은 되도록 적게 요구하세요.** [시스템이 이미 아는 것](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices)은 가져다 씁니다. 더 필요한 것은 눈에 보이고 바꿀 수 있는 [기본값](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices)으로 채워 두거나, 직접 입력하는 대신 고를 수 있게 합니다.
+**직접 입력할 항목을 줄이세요.** [시스템에 있는 정보](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices)를 활용하고, 나머지 필수 항목에는 확인하고 수정할 수 있는 [기본값](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices)이나 선택지를 제공하세요.
 
 ## 버튼
 
-다음 순서로 정하세요.
+다음 순서로 결정하세요.
 
-1. **글을 쓸까, 아이콘을 쓸까?** [익숙한 동작에는 아이콘을, 글이 더 분명하면 짧은 글을](https://developer.apple.com/design/human-interface-guidelines/buttons#Content) 씁니다. 어떤 아이콘이 익숙한지는 [아이콘](icons.md#아이콘이-필요한지-정하기)에 있습니다.
-2. **얼마나 강하게 보일까?** 다음에 할 일에는 [강조 스타일](https://developer.apple.com/design/human-interface-guidelines/buttons#Style)을, 나머지에는 덜 강조한 스타일을 씁니다. 웹 파일에서는 회색 채움이 덜 강조한 스타일입니다. 휴대폰에서는 [보이는 컨트롤의 수를 줄이고](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios#Best-practices) 드물게 쓰는 것은 메뉴에 넣되, [주요 버튼은 절대 넣지 않습니다](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices).
-3. **얼마나 크게 할까?** 한 묶음을 이루는 버튼은 크기가 같습니다. [권하는 버튼은 크기가 아니라 스타일로 드러냅니다](https://developer.apple.com/design/human-interface-guidelines/buttons#Style). [모양](shape-and-depth.md#둥근-사각형과-완전히-둥근-모양)도 같아야 합니다.
-4. **어디에 둘까?** [버튼이 작용하는 대상 곁에](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy), [충분한 여백을 두고](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices) 놓습니다. 행 안, 휴대폰, 넓은 창에서의 자리는 [레이아웃](layout.md#한-줄에-함께-놓기)에 있습니다. 경고에서 버튼 두 개가 나란히 있으면 누를 가능성이 높은 버튼을 [끝 쪽에, 위아래로 쌓았으면 맨 위에](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons) 둡니다. 나란히 놓거나 위아래로 쌓은 채워진 버튼은 색이 달라도 높이가 같습니다.
+1. **글자와 아이콘 중에서 고르세요.** [익숙한 동작에는 아이콘을, 글이 더 명확하면 짧은 문구를](https://developer.apple.com/design/human-interface-guidelines/buttons#Content) 쓰세요. 익숙한 아이콘은 [아이콘](icons.md#아이콘이-필요한지-정하기)을 참고하세요.
+2. **강조할 동작을 정하세요.** 다음 단계에는 [강조 스타일](https://developer.apple.com/design/human-interface-guidelines/buttons#Style)을, 나머지에는 웹 파일의 회색 채움처럼 덜 두드러지는 스타일을 쓰세요. 휴대폰에서는 [보이는 컨트롤 수를 줄이기 위해](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios#Best-practices) 드문 동작을 메뉴로 옮기되 [주요 버튼은 화면에 남기세요](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices).
+3. **같은 묶음의 버튼 크기를 통일하세요.** [권장 동작은 스타일로 구분하세요](https://developer.apple.com/design/human-interface-guidelines/buttons#Style). [모양](shape-and-depth.md#둥근-사각형과-완전히-둥근-모양)도 통일하세요.
+4. **버튼 위치를 정하세요.** [대상 가까이에](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy) [충분한 여백을 두고](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices) 배치하세요. 행, 휴대폰, 넓은 창에서의 배치는 [레이아웃](layout.md#한-줄에-함께-놓기)을 참고하세요. 버튼이 두 개인 경고에서는 누를 가능성이 높은 버튼을 [가로 배치의 끝 쪽이나 세로 배치의 맨 위에](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons) 두세요. 어느 배치든 인접한 채움 버튼은 색에 관계없이 높이를 맞추세요.
 
-**승인을 요청할 때는 답을 위아래로 쌓으세요.** 권한처럼 무언가를 승인해 달라고 묻는 카드에는 답을 정확히 세 개, 위에서 아래로 놓습니다. **항상 허용**, **한 번만 허용**, **거부**입니다. 채움이 있는 버튼은 많아야 하나이고, [경고에서처럼](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons) 맨 위에 둡니다. 회색 버튼 사이에는 두지 않습니다. **한 번만 허용**을 채운다면 **항상 허용**보다 위로 올립니다. 카드가 넓으면 세 버튼을 같은 너비로 한 줄에 놓고, 채움이 있는 버튼을 끝 쪽에 둡니다. 그러면 카드가 낮아져서 읽던 내용이 더 많이 보입니다. 나중에 답해도 되는 질문이면 맨 위에 닫기 아이콘을 둡니다. 닫기는 [*나중에*](conversation.md#승인-요청하기)라는 뜻이지 네 번째 답이 아닙니다. 다른 말로 답하고 싶으면 평소처럼 글로 입력합니다. [연결을 기다리는 기기](cases/scan.md)를 연결할 때처럼 한 번만 일어나는 일은 예외입니다. 항상 허용할 것이 없으므로 예와 아니요, 두 가지 답만 둡니다. 이 방식은 승인에만 씁니다. 다른 질문에서는 순서와 강조를 위의 단계에 따라 정하고, 잃을 수 있는 것이 있으면 [삭제와 실행 취소](#삭제와-실행-취소)도 따릅니다.
+**승인 선택지는 세로로 배치하세요.** 권한 등 승인을 요청하는 카드에는 **항상 허용**, **한 번만 허용**, **거부** 세 버튼을 이 순서로 두세요. 채움 버튼은 최대 하나입니다. [경고에서처럼](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons) 맨 위에 두고 회색 버튼 사이에는 두지 마세요. **한 번만 허용**을 채우면 **항상 허용**보다 위에 두세요. 넓은 카드에서는 같은 너비로 한 줄에 배치하고 채움 버튼을 끝 쪽에 두세요. 카드가 낮아져 읽던 내용이 더 많이 보입니다. 결정을 미룰 수 있다면 상단에 닫기 아이콘을 두세요. [*나중에*](conversation.md#승인-요청하기)라는 뜻이며 네 번째 답으로 세지 않습니다. 직접 입력하는 답은 일반 텍스트로 받으세요. [연결을 기다리는 기기](cases/scan.md)처럼 일회성 동작은 항상 허용할 필요가 없으므로 예와 아니요만 두세요. 승인 외의 질문은 위의 순서와 강조 규칙을 따르고, 손실 가능성이 있으면 [삭제와 실행 취소](#삭제와-실행-취소)를 참고하세요.
 
 **어느 답을 채울지는 제품의 의도와 사용자의 의도를 저울질해 정하세요.** 시스템은 [사람들이 고를 가능성이 가장 큰 답](https://developer.apple.com/design/human-interface-guidelines/buttons#Role)을 채웁니다. 그 답은 제품마다, 요청마다 다르므로 매번 물어봐야 합니다.
 
@@ -45,7 +45,7 @@
 
 ### 아직 쓸 수 없는 버튼
 
-위에서부터 보고 처음으로 맞는 줄을 따르세요.
+처음으로 해당하는 행을 따르세요.
 
 | 상황 | 컨트롤 |
 | --- | --- |
@@ -79,7 +79,7 @@
 
 ## 고르는 법
 
-위에서부터 보고 처음으로 맞는 줄을 따르세요.
+처음으로 해당하는 행을 따르세요.
 
 | 하려는 일 | 컨트롤 |
 | --- | --- |
@@ -108,7 +108,7 @@
 
 ## 입력란
 
-1. **이름은 입력란 위에 쓰세요.** [입력하는 동안에도 이름이 그대로 보입니다](https://design-system.service.gov.uk/components/text-input/).
+1. **입력란 위에 이름을 쓰세요.** [입력 중에도 이름이 보입니다](https://design-system.service.gov.uk/components/text-input/).
 2. **규칙도 같은 자리에 쓰세요.** `비밀번호, 12자 이상`처럼 씁니다. 안내 문구는 [첫 글자를 입력하면 사라집니다](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices). 그래서 입력하는 동안에도 필요한 도움말은 입력란 곁에 두고 [안내 문구는 쓰지 않습니다](https://design-system.service.gov.uk/components/text-input/). 안내 문구에 예시만 넣더라도 입력란에는 이름이 따로 있어야 합니다.
 3. **예외인 쪽에 표시하세요.** 입력란이 대부분 필수라면 [나머지의 이름 뒤에](https://www.carbondesignsystem.com/building-blocks/core/patterns/forms) `선택 사항`이라고 씁니다.
 4. **알맞은 [키보드](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards#Best-practices), [자동 완성, 단위](https://design-system.service.gov.uk/components/text-input/)를 갖추세요.** 입력란의 너비는 [답의 길이를 짐작하게 합니다](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices).
@@ -139,7 +139,7 @@
 
 ### 입력란은 면입니다
 
-**빈 입력란은 글이 들어갈 자리이므로, 그 자리를 보여 주세요.** 부드러운 `fill`은 차분한 모양 하나로 자리를 보여 줍니다. 입력란마다 선을 두르면 질문보다 줄지어 선 테두리가 먼저 보입니다.
+**빈 입력란은 글이 들어갈 자리이므로, 그 자리를 보여 주세요.** 부드러운 `compact-fill`은 차분한 모양 하나로 자리를 보여 줍니다. 입력란마다 선을 두르면 질문보다 줄지어 선 테두리가 먼저 보입니다.
 
 선이 없으면 여기에 입력할 수 있다는 것을 다른 표시가 알려 줘야 합니다. 다음 순서로 확인하세요.
 
@@ -152,7 +152,7 @@
 
 ## 상태
 
-상태마다 [고유한 표시](#사양)가 있습니다.
+상태마다 [고유한 표시](#사양)를 쓰세요.
 
 - **켜짐과 꺼짐은 [확실히 다르게](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices) 보여 주세요.** 색만으로 구분하지 않습니다.
 - **두 상태가 회색으로 보았을 때 비슷하면 글이나 모양을 더하세요.** 색이 [유일한 표시여서는 절대 안 되지만](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), 맡은 역할이 있으면 [색도 그대로 둡니다](color.md#모범-사례).
@@ -172,7 +172,7 @@
 
 ## 시트와 메뉴
 
-한 단계를 시트로 할지, 메뉴로 할지, 별도 화면으로 할지는 [화면 설계](planning.md#단계-잇기)에서 정합니다.
+각 단계를 시트, 메뉴, 별도 화면 중 어디에 표시할지는 [화면 설계](planning.md#단계-잇기)를 참고하세요.
 
 **시트 상단:**
 
@@ -193,7 +193,7 @@
 
 ## 삭제와 실행 취소
 
-위에서부터 보고 처음으로 맞는 줄을 따르세요.
+처음으로 해당하는 행을 따르세요.
 
 | 동작 | 할 일 |
 | --- | --- |
@@ -202,7 +202,7 @@
 | 많은 것을, 또는 [다시 만들기 매우 어려운 것](https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions)을 삭제하는 일 | 물어보고, 대상의 이름을 직접 입력하게 합니다 |
 | 결제나 서명, 되돌릴 수 없는 데이터 변경 | [먼저 확인하고 고칠 수 있게](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html) 합니다. 버튼에는 [무슨 일이 일어날지](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons) 씁니다. 예: **42,000원 결제** |
 
-- **삭제 버튼은 절대 주요 버튼으로 만들지 마세요.** 사람들은 [주요 버튼을 읽지 않고 누릅니다](https://developer.apple.com/design/human-interface-guidelines/buttons#Role). 메뉴에서는 [맨 끝에](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices) 두고 글을 [빨간색](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices)으로 씁니다. **휴지통 비우기**를 누른 뒤처럼 사람들이 직접 고른 일을 확인하는 질문에서는 삭제 버튼을 [따로 표시하지 않습니다](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons).
+- **삭제 버튼은 절대 주요 버튼으로 만들지 마세요.** 사람들은 [주요 버튼을 읽지 않고 누릅니다](https://developer.apple.com/design/human-interface-guidelines/buttons#Role). 메뉴에서는 [맨 끝에](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices) 둡니다. 글자는 `destructive`로 씁니다. 시스템 메뉴에서는 기본 [빨간색](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices)으로 씁니다. **휴지통 비우기**를 누른 뒤처럼 사람들이 직접 고른 일을 확인하는 질문에서는 삭제 버튼을 [따로 표시하지 않습니다](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons).
 - **모든 질문에는 빠져나갈 수 있게 [취소](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons)를 두세요.** [동작 자체가 취소인 경우](writing.md#버튼)는 예외입니다. [Esc 키도 같은 일을 합니다](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons).
 - **삭제한 것은 한동안 보관하세요.** 휴지통처럼 [되찾을 수 있는](https://www.w3.org/WAI/WCAG22/Techniques/general/G99) 곳에 둡니다.
 - **실행을 취소하면 [결과를 보여 주세요](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo#Best-practices).** 해당하는 곳이 보이지 않으면 그곳으로 스크롤합니다. [여러 단계를 되돌릴](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo#Best-practices) 수 있게 합니다.
@@ -210,19 +210,19 @@
 
 ## 피드백
 
-[알리는 강도는 일의 중요도에 맞추세요](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices).
+[피드백은 중요도에 맞게 강조하세요](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices).
 
-| 일어난 일 | 보여 주는 곳 |
+| 상황 | 피드백 |
 | --- | --- |
-| 결과가 눈에 보임 | 바뀐 대상 자체. [메시지는 덧붙이지 않습니다](https://primer.style/product/ui-patterns/notification-messaging/) |
+| 결과가 보임 | 변경 사항을 직접 표시하고 [별도 메시지는 생략](https://primer.style/product/ui-patterns/notification-messaging/) |
 | 값을 복사했을 때처럼 결과가 보이지 않음 | 복사한 버튼 안처럼 [대상 가까이](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices) |
-| 결과가 다른 곳에 있거나 되돌릴 수 있음 | 결과를 말해 주는 알림. 알림에 동작이 있으면 [닫을 때까지 남아 있습니다](https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications). 주문 취소처럼 일부러 하러 온 일이라면 [알림이 유일한 방법이어서는 안 되고](https://m1.material.io/components/snackbars-toasts.html), 주문 화면에서도 할 수 있어야 합니다 |
+| 결과가 다른 곳에 표시되거나 실행 취소 가능 | 결과를 알림에 명시하고 동작이 있으면 [닫을 때까지 표시](https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications). 주문 취소처럼 사용자가 하려던 동작은 [알림 외에](https://m1.material.io/components/snackbars-toasts.html) 주문 화면에서도 제공 |
 | 되돌리거나 취소함 | 대상 자체에 글로 보여 줍니다. [제대로 되었는지](https://www.nngroup.com/articles/visibility-system-status/) 알 수 있어야 합니다 |
-| 시간이 조금 걸림 | 시작한 [버튼 안](https://developer.apple.com/design/human-interface-guidelines/buttons#iOS-iPadOS)에 **결제 중…** 같은 말로 보여 줍니다 |
+| 처리에 시간이 걸림 | [작업을 시작한 버튼 안](https://developer.apple.com/design/human-interface-guidelines/buttons#iOS-iPadOS)에 **결제 중…** 등 진행 상태 표시 |
 | 오래 걸림 | 늘 같은 자리에 두는 [진행률 막대](https://developer.apple.com/design/human-interface-guidelines/progress-indicators#Best-practices)와 중지하는 방법. 단계가 화면에 나와 있으면 단계마다 붙는 표시와 `4단계 중 1단계` 같은 숫자로 충분합니다. |
 | 입력한 내용이 잘못됨 | [해당하는 입력란 옆](https://www.nngroup.com/articles/error-message-guidelines/) |
 | 동작이 실패함 | [버튼이나 대상 가까이](https://primer.style/product/ui-patterns/notification-messaging/). 그 상태가 이어지는 동안 계속 보여 줍니다. [저절로 사라지는](https://www.w3.org/WAI/ARIA/apg/patterns/alert/) 알림에는 절대 쓰지 않습니다. 고른 선택지를 이미 다른 사람이 차지했다면 그 선택지를 비활성화해 선택을 풀고, 무엇을 골라야 하는지 버튼에 씁니다 |
-| 예약 요청처럼 다른 사람이 답해야 함 | 무엇을 했는지와 아직 답을 기다린다는 것을 알려 줍니다. `요청을 보냈습니다. 업체에서 답변할 예정입니다.`처럼 씁니다. 확정되기 전에는 **예약됨**이라고 쓰지 않습니다 |
+| 예약 요청처럼 다른 사람의 답변을 기다림 | `요청을 보냈습니다. 업체에서 답변할 예정입니다.`처럼 동작과 대기 상태를 표시. **예약됨**은 확정 후에만 사용 |
 | 매우 중요하고 지금 바로 조치해야 함 | [경고](https://developer.apple.com/design/human-interface-guidelines/alerts#Best-practices). 단순히 알리는 데에는 절대 쓰지 않습니다 |
 
 **직접 그린 알림**은 앱과 웹에서 같은 모습입니다. 무슨 일이 있었는지와 **실행 취소**, 닫기를 한 줄에 담습니다. 바탕은 [`floating`](shape-and-depth.md#레이어)이고, 모서리는 [다른 카드](shape-and-depth.md#사양)와 같습니다. 아래쪽 바 위에 놓고 양옆에 `inset-edge`만큼 간격을 둡니다. 알림이 떠 있는 동안에는 그만큼 목록 끝에 여백을 더해, 마지막 행을 알림에 가리지 않는 곳까지 스크롤할 수 있게 합니다.
@@ -230,9 +230,9 @@
 **동작이 끝날 때마다 화면 전체를 실제 상태와 맞추세요.** 사람들은 [화면이 알려 주는 대로](https://www.nngroup.com/articles/visibility-system-status/) 움직이므로, 새 값 옆에 이전 값이 남아 있으면 잘못 판단합니다.
 
 - **이전 상태에서 나온 값**은 다시 계산하거나, 아직 알 수 없다고 알려 줍니다. 기사가 바뀌면 도착 시간도 바뀝니다.
-- **개수와 요약**은 세는 대상과 함께 바뀝니다. "출발 준비 완료"는 남은 일이 없을 때만 씁니다.
+- **항목이 바뀌면 개수와 요약도 갱신하세요.** “출발 준비 완료”는 남은 일이 없을 때만 쓰세요.
 - **오류는 원인이 없어지면 함께 사라집니다.** "이미 예약된 시간입니다"가 나온 뒤 다른 시간을 고르면 메시지가 사라지고 버튼을 다시 쓸 수 있어야 합니다. 시트를 먼저 닫게 하지 않습니다.
-- **실행 취소를 제공할 때는 마지막 동작의 이름을 적습니다.** 새 동작을 하면 그 동작의 실행 취소로 바뀝니다.
+- **실행 취소에는 마지막 동작의 이름을 표시하세요.** 새 동작이 생길 때마다 갱신하세요.
 
 <!-- a row -->
 
@@ -271,27 +271,27 @@
 
 | 상태 | 표시 |
 | --- | --- |
-| 포인터를 올림 | 행이나 채움이 없는 버튼은 `hover`, 채움이 있는 버튼은 `chosen`. 선택한 항목과 `action` 채움에는 표시하지 않습니다 |
-| 누름 | 누르는 동안 `chosen` 채움. 앱에서는 채움 대신 [디머](motion.md#구현-방법)를 씁니다. 버튼은 [작아집니다](motion.md#누르기에-반응하기). 삭제 버튼은 빨간 글이 잘 읽히도록 `fill`을 그대로 둡니다 |
+| 포인터를 올림 | 행이나 버튼 바탕에 `hover`를 얹습니다. 선택한 항목과 `action` 채움에는 표시하지 않습니다 |
+| 누름 | 누르는 동안 `pressed` 채움. 앱에서는 채움 대신 [디머](motion.md#구현-방법)를 씁니다. 버튼은 [작아집니다](motion.md#누르기에-반응하기). 삭제 버튼은 경고 문구가 잘 읽히도록 `fill`을 그대로 둡니다 |
 | 초점 | `focus` 색의 2 px 초점 테두리. 3 px 바깥에 그리고, 가까이에 다른 요소가 있으면 안쪽에 그립니다. 입력란에서는 입력 커서 |
-| 입력란 | 비어 있든 아니든 테두리 없는 `fill`. 이름은 `text`, 안에 든 예시는 `muted`. 입력 중에는 `text` 색 입력 커서. 잘못되면 `alert` 색 2 px 테두리와 그 아래의 이유. [입력란은 면입니다](#입력란은-면입니다)를 참고하세요 |
+| 입력란 | 비어 있든 아니든 테두리 없는 `compact-fill`. 이름은 `text`, 안에 든 예시는 `muted`. 입력 중에는 `text` 색 입력 커서. 잘못되면 `alert` 색 2 px 테두리와 그 아래의 이유. [입력란은 면입니다](#입력란은-면입니다)를 참고하세요 |
 | 선택함 | 필터는 전체를 `action` 색으로 채우고 굵은 글자. 그 밖에 나란히 놓인 것은 `text` 색 1.5 px 테두리와 굵은 글자. `.segmented`에서는 도드라진 손잡이와 굵은 글자. 날짜에서는 같은 테두리를 원으로 그립니다. 하나만 고르는 행에서는 끝 쪽에 체크 표시, 여러 개를 고르는 행에서는 시작 쪽에 체크박스. [`aria-pressed`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed)나 `aria-selected`도 씁니다 |
 | 열려 있고 내용이 화면에 보임 | [계속 남아 있는](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables#Best-practices) `chosen` 채움과 [`aria-current`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current) |
 | 현재 단계 | `aria-current="step"` |
 | 진행 중인 작업의 단계 | 크기가 같은 표시. 채운 원 안의 체크 표시, 둘레를 따라 짧은 호가 도는 고리, 점선 원. 진행 중인 단계만 `text`로 씁니다. |
-| 켜짐 | 스위치나 체크박스는 `action`. 아이콘만 있는 버튼은 `chosen` 채움, 아이콘은 `muted`에서 `text`로 바뀝니다 |
+| 켜짐 | 스위치는 `active-track`, 체크박스는 `action`. 아이콘만 있는 버튼은 `chosen` 채움, 아이콘은 `muted`에서 `text`로 바뀝니다 |
 | 본인의 일정 | **내 일정** 같은 말을 굵은 글자로 씁니다. 시간 축에서는 `action`, 글은 `on-action` |
 | 다른 사람이 차지함 | 선택지 격자에서는 채움 없이 `muted` 글. 시간 축에서는 `fill` |
 | 시간 축에서 비어 있음 | 정각마다 그은 선 위에 상자 없이 `muted` 글과 더하기 아이콘 |
 | 기한이 지남, 늦을 것 같음, 실패함 | 행 옆에 채움이 있는 [태그](#태그는-버튼이-아닙니다). 이미 잘못된 것은 채움이 `alert`입니다 |
 | 비활성 | `disabled` 글, `action` 채움 없음, `disabled` 속성 |
-| 완료함, 또는 시간 축에서 지나감 | 행이나 일정의 모든 글을 15단계, 레귤러로 씁니다 |
+| 완료함, 또는 시간 축에서 지나감 | 행이나 일정의 모든 글을 `pale`, 레귤러로 씁니다 |
 
 컨트롤마다의 높이와 누를 수 있는 영역은 [레이아웃](layout.md#사양)에 있습니다.
 
 ## 확인하기
 
-- 캡처한 화면만 보고 모든 요소를 누르는 것, 읽는 것, 입력하는 것으로 나눌 수 있고, 코드도 그 구분과 일치하나요?
+- 화면만 보고 누르는 요소, 읽기 전용 요소, 입력란을 구분할 수 있나요? 코드도 이 구분과 일치하나요?
 - 화면의 나머지를 가려 보세요. 이 화면을 열어 가장 자주 하는 일을 어떻게 하는지 보이나요?
 - 진한 버튼은 많아야 하나이고, 다음에 할 가능성이 가장 높은 일에 쓰였나요?
 - 정보를 기다리는 버튼은 무엇이 빠졌는지 알려 주나요?

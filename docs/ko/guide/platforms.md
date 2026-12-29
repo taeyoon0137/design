@@ -1,17 +1,17 @@
 # 플랫폼별 토큰
 
-토큰의 뜻과 웹, SwiftUI, Compose 등 각 플랫폼에서 토큰을 쓰는 방법을 설명합니다.
+웹, SwiftUI, Compose 등에서 디자인 토큰을 적용하는 방법을 설명합니다.
 
-대부분의 화면에 필요한 토큰은 [DESIGN.md](../DESIGN.md#tokens)의 맨 앞에 있습니다. 여기에는 나머지 토큰과 플랫폼마다 토큰을 쓰는 방법이 있습니다.
+공통 토큰은 [DESIGN.md](../DESIGN.md#tokens)에 있습니다. 아래 표에서 나머지 값과 플랫폼별 대응 관계를 확인하세요.
 
 ## 토큰 읽기
 
-값이 아니라 하는 일을 보고 고르세요. 색이 하는 일은 DESIGN.md 맨 앞의 주석에, 나머지는 각 장에 있습니다. [글자](typography.md#specifications), [간격과 크기](layout.md#specifications), [모서리](shape-and-depth.md#specifications)를 보세요.
+용도에 맞는 토큰을 고르세요. [색의 역할](color.md#choose-a-gray), [컴포넌트 색](color.md#component-colors), [글자](typography.md#specifications), [간격과 크기](layout.md#specifications), [모서리](shape-and-depth.md#specifications)에서 기준을 확인하세요.
 
 - **단위.** 1 px은 웹의 1 CSS px, Apple 플랫폼의 1 pt, Android의 1 dp입니다. 행간은 글자 크기의 배수입니다. 글자 크기 토큰은 웹에서, 그리고 시스템 스타일이 없는 곳에서 씁니다. [아래](#use-them)를 보세요.
 - **묶음.** `light`와 `dark`는 옅은 푸른 기가 돌고, `light-neutral`과 `dark-neutral`은 중성 회색입니다. [제품 전체에 한 쌍만 쓰세요](color.md#two-palettes-of-gray). `cursor`는 마우스나 트랙패드를 쓸 때, `reading`은 [읽기 화면](layout.md#working-or-reading)에, `-more`는 대비를 높이도록 설정한 사람에게 씁니다. 묶음에 없는 값은 그대로 둡니다.
 - **반투명한 색.** `rgb(8 30 53 / 4.5%)`는 sRGB에서 빨강 8, 초록 30, 파랑 53(최댓값 255)이고 불투명도가 0.045인 색입니다. `surface` 위, 채움 위, 다크 모드의 `floating` 위에서는 `on-surface`에 같은 이름의 색이 있으면 그 색을 쓰세요. 그래서 직접 만드는 요소에는 무엇 위에 놓이는지 밝혀 둬야 합니다.
-- **`gray`.** 팔레트의 단계가 들어 있습니다. 맞는 역할이 없을 때만 쓰세요. 읽는 글에 쓰는 세 번째 회색인 [15단계](color.md#choose-a-gray)가 그런 예입니다. 대비를 높이도록 설정한 사람에게는 대신 `text`를 쓰세요.
+- **`gray`.** 고정된 단계가 들어 있습니다. 글자에는 [역할](color.md#choose-a-gray)을 먼저 쓰세요. tokens.json의 `component`에는 최종 색이, tokens.yaml의 `components`에는 참조가 들어 있습니다.
 
 {{table rest}}
 
@@ -23,7 +23,7 @@
 
 ### 대비를 높였을 때
 
-대비를 높이도록 설정한 사람에게 달라지는 색입니다. 나머지는 그대로 둡니다.
+고대비 설정에서는 아래 값만 바뀝니다. 나머지 값은 그대로 유지됩니다.
 
 {{table contrast}}
 

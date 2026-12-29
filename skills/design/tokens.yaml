@@ -5,49 +5,84 @@ name: "Design"
 description: "Neutral surfaces, system type, plenty of space, one thing that stands out, and small movements that answer every touch."
 colors:
   light:
-    canvas: "#ffffff" # Main background
-    surface: "#f4f5f6" # Secondary area
-    floating: "#ffffff" # What floats above the page, such as sheets, dialogs and menus
-    fill: "rgb(8 30 53 / 4.5%)" # The one soft gray. Shows where a button, a choice, a group or an entry ends
-    hover: "rgb(8 30 53 / 4.5%)" # Fill under the pointer
-    chosen: "rgb(18 30 55 / 8%)" # What is being pressed, and the open item in navigation
-    shade: "rgb(23 30 49 / 8%)" # Covers the screen behind a sheet or dialog
-    shade-sharp: "rgb(22 30 44 / 32.5%)" # The same where people turn off transparency, so nothing behind it is blurred
-    text: "#1d1e1f" # Titles, body, values
-    muted: "#4b4d52" # Supporting text people still need to read
-    disabled: "rgb(22 30 43 / 38%)" # Text of what cannot be used now
-    line: "#d4d6d9" # Between the rows of a list, and between panes
-    control: "#7f8288" # Filled symbols that help a text, and the edge of a checkbox, a circle to choose and a switch that is off
-    track: "rgb(125 130 138 / 55%)" # The track of a switch that is off
-    grip: "#ffffff" # The part of .segmented that marks the chosen one
-    focus: "#1d1e1f" # Keyboard focus ring
-    action: "#1d1e1f" # Fill of the strongest action
-    on-action: "#ffffff" # Text and icons on the action fill
-    alert: "#d70015" # Errors, deletions and what has already gone wrong, such as a late delivery. The one color among the roles
+    canvas: "#ffffff"
+    surface: "#fafafc"
+    floating: "#ffffff"
+    fill: "#f7f7f9"
+    hover: "rgb(16 16 17 / 4%)"
+    chosen: "#e6e7ea"
+    shade: "rgb(18 30 56 / 8%)"
+    shade-sharp: "rgb(27 30 43 / 32.5%)"
+    text: "#37383c"
+    muted: "#54565b"
+    disabled: "rgb(27 30 43 / 38%)"
+    line: "#e6e7ea"
+    control: "#75777c"
+    track: "#75777c"
+    grip: "#ffffff"
+    focus: "#37383c"
+    action: "#17181a"
+    on-action: "#ffffff"
+    alert: "#d70015"
+    compact-fill: "#f7f7f9"
+    title: "#000000"
+    pale: "#64666b"
+    symbol: "#75777c"
+    filled: "#86888e"
+    strong-fill: "#d9dade"
+    outline: "#d9dade"
+    guide: "#f1f2f5"
+    material: "rgb(253 253 254 / 82%)"
+    match: "#d9dade"
+    current-match: "#aaabb0"
+    meter-base: "#75777c"
+    meter-ink: "#17181a"
+    active-track: "#17181a"
+    menu: "#ffffff"
+    destructive: "#37383c"
+    pressed: "rgb(16 16 17 / 10%)"
+    selection: "rgb(16 16 17 / 14%)"
     primary: "{colors.light.action}" # the name other tools look for, the same as action
-    on-surface: {fill: "rgb(29 30 53 / 4.5%)", hover: "rgb(29 30 53 / 4.5%)", chosen: "rgb(22 30 50 / 8%)", disabled: "rgb(24 30 43 / 38%)"}
+    on-surface: {disabled: "rgb(27 30 41 / 38%)"}
   dark:
-    canvas: "#000000"
-    surface: "#1a1c1f"
-    floating: "#1a1c1f"
-    fill: "rgb(213 227 254 / 11.2%)"
-    hover: "rgb(213 227 254 / 11.2%)"
-    chosen: "rgb(219 231 255 / 17%)"
+    canvas: "#070708"
+    surface: "#0c0c0d"
+    floating: "#0c0c0d"
+    fill: "#161719"
+    hover: "rgb(255 255 255 / 4%)"
+    chosen: "#202124"
     shade: "rgb(0 0 0 / 28%)"
     shade-sharp: "rgb(0 0 0 / 60%)"
-    text: "#e6e7e9"
-    muted: "#a7aab1"
-    disabled: "rgb(221 231 249 / 38%)"
-    line: "#3b3e44"
-    control: "#868a92"
-    track: "rgb(119 124 135 / 55%)"
-    grip: "#60646c"
-    focus: "#e6e7e9"
-    action: "#e6e7e9"
-    on-action: "#000000"
+    text: "#f1f2f5"
+    muted: "#989aa0"
+    disabled: "rgb(226 231 243 / 38%)"
+    line: "#2b2c30"
+    control: "#86888e"
+    track: "#86888e"
+    grip: "#37383c"
+    focus: "#f1f2f5"
+    action: "#e6e7ea"
+    on-action: "#101011"
     alert: "#ff6961"
+    compact-fill: "#161719"
+    title: "#ffffff"
+    pale: "#86888e"
+    symbol: "#86888e"
+    filled: "#75777c"
+    strong-fill: "#2b2c30"
+    outline: "#45464a"
+    guide: "#17181a"
+    material: "rgb(12 12 13 / 92.5%)"
+    match: "#37383c"
+    current-match: "#54565b"
+    meter-base: "#75777c"
+    meter-ink: "#e6e7ea"
+    active-track: "#86888e"
+    menu: "#0c0c0d"
+    destructive: "#f1f2f5"
+    pressed: "rgb(255 255 255 / 20%)"
+    selection: "rgb(241 242 245 / 24%)"
     primary: "{colors.dark.action}"
-    on-surface: {fill: "rgb(225 231 252 / 11%)", hover: "rgb(225 231 252 / 11%)", chosen: "rgb(223 231 252 / 17%)", disabled: "rgb(224 231 247 / 38%)", track: "rgb(120 124 134 / 55%)"}
 typography:
   touch:
     title: {fontSize: 28px, fontWeight: 700, lineHeight: 1.2}
@@ -94,3 +129,41 @@ motion:
   travel: {duration: 450ms, delay: 0ms, timingFunction: cubic-bezier(0.6, 0, 0.4, 1)} # What goes from one place of the screen to another, from rest to rest, such as a name that becomes a title. The curve is 0.6, 0, 0.4, 1
   leave: {duration: 200ms, delay: 0ms, timingFunction: cubic-bezier(0.6, 0, 1, 0.4)} # What goes away past an edge. The curve is 0.6, 0, 1, 0.4
   fade: {duration: 150ms, delay: 0ms, timingFunction: ease-out} # Color, opacity and blur, what disappears where it is, and every change when reduced motion is on. The curve is 0, 0, 0.58, 1
+components:
+  page-title: title
+  sidebar-background: surface
+  sidebar-tint: material
+  sidebar-wordmark: title
+  sidebar-selection: chosen
+  field-background: compact-fill
+  field-border: control
+  message-text: text
+  message-bubble: compact-fill
+  message-border: control
+  message-code: compact-fill
+  composer-text: text
+  composer-prompt: muted
+  composer-chip: compact-fill
+  composer-action: action
+  composer-icon: on-action
+  search-icon: control
+  search-clear: symbol
+  search-text: text
+  search-match: match
+  search-current: current-match
+  avatar-background: strong-fill
+  meter-track: meter-base
+  meter-value: meter-ink
+  segment-selected: grip
+  settings-card: compact-fill
+  settings-separator: line
+  floating-control: floating
+  menu-background: menu
+  switch-on: active-track
+  button-background: fill
+  button-primary: action
+  button-label: on-action
+  button-delete: destructive
+  icon-stroke: symbol
+  icon-solid: filled
+  focus-ring: focus

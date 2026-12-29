@@ -2,36 +2,36 @@
 
 # Onboarding
 
-Onboarding takes people from opening the product to their first useful result, and asks only for what that result needs.
+Onboarding guides users from opening the product to their first useful result. Ask only for what that result requires.
 
-At best, people understand a product [simply by using it](https://developer.apple.com/design/human-interface-guidelines/onboarding). If they need help to start, make the flow fast, fun and optional. So first leave steps out. This chapter treats what remains in two parts:
+Ideally, users learn the product [by using it](https://developer.apple.com/design/human-interface-guidelines/onboarding). If they need help, remove unnecessary steps and keep the process quick, enjoyable and optional. Design the remaining flow in two parts.
 
-- **The opening** is a visual scene. Controls, graphic elements and real pictures come together in it, with restraint. It asks for a high level of craft, but not for complex graphics.
-- **The steps** are a job. Plan them from the side of the person who has to finish them.
+- **The opening scene** combines controls, graphics and real images. Aim for a restrained, polished composition. Complex graphics are optional.
+- **The steps** form a task. Plan them from the perspective of the person completing it.
 
 ## Best practices
 
-**Try it without onboarding first.** Test [the bare product](https://www.nngroup.com/articles/mobile-app-onboarding/) with new people, and fix the design where they stop. In [one study with four simple iPhone apps](https://www.nngroup.com/articles/mobile-tutorials/), people who read a tutorial did no better than people who skipped it, and found the tasks harder. Complex tools were not tested.
+**Test without onboarding first.** Give new users [the product without guidance](https://www.nngroup.com/articles/mobile-app-onboarding/) and improve the design wherever they get stuck. In [a study of four simple iPhone apps](https://www.nngroup.com/articles/mobile-tutorials/), participants who read tutorials performed no better than those who skipped them and rated the tasks as harder. The study excluded complex tools.
 
-**Begin where people open it.** The experience starts when people press an icon, open a file or follow a link, and it goes on from there without a break. The work is still in two parts, because onboarding [comes after the launch](https://developer.apple.com/design/human-interface-guidelines/onboarding) and is not a part of it. [Start at the icon](#start-at-the-icon) says what stands in between on each device.
+**Start at the point of entry.** Tapping an icon, opening a file or following a link should lead seamlessly into the product. Design launch and onboarding separately because [onboarding follows launch](https://developer.apple.com/design/human-interface-guidelines/onboarding). See [Start at the icon](#start-at-the-icon) for each device’s launch sequence.
 
-**Keep onboarding apart from the working screen.** It never stands inside the working screen, between the sidebar, the list and the toolbar. [Keep it apart](#keep-it-apart-from-the-working-screen) says what the working screen shows instead.
+**Separate onboarding from the working screen.** Never insert it among the sidebar, list and toolbar. See [Keep it apart](#keep-it-apart-from-the-working-screen) for what to show on the working screen instead.
 
-**Let one thing connect the steps.** What two screens share [makes the change between them smoother](https://carbondesignsystem.com/elements/motion/choreography/). [Compose the scene](#compose-the-scene) shows how.
+**Connect steps with a shared element.** An element visible on both screens [smooths the transition](https://carbondesignsystem.com/elements/motion/choreography/). See [Compose the scene](#compose-the-scene).
 
-**Let people do it, not read about it.** People remember better what they [have done themselves](https://developer.apple.com/design/human-interface-guidelines/onboarding). Let them try the action itself, where nothing can go wrong.
+**Offer hands-on practice.** Users remember [actions they perform](https://developer.apple.com/design/human-interface-guidelines/onboarding) better than instructions they read. Let them try the actual action safely.
 
-**Prefer a tip in its place to a long tour.** Give [tips that fit what people are doing](https://developer.apple.com/design/human-interface-guidelines/onboarding) instead of one flow at the start. If a flow has to come first, keep it short, and do not make people remember much.
+**Prefer contextual tips to lengthy tours.** Offer [tips relevant to the current task](https://developer.apple.com/design/human-interface-guidelines/onboarding). If guidance must come first, keep it short and minimize what users have to remember.
 
-**Say what the product is for.** What an app is there for should be [clear from the start](https://developer.apple.com/design/human-interface-guidelines/design-principles), and onboarding can give people [a high-level view](https://developer.apple.com/design/human-interface-guidelines/launching) of it.
+**Explain the product’s purpose.** Make it [clear from the start](https://developer.apple.com/design/human-interface-guidelines/design-principles). Onboarding can provide [an overview](https://developer.apple.com/design/human-interface-guidelines/launching).
 
-**Give each screen one idea.** If a screen says more than one thing, [consider splitting it](https://developer.apple.com/design/human-interface-guidelines/writing), and think about the order of the screens.
+**Focus each screen on one idea.** If a screen covers several ideas, [consider splitting it](https://developer.apple.com/design/human-interface-guidelines/writing) and review the sequence.
 
-**Ask only for what you need.** Know [why you ask each question](https://design-system.service.gov.uk/patterns/question-pages/) and what you do with the answer. Set [good defaults](https://developer.apple.com/design/human-interface-guidelines/onboarding) and move the rest to later. The look of the product, such as its colors, [does not belong](https://www.nngroup.com/articles/mobile-app-onboarding/) in a first run.
+**Ask only essential questions.** Decide [why each question matters](https://design-system.service.gov.uk/patterns/question-pages/) and how to use the answer. Choose [sensible defaults](https://developer.apple.com/design/human-interface-guidelines/onboarding) and defer remaining decisions. Appearance settings such as colors [do not belong](https://www.nngroup.com/articles/mobile-app-onboarding/) in first launch.
 
-**Make it easy to leave.** A guided flow has to be [easy to skip](https://developer.apple.com/design/human-interface-guidelines/design-principles). It does not come back at the next launch, but people [can find it again](https://developer.apple.com/design/human-interface-guidelines/onboarding) in the help or the settings.
+**Make onboarding optional.** Let users [skip the guide easily](https://developer.apple.com/design/human-interface-guidelines/design-principles). Omit it on the next launch but keep it [available](https://developer.apple.com/design/human-interface-guidelines/onboarding) in help or settings.
 
-**End where people can act.** After the last step, people land [where it is easy to start](https://m1.material.io/growth-communications/onboarding.html).
+**End with an actionable screen.** Take users directly to [a clear starting point](https://m1.material.io/growth-communications/onboarding.html) for their first task.
 
 ## Decide whether you need it
 
@@ -57,7 +57,7 @@ These cases are easy to get wrong:
 
 ## Start at the icon
 
-The press, the opening, the launch and the first scene are one experience for people, and two jobs for you. The launch only has to [feel quick](https://developer.apple.com/design/human-interface-guidelines/launching#Launch-screens). The onboarding begins when it is over. What people press differs from device to device: an icon on the Home Screen, the Dock or Spotlight on a Mac, a file, a notification, a link. [Devices](devices.md#start-with-the-press) lists the ways in. This section says what stands between the press and the first screen.
+Users experience launch and onboarding as one sequence. Design launch to [feel fast](https://developer.apple.com/design/human-interface-guidelines/launching#Launch-screens) and begin onboarding only after it finishes. Entry points include Home Screen icons, the Mac Dock or Spotlight, files, notifications and links. [Devices](devices.md#start-with-the-press) lists entry points by platform. This section covers the transition to the first screen.
 
 | Device | Between the press and the first screen | Your part |
 | --- | --- | --- |
@@ -157,13 +157,13 @@ On later days, the app opens with what people left, which has no place for the s
 
 ## Keep it apart from the working screen
 
-When a graphic stands among the menus and tools of the working screen, people cannot tell what belongs to the introduction and what is a tool. For a first run, this guide covers only the Mac and, on iPhone, on one short task such as connecting. Everywhere else, keep it out of the working screen too, take the form from the guidelines of the platform, and mark your choice [as an assumption](planning.md#best-practices).
+Mixing introductory graphics with menus and tools obscures which elements are interactive. The guidance here covers first launch on Mac and a single short task such as pairing on iPhone. Elsewhere, keep onboarding separate from the working screen, follow platform guidance for its format and mark that choice [as an assumption](planning.md#best-practices).
 
 | People | They see |
 | --- | --- |
 | Open the product for the first time and have to set something up | On a Mac, onboarding alone in the window. On an iPhone, for one short task such as an address and a key, [a form sheet](#a-sheet-or-the-middle) over the app, which itself says only that nothing is connected. This shows that the screen is temporary. For several steps or a camera, a full screen. None of them has a sidebar, tabs, a search or a toolbar of the working screen in it |
 | Come back, and the connection is missing | The working screen in its usual arrangement. If earlier content is there, it stays, with [a quiet label](https://developer.apple.com/design/human-interface-guidelines/alerts) instead of an alert. If there is none, [the state](planning.md#plan-the-states) stands in its place. No welcome and no graphic |
-| Have to sign in again before they can go on | What they need, [directly in the middle](#a-sheet-or-the-middle), without a sheet or a card. The content behind is blurred so strongly that nobody can read it |
+| Have to sign in again before they can go on | What they need, [directly in the middle](#a-sheet-or-the-middle), without a sheet or a card. The content behind is blurred until the text is illegible |
 | Meet another exception they have to solve | A form sheet over the working screen. A sheet is for [one short task](https://developer.apple.com/design/human-interface-guidelines/sheets), and its title [names it](https://developer.apple.com/design/human-interface-guidelines/modality) |
 
 - **Show the mark once.** If the graphic is made from it, the screen has no second logo. People [seldom need to be reminded](https://developer.apple.com/design/human-interface-guidelines/branding) which app they are using.
@@ -207,7 +207,7 @@ The welcome asks people to connect, and around it stand a sidebar, a search and 
 
 ## Compose the scene
 
-A first run has three materials. They come together naturally in one scene, and the whole stays restrained.
+Combine three elements in a single, visually restrained opening scene.
 
 - **The interface:** such as a button, a field or a row.
 - **Graphic elements,** such as repetition, cropping, position.
@@ -217,9 +217,9 @@ For example, a photo is the choice, a line of repeated marks is the slider, or a
 
 ### Choose the picture
 
-Give each picture [one point of focus](https://m1.material.io/growth-communications/onboarding.html). If there are several screens, [connect them](https://m1.material.io/growth-communications/onboarding.html), for example with one thing that appears on all of them, such as the page people will return to or the photo they will send.
+Give each image [one focal point](https://m1.material.io/growth-communications/onboarding.html). [Connect multiple screens](https://m1.material.io/growth-communications/onboarding.html) with a recurring element, such as the page users will return to or the photo they will send.
 
-**Different ideas, not different pictures.** If you offer several scenes to choose from, each has [an idea of its own](planning.md#offer-alternatives).
+**Vary the concept across alternatives.** Each proposed scene should express [a distinct idea](planning.md#offer-alternatives).
 
 ### Choose by situation
 
@@ -232,15 +232,15 @@ Give each picture [one point of focus](https://m1.material.io/growth-communicati
 
 ### Keep it restrained
 
-- **Show only what the idea needs.** [Reduce a picture to the essentials](https://m1.material.io/growth-communications/onboarding.html). If words say it better, use words and go to [the first question](#build-one-step). [Aesthetics](aesthetics.md#proportion) says how to find its size.
-- **Bring in no ground without a reason.** A gray area needs [a job](color.md#choose-a-gray), and being a step is none.
-- **Use color with restraint, but do not remove it.** [Color](color.md#best-practices) says which color has a job and stays.
+- **Keep the visual focused.** [Remove unnecessary details](https://m1.material.io/growth-communications/onboarding.html). If words communicate better, use text and proceed to [the first question](#build-one-step). For sizing, see [Aesthetics](aesthetics.md#proportion).
+- **Give every background a purpose.** A gray area needs [a function](color.md#choose-a-gray) beyond marking an onboarding step.
+- **Use color sparingly.** Retain colors that serve a purpose, as described in [Color](color.md#best-practices).
 - **What goes on moving can be paused.** [Motion](motion.md#several-movements-at-once) says when this is needed.
 - **The button works as soon as it is there.** As much as possible, people do not wait [for an animation](https://developer.apple.com/design/human-interface-guidelines/motion).
 
 ### Carry it from step to step
 
-What appears in two steps [connects them](https://carbondesignsystem.com/elements/motion/choreography/). So it can go to its new place while the words change, and in the last step it can take its place in the product. Keep [the style of pictures, text and buttons](https://m1.material.io/growth-communications/onboarding.html) the same throughout. [From one screen to the next](motion.md#from-one-screen-to-the-next) has the movements.
+A shared element [links two steps](https://carbondesignsystem.com/elements/motion/choreography/). It can move as the text changes and reach its position in the product at the final step. Keep [images, text and buttons](https://m1.material.io/growth-communications/onboarding.html) stylistically consistent. See [From one screen to the next](motion.md#from-one-screen-to-the-next) for transitions.
 
 ### When there is no graphic
 
@@ -307,7 +307,7 @@ The page needs no "Step 2 of 3". It still stands [apart from the working screen]
 
 ## Build one step
 
-[Start with one question to a screen](https://design-system.service.gov.uk/patterns/question-pages/). Several fields may stand together if they belong together. From top to bottom:
+[Start with one question per screen](https://design-system.service.gov.uk/patterns/question-pages/). Group related fields as needed. Arrange the elements in this order from top to bottom.
 
 1. **Back.** Every step has [a way back](https://design-system.service.gov.uk/patterns/question-pages/).
 2. **Title:** the question or [a short statement](https://design-system.service.gov.uk/patterns/question-pages/) of its subject. Use a noun phrase: "Name of the shared space".
@@ -339,13 +339,13 @@ There is one question, and it says who sees the answer. So it can be answered at
 
 ## When a step fails
 
-Show the failure in the step itself, not in an alert. The title says [what has happened](https://design-system.service.gov.uk/components/error-message/), the reason says what helps, and the main button does it. They stand where the title, the reason and the button of the step stood, so people find the answer where they already look.
+Explain failures within the step rather than in an alert. Use the title to [describe what happened](https://design-system.service.gov.uk/components/error-message/), the explanation to suggest a remedy and the main button to apply it. Keep all three in their original positions so users can find the remedy immediately.
 
 To find the main button, ask: **can people still use what they have?**
 
 | What they have, such as a code or a key | Main button | Quiet button |
 | --- | --- | --- |
-| It still works, but nobody answered | Try the same again | Start with a new one |
+| It is still valid, but there was no response | Try the same again | Start with a new one |
 | It is used up or too old | Get a new one | Bring in one that is already there |
 | It could not be read | Bring it in again | Get a new one |
 | An access is off | **Open Settings** | A way that needs no access |
@@ -358,7 +358,7 @@ To find the main button, ask: **can people still use what they have?**
 
 ## When someone else has to help
 
-Sometimes another person has the code, the key or the right to approve. Whoever waits should not have to explain that person's job.
+If someone else holds the code, key or approval authority, spare the person waiting from explaining what the other person must do.
 
 1. **Offer a finished message.** One button opens the system's share sheet. The message says what is needed, when to do it, and each step on the other device in the exact words of its menus.
 2. **Remember that they asked.** When they come back, the first page is the same, but its sentence says what to do with the answer, and the way to bring it in is in sight. Do not say that the message arrived. You only know that it was sent.
@@ -367,7 +367,7 @@ Sometimes another person has the code, the key or the right to approve. Whoever 
 
 ## When two devices take part
 
-Plan both screens as one scene, because people look from one to the other. Show both together for each moment, as in [Connect by scanning a code](cases/scan.md#what-both-screens-show). Check each moment:
+Users shift their attention between devices. Plan the two screens together and show both at each stage, as in [Connect by scanning a code](cases/scan.md#what-both-screens-show). Check the following at each stage.
 
 1. **Only one of them asks at a time.** The other says who has to do what.
 2. **The same thing has the same words.** If the phone waits for a button on the computer, it names the button exactly as it is written there.
@@ -380,7 +380,7 @@ This is only about the design. Have someone who knows security check the method.
 
 ## Hold the frame
 
-Between steps, the question and its answer change, and what connects the steps goes to its new place. The rest [stays where people expect it](https://developer.apple.com/design/human-interface-guidelines/design-principles). In a carousel, too, [the button stays in one place](https://m1.material.io/growth-communications/onboarding.html).
+Between steps, update the question and answer and reposition the shared element. Keep everything else [in predictable places](https://developer.apple.com/design/human-interface-guidelines/design-principles). In a carousel, [keep the button fixed](https://m1.material.io/growth-communications/onboarding.html).
 
 | Part | From step to step | Movement |
 | --- | --- | --- |
@@ -420,7 +420,7 @@ The title, the answer and the button keep their places, so the eye and the thumb
 
 ## Progress, skipping and leaving
 
-- **Show progress only if it helps.** [Test without it first](https://design-system.service.gov.uk/patterns/question-pages/). If people need it, a simple line such as "Step 2 of 4" is enough, and only if the number is reliable. For [a longer setup](https://developer.android.com/design/ui/mobile/guides/patterns/onboarding), [showing it](https://www.nngroup.com/articles/wizards/) is recommended.
+- **Show progress only when useful.** [Test without it first](https://design-system.service.gov.uk/patterns/question-pages/). If needed, use a line such as “Step 2 of 4” only when the count is reliable. For [longer setups](https://developer.android.com/design/ui/mobile/guides/patterns/onboarding), [showing progress](https://www.nngroup.com/articles/wizards/) is recommended.
 - **Skipping is always in sight.** The way past a walkthrough stays [clear and always there](https://developer.android.com/design/ui/mobile/guides/patterns/onboarding). An answer without which nothing can be shown is no walkthrough: [ask for it](#decide-whether-you-need-it).
 - **What people skip waits where it is used,** in an [empty state](https://www.nngroup.com/articles/empty-state-interface-design/) or in the settings.
 - **Leaving keeps every answer.** People can [stop and go on later](https://www.nngroup.com/articles/wizards/) at the same step.
@@ -430,7 +430,7 @@ The title, the answer and the button keep their places, so the eye and the thumb
 
 ## Teach one thing by doing
 
-At best, people [need none of this](https://developer.apple.com/design/human-interface-guidelines/onboarding). If something is [truly new](https://www.nngroup.com/articles/mobile-app-onboarding/):
+Ideally, users [need no instruction](https://developer.apple.com/design/human-interface-guidelines/onboarding). For [genuinely new features](https://www.nngroup.com/articles/mobile-app-onboarding/), follow these steps.
 
 1. Say in [one or two sentences](https://developer.apple.com/design/human-interface-guidelines/offering-help) what to do and what it gives: "Drag a tab down to keep it."
 2. Let people try it [on the real control](https://developer.apple.com/design/human-interface-guidelines/onboarding), where nothing can go wrong. Put the text [close to it](https://developer.apple.com/design/human-interface-guidelines/onboarding).
@@ -460,13 +460,13 @@ The real list teaches the swipe, and what people learn is done at the same momen
 
 ## Ask for an account and access late
 
-**Account.** [Delay sign-in for as long as possible](https://developer.apple.com/design/human-interface-guidelines/managing-accounts). Let people look around first, and ask when they want something that needs it, such as buying. Few things [annoy people more](https://www.nngroup.com/articles/login-walls/) than a wall at the start. If nothing works without an account, say [on that screen](https://developer.apple.com/design/human-interface-guidelines/managing-accounts) what it is for.
+**Account.** [Delay sign-in as long as possible](https://developer.apple.com/design/human-interface-guidelines/managing-accounts). Let users explore first and ask them to sign in when a task such as purchasing requires it. Requiring sign-in immediately is [especially frustrating](https://www.nngroup.com/articles/login-walls/). If the entire product requires an account, explain why [on the sign-in screen](https://developer.apple.com/design/human-interface-guidelines/managing-accounts).
 
 **Access.** Ask [when people use the feature](https://developer.apple.com/design/human-interface-guidelines/privacy), because then they know why.
 
 | Access | The moment |
 | --- | --- |
-| Microphone, camera, photos, location | They [press the thing that needs it](https://www.nngroup.com/articles/permission-requests/) |
+| Microphone, camera, photos, location | They [activate the feature that requires it](https://www.nngroup.com/articles/permission-requests/) |
 | Notifications | They [know the app a little](https://developer.android.com/develop/ui/views/notifications/notification-permission) and have a reason to get them |
 | What the product cannot work without | [In the onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding), with the reason |
 
@@ -474,7 +474,7 @@ If the place does not explain it, one screen before the system's question may. I
 
 ## Fill the first screen
 
-An empty screen [says what to do next](https://developer.apple.com/design/human-interface-guidelines/writing) and has a button for it. It also says [that it is empty](https://www.nngroup.com/articles/empty-state-interface-design/), so that nobody takes it for an error. It can show:
+An empty screen should [explain the next action](https://developer.apple.com/design/human-interface-guidelines/writing) and provide a button for it. [State that the screen is empty](https://www.nngroup.com/articles/empty-state-interface-design/) to avoid confusion with an error. Consider the following options.
 
 - **People's own content,** [brought in](https://developer.apple.com/design/human-interface-guidelines/entering-data) from elsewhere or made from an answer.
 - **One real thing to do.** Put [the first important action](https://m1.material.io/growth-communications/onboarding.html) in front.
