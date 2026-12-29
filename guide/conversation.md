@@ -2,43 +2,43 @@
 
 # Conversation
 
-A conversation has two jobs at once: people read what came, and they write what comes next. Every rule here keeps one from disturbing the other.
+People read incoming messages while drafting replies. Keep each task from interrupting the other.
 
-This chapter is for chats between people, for assistants that answer, and for work that people request and follow in one place. [Layout](layout.md) has the distances, [Controls](controls.md) the buttons and [Writing](writing.md#work-the-product-does-by-itself) the words. Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
+This chapter covers chat, assistants and conversations where people request and track work. See [Layout](layout.md) for spacing, [Controls](controls.md) for buttons and [Writing](writing.md#work-the-product-does-by-itself) for wording. Terms in `code` are tokens or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
 
 ## Best practices
 
-**Let the text be the screen.** Take away the bars, the field and the symbols, and a good conversation still reads like a page. Names, times and buttons under every message turn it into a form.
+**Prioritize the text.** Without bars, input and icons, the conversation should read like a page. Repeating names, times and buttons on every message makes it resemble a form.
 
-**Never take away the line people are reading.** Text arrives by itself here, more than on any other screen. In a study of chatbots, people who were moved to the end of an answer [had to find their place again](https://www.nngroup.com/articles/ai-chatbots-design-guidelines/).
+**Preserve the reading position.** Conversations receive automatic text updates more often than other screens. In a chatbot study, people moved to the end of an answer [had to find their place again](https://www.nngroup.com/articles/ai-chatbots-design-guidelines/).
 
-**Keep one place for the next action.** The field, the question that waits for an answer and the button that stops the work share the bottom of the screen. People learn one place and never search.
+**Keep the next action in one place.** Put the input, pending question and Stop button at the bottom so people know where to look.
 
-**Leave nobody in doubt about what is going on.** At any moment the screen says one of five things: it is your turn, it is working, it needs an answer, it is done, or it ended early, because it failed or was stopped. Progress stands [near the thing it describes](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices).
+**Show the current status.** Always indicate one of five states. The user can write, work is underway, an answer is needed, work is complete, or work ended early due to failure or cancellation. Show progress [beside the relevant item](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices).
 
-**Keep every word people wrote.** A failure, a question that comes in between or a closed window never empties the field.
+**Preserve drafts.** Keep every word through failures, intervening questions and window closures.
 
 ## Decide in this order
 
-1. **Who writes, and how much?** This decides [the signs of each side](#show-who-is-speaking) and whether it is a [reading or a working screen](layout.md#working-or-reading): long answers are for reading, short messages between people are not.
-2. **What is one turn?** Usually a question with everything that answers it: the work, the text, the files, the actions. Name these groups before any distance.
-3. **What can each turn become?** Waiting, working, asking, done, stopped, failed. Give each [a place in the turn](#when-something-goes-wrong).
-4. **What stands at the bottom in each of these states?** [The field](#the-place-to-write) or [a question](#ask-for-an-approval), and which button.
-5. **Where is the reader while it changes?** Decide [the scroll](#new-messages-and-the-scroll) last, with the longest answer you have.
+1. **Identify who writes and how much.** Choose [speaker cues](#show-who-is-speaking) and a [reading or working layout](layout.md#working-or-reading). Use the reading layout for long answers and the working layout for short exchanges between people.
+2. **Define a turn.** Usually it includes a question and everything that answers it, including work, text, files and actions. Name these groups before setting spacing.
+3. **Map the states of a turn.** Assign [a place in the turn](#when-something-goes-wrong) to waiting, working, asking, completion, stopping and failure.
+4. **Specify the bottom area for each state.** Choose [the field](#the-place-to-write) or [a question](#ask-for-an-approval) and its button.
+5. **Account for the reading position during updates.** Use the longest answer to set [scroll behavior](#new-messages-and-the-scroll) last.
 
 ## Show who is speaking
 
-**What every conversation reaches:** the two sides are told apart at a glance, also when a message is long, and long text has the full width. In a study of customer service, people found it easy to follow when [each side had its own color](https://www.nngroup.com/articles/chat-ux/). Here the side and the fill do that job.
+**Distinguish speakers at a glance**, even in long messages. Give long text the full width. In a customer service study, people found conversations easier to follow when [each side had its own color](https://www.nngroup.com/articles/chat-ux/). Use position and fill to distinguish speakers here.
 
-**What a product chooses:** bubbles on one side or on both, and their corner. The table is the default. Bubbles on both sides also work where messages are short, as between two people. If the project chose otherwise, follow it.
+**Choose bubble placement and corner shape by product.** Use the table as the default. Bubbles on both sides also suit short exchanges between two people. Follow existing project decisions when they differ.
 
-| The message | Its look | Why |
+| Message | Presentation | Rationale |
 | --- | --- | --- |
-| By the person who holds the device | A bubble with `fill`, at the trailing side | It is short, and people look for their own question to find the answer |
-| An answer of an assistant, of any length | Bare text from the leading margin, without a bubble | A box around a page of text only adds edges. Lists, tables and pictures need the full width |
-| By the only other person | Bare text, or a bubble if the product chose bubbles on both sides. No name, because the title of the screen has it | There is nobody to mix them up with |
-| By one of several others | Bare text, with a strong `caption` for the name above the first message in a row, and the photo beside it if there is one | The name is said once, until somebody else speaks |
-| By nobody, such as a new day | A `caption` in [step 15](color.md#choose-a-gray), in the middle | It belongs to neither side |
+| The user’s own message | A bubble with `component-message-bubble`, at the trailing side | It is short, and people look for their own question to find the answer |
+| Assistant response of any length | Bare text from the leading margin, without a bubble | A box around a page of text only adds edges. Lists, tables and pictures need the full width |
+| One other participant | Bare text, or a bubble if the product chose bubbles on both sides. No name, because the title of the screen has it | The sender is unambiguous |
+| Multiple participants | Bare text, with a strong `caption` for the name above the first message in a row, and the photo beside it if there is one | The name is said once, until somebody else speaks |
+| System marker, such as a date change | A `caption` in [`pale`](color.md#choose-a-gray), in the middle | It belongs to neither side |
 
 - **Two signs, not five.** The side and the fill are enough. By default, do not add a name to each message, a picture of the assistant, a tail on the bubble or a second color.
 - **An assistant is named once,** where people begin or where it changes, and it is [never taken for a person](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Transparency).
@@ -82,26 +82,26 @@ People do not see single distances. They see turns, so the space between two tur
 - **A table or code wider than the column scrolls sideways inside it.** The page never does.
 - **Blur the picture.** You should be able to count the turns.
 
-**Say the time where it tells something.** A time under each message adds a line to every one, so it has to earn its place. Decide by the job:
+**Show timestamps when they add context.** Each timestamp below a message adds a line. Choose the frequency by task.
 
-1. People wait for the answer of another person, such as a support team, or may need to refer to it later: every message [has its time](https://www.nngroup.com/articles/chat-ux/). It puts the wait into perspective. An answer that comes at once has no such wait.
-2. Otherwise one line in the middle, only where a pause changes the meaning, such as a new day or an hour without a message. The hour is where to start. Look at real conversations and change it.
-3. The exact time of any message is always one step away, in its menu, and with a pointer also on hover.
+1. [Timestamp every message](https://www.nngroup.com/articles/chat-ux/) when people wait for a human reply, such as from support, or may need to refer to it later. Timestamps clarify the wait. Instant replies have no such delay.
+2. Otherwise, center a single line only when a pause changes the context, such as a new day or an hour of silence. Start with one hour and adjust it using real conversations.
+3. Keep each message’s exact time one step away in its menu. Also show it on hover when a pointer is available.
 
-**Say that it was read only once.** Where people rely on it, one `caption` stands below the last message of their own that was read, never below each.
+**Show one read receipt.** Where it matters, place a single `caption` below the sender’s last message that the recipient has read.
 
-**In the list of conversations, a row has [one mark](layout.md#pairs-on-one-line).** If several are true, take the one that costs most to miss: a message that was not sent, then a question that waits for an answer, then what is unread.
+**Use [one indicator](layout.md#pairs-on-one-line) per conversation row.** Prioritize failed sends, then pending questions, then unread messages, in order of impact.
 
 ## While it works
 
-1. **Answer the press at once.** Within [a tenth of a second](https://www.nngroup.com/articles/response-times-3-important-limits/), the message stands in the conversation, the field is empty, and a line appears where the answer will be. None of this waits for the network.
-2. **Say what is happening,** [in words about this task](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Outputs): `Reading 12 files`. One line in `muted`, with [one moving sign](https://developer.apple.com/design/human-interface-guidelines/progress-indicators#Best-practices) that stays in one place. A new step replaces the words and does not add a line.
+1. **Respond immediately to Send.** Within [a tenth of a second](https://www.nngroup.com/articles/response-times-3-important-limits/), display the message, clear the field and add a line for the answer. Do not wait for the network.
+2. **Describe the current step** in [task-specific language](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Outputs), such as `Reading 12 files`. Use one `muted` line with [one animated indicator](https://developer.apple.com/design/human-interface-guidelines/progress-indicators#Best-practices) in a fixed position. Replace the text as steps change.
 3. **After about ten seconds, show how far it is.** Up to there people [keep their attention](https://www.nngroup.com/articles/response-times-3-important-limits/) on it. If the end is unknown, count what is done: `7 files read`. Say something new when it takes [unusually long](https://www.nngroup.com/articles/chat-ux/). If it is stuck, [say what is wrong and what people can do](https://developer.apple.com/design/human-interface-guidelines/progress-indicators#Best-practices). Then the sign goes, because one that stands still [looks like a frozen app](https://developer.apple.com/design/human-interface-guidelines/progress-indicators#Best-practices).
-4. **Let people stop it,** [wherever stopping does no harm](https://developer.apple.com/design/human-interface-guidelines/progress-indicators#Best-practices). If it does, say what is lost.
-5. **Let people leave.** The work [goes on without them](https://developer.apple.com/design/human-interface-guidelines/multitasking#Best-practices), and if it is long or important, a notification tells them when it is done or needs an answer.
-6. **When the text begins, the text is the progress.** The moving sign goes, and the line says what was done. Two signs of life say the same thing twice.
+4. **Allow stopping** [when safe](https://developer.apple.com/design/human-interface-guidelines/progress-indicators#Best-practices). If stopping causes a loss, explain what will be lost.
+5. **Allow people to leave.** [Continue work in the background](https://developer.apple.com/design/human-interface-guidelines/multitasking#Best-practices). For long or important tasks, notify them on completion or when a reply is needed.
+6. **Use incoming text as the progress indicator.** Remove the animation and summarize completed work on that line to avoid duplicate feedback.
 
-**Fold the work into one line.** What was done interests a few people, and only sometimes. So [details wait](https://developer.apple.com/design/human-interface-guidelines/disclosure-controls#Best-practices) behind a line such as `6 steps`, with a small arrow, above the answer.
+**Collapse work into a single line.** Few people need details regularly. Put a small arrow and a summary such as `6 steps` above the answer. [Reveal details on demand](https://developer.apple.com/design/human-interface-guidelines/disclosure-controls#Best-practices).
 
 - **When the first words of the answer appear, the line changes** from what is happening to what was done, such as `6 steps`. It keeps its height, so nothing moves. A list that someone has opened stays open.
 - **Opened, it is a plain list,** with the [marks for the steps of a running job](controls.md#specifications). A step says what was done to what: `Read budget.pdf`, not `Tool call finished`.
@@ -121,7 +121,7 @@ The useful actions stand [near what was generated](https://developer.apple.com/d
 - **Copy answers in its own place:** the symbol becomes a checkmark for a moment. [No other message](controls.md#feedback) is needed.
 - **Let people select a part of the text.** Copying a whole answer to get one address is a detour.
 
-**What people may ask next** can stand below the last answer as [buttons, not as text](https://www.nngroup.com/articles/ai-chatbots-design-guidelines/). Offer at most three, write them as people would say them, and leave them out if they [do not fit or repeat themselves](https://www.nngroup.com/articles/ai-chatbots-design-guidelines/). A press works as it does [before the first message](#before-the-first-message).
+**Offer follow-up questions** below the last answer as [buttons rather than text](https://www.nngroup.com/articles/ai-chatbots-design-guidelines/). Use natural phrasing and offer at most three. Omit [irrelevant or repetitive suggestions](https://www.nngroup.com/articles/ai-chatbots-design-guidelines/). Follow the same interaction as [before the first message](#before-the-first-message).
 
 ### Before the first message
 
@@ -133,7 +133,7 @@ The screen helps people begin. Suggestions stand right above the field, because 
 
 ## The place to write
 
-The field is the one control people always need, so it keeps its place and its look. Only its height and its button change.
+People always need the input field. Keep its position and appearance consistent. Only the height and button change.
 
 - **It says what to write or to whom:** `Message Jun`. The hint [goes with the first letter](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices), so the title of the screen has to say it too, and a screen reader gets a name. This is the one field without [a name above it](controls.md#fields), because the whole screen says what it is for.
 - **It has the ground of [what floats](color.md#choose-a-gray),** because text passes behind it. A see-through fill would mix both. The conversation [fades below it](layout.md#scroll) and never stops at a hard edge.
@@ -204,10 +204,10 @@ Faults follow from the shared place, so take care of each:
 
 ## Ask for an approval
 
-When work cannot go on without a yes, the question takes the place of the field. People answer where they write, and nobody can miss it. [Controls](controls.md#buttons) has the three answers, their order and how to choose the filled one. This is the order of what stands above them:
+If work requires approval, replace the input field with the question so people notice it where they normally reply. See [Controls](controls.md#buttons) for the three options, their order and which to fill. Arrange content above them as follows.
 
 1. **Who asks,** and for what kind of thing: a `caption` in `muted`, with a symbol of one color. `Assistant · Send a form`
-2. **What will happen, and to what.** A `heading`, the largest text on the card. Take the thing people recognize, such as the address, the file or the amount. `Send to booking.example.com`. Not `Permission required`.
+2. **What will happen, and to what.** A `heading`, the largest text on the card. Use a recognizable detail, such as the address, the file or the amount. `Send to booking.example.com`. Not `Permission required`.
 3. **Why, and whether it can be taken back.** A sentence or two in `muted`. `It asks for four seats. You can cancel until Thursday.` Ask at all [only when a mistake would cost something](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Inputs). People who are asked all the time [stop reading](https://www.nngroup.com/articles/confirmation-dialog/).
 4. **Exactly what is sent or done,** [never shortened](controls.md#buttons). If the entries answer two questions, such as what it costs and where it goes, they are [two groups](layout.md#group-with-space). This part scrolls first.
 5. **The answers.** If one of them lasts, it says for what: `Always allow for this site`.
@@ -227,7 +227,7 @@ When work cannot go on without a yes, the question takes the place of the field.
 
 **For a question that is no approval,** such as which of three rooms, the card has the same head. The answers are rows. A row gets a second line only if its name does not say enough to choose. The last row lets people [write something else](controls.md#choosing). For a day, a time or an amount, take the control from [Choosing](controls.md#choosing).
 
-**Good:** the address as the title, one sentence, four entries to check, three answers. **Bad:** `The assistant needs your permission to continue`, with **OK** and **Cancel**. Nobody can tell what the yes is for.
+**Good:** the address as the title, one sentence, four entries to check, three answers. **Bad:** `The assistant needs your permission to continue`, with **OK** and **Cancel**. The approval target is unclear.
 
 <!-- a row -->
 
@@ -249,7 +249,7 @@ The card shows who asks, where it goes, what is sent and how long people can tak
 
 ## When something goes wrong
 
-The failure stands in the turn, where the result would have been, and the rest of the conversation stays as it is. [Errors](writing.md#errors) has the words.
+Show failures where the result would appear in the turn. Preserve the rest of the conversation. See [Errors](writing.md#errors) for wording.
 
 | What happened | Where it stands | What people can do |
 | --- | --- | --- |
@@ -267,13 +267,13 @@ The failure stands in the turn, where the result would have been, and the rest o
 
 ## New messages and the scroll
 
-Take the first row that fits. The table carries out [the two rules in Layout](layout.md#scroll).
+Apply the first matching row. This table implements [the two Layout rules](layout.md#scroll) for conversations.
 
 | Situation | What the conversation does |
 | --- | --- |
 | People send a message | It goes to the end, wherever they were, because they want to see their answer |
 | They are at the end, and an answer grows | It follows until the first line of the answer reaches the top. Then it stands still, and the text goes on below the edge |
-| They are at the end, and a message of somebody else arrives | It comes into sight above the field. If it is taller than the screen, its first line stops at the top |
+| They are at the end, and another participant sends a message | It comes into sight above the field. If it is taller than the screen, its first line stops at the top |
 | They have scrolled away, even a little | Nothing moves, whatever arrives |
 | Something above changes its height, such as a picture that loads or older messages | The line they read stays where it is |
 | A card in place of the field closes | The line they read moves down with the card, in one movement. What takes its place, such as the line that leads back, comes when the card is gone |
@@ -281,7 +281,7 @@ Take the first row that fits. The table carries out [the two rules in Layout](la
 
 - **Their finger wins at once.** The first scroll of a person ends the following. It begins again when they return to the end themselves, or send something.
 - **Offer the way back.** When the end is out of sight, a round button with an arrow floats above the field, in the middle of the column. If something new has come, it says so with a word or a count, not only with a color. A press goes to the first new line, not past it. If nothing is new, it goes to the end.
-- **At the top, the text fades too.** It goes out of focus below the title, [without a line](layout.md#scroll), so that nobody takes the edge for the beginning.
+- **At the top, the text fades too.** It goes out of focus below the title, [without a line](layout.md#scroll), so the edge cannot be mistaken for the start.
 - **The last line never hides behind the field.** The end of the conversation has as much room as the field, the card or the keyboard takes, and follows them.
 
 ## Platform considerations
@@ -301,11 +301,11 @@ Take the first row that fits. The table carries out [the two rules in Layout](la
 | Part | Text | Color |
 | --- | --- | --- |
 | Question and answer | `read` on a reading screen, otherwise `body` | `text` |
-| Bubble | The same | `fill`, corner `sm`. Inside, `inset-field` at the sides and 12 px above and below |
+| Bubble | The same | `component-message-bubble`, corner `sm`. Inside, `inset-field` at the sides and 12 px above and below |
 | The field | See below | `floating` |
 | The line about the work | `label` | `muted` |
 | Name of a speaker | `caption`, strong | `text` |
-| Time, who asks on a card | `caption` | Step 15, `muted` |
+| Time, who asks on a card | `caption` | `pale`, `muted` |
 | Symbols below an answer | Drawn as `symbol`, pressed as `control` | `muted` |
 | Text in the field | `label` | `text`, the hint `muted` |
 | Send | Fully round, `small` inside the field, pressed as `control` | `action`. Off: `fill` and `disabled` |
@@ -314,7 +314,7 @@ Take the first row that fits. The table carries out [the two rules in Layout](la
 
 ## Check
 
-Use a real conversation: one question of a word and one of ten lines, an answer of one line and one of three screens, a table, a file.
+Test a real conversation with a one-word question, a ten-line question, a one-line answer, a three-screen answer, a table and a file.
 
 - Blurred, can you count the turns, and tell the two sides apart?
 - Before the first message, do you know what this can help with, where it can be wrong, and how to begin?

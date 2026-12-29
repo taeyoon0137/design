@@ -2,7 +2,7 @@
 
 [한국어](README.ko.md)
 
-A lightweight design guide for personal projects and open-source libraries. First decide what goes on a screen, why and in which order, and only then how it looks. The guide keeps the familiar behavior of the operating system and shows the order of information with type and space. Feedback from real work keeps improving the guide and its samples.
+A design guide for personal projects and open-source libraries. Define each screen’s purpose, content and order before styling it. Preserve familiar platform behavior and use typography and spacing to express hierarchy. Feedback from projects informs revisions to the guide and examples.
 
 [Read on the web](https://design.taeyoon.xyz) · [Design guide](DESIGN.md) · [Chapters](guide) · [Adoption and updates](docs/adoption.md) · [Releases](https://github.com/taeyoon0137/design/releases) · [Workflow](docs/workflow.md)
 
@@ -24,23 +24,23 @@ A lightweight design guide for personal projects and open-source libraries. Firs
 ## Design principles
 
 - [Follow the clues available to the person](guide/user-perspective.md). Decide what they should be able to tell before acting.
-- Before styling a screen, put the job, the needed facts, the order, the groups, the behavior and the states into words. Try the same facts with a different reason to visit. Change what comes first only when the product can tell the visits apart.
-- The experience starts when someone opens the app, not at the first screen, and lasts until they have left and come back. The parts of the operating system and the shape of the device belong to the design.
-- A web page, a window on a desktop and the stacked screens of a phone differ in structure. First decide what Back and Close do.
+- Before styling, document the task, required facts, order, groups, behavior and states. Test the same facts against another user goal. Reorder them only if the product can distinguish the two goals.
+- Design the full sequence from launch through exit and return. Account for system controls and device shape.
+- Define Back and Close for each navigation structure, including web pages, desktop windows and mobile screen stacks.
 - The platform's own controls and the shared components of the project come first.
 - Every rule links to the document it follows or says that it is a decision of this guide.
-- Things that are used together look like one group. What counts is whether the eye sees a group, not whether there is a box.
-- Spacing comes from relations, not from values. Once you know what two neighbors are to each other, the distance is decided. The distance outside is wider than the one inside.
-- Hierarchy comes first. Titles are strong and carry the main point rather than the name of a category. A title alone does not make a group.
-- Color is chosen for its use and with restraint, which is not none. A color that tells a kind, a state or what can be pressed stays, in a small area and a soft tone. Use at most one dark button for the likely safe next step. Use none when each row has its own.
-- Text styles are chosen by role. Emphasis is rare, line height is a percentage of the text size, and letter spacing stays as the font sets it.
+- Group related controls so their relationship is clear even without a border.
+- Base spacing on the relationship between adjacent elements. Keep gaps between groups wider than gaps within them.
+- Establish hierarchy first. Use bold titles that state the main point. Category names and headings alone cannot establish groups.
+- Use small, subtle areas of color to indicate category, state or available actions. Reserve the dark fill for one likely, safe next step. Omit it when each row has its own action.
+- Choose text styles by role. Use emphasis sparingly, set line height relative to font size and retain the font’s letter spacing.
 - The typefaces are SF Pro and Apple SD Gothic Neo, the system fonts of Apple devices. They are well drawn and neutral, but hard to use on other operating systems. Pretendard only stands in for them there. The font files are not included. The guide links to [the official repository](https://github.com/orioncactus/pretendard).
-- A rounded square is the default, and only a few things are fully round. Corners inside each other look as if they share a center.
-- Filled icons come first, in a paler color, so that the words are read before them. Their size never shows rank.
+- Default to rounded rectangles. Use fully rounded shapes sparingly and align the centers of nested corners visually.
+- Prefer lighter, filled icons so labels remain prominent. Keep icon size independent of rank.
 - Shadows are wide and faint, and only for what floats above other content.
-- A press is answered at once, and motion shows where a thing comes from and where it goes. When one thing replaces another in the same place, it goes out of focus and comes back into focus.
-- Accessibility work such as enlarged text comes at the very end, once everything else on the screen is perfect.
-- Onboarding is separate from the working screens and has no pictures without a meaning. If you offer several designs, each has a different idea.
+- Respond immediately to a press. Show the origin and destination of movement. Blur and refocus content replaced in place.
+- Once the rest of the screen meets the design criteria, complete accessibility work, including enlarged text.
+- Separate onboarding from working screens. Include only informative illustrations. Each alternative design should present a distinct approach.
 
 If this summary differs from the guide, follow [DESIGN.md](DESIGN.md) and the chapters.
 
@@ -75,11 +75,11 @@ If the project already has components, add only `tokens.css` and connect the var
 
 By default, the theme follows the operating system. To switch it in the app, set `data-design-theme="light"` or `data-design-theme="dark"` on the root or on a part of the page. On a part, also declare `background` and `color` on the same element. Text color is inherited as a calculated value, so with the variables alone the color of the previous theme would stay.
 
-There are two sets of grays, and each product uses one without mixing them. The recommended default is faintly blue. Set `data-design-gray="neutral"` on `html` to make the whole screen neutral gray. It cannot be set on a part of the page. Each set runs from `--design-gray-1` to `--design-gray-20`. White, black and six steps chosen from the set are enough for everyday use. White and black have no hue in either set. [Color](guide/color.md#two-palettes-of-gray) explains the distance between the steps and the amount of blue.
+Use one palette per product. Cool gray is the default. For neutral gray, set `data-design-gray="neutral"` on `html`. This setting applies to the entire page. Both themes run from `--design-gray-000` to `--design-gray-100` with pure white and black endpoints. Start with a component token or semantic role. See [Color](guide/color.md#two-palettes-of-gray) for step spacing and tint.
 
 `tokens.css` only declares variables, so it does not affect your existing styles. That is why you add `color-scheme`, which sets the theme of scroll bars and default form controls, yourself, as in the example above. What each variable is for is in the tables for [color](guide/color.md#specifications), [type](guide/typography.md#specifications), [spacing and sizes](guide/layout.md#specifications), [corners, blur and shadows](guide/shape-and-depth.md#specifications) and [motion](guide/motion.md#specifications). How to connect shadcn/ui is in [Adoption and updates](docs/adoption.md#shadcnui).
 
-The variables adapt to the device and its settings. With a mouse or trackpad, text, components and corners are one step smaller. With increased contrast, secondary text and the borders of controls take the color of the body text, and the lines in lists get darker. With reduced motion, movement ends at once. For a switch inside the app, set `data-design-motion="reduce"` on `html`. With reduced transparency, the background blur becomes 0. Make see-through bars that used it opaque in `@media (prefers-reduced-transparency: reduce)`. Safari and Firefox do not support this setting yet.
+The variables adapt to the device and its settings. With a mouse or trackpad, text, components and corners are one step smaller. Increased contrast uses the high-contrast values for secondary text, control edges and list separators. With reduced motion, movement ends at once. For a switch inside the app, set `data-design-motion="reduce"` on `html`. With reduced transparency, the background blur becomes 0. Make see-through bars that used it opaque in `@media (prefers-reduced-transparency: reduce)`. Safari and Firefox do not support this setting yet.
 
 ## References
 

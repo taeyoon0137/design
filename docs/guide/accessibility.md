@@ -1,24 +1,24 @@
 # Accessibility
 
-An accessible screen lets people do the same job by sight, by ear, by keyboard, by touch or by voice, with the settings they rely on.
+An accessible screen supports the same tasks through sight, sound, keyboard, touch and voice, with each person’s preferred settings.
 
-One person enlarges the text, one hears the screen, one works without a mouse. A [plan](planning.md) holds only if it works for them too. Each rule names the document it follows.
+The [plan](planning.md) must account for people who enlarge text, use screen readers or work without a mouse. Each rule cites its source.
 
 ## Best practices
 
-**Follow the settings of the person.** Support [larger text, more contrast and less movement](https://developer.apple.com/design/human-interface-guidelines/accessibility). A gray that shows rank then turns into the text color.
+**Respect user settings.** Support [larger text, increased contrast and reduced motion](https://developer.apple.com/design/human-interface-guidelines/accessibility). With increased contrast, use the higher-contrast text roles for each level of the hierarchy.
 
-**Use the real element.** A `button`, an `input`, a `dialog` or a SwiftUI `Toggle` [already has its meaning and its behavior](https://www.w3.org/TR/using-aria/#rule1). A drawn copy has neither.
+**Use native controls.** A `button`, `input`, `dialog` or SwiftUI `Toggle` [provides semantics and behavior](https://www.w3.org/TR/using-aria/#rule1) that a visual imitation lacks.
 
-**Say it in more than one way.** Never rely on [color alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) or on [sound alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing). Put it into words as well. Where a small colored mark has to do because space is short, give each state a shape of its own as soon as people ask [to tell things apart without color](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitydifferentiatewithoutcolor). On the web, offer that setting in the product.
+**Provide more than one cue.** Reinforce [color](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision) and [sound](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing) with words. If space allows only a small colored mark, give each state a distinct shape when [Differentiate Without Color](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilitydifferentiatewithoutcolor) is enabled. On the web, provide this setting in the product.
 
-**Let the keyboard do every job.** People should reach and use everything [with the keyboard alone](https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech).
+**Support every task by keyboard.** Make every control accessible and operable [using only the keyboard](https://developer.apple.com/design/human-interface-guidelines/accessibility#Speech).
 
-**Leave focus where people put it.** [Moving it without their action](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices) makes them search for it.
+**Preserve focus.** [Unexpected focus changes](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices) force people to locate the active control again.
 
 ## Put every fact into words or structure
 
-For each needed fact of the plan, find what carries it now, and add what the last column says.
+For each required fact in the plan, identify the current cue and add the alternative in the last column.
 
 | The eye gets it from | Add |
 | --- | --- |
@@ -31,7 +31,7 @@ For each needed fact of the plan, find what carries it now, and add what the las
 | Something that appears elsewhere | An [announcement](#say-what-changed) |
 | A sound | [Something to see](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing), and a haptic where the device has one |
 
-> **A budget with a bar.** A bar that turns red is only a long bar in gray. "$40 over" says it to everyone.
+> **Budget bar.** The red warning disappears in grayscale, leaving only the bar’s length. Include “$40 over” so everyone can identify the overrun.
 
 Films have [captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded.html), and recordings have [a transcript](https://developer.apple.com/design/human-interface-guidelines/accessibility#Hearing). If one starts by itself, people can [stop it right there](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive).
 
@@ -40,8 +40,8 @@ Films have [captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prere
 ## Work without a pointer
 
 1. **Put away the mouse and do each job of the plan.** On a Mac, turn on [Full Keyboard Access](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices).
-2. **Follow the order.** Focus goes [in an order that keeps the meaning](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html). If it jumps, change the order in the code, [not with a positive `tabindex`](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/). An open sheet [keeps focus inside](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/), and nobody can use what lies under it. Where a [blur hides the content](shape-and-depth.md#blur) without a sheet, hide it from keyboard and screen reader as well. On the web, [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert) does this for content that should be hidden.
-3. **Look for the sign.** Focus is [always visible](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/), and [no bar hides it completely](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html). In an Apple app, use [the effect the system draws](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices): a ring for a field, a highlight for a row. The [states](controls.md#states) say how it looks on the web.
+2. **Check focus order.** Preserve [the logical reading order](https://www.w3.org/WAI/WCAG22/Understanding/focus-order.html). Fix jumps in source order [without positive `tabindex` values](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/). [Keep focus inside an open sheet](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/) and block interaction with content beneath it. If [blur hides content](shape-and-depth.md#blur) without a sheet, exclude that content from keyboard and screen reader access too. On the web, use [`inert`](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inert).
+3. **Check the focus indicator.** Focus must [remain visible](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/) and [never disappear entirely behind a bar](https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html). In Apple apps, use [system effects](https://developer.apple.com/design/human-interface-guidelines/focus-and-selection#Best-practices) such as a ring around a field or a highlighted row. See [states](controls.md#states) for the web.
 4. **Count the presses.** Tab moves between controls, arrow keys move [inside one](https://www.w3.org/WAI/ARIA/apg/practices/keyboard-interface/), such as a menu, a set of tabs or radio buttons. On the web, offer [a way past what repeats](https://www.w3.org/WAI/WCAG22/Understanding/bypass-blocks.html).
 5. **Try what needs a hover, a hold, a drag or a swipe.** Each needs [a second way](https://developer.apple.com/design/human-interface-guidelines/accessibility#Mobility): a button, a menu or a key. What a hover shows [also shows on focus](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html). For a drag, WCAG also [asks for a way with single presses](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html), such as **Move up**.
 6. **Leave the keys of the system alone.** Do not [give a standard shortcut another meaning](https://developer.apple.com/design/human-interface-guidelines/keyboards#Best-practices). A shortcut of a single letter works only while its part has focus, or people can turn it off or change it. Otherwise speech input [can trigger it](https://www.w3.org/WAI/WCAG22/Understanding/character-key-shortcuts.html).
@@ -60,23 +60,23 @@ Films have [captions](https://www.w3.org/WAI/WCAG22/Understanding/captions-prere
 
 ## Name what people hear
 
-A screen reader says a name, a role and a state: ["Mute, button, pressed"](https://www.w3.org/WAI/ARIA/apg/patterns/button/). You write only the name.
+A screen reader announces the name, role and state, as in [“Mute, button, pressed”](https://www.w3.org/WAI/ARIA/apg/patterns/button/). Supply only the name.
 
 - **[Name what it does](https://www.w3.org/WAI/tutorials/images/functional/), not what it looks like.** "Delete the message to Jun", not "bin".
-- **[Give each its own name](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/).** In a list, "More" six times is a riddle. "More for Budget 2027" is an answer. Put the words that tell it apart first. If the button shows words of its own, begin with those instead.
-- **[Leave the role out](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/).** "Mute button" is read as "Mute button, button".
+- **[Give each control a distinct name](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/).** Six buttons named “More” are hard to distinguish. Specify the item, as in “More for Budget 2027”. Start with the distinguishing words unless the button has a visible label. In that case, start with the label.
+- **[Omit the role](https://www.w3.org/WAI/ARIA/apg/practices/names-and-descriptions/).** A screen reader announces “Mute button” as “Mute button, button”.
 - **Begin with the words people see.** Someone who says "press Send" [needs that word](https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html) in the name.
 - **Change the name or the state, never both.** A button **Mute** that is on stays "Mute". A button that turns from **Mute** to **Unmute** has no on and off. W3C [asks for this](https://www.w3.org/WAI/ARIA/apg/patterns/button/).
-- **[Group what belongs together](https://developer.apple.com/design/human-interface-guidelines/voiceover#Navigation).** A picture is read with its caption, not after all the other pictures.
+- **[Group related content](https://developer.apple.com/design/human-interface-guidelines/voiceover#Navigation).** Read each picture with its caption before moving to the next picture.
 - **[Hide what only decorates](https://developer.apple.com/design/human-interface-guidelines/voiceover#Descriptions).** A symbol [beside its word](https://www.w3.org/WAI/tutorials/images/decorative/) says nothing new. A symbol alone needs a name.
 - **[Describe a picture](https://developer.apple.com/design/human-interface-guidelines/voiceover#Descriptions) only by what it adds** to the words around it.
 - **[Set the language of the page](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html),** so that it is pronounced correctly, and translate every name.
 
-**[Titles lead people through the screen](https://developer.apple.com/design/human-interface-guidelines/voiceover#Navigation).** They can jump from one to the next, so the screen has a title of its own and each part an accurate one. On the web, [do not skip a level](https://www.w3.org/WAI/tutorials/page-structure/headings/). If the plan takes a [visible title away](hierarchy.md#let-each-title-do-a-job), keep it as the name of the group.
+**[Use headings for navigation](https://developer.apple.com/design/human-interface-guidelines/voiceover#Navigation).** Give the screen its own title and each section a descriptive heading so people can jump between sections. On the web, [keep heading levels consecutive](https://www.w3.org/WAI/tutorials/page-structure/headings/). If the plan [omits a visible heading](hierarchy.md#let-each-title-do-a-job), keep it as the group’s accessible name.
 
 ## Say what changed
 
-What people see is a [notice](controls.md#feedback) or the thing itself. What they hear is an announcement. [Report every visible change](https://developer.apple.com/design/human-interface-guidelines/voiceover#Navigation) that people did not make at the place of focus.
+Show changes in a [notice](controls.md#feedback) or directly in the content. [Announce all visible changes](https://developer.apple.com/design/human-interface-guidelines/voiceover#Navigation) except those made by the user at the current focus.
 
 | What changed | On the web | On Apple platforms |
 | --- | --- | --- |
@@ -87,9 +87,9 @@ What people see is a [notice](controls.md#feedback) or the thing itself. What th
 | [A chat](conversation.md#platform-considerations) or a log | [`role="log"`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Roles/log_role). If the conversation is the `main` element, `aria-live="polite"` instead, so that it stays the main part of the page | An announcement |
 
 - **[Interrupt only for what is urgent](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** Everything else waits until the screen reader is silent.
-- **The place for an announcement [exists before its text](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** Many screen readers pass over one that arrives together with its text.
+- **Create the announcement region [before adding text](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Guides/Live_regions).** Many screen readers skip text inserted with its container.
 - **Give people time.** [Prefer a notice that people close themselves](https://developer.apple.com/design/human-interface-guidelines/accessibility#Cognitive) to one that disappears. One that needs an answer always stays. In an Apple app, ask whether [VoiceOver is on](https://developer.apple.com/documentation/swiftui/environmentvalues/accessibilityvoiceoverenabled). If it is, every notice stays, bars do not hide while people scroll, and a step that needs the camera also works with buttons. A website cannot ask, so design it as if the answer were yes.
-- **Sum up what changes quickly.** If a count goes up several times in a few seconds, announce only the newest value, some seconds apart. Otherwise it talks over everything else.
+- **Summarize rapid changes.** If a count rises several times in a few seconds, announce only the latest value every few seconds to keep other announcements audible.
 
 ## Let people change the look
 
@@ -97,14 +97,14 @@ What people see is a [notice](controls.md#feedback) or the thing itself. What th
 | --- | --- |
 | **Larger text** | Text grows to [200%, and nothing is lost](https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html), in an app [at least that much](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision). [Cut off as little as possible, stack what stood side by side, and let symbols with a meaning grow too](https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type) |
 | **Zoom, or a narrow window** | At 320 CSS px, people [scroll in one direction only](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html). A table, a map or a time axis may scroll sideways inside its own area |
-| **More contrast** | Text and signs [stand out more](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision). In the web files, `muted` and `control` turn into `text`, and so does step 15 in the text of the finished parts. For step 15 in text of your own, [write that line yourself](web-files.md#the-grays). Buttons, groups and fields get an edge of 1 px in `control`, which looks like `text` here |
+| **More contrast** | Text and signs [stand out more](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision). Use [roles](web-files.md#the-grays) for text, symbols and edges. Buttons, fields and groups get a 1 px edge in `control` |
 | **Colors of their own**, forced colors on Windows | [Shadows and the page's own colors disappear](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/forced-colors). What is chosen, on or a field still shows by an edge, a checkmark or a word |
 | **Less transparency** | [See-through layers](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-transparency) turn solid. In the web files, these are the bars and the edge of a [column that stays](layout.md#scroll) |
 | **Less movement** | See [Motion](motion.md#reduced-motion) |
 
-**Test [the largest accessibility size](https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type).** There, people should still read as much of the useful text as at the largest normal size.
+**Test [the largest accessibility size](https://developer.apple.com/design/human-interface-guidelines/typography#Supporting-Dynamic-Type).** It should expose as much useful text as the largest standard size.
 
-**[Color](color.md#contrast) has the numbers for contrast.** Check them [in light and in dark mode](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision).
+**See [Color](color.md#contrast) for contrast thresholds.** Check [both light and dark modes](https://developer.apple.com/design/human-interface-guidelines/accessibility#Vision).
 
 <!-- figure: accessibility-large-text | Two rows of a settings list at normal size and at 200%. Left: names and values are cut off side by side. Right: each value stands below its name and the rows are taller. Shows stacking instead of shortening -->
 
@@ -137,7 +137,7 @@ What people see is a [notice](controls.md#feedback) or the thing itself. What th
 
 ## Specifications
 
-[WCAG 2.2](https://www.w3.org/TR/WCAG22/), level AA, is what this guide checks against. Its numbers are requirements. Those for Apple platforms are [advice](https://developer.apple.com/design/human-interface-guidelines/accessibility). Each number stands in the chapter that owns it:
+Use [WCAG 2.2](https://www.w3.org/TR/WCAG22/) level AA as the baseline. Its thresholds are mandatory. Apple’s platform values are [recommendations](https://developer.apple.com/design/human-interface-guidelines/accessibility). The following chapters list the values.
 
 | What | Comes from | Number in |
 | --- | --- | --- |
@@ -148,17 +148,17 @@ What people see is a [notice](controls.md#feedback) or the thing itself. What th
 
 ## Check
 
-Do these. A picture cannot answer them.
+Test these interactions directly. A screenshot cannot verify them.
 
 - Can you finish every job with the keyboard alone, and see the focus at every step?
 - With your eyes closed and a screen reader on, do you know where you are, what each stop does and whether it worked? Is what a blur hides on purpose silent, too?
-- In a gray picture, is every state and every error still there?
+- Can you identify every state and error in grayscale?
 - With the largest text on the smallest screen, is every needed fact still complete?
 - With more contrast and with less movement, is nothing lost?
-- After closing and deleting, is focus where people go on?
+- After closing or deleting an item, does focus move to the next task?
 - Does everything that needs a drag, a swipe or a hover have a second way?
 
-On the web, `check.mjs` from the web files finds missing names, weak contrast, small targets and sideways scrolling, but not a name that makes no sense.
+On the web, `check.mjs` detects missing names, weak contrast, small targets and horizontal scrolling. Review the meaning of each name manually.
 
 ## Related
 

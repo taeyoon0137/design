@@ -2,15 +2,15 @@
 
 # Case: Connect by scanning a code
 
-A model for a first run in which each thing turns into the next one, from the icon to the first real screen, on two devices at once.
+During first launch, two devices show linked transitions from the app icon to the first working screen. Each step develops from the preceding one.
 
-A notes app on a phone has to be connected once to the computer that keeps the notes. People point the phone at the computer, and the person at the computer allows the connection. Nobody types or compares anything.
+A phone connects once to the computer that stores its notes. The phone scans the computer screen, and the person at the computer approves access. Neither person needs to type or compare codes.
 
-Why it works is our reading of it, not a finding. Where a document says the same, it is linked.
+These interpretations are distinct from research findings. Links identify supporting sources.
 
 ## What both screens show
 
-At each moment, people have one thing to do, on one of the two devices.
+Each step requires just one action on one device.
 
 <!-- a row -->
 
@@ -106,7 +106,7 @@ At each moment, people have one thing to do, on one of the two devices.
 
 <!-- end of the row -->
 
-The pictures leave out a few words that the model also shows:
+The interface includes these additional prompts, omitted from the figures.
 
 - **Until the code is found,** the computer also says whose new device it is for and how much time is left. A low card on the phone says `Hold the code inside the frame.` The card then stays, and only its words change.
 - **While the phone looks for the computer,** a spinner stands before the words. The computer says `Checking the device`. Its buttons are gone, but their room stays.
@@ -116,11 +116,11 @@ The pictures leave out a few words that the model also shows:
 
 ## Why it works
 
-- **Each thing is made of the last one.** The symbol becomes the frame, the code becomes the number, and the number becomes the news. A movement between two things [says that they are related](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf), and here they are. That is [motion with a purpose](https://developer.apple.com/design/human-interface-guidelines/motion).
-- **The graphic is the tool.** The frame says where to aim, that the code was found and that the number was read. Then it leaves. No illustration stands beside the interface, so nobody has to ask [what is a picture and what is a tool](../onboarding.md#keep-it-apart-from-the-working-screen).
-- **One thing changes at a time.** While the columns travel, nothing else asks to be read, and the ground is plain. Many animations at once [overwhelm people](https://www.nngroup.com/articles/animation-purpose-ux/).
-- **People do it instead of reading about it.** All [onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding) should teach through interactivity and be brief.
-- **The device compares, a person allows.** The one question goes to the person who gives access.
+- **Transitions link related steps.** The symbol becomes the frame, the code becomes digits and the digits become a status message. These transitions [show how the steps relate](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) and give [motion a purpose](https://developer.apple.com/design/human-interface-guidelines/motion).
+- **The frame guides the scan.** It shows where to aim, confirms code detection and digit recognition, then disappears. Omitting a separate illustration prevents [confusion between graphics and controls](../onboarding.md#keep-it-apart-from-the-working-screen).
+- **Only one element changes at a time.** The background stays plain and no new text requires attention while columns move. Simultaneous animations can [overwhelm users](https://www.nngroup.com/articles/animation-purpose-ux/).
+- **Users learn by doing.** Keep [onboarding](https://developer.apple.com/design/human-interface-guidelines/onboarding) brief and interactive.
+- **The device compares codes. A person approves access.** Only the person granting access sees the approval question.
 
 ## How it is built
 
@@ -147,9 +147,9 @@ These are the places where it is easy to go wrong. For your own times, start wit
 ### The two devices and the pace
 
 - **Each device waits for the message of the other,** not for a time. The computer then shows its digits a moment later, about 0.8 s in the model, when the phone has cleared the place.
-- **Show a success only when there is one.** The camera finds the whole number at once. Its digits then blur and get sharp one after another, so that people can see it.
-- **What flies is quick. What is to be read stays.** This scene goes on by itself, so a short line stands until people have read it, even if the answer comes sooner. In the model that is about a second for the news alone and two for the last lines. Nothing waits where people can press.
-- **An answer that takes the place of another button** works only after a short moment, about 0.7 s in the model, for touch, keys and screen readers alike. The second tap of a quick finger was meant for the old button.
+- **Confirm success only after detection.** The camera reads the entire number at once. Each digit then blurs and sharpens in sequence to make detection visible.
+- **Keep movement brief and text visible long enough to read.** The scene advances automatically, so retain each message even if a response arrives early. The example allows about a second for the status alone and two for the final lines. Never delay available actions.
+- **Delay activation when an answer replaces a button.** A rapid second tap may target the previous button. This example applies the same delay of about 0.7 s to touch, keyboard and screen reader input.
 
 ## When it does not work
 
@@ -169,11 +169,11 @@ These are the places where it is easy to go wrong. For your own times, start wit
 - **The safety of the connection.** This case is only about the design. Have someone who knows security check whether a short number and a camera are enough.
 - **Reduced motion.** The first page is simply there, the digits appear in the sheet [without traveling](../motion.md#reduced-motion), and the news fades in as a whole.
 - **Voice output.** The movement is [never the only sign](https://developer.apple.com/design/human-interface-guidelines/motion). That the code was found, the digits, the news and the end are also words, and the digits are read one by one.
-- **Real devices.** Try it with a trembling hand, a tilted screen, little light, and a phone on its side, where the sheet stands beside the picture.
+- **Test on real devices.** Check shaky hands, tilted screens, low light and landscape mode with the sheet beside the camera view.
 
 ## Take from it
 
-In a flow with a camera, a code and a second device, take the whole order of moments. In any other, take the idea, not the squares and the corners. There they mean nothing, and [a graphic without a meaning](../onboarding.md#when-there-is-no-graphic) does not belong in a first run. These questions help to find your own, again our reading:
+Reuse the full sequence for a camera, code and second device. For other tasks, adapt the principle. Squares and corners have no meaning outside this task, and [graphics without purpose](../onboarding.md#when-there-is-no-graphic) do not belong in onboarding. The following questions reflect our interpretation and can help identify a relevant graphic.
 
 - Which part of the task already has a shape, such as a frame, a code, a page or an edge?
 - Can that shape be there at the first moment, do a job in each step and leave when its work is over?

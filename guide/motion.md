@@ -2,39 +2,39 @@
 
 # Motion
 
-Motion shows that a press arrived, what it changed and where things went.
+Motion confirms input, shows what changed and helps people track elements.
 
-It [conveys status, gives feedback and instructs](https://developer.apple.com/design/human-interface-guidelines/motion). It matters because people [can miss a change that happens at once](https://www.nngroup.com/articles/animation-purpose-ux/), above all one away from the place where they look. Done wrong, it is worse than none: a movement that makes no sense [leaves people disoriented](https://developer.apple.com/design/human-interface-guidelines/motion), and one they have to wait for holds them up.
+Motion [conveys status, provides feedback and guides action](https://developer.apple.com/design/human-interface-guidelines/motion). People [can miss instant changes](https://www.nngroup.com/articles/animation-purpose-ux/), especially outside their focus. Unclear movement [can disorient them](https://developer.apple.com/design/human-interface-guidelines/motion), and animations that block input delay the task.
 
-Small interactions matter very much here.
+Pay particular attention to small interactions.
 
-The names in `code` are values from the [table](#specifications) or functions of `moves.js`, one of the web files.
+Terms in `code` refer to [table](#specifications) values or functions in the web file `moves.js`.
 
 ## Best practices
 
-**Use the movement of the system first.** If the system already has a movement or a transition for a change, use it and build none beside it. [Let the system move it](#let-the-system-move-it) says why and what to do when it is missing. The values and tables of this chapter are for parts that you build yourself.
+**Prefer system motion.** Use the built-in animation or transition whenever available, without adding another. See [Let the system move it](#let-the-system-move-it) for the rationale and alternatives. This chapter’s tables and values apply to custom components.
 
-**Give every movement a purpose.** [Never add motion for its own sake](https://developer.apple.com/design/human-interface-guidelines/motion). It may answer a press, show a change of state, show where something is, or hint at a gesture. These are [the uses](https://www.nngroup.com/articles/animation-purpose-ux/) that help people. If it does none of them, leave it out. [Decide whether to move it](#decide-whether-to-move-it) helps you judge.
+**Give every movement a purpose.** [Omit decorative motion](https://developer.apple.com/design/human-interface-guidelines/motion). Keep motion only for [useful feedback or guidance](https://www.nngroup.com/articles/animation-purpose-ux/), such as confirming a press, showing a state change or location, or suggesting a gesture. See [Decide whether to move it](#decide-whether-to-move-it).
 
-**Answer within 100 ms.** Up to about 0.1 second, a reaction [feels immediate](https://www.nngroup.com/articles/response-times-3-important-limits/). In an experiment, buttons that lit up after 150 ms [were rated worse](https://eprints.gla.ac.uk/104653) than after 100 ms. It used small lights, not app screens. Give every custom button [a pressed state](https://developer.apple.com/design/human-interface-guidelines/buttons), because without one it can feel as if it did not respond. [Every tap and press](https://developer.apple.com/videos/play/wwdc2018/803/) gets an instant response. [Answer the press](#answer-the-press) says how.
+**Respond within 100 ms.** Feedback within about 0.1 second [feels immediate](https://www.nngroup.com/articles/response-times-3-important-limits/). In an experiment with small lights on buttons, a 150 ms delay [rated worse](https://eprints.gla.ac.uk/104653) than a 100 ms delay. The study did not test app screens. Give every custom button [a pressed state](https://developer.apple.com/design/human-interface-guidelines/buttons) so it feels responsive. Confirm [every tap and press](https://developer.apple.com/videos/play/wwdc2018/803/) immediately as described in [Answer the press](#answer-the-press).
 
-**Move what stays the same. Replace what does not.** When something that is already on the screen gets a new place, [animate it there](https://developer.apple.com/design/human-interface-guidelines/live-activities) instead of removing it and showing it again. People [followed marks in a chart more easily](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) when they moved for 1.25 s than when they jumped. Shorter movements on app screens were not tested. Where the content is different, the web files replace the old through a [blur](#several-movements-at-once).
+**Animate repositioning and replace changed content.** [Move existing elements to their new positions](https://developer.apple.com/design/human-interface-guidelines/live-activities) without removing and redrawing them. Participants [tracked chart marks more easily](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) when marks moved over 1.25 s than when they jumped. The study did not test shorter movements in apps. The web files use [blur](#several-movements-at-once) to replace content.
 
-**Keep one story of where things are.** What comes from one side [leaves by the same side](https://developer.apple.com/videos/play/wwdc2018/803/). What a button opens can grow out of that button, which [shows how the two are connected](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md). If people pull a view down from the top, they [do not expect to push it away sideways](https://developer.apple.com/design/human-interface-guidelines/motion). The way out is [usually shorter](https://www.nngroup.com/articles/animation-duration/) than the way in.
+**Keep spatial relationships consistent.** An element should [exit on the side it entered](https://developer.apple.com/videos/play/wwdc2018/803/). Expanding a view from its button [shows their connection](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md). People who pull a view down from the top [don’t expect to dismiss it sideways](https://developer.apple.com/design/human-interface-guidelines/motion). Exits are [usually shorter](https://www.nngroup.com/articles/animation-duration/) than entrances.
 
-**Make frequent things smaller.** For what people do often, [generally avoid extra motion](https://developer.apple.com/design/human-interface-guidelines/motion). The more often people see an animation, [the shorter and the more subtle](https://www.nngroup.com/articles/animation-duration/) it should be.
+**Limit motion on frequent actions.** [Avoid extra animation](https://developer.apple.com/design/human-interface-guidelines/motion) on repeated tasks. The more often it appears, [the shorter and subtler](https://www.nngroup.com/articles/animation-duration/) it should be.
 
-**Do not make people wait for it.** As much as possible, let people act [before an animation is over](https://developer.apple.com/design/human-interface-guidelines/motion). A new press [turns the movement around](https://developer.apple.com/videos/play/wwdc2018/803/) from where it is.
+**Keep controls responsive.** Allow input [during animation](https://developer.apple.com/design/human-interface-guidelines/motion) whenever possible. A new press [reverses the motion](https://developer.apple.com/videos/play/wwdc2018/803/) from its current position.
 
-**Protect an answer that appears under a finger.** If yes, pay or delete takes the place of another button or appears by itself, a press meant for what was there before could trigger it. Put it somewhere else. If you cannot, let it take a press only when a double tap would be over, after about 0.7 s, for touch, keys and screen readers alike. A button that only goes on never waits.
+**Prevent accidental confirmation.** A new Yes, Pay or Delete button can receive a press intended for the previous control, whether it replaces a button or appears automatically. Move it elsewhere. If that’s impossible, wait about 0.7 s for a double tap to finish before accepting touch, keyboard or screen reader input. Never delay a button that only advances.
 
-**Never let motion be the only sign.** Not everyone can see it or wants it, so [say the important things in another way too](https://developer.apple.com/design/human-interface-guidelines/motion). Some changes can also be [felt](#let-people-feel-it).
+**Pair motion with another cue.** People may miss or disable motion. [Provide another way to convey important changes](https://developer.apple.com/design/human-interface-guidelines/motion), such as [haptic feedback](#let-people-feel-it) when applicable.
 
-**Give the same meaning the same movement.** One kind of change [moves alike everywhere](https://carbondesignsystem.com/elements/motion/choreography/), so people have to learn it only once.
+**Use consistent motion for the same change.** [Repeat the same pattern throughout](https://carbondesignsystem.com/elements/motion/choreography/) so people need to learn it only once.
 
 ## Decide whether to move it
 
-Begin with no movement, and add one only where something is missing. Look at the finished screen without it, then answer these questions. Keep the movement only if every answer is yes.
+Review the finished screen without motion. Add motion only to address a gap, and keep it only if every answer below is yes.
 
 1. **Do people miss something without it?** Say in one sentence what: that the press arrived, what changed, where it went or what they can do. "It looks smoother" and "the browser can do it" are no reasons. [Excessive motion distracts](https://developer.apple.com/design/human-interface-guidelines/motion).
 2. **Do they need it at this moment?** Someone who opens a page wants to read it. If its title already says where they are, a title that flies there from the list tells them nothing new.
@@ -54,7 +54,7 @@ Ask the same about movements that are already there, all of them together, becau
 
 ## Let the system move it
 
-Switching tabs, opening a screen, raising a sheet, opening a menu, turning a switch: the system has a movement for each of these. A copy can look the same in a recording and still be worse, for four reasons.
+The system animates tab changes, screen navigation, sheets, menus and switches. Even if a custom animation looks identical in a recording, it can fall short for four reasons.
 
 - **People already know it.** The system's components make an app [familiar and consistent](https://developer.apple.com/design/human-interface-guidelines/motion) with the others on the device. People do not have to learn what a movement means a second time. In a copy, a small difference is enough to make a known thing feel strange.
 - **It handles what a recording does not show.** People can [catch it, slow it down and turn it around](https://developer.apple.com/documentation/uikit/enhancing-your-app-with-fluid-transitions). It adjusts to [accessibility settings and to how people point](https://developer.apple.com/design/human-interface-guidelines/motion). A copy has only the cases that its author thought of.
@@ -174,11 +174,11 @@ The links show what each builds on.
 
 ## Answer the press
 
-Everything that people can press gives way under the finger, stays down as long as the finger is on it, and comes back up when the finger leaves. This holds for buttons, and just as much for rows, cards, pictures, symbols and words with an action.
+Every interactive element should appear to depress on contact, stay pressed during contact and return on release. This applies to buttons, rows, cards, pictures, icons and actionable text.
 
 ### What a press imitates
 
-A real key moves when you push it. You feel and see that it went down, and you know that it is down until you let go. Glass does none of this. The screen has to show what the finger cannot feel. People bring [their knowledge of the real world](https://developer.apple.com/design/human-interface-guidelines/design-principles) to every screen, and movements can build [on that shared intuition](https://developer.apple.com/videos/play/wwdc2018/803/). So do not think of an effect that plays after a tap. Think of a surface that is pushed, and ask what it would do:
+A physical key provides visual and tactile feedback until release. Glass lacks that tactile cue, so the screen must supply it visually. Motion can use [familiar physical behavior](https://developer.apple.com/design/human-interface-guidelines/design-principles) to [match people’s expectations](https://developer.apple.com/videos/play/wwdc2018/803/). Model a surface under pressure throughout contact, instead of playing an effect after a tap.
 
 | In the hand | On the screen | What breaks if you leave it out |
 | --- | --- | --- |
@@ -199,7 +199,7 @@ A real key moves when you push it. You feel and see that it went down, and you k
 
 ### How far it goes in
 
-**The size decides, not the kind of control.** One percentage for everything looks wrong at both ends. A small symbol would hardly move, and a button as wide as the screen would lurch at its edges. One distance for everything is wrong, too: the same 3 px is a lot for a symbol and nothing for a card. What looks alike lies between the two. The edge of a larger thing moves further, but less far for its size.
+**Scale feedback to the control’s size, regardless of type.** A fixed percentage barely moves small icons but shifts the edges of full-width buttons too far. A fixed 3 px moves an icon too far and a card too little. For larger controls, increase edge travel while reducing it as a proportion of the control’s size.
 
 So let the way of each edge grow with the square root of the longer side:
 
@@ -217,7 +217,7 @@ Read the size while the control is on the screen, so that longer words, enlarged
 
 ### Choose the sign
 
-The surface can show it in three ways: its size, a dimmer and its opacity. Choose by what the control is made of, because each needs something to work on.
+Choose among size, a dimmer and opacity based on which part of the control can show the change.
 
 | The control | Its answer | Why |
 | --- | --- | --- |
@@ -226,7 +226,7 @@ The surface can show it in three ways: its size, a dimmer and its opacity. Choos
 | Is a row in a list | Its fill changes and may draw in a little, as in the web files. The words stay where they are | It is a part of a larger surface, which does not move |
 | Is dragged, such as a slider or a sheet | It follows the finger | That is already the answer |
 
-- **Never rely on opacity where the ground looks like the control.** A light button on white lets white through and stays the same. In a test app on iOS 27, SwiftUI's `.plain` style changed a light gray button by 4 of 255 steps, which nobody sees. On a dark button the same style was clear.
+- **Avoid opacity-only feedback on similar backgrounds.** White showing through a pale button barely changes its appearance. In an iOS 27 test app, SwiftUI’s `.plain` style changed a light gray button by just 4 of 255 steps. The change was barely visible on that button but clear on a dark one.
 - **Ask for the color the control has now.** A button that is black in the light appearance is often white in the dark one. Its dimmer has to turn around with it. A light dimmer on a button that has become white is not there at all.
 - **Let the color say it, and the size support it.** People who asked for [less motion](#reduced-motion) get only the color.
 - **Keep it apart from the other states.** Pressed is stronger than hover and ends with the finger. Chosen stays. The words [stay readable](color.md#contrast).
@@ -275,13 +275,13 @@ The same gray button gets smaller and its fill stands out more, so the press is 
 
 ### Keep a quick tap visible
 
-The color goes down at once, without a fade. A fade would use up the time in which it has to be seen. The size follows with the spring `press`, and on release both come back.
+Change color immediately. A fade can consume the entire visible interval. Animate size with the `press` spring and restore both on release.
 
 A list that scrolls [waits before it passes a touch on](https://developer.apple.com/documentation/uikit/uiscrollview/delayscontenttouches), to learn whether people want to scroll. A quick tap is then over in the moment it arrives. In the test app, its answer was gone after 0.05 s, and almost nothing of it was seen. So a surface that went down stays down for at least about 0.1 s. The action does not wait for it. When people begin to scroll, the surface comes up and nothing acts. In the test app, the style below did all of this: it stayed down for two seconds without a change, came up when the finger slid off, and went down again when it returned.
 
 ### Where to get it
 
-1. **A control of the system.** It has [its states built in](https://developer.apple.com/design/human-interface-guidelines/buttons#Style). Add nothing.
+1. **System controls.** Use their [built-in states](https://developer.apple.com/design/human-interface-guidelines/buttons#Style) without additions.
 2. **One shared style for everything you draw.** In SwiftUI, that is a [`ButtonStyle`](https://developer.apple.com/documentation/swiftui/buttonstyle), which knows [whether it is pressed now](https://developer.apple.com/documentation/swiftui/buttonstyleconfiguration/ispressed). On the web, it is `:active` in the web files, and `moves.js` finds the scale.
 3. **Never a bare tap handler.** `onTapGesture` or a click on a `div` knows only that a tap is over. It cannot show that something is down. Make it a button and give it the style. Then it also has a name, a role and its keys.
 
@@ -337,7 +337,7 @@ Find the strength of the dimmer by looking. Take a picture at rest and one while
 
 ## Watch it move
 
-**A still picture cannot show a movement.** It shows where something began or where it ended. Both can be right while everything between them is broken: a jump, an empty screen, two movements one after the other, a thing that flickers. So never judge a transition or a press by pictures of the screens before and after it.
+**Review motion in playback.** Before-and-after screenshots cannot verify a transition or press. Correct endpoints can hide jumps, blank frames, unintended sequential movements or flicker.
 
 1. **Record it.** An iOS simulator records with `xcrun simctl io booted recordVideo --codec h264 out.mov`. Do each thing in it: hold for half a second, tap quickly, slide away, go forward and back, and go back while it still moves.
 2. **Lay the frames side by side.** `node film.mjs out.mov` finds each change in the recording. It needs `ffmpeg`. It writes a strip of its frames, cut to the place that changed, and lists how far the change was at each moment. Without the tool, take a frame every 16 ms with `ffmpeg`.
@@ -397,10 +397,10 @@ At 100 ms both screens are gone. The list has left before the episode comes, so 
 
 ## Spring or curve
 
-This section is for parts that you build yourself. The choice decides whether a thing feels attached to the hand or played back.
+For custom components, this choice determines whether motion feels directly controlled or prerecorded.
 
-- **A curve is a fixed plan.** Its time and path are set before it starts. It [cannot take over a speed](https://developer.apple.com/videos/play/wwdc2023/10158/), so a thing that already moves gets a jolt.
-- **A spring is a pull toward a goal.** Its *response* says how quickly it pulls, its *damping* how little it swings past. It goes on [from the place and the speed](https://developer.apple.com/videos/play/wwdc2023/10158/) a thing has, so the goal can change on the way.
+- **A curve is a fixed plan.** Its time and path are set before it starts. It [cannot take over a speed](https://developer.apple.com/videos/play/wwdc2023/10158/), which can interrupt an object already in motion.
+- **A spring pulls an object toward a target.** *Response* controls how quickly it moves and *damping* limits overshoot. The motion continues from the [current position and velocity](https://developer.apple.com/videos/play/wwdc2023/10158/), so the target can change mid-animation.
 
 So [place, size and shape](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) take a spring where a hand can catch or turn them. What plays from rest to rest [takes a curve](#acceleration) that is just as soft at both ends. Color and opacity take a movement that [never passes its goal](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md). In SwiftUI, a spring is [the default](https://developer.apple.com/videos/play/wwdc2023/10158/), after a plain press too.
 
@@ -452,13 +452,13 @@ The line goes on along the dotted one, without a bend. The spring starts as fast
 
 ### Acceleration
 
-In nature nothing is fast at once, and nothing stops at once. A ball that is pushed gathers speed, then rolls more and more slowly until it rests. What keeps one speed, or is at its fastest in the first moment, looks pushed by a machine. So let the speed change as it does for a thing with weight.
+A pushed ball accelerates, then slows to a stop. Constant speed or an immediate peak looks mechanical. Vary speed to suggest the weight of a physical object.
 
-**Read the speed from the slope.** A curve shows time from left to right and the way from bottom to top. Where it is steep, the thing is fast. Where it is flat, it is slow or stands still. What goes from rest to rest has a curve that is flat at both ends.
+**Read speed from the slope.** The horizontal axis shows time and the vertical axis shows distance. Steeper segments indicate faster movement. Nearly flat segments indicate little or no movement. A curve that starts and ends at rest has a horizontal tangent at both ends.
 
 **Set speed and influence, not control points.** Four numbers of a Bézier curve do not tell how it feels. These two do, once for the start and once for the end:
 
-- **Speed** is how fast the thing is there. At rest it is 0.
+- **Speed** is the rate of movement at a given point. At rest it is 0.
 - **Influence** is how much of the time that speed keeps its effect. With a speed of 0, more influence makes a longer, softer start or stop. Begin with 60%.
 
 The first control point is (influence, speed) of the start. The second is (1 − influence, 1 − speed) of the end.
@@ -469,8 +469,8 @@ The first control point is (influence, speed) of the start. The second is (1 −
 | It comes in from outside and stops | 60%, 0 | 0, 60% | `cubic-bezier(0, .6, .4, 1)`. In the web files, `enter` does it with a spring, because a hand can catch a sheet |
 | It starts here and goes out | 0, 60% | 60%, 0 | `cubic-bezier(.6, 0, 1, .4)`, which is `leave` |
 
-- **Leave out what happens outside the screen.** A thing that comes in has gathered its speed where nobody sees it, and a thing that goes out slows down there. If you show that part inside, it hesitates at the edge. What [stays close by and can come back](https://carbondesignsystem.com/elements/motion/overview/) slows down like an arrival.
-- **The curve is not the duration.** It says how the speed changes. The time follows from the length of the way and the size of the change, so look at it on the screen: long enough to follow, short enough that nobody waits.
+- **Leave out what happens outside the screen.** Accelerate incoming elements and decelerate outgoing elements offscreen to prevent hesitation at the edge. What [stays close by and can come back](https://carbondesignsystem.com/elements/motion/overview/) slows down like an arrival.
+- **Set the curve and duration separately.** The curve controls changes in speed. Base duration on distance and magnitude of change. Review on screen to ensure users can follow the motion without waiting.
 - **Answer the press before the travel.** A start from rest can [feel slow to respond](https://www.nngroup.com/articles/animation-duration/). So the pressed thing [goes down at once](#answer-the-press), and what follows may gather speed. A knob, or rows that make room, are the answer themselves. They take the spring `move`, which is quick from the first moment.
 - **Go on with the speed it has.** If people turn it around on its way, its speed is not 0. Begin the new curve with that speed, and give it less influence the higher it is, or the thing swings too far. `follow()` does so. After a throw, use a spring, because a curve [comes to a sudden halt](https://developer.apple.com/videos/play/wwdc2023/10158/).
 - **Keep one speed only for what has no goal,** such as [a spinner](https://developer.apple.com/videos/play/wwdc2023/10158/).
@@ -490,7 +490,7 @@ In the web files, `press` has a damping of 0.7 and `move` one of 0.88. The bounc
 
 ## Design one interaction
 
-These five questions describe one interaction. For the hand-over, name [each element with its time and its curve](https://www.nngroup.com/articles/animation-duration/), and add a recording.
+Use these five questions to describe one interaction. For handoff, specify [each element’s timing and curve](https://www.nngroup.com/articles/animation-duration/) and include a recording.
 
 1. **Trigger.** What starts it, and [how often](https://developer.apple.com/design/human-interface-guidelines/motion)?
 2. **Answer.** [What changes at once](https://developer.apple.com/design/human-interface-guidelines/buttons)? It [goes down and stays down](#answer-the-press) while the finger is there. Its size decides [how far](#how-far-it-goes-in).
@@ -552,16 +552,16 @@ These five questions describe one interaction. For the hand-over, name [each ele
 
 ### When the device does the work
 
-Some steps succeed without a press, through a camera, a sensor or a connection. Show [what is happening](https://developer.apple.com/design/human-interface-guidelines/feedback) and leave a way out: it is looking, it has it, it is done.
+Camera, sensor and connection tasks may complete automatically. [Show the current state](https://developer.apple.com/design/human-interface-guidelines/feedback) throughout detection, recognition and completion, and offer a way to exit.
 
-- **Make it easier to stay than to enter.** Once the thing is caught, allow more movement and forgive a very short loss. Otherwise the picture flickers at the limit.
+- **Use a more tolerant threshold after detection.** Allow greater movement and brief tracking losses to prevent flicker at the boundary.
 - **Show a success only when there is one.** It may appear more slowly than the device found it, so that the eye can follow. If the thing is lost meanwhile, take the sign back and begin again.
 - **Follow a trembling hand with a short spring without a bounce.**
 - **Offer the same step by hand,** in the same place, after several seconds without success. Offer it at once where the device cannot do it or a screen reader is on.
 
 ### Follow the scroll or play
 
-Something that changes while people scroll can hang on the scroll position, or start at one point and then play by itself. Choose the one that fits:
+Choose whether motion tracks the scroll position continuously or plays independently once scrolling reaches a threshold.
 
 - **Let it follow the scroll if it has a meaning halfway.** The text behind a bar gets paler the further it has gone under it, and that is right at every place where people stop.
 - **Let it play if it has only two states.** A title is in the bar or it is not. Tied to the scroll, a quick swipe takes it through its whole change within one frame, and it seems to jump in without any movement. With a slow finger it stops half blurred. So the scroll only decides when, and the title then takes its own time.
@@ -577,7 +577,7 @@ On Apple platforms, the bar of the system does this. In the web files, `moves.js
 
 ### Let people feel it
 
-Choose a haptic by what happened. The system's have [meanings that people know](https://developer.apple.com/design/human-interface-guidelines/playing-haptics), so do not use one for something else.
+Match haptics to events. Keep [the familiar meaning](https://developer.apple.com/design/human-interface-guidelines/playing-haptics) of each system haptic.
 
 | What happens | Haptic |
 | --- | --- |
@@ -593,7 +593,7 @@ Choose a haptic by what happened. The system's have [meanings that people know](
 
 ## Several movements at once
 
-- **Keep movements from colliding.** Many animations at once [overwhelm people](https://www.nngroup.com/articles/animation-purpose-ux/). For lists in a Live Activity, [move only the item that gets a new place](https://developer.apple.com/design/human-interface-guidelines/live-activities) and fade the others.
+- **Avoid competing movements.** Simultaneous animations can [overwhelm people](https://www.nngroup.com/articles/animation-purpose-ux/). In a Live Activity list, [move only the repositioned item](https://developer.apple.com/design/human-interface-guidelines/live-activities) and fade the others.
 - **What moves together starts together.** When rows make room, they go at the same time and with the same spring. In [an experiment](https://inria.hal.science/hal-01054408), a delay from one dot to the next did not help people to follow them and sometimes made it harder, because it hid which ones belonged together. So in the web files, rows that appear do so together, without [a short delay between them](https://carbondesignsystem.com/elements/motion/choreography/).
 - **Show what people add, delete or reorder.** Consider [animating the row](https://developer.apple.com/design/human-interface-guidelines/collections). In the web files, a new row opens its own place and comes into focus on the way, and a deleted one closes it.
 - **Use two steps only if one would hide the other.** For charts, researchers advise [simple movements](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf) and splitting a complex change into simple steps.
@@ -605,7 +605,7 @@ Choose a haptic by what happened. The system's have [meanings that people know](
 **Hold the place while the words change.** Keep things [in predictable positions](https://developer.apple.com/design/human-interface-guidelines/design-principles), so that only the meaning changes. For the rest:
 
 - **Reserve the room.** The old and the new share one place, as large as the longer one needs. A button keeps its width while it works. The reason for a failure stands [near the button or the thing](controls.md#feedback). Only where a whole step failed, as in [a first run](onboarding.md#when-a-step-fails), does it take the place of the title.
-- **The wider a thing is, the less it shrinks as it changes:** a lone symbol clearly, a short word a little, a whole line not at all. Its ends would travel.
+- **Reduce scaling as width increases.** During a transition, shrink a single icon noticeably, a short word slightly and a full line not at all. This limits movement at both ends.
 - **Animate only a change that people could have seen.** What is there when a screen opens simply stands there. Only [the first screen of a visit](#decide-whether-to-move-it) arrives.
 - **If a second line joins one that stood alone in the middle,** the first moves up in the same movement, until both together have the middle.
 
@@ -666,7 +666,7 @@ Some scenes go on by themselves, such as the moment in which a connection succee
 
 ## From one screen to the next
 
-A transition answers two questions: where did I go, and how do I get back? First decide [where the new screen goes](#what-holds-the-screens). Then look for [what appears on both screens](https://carbondesignsystem.com/elements/motion/choreography/). That continues, and the rest is replaced.
+A transition should clarify the destination and the way back. Decide [where the new screen opens](#what-holds-the-screens). Preserve [elements shared by both screens](https://carbondesignsystem.com/elements/motion/choreography/) and replace the rest.
 
 - **Carry one thing across.** What appears on both screens, such as a picture, a card or a title, [makes the change continuous](https://carbondesignsystem.com/elements/motion/choreography/). If the two screens have no strong relation, [fade from one to the other](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md). [Onboarding](onboarding.md#carry-it-from-step-to-step) shows this in a first run.
 - **Continue the surface, replace the content.** When a card or a button grows into a screen, [its surface goes on](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) while the old content fades out and the new content fades in.
@@ -681,12 +681,12 @@ The same product can live in a browser tab, in windows and on a phone. [Structur
 | | The new screen | So |
 | --- | --- | --- |
 | Web page | [Takes the place](https://html.spec.whatwg.org/multipage/document-sequences.html) of the old one in its tab | It gets an entry in [the history](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API), so that the browser's Back leads to what people [saw as the page before](https://baymard.com/blog/back-button-expectations). A layer that looks like a page [has to close with Back too](https://baymard.com/blog/back-button-expectations) |
-| Desktop app | Stands beside the others, in [a part of the window or a window of its own](https://developer.apple.com/design/human-interface-guidelines/windows) | Change the part that depends on the choice. The list stays, and [the selected row stays marked](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables). If a window already shows the thing, [bring it to the front](https://developer.apple.com/documentation/swiftui/openwindowaction) |
+| Desktop app | Stands beside the others, in [a part of the window or a window of its own](https://developer.apple.com/design/human-interface-guidelines/windows) | Change the part that depends on the choice. The list stays, and [the selected row stays marked](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables). If a window already shows the item, [bring it to the front](https://developer.apple.com/documentation/swiftui/openwindowaction) |
 | Phone app | Lies [on top of a stack](https://developer.apple.com/documentation/swiftui/navigationstack) | One step down adds one screen, one step back takes it away. A sheet is no level of the stack. It is for [one short task](https://developer.apple.com/design/human-interface-guidelines/sheets) and has its own way out |
 
 ### Choose the transition
 
-The table says what people should see. Who moves it is decided first: where the system has the component, [it does all of it](#let-the-system-move-it), and the names in `code` do not apply. They are for the web and for parts that the system has no component for.
+The table describes the intended result. For built-in components, [leave the entire transition to the system](#let-the-system-move-it). The names in `code` apply only to web or custom components without a system equivalent.
 
 | From → to | What continues | What changes | From |
 | --- | --- | --- | --- |
@@ -702,7 +702,7 @@ The table says what people should see. Who moves it is decided first: where the 
 | A tab → another tab | The bar. Its mark moves as the system moves it, on the web with `choose()` | The screen: [out of focus, a little along the bar and back into focus](#from-one-tab-to-another) | This guide |
 | A search button → search | The button, which [grows into the field](https://developer.apple.com/design/human-interface-guidelines/search-fields) | The content below it | Search fields |
 | Loading → content | What is already known | The placeholder, [piece by piece as content arrives](https://developer.apple.com/design/human-interface-guidelines/loading) | Loading |
-| An action → done | The button, or the thing it changed | Its state, [right there](https://developer.apple.com/design/human-interface-guidelines/feedback) | Feedback |
+| An action → done | The button or the affected item | Its state, [right there](https://developer.apple.com/design/human-interface-guidelines/feedback) | Feedback |
 
 These cases are easy to get wrong:
 
@@ -747,7 +747,7 @@ These cases are easy to get wrong:
 
 ### Between a picture and a control
 
-A graphic can turn into a part of the interface. A [first run](onboarding.md#compose-the-scene) uses this to bring people into the product.
+A graphic can become an interface element, as in the transition from [first run](onboarding.md#compose-the-scene) into the product.
 
 - **They need something in common.** If one thing turns into another that has nothing to do with it, the movement [claims a relation that is not there](https://homes.cs.washington.edu/~jheer/files/2007-AnimatedTrans-InfoVis.pdf). A page can become the small page in a row. The digits that a code contains can form from its squares, as in [Connect by scanning a code](cases/scan.md). If the two are not the same, the web files use `refocus()` in the place of the first.
 - **Only one of it is in sight.** While the picture travels, the control in its goal cannot be seen, but it can already be pressed. It shows when the picture arrives. A copy that also stands in the picture behind leaves first.
@@ -758,15 +758,15 @@ A graphic can turn into a part of the interface. A [first run](onboarding.md#com
 
 ### Across two devices
 
-When [two devices take part](onboarding.md#when-two-devices-take-part) in one step, let one hand over and the other receive.
+When a step [spans two devices](onboarding.md#when-two-devices-take-part), show the handoff from the sending device to the receiving device.
 
-- **One after the other.** The second device begins as the thing leaves the first, so people know where to look. What arrives stands where the old thing was.
+- **One after the other.** The second device begins as the object leaves the first, so people know where to look. What arrives stands where the old thing was.
 - **By an event, not by the clock.** Each device waits for the message of the other. A short delay after it lets the first movement clear the place.
 - **Each screen makes sense alone.** The other one may be late or out of sight.
 
 ### The way back
 
-- **It leads to the same place, whatever people use:** [the button, a swipe](https://developer.apple.com/videos/play/wwdc2018/803/) or [Escape](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
+- **Return to the same destination** with [the button, a swipe](https://developer.apple.com/videos/play/wwdc2018/803/) or [Escape](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/).
 - **What moved in moves back** [the way it came](https://developer.apple.com/videos/play/wwdc2018/803/). A sheet leaves by its edge, and a picture returns to its place.
 - **It turns around from where it is.** On iOS, going back while a zoom still opens [starts there](https://developer.apple.com/videos/play/wwdc2024/10145/). Your own transitions should [do the same](https://developer.apple.com/videos/play/wwdc2018/803/). Do not block the press.
 - **It keeps what people left:** the scroll position, the choice and what they typed. This holds even [after a restart](https://developer.apple.com/design/human-interface-guidelines/launching). A step back in a form shows [the answer they gave](https://design-system.service.gov.uk/patterns/question-pages/). If something unsaved would be lost, [ask before the sheet goes](https://developer.apple.com/design/human-interface-guidelines/sheets).
@@ -778,7 +778,7 @@ When [two devices take part](onboarding.md#when-two-devices-take-part) in one st
 
 - **The blur and the fade say that this is another place,** not the next page of the same one. Areas without a strong relation [fade](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md) instead of sliding past each other.
 - **The small shift says on which side it lies.** Things that lie beside each other [move along the axis they share](https://github.com/material-components/material-components-android/blob/master/docs/theming/Motion.md). The new screen comes from the side where its tab stands, and the old one gives way to the other side. If the bar stands at the side of the window, both move up or down. In a language that runs from right to left, the direction turns around with the bar.
-- **The short time says that nobody has to wait.** People switch tabs often, and [should not wait](https://developer.apple.com/design/human-interface-guidelines/motion) for it.
+- **Keep tab transitions brief.** Frequent switching [should not require a wait](https://developer.apple.com/design/human-interface-guidelines/motion) for it.
 
 | Part | Value | How to judge it |
 | --- | --- | --- |
@@ -818,7 +818,7 @@ When [two devices take part](onboarding.md#when-two-devices-take-part) in one st
 
 ## Reduced motion
 
-Movement makes some people dizzy or sick. At its strictest level, AAA, WCAG asks that people can [turn off motion that a press starts](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html), unless it is essential. When the system asks for less, reach the same result with `fade` or at once. [What to change](https://developer.apple.com/design/human-interface-guidelines/accessibility):
+Motion can cause dizziness or nausea. WCAG’s strictest level, AAA, requires an option to [disable motion triggered by interaction](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html) unless essential. When Reduce Motion is on, use `fade` or an immediate change to produce the same result. [Adapt the following effects](https://developer.apple.com/design/human-interface-guidelines/accessibility).
 
 - Take away zooming, scaling, bounce and travel. Fade instead. In the web files, a press still changes the fill.
 - Do not animate into and out of a blur. A text that would [come into focus](#let-a-text-come-into-focus) fades in as a whole.
@@ -861,7 +861,7 @@ These are the values of the web files. Read as the time people perceive, they li
 
 ## Check
 
-Answer these from [a recording and its frames](#watch-it-move), never from pictures of the screens before and after.
+Evaluate [a recording frame by frame](#watch-it-move). Before-and-after screenshots alone cannot verify motion.
 
 1. Take each movement out. Is [something missing](#decide-whether-to-move-it)? If not, leave it out. If the change is now abrupt, replace what differs through a blur.
 2. Open the site as a stranger, in a new tab. Does [the first screen arrive](#decide-whether-to-move-it), in the order of reading, or is it suddenly there, all at once? Is any heading later than what belongs to it?

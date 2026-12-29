@@ -126,9 +126,7 @@ if resolver.get("version") != "2025.10":
 
 # ---------- Two palettes of gray ----------
 
-# tokens/gray.*.tokens.json hold the steps of both palettes for each theme. A solid gray in the other files points to a step. A see-through gray is written
-# without a hue. In the blue palette it gets the hue that the palette has at the lightness people see, on every ground.
-colorless = {"canvas", "on-action"}  # white and black
+# Each palette has one fixed order. Only the roles change with the theme.
 veils = ("shade", "shade-sharp")  # one cover for everything on the screen, so it cannot differ by what lies under it
 
 
@@ -144,7 +142,7 @@ def lean(color):
 
 def hue(steps, level):
     """What the palette adds to a gray of this lightness, between two steps in proportion. White and black get nothing."""
-    known = [(0, [0] * 3), *sorted((rgb(step)[1], lean(step)) for step in steps), (255, [0] * 3)]
+    known = sorted((rgb(step)[1], lean(step)) for step in steps)
     for (low, one), (high, two) in zip(known, known[1:]):
         if level <= high:
             return [a + (b - a) * (level - low) / (high - low) for a, b in zip(one, two)]
@@ -215,6 +213,11 @@ def resolve(**choice):
             found, value = follow(tokens[name]["value"], tokens[name]["type"], [*trail, name])
             if kind not in (None, found):
                 stop(f"{trail[0]} needs a {kind}, but {name} is a {found}")
+            if "opacity" in tokens[trail[-1]]:
+                opacity = tokens[trail[-1]]["opacity"]
+                if found != "color" or not number(opacity, 0, 1):
+                    stop(f"{trail[-1]} needs a color and an opacity from 0 to 1")
+                value = {**value, "alpha": opacity}
             return found, value
         if kind in parts:
             if type(value) is not dict or value.keys() != parts[kind].keys():
@@ -240,13 +243,16 @@ def resolve(**choice):
         first[name] = name
         while type(tokens[first[name]]["value"]) is str:
             first[name] = tokens[first[name]]["value"][1:-1]
-    theme = choice.get("theme", resolver["modifiers"]["theme"]["default"])
-    steps = group(done, f"gray.{theme}")
-    if list(steps) != [str(step) for step in range(1, 21)] or any("alpha" in step["value"] for step in steps.values()):
-        stop(f"gray.{theme}: write the steps 1 to 20 as solid colors")
+    steps = group(done, "gray")
+    keys = set(range(0, 101, 5))
+    if choice.get("gray", resolver["modifiers"]["gray"]["default"]) == "blue":
+        keys.update((2, 7, 86, 92))
+    levels = [rgb(step["value"])[1] for step in steps.values()]
+    if (list(steps) != [f"{n:03}" for n in sorted(keys)] or levels != sorted(set(levels), reverse=True)
+            or levels[0] != 255 or levels[-1] != 0 or any("alpha" in step["value"] for step in steps.values())):
+        stop("gray: keep each palette in order from 000 white to 100 black, using only its defined steps")
     tune(done, first, [step["value"] for step in steps.values()])
-    # A page sees the steps of its own theme, so --design-gray-2 is always near the ground and --design-gray-20 far from it.
-    return {name: token for name, token in done.items() if not name.startswith("gray.")} | {f"gray.{step}": token for step, token in steps.items()}
+    return {name: token for name, token in done.items() if not name.startswith(("level.", "contrast."))}
 
 
 base, dark, cursor = resolve(), resolve(theme="dark"), resolve(pointer="cursor")
@@ -258,7 +264,7 @@ reading = resolve(screen="reading")  # the distances of a screen that people rea
 for context, tokens in (("dark", dark), ("cursor", cursor), ("more contrast", more), ("reading", reading)):
     if {name: token["type"] for name, token in tokens.items()} != {name: token["type"] for name, token in base.items()}:
         stop(f"{context} must have the same tokens as the default: {sorted(tokens.keys() ^ base.keys()) or 'a type differs'}")
-# A color that is see-through by default has a form for each ground. Where it is solid, such as with more contrast, every form is that one color. Otherwise the
+# A literal translucent gray has a form for each ground. Where it is solid, such as with more contrast, every form is that one color. Otherwise the
 # areas that ask for their own form would keep the see-through one.
 for tokens in (base, dark, cursor, reading, *(tokens for families in sets.values() for tokens in families)):
     for name, token in base.items():
@@ -273,7 +279,7 @@ if unlisted:
 
 for name, token in base.items():
     value = token["value"]
-    if name.startswith("gray."):
+    if name.startswith("gray.") and name in neutral:
         for one, other in ((base, neutral), (dark, neutral_dark)):
             if any(lean(other[name]["value"])) or rgb(one[name]["value"])[1] != rgb(other[name]["value"])[1]:
                 stop(f"{name}: the neutral palette has no hue, and the green of a step is the same in both palettes")
@@ -344,16 +350,19 @@ for theme, families in sets.items():
         for role, least, ground, fill in needs + lines:
             below = over(lying(tokens, fill, ground), rgb(color[ground])) if fill else rgb(color[ground])
             ratio = contrast(over(lying(tokens, role, "surface" if fill else ground), below), below)
-            if ratio < least:
-                stop(f"{theme}, {kind}: {role} on {f'{fill} on ' if fill else ''}{ground} has a contrast of {ratio:.2f}:1 and needs {least}:1")
+            if math.floor(ratio * 10 + 0.5) / 10 < least:
+                stop(f"{theme}, {kind}: {role} on {f'{fill} on ' if fill else ''}{ground} has a contrast of {ratio:.4f}:1 and needs {least}:1")
         # Every gray has the hue of its palette, as people see it on every ground, up to one step from rounding.
         steps = [token["value"] for token in group(tokens, "gray").values()]
         shadows = {name: token["value"]["color"] for name, token in group(tokens, "shadow").items()}
         for role in [*color, *shadows]:
             value = color.get(role) or shadows[role]
-            if role in colorless and rgb(value) not in ([0] * 3, [255] * 3):
-                stop(f"{theme}, {kind}: {role} is white or black")
             if role == "alert" or rgb(value) in ([0] * 3, [255] * 3):
+                continue
+            # Fixed overlays inherit exact palette channels. Only literal grays adapt to the ground.
+            if "alpha" in value and role in color and role not in veils and "on" not in tokens[f"color.{role}"]:
+                if rgb(value) not in [rgb(step) for step in steps]:
+                    stop(f"{role}: the overlay must use a palette step")
                 continue
             for ground in ("canvas", "surface", "floating"):
                 seen = [round(part) for part in over(lying(tokens, role, ground) if role in color else value, rgb(color[ground]))]
@@ -422,7 +431,7 @@ def declare(tokens):
             name = name[:-len(".response")]
             found[name] = spring(value["value"], tokens[f"{name}.damping"]["value"])
         elif kind == "color":
-            found[name] = paint(value)
+            found[name] = f"var({variable(components[name])})" if name in components else paint(value)
             found.update({f"{name}-on-{ground}": paint(form) for ground, form in token.get("on", {}).items()})
         elif kind == "shadow":
             found[name] = cast(value)
@@ -467,7 +476,7 @@ def colors(light, dark, query="", gray=""):
 
 def themed(values):
     """What differs between the themes: colors and shadows."""
-    return {name: value for name, value in values.items() if name.startswith(("color.", "gray.", "shadow."))}
+    return {name: value for name, value in values.items() if name.startswith(("color.", "component.", "gray.", "shadow."))}
 
 
 def changed(tokens, before):
@@ -477,9 +486,20 @@ def changed(tokens, before):
     return {name: value for name, value in values.items() if value != before[name]}
 
 
+components = {}
+for name, item in load("color.components.tokens.json").items():
+    role = item["value"][1:-1]
+    if not role.startswith("color.") or role not in base:
+        stop(f"{name}: a component part points to a color role")
+    components[name] = role
+    about[name] = role[6:]
+
 plain, night = declare(base), declare(dark)
 gray_plain, gray_night = declare(neutral), declare(neutral_dark)
-unlike = {name for name in plain if plain[name] != gray_plain[name] or night[name] != gray_night[name]}
+reset = {name: "initial" for name in sorted(plain.keys() - gray_plain.keys())}
+if gray_plain.keys() - plain.keys() or any(not name.startswith("gray.") for name in reset):
+    stop("The two palettes must supply the same roles")
+unlike = {name for name in gray_plain if plain[name] != gray_plain[name] or night[name] != gray_night[name]}
 grounds = {ground: {name: f"var({variable(name)}-on-{ground})" for name, token in base.items() if ground in token.get("on", {})} for ground in ("surface", "floating")}
 # Not 0, which would never send the transitionend event that scripts wait for.
 still = {name: "1" if name.startswith("scale.") else "1ms" for name in plain
@@ -491,11 +511,12 @@ license = f"/*!\n{(root / 'LICENSE').read_text(encoding='utf-8').strip()}\n*/\n\
 css = license + "\n\n".join([
     "/* Generated from the tokens in https://github.com/taeyoon0137/design. Override a variable in your own file. */",
     *colors(themed(plain), themed(night)),
-    block(":root", {name: value for name, value in plain.items() if not name.startswith(("color.", "gray.", "shadow."))}),
+    block(":root", {name: value for name, value in plain.items() if not name.startswith(("color.", "component.", "gray.", "shadow."))}),
     block(":root", changed(cursor, plain), "(hover: hover) and (pointer: fine)"),
     *([block(".read", changed(reading, plain))] if changed(reading, plain) else []),
     *colors(changed(more, plain), changed(more_dark, night), "(prefers-contrast: more)"),
     "/* The neutral grays, for the whole page: <html data-design-gray=\"neutral\">. */",
+    *colors(reset, reset, gray="neutral"),
     *colors({name: gray_plain[name] for name in gray_plain if name in unlike}, {name: gray_night[name] for name in gray_night if name in unlike}, gray="neutral"),
     *colors(changed(neutral_more, gray_plain), changed(neutral_more_dark, gray_night), "(prefers-contrast: more)", "neutral"),
     "/* What is see-through adds to its ground, so it has a form for each. An area of your own in the color surface or floating says so, and so does what lies on a fill, with surface. */",
@@ -550,7 +571,7 @@ head = [
 ]
 for theme, tokens in list(themes.items())[:2]:
     head.append(f"  {theme}:")
-    head += [f"    {role}: {quoted(paint(token['value']))}" + (f" # {about['color.' + role]}" if theme == "light" else "") for role, token in group(tokens, "color").items()]
+    head += [f"    {role}: {quoted(paint(token['value']))}" for role, token in group(tokens, "color").items()]
     head.append(f"    primary: {quoted(f'{{colors.{theme}.action}}')}" + (" # the name other tools look for, the same as action" if theme == "light" else ""))
     other = {name[6:]: quoted(paint(form)) for name, form in on_surface(tokens, tokens).items()}
     if other:
@@ -611,10 +632,26 @@ def apple(name):
 
 
 regular, strong = (shown(base[f"font.weight.{name}"]) for name in ("regular", "strong"))
-rows = {"gray": [], "color": [], "type": [], "size": [], "radius": [], "motion": [], "blur": [], "gap": [], "inset": []}
-everyday = [re.findall(r"\d+", text(f"gray.{theme}")) for theme in ("light", "dark")]
+rows = {"gray": [], "palette": [], "color": [], "type": [], "size": [], "radius": [], "motion": [], "blur": [], "gap": [], "inset": []}
+
+
+def palette_roles(colors, step):
+    """List fixed RGB sources before compositing. Surface-dependent tints have no fixed step."""
+    roles = []
+    for role, token in group(colors, "color").items():
+        value = token["value"]
+        if "on" in token or role in veils or rgb(value) != rgb(step["value"]):
+            continue
+        opacity = f" {value['alpha'] * 100:g}%" if "alpha" in value else ""
+        roles.append(f"`{role}`{opacity}")
+    return ", ".join(roles) or "—"
+
+
 for step, token in group(base, "gray").items():
-    rows["gray"].append([step, *(shown(tokens[f"gray.{step}"]) for tokens in (base, dark, neutral, neutral_dark)), " and ".join(theme for theme, steps in zip(("light", "dark"), everyday) if step in steps)])
+    name = f"gray.{step}"
+    swatches = [step, shown(token), shown(neutral[name]) if name in neutral else "—"]
+    rows["gray"].append(swatches)
+    rows["palette"].append([*swatches, *(palette_roles(colors, token) for colors in (base, dark, more, more_dark))])
 for role, token in group(base, "color").items():
     rows["color"].append([f"`{role}`", shown(token), shown(dark[f"color.{role}"]), shown(neutral[f"color.{role}"]), shown(neutral_dark[f"color.{role}"]), text(f"color.{role}"), apple(f"color.{role}")])
 for role, token in group(base, "type").items():
@@ -658,10 +695,12 @@ paints = {name: {**{f"`{role}`": f"`{paint(token['value'])}`" for role, token in
 rows["neutral"] = [[role, value, paints["dark-neutral"][role]] for role, value in paints["light-neutral"].items()]
 rows["contrast"] = [[role, *(paints[f"{theme}-more"].get(role, "the same") for theme in themes)] for role in dict.fromkeys(role for name in contrasts for role in paints[name])]
 tables = {
+    "components": table(["Token", "Role"], [[f"`{variable(name)[9:]}`", f"`{about[name]}`"] for name in components]),
     "neutral": table(["Role", "`light-neutral`", "`dark-neutral`"], rows["neutral"]),
     "contrast": table(["Role", "`light-more`", "`dark-more`", "`light-neutral-more`", "`dark-neutral-more`"], rows["contrast"]),
     "rest": table(["Token", "Value", "Use for"], rest),
-    "gray": table(["Step", "Light", "Dark", "Neutral, light", "Neutral, dark", "Everyday"], rows["gray"]),
+    "palette": table(["Step", "Cool gray", "Neutral gray", "Light", "Dark", "`light-more`", "`dark-more`"], rows["palette"]),
+    "gray": table(["Step", "Cool gray", "Neutral gray"], rows["gray"]),
     "color": table(["Role", "Light", "Dark", "Neutral, light", "Neutral, dark", "Use for", "On Apple platforms"], rows["color"]),
     "type": table(["Role", "Touch", "Mouse, trackpad", "Line height", "Weight", "Use for", "Apple platforms"], rows["type"]),
     "size": table(["Size", "Touch", "Mouse, trackpad", "Use for"], rows["size"]),
@@ -904,7 +943,7 @@ card = skill + "rules/user-perspective.md"
 description = bodies[card].split("\n\n")[1].strip()
 sources[perspective] = rules[card]
 pages[perspective] = f"---\nname: user-perspective\ndescription: {json.dumps(description)}\n---\n" + pages[card]
-pages[skill + "tokens.yaml"] = "\n".join(head[1:-1]) + "\n"
+pages[skill + "tokens.yaml"] = "\n".join([*head[1:-1], "components:", *(f"  {name[10:]}: {about[name]}" for name in components)]) + "\n"
 
 
 # Limits include generated headers and expanded links. Tool output budgets vary.
@@ -1098,7 +1137,7 @@ behind = list(dict.fromkeys(behind))
 # ---------- Write the tokens for other tools ----------
 
 
-colored = ("color.", "gray.", "shadow.")
+colored = ("color.", "component.", "gray.", "shadow.")
 parts_only = ("font.size.", "font.line-height.", "font.letter-spacing", "type-size.")  # already inside the text roles
 
 

@@ -5,7 +5,7 @@ Lead with the fact people came for, such as what it costs. Show the facts people
 
 | What | Rule |
 | --- | --- |
-| A number people came for, such as what they paid | Replace the screen title with the number. Use [`title`](text.md), the largest text. Put the number’s name above it in `caption` and gray step 15. |
+| A number people came for, such as what they paid | Replace the screen title with the number. Use [`title`](text.md), the largest text. Put the number’s name above it in `caption` and `pale`. |
 | An item opened by name | Use that name as `title`. Allow one identifying remark below it in `body` and `muted`, such as the author or address. Skip summaries and counts. |
 | Several groups of facts | Put the group with the first answer first. Put each fact in one group only. Separate groups with space. |
 | A group title above rows | Hide the title for a lone or obvious group. If people seek a name first, follow [list](list.md). Otherwise make the group title the answer in `heading` with `muted` text, such as `On the shelf in Central`. |

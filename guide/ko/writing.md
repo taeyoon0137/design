@@ -2,21 +2,21 @@
 
 # 글쓰기
 
-화면의 글은 무엇이 있는지, 누르면 어떤 일이 일어나는지 알려 주고, 문제가 생겼을 때 도움을 줍니다.
+화면 문구는 콘텐츠와 동작의 결과를 설명하고 문제 해결을 돕습니다.
 
-사람들은 [화면을 훑어보며](https://www.nngroup.com/articles/how-users-read-on-the-web/) 단어 몇 개만 골라 읽습니다. 그래서 글쓰기는 대부분 알맞은 말을 적게 고르는 일입니다. [공통 규칙](https://developer.apple.com/design/human-interface-guidelines/writing)은 모든 언어에 적용되고, [국문](#국문)에는 따로 지킬 규칙이 더 있습니다. 둘이 다르면 공통 규칙이 우선하며, 그 이유를 본문에 적었습니다.
+사용자는 [화면을 훑어보며](https://www.nngroup.com/articles/how-users-read-on-the-web/) 단어 몇 개만 읽으므로 정확하고 간결한 표현이 중요합니다. [공통 규칙](https://developer.apple.com/design/human-interface-guidelines/writing)은 모든 언어에 적용되며 [국문](#국문)에는 추가 규칙이 있습니다. 규칙이 다르면 공통 규칙이 우선하며, 해당 항목에서 이유를 설명합니다.
 
 ## 모범 사례
 
-**사람과 상황에서 시작하세요.** 이 글을 읽을 때 [무엇을 하고 있는지](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started), 다음에 무엇을 알고 싶어 하는지 생각해 보세요. 그 답을 쓰되 가장 중요한 내용을 맨 앞에 둡니다.
+**사용자의 작업을 먼저 파악하세요.** 문구를 읽을 때 [어떤 작업을 하는지](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started), 다음에 무엇을 알아야 하는지 확인하고 가장 중요한 정보부터 쓰세요.
 
-**설명을 더하기 전에 이름부터 고치세요.** 설정에는 [되도록 실용적인 이름](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)을 붙이고, 이름만으로 부족할 때만 설명을 답니다.
+**이름을 먼저 다듬으세요.** 설정에는 [용도가 드러나는 이름](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)을 붙이고 이름만으로 부족할 때만 설명을 추가하세요.
 
-**같은 말은 한 번만 하세요.** 제목을 되풀이하는 줄은 [내용이 없는 문장](https://toss.tech/article/8-writing-principles-of-toss)입니다. 찾아내는 방법은 [한 번만 말하기](#한-번만-말하기)에 있습니다.
+**중복을 피하세요.** 제목을 되풀이하는 문장은 [새로운 정보가 없습니다](https://toss.tech/article/8-writing-principles-of-toss). 중복을 찾는 방법은 [한 번만 말하기](#한-번만-말하기)를 참고하세요.
 
-**같은 것은 늘 같은 이름으로 부르세요.** [쓰는 용어를 목록으로 정리](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started)하고 그대로 지킵니다. 목록 이름이 **여행**이면 버튼은 **여정 추가**가 아니라 **새 여행**입니다. 다른 기기에서 눌러야 하는 것이 있으면 그 기기에 적힌 이름을 똑같이 옮겨 씁니다. 코드에서 쓰는 이름이 아니라 [사람들이 아는 말](https://www.nngroup.com/articles/ten-usability-heuristics/)을 씁니다.
+**용어를 일관되게 쓰세요.** [용어 목록을 만들고](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started) 그대로 따르세요. 목록 이름이 **여행**이면 **여정 추가** 대신 **새 여행**으로 버튼 이름을 정하세요. 다른 기기에서 눌러야 하는 컨트롤은 해당 기기의 이름을 그대로 쓰세요. 코드에 쓰는 이름보다 [사용자에게 익숙한 말](https://www.nngroup.com/articles/ten-usability-heuristics/)을 우선하세요.
 
-**이름은 구로, 설명은 문장으로 쓰세요.** 제목을 비롯한 이름은 구로 쓰고, 설명은 완전한 문장으로 씁니다. [경고](https://developer.apple.com/design/human-interface-guidelines/alerts#Content)에서처럼 이름 끝에는 문장 부호를 찍지 않고, 문장 끝에는 마침표를 찍습니다. 한글 맞춤법에서도 [제목에는 마침표를 찍지 않습니다](https://korean.go.kr/kornorms/m/m_regltn.do).
+**이름은 구로, 설명은 완전한 문장으로 쓰세요.** [경고](https://developer.apple.com/design/human-interface-guidelines/alerts#Content)에서처럼 제목과 그 밖의 이름 끝에는 문장 부호를 쓰지 말고 문장 끝에는 마침표를 찍으세요. 한글 맞춤법에서도 [제목 끝에는 마침표를 찍지 않습니다](https://korean.go.kr/kornorms/m/m_regltn.do).
 
 **서로 다른 부분을 앞에 두세요.** 목록에서는 줄마다 [앞의 두 단어쯤](https://www.nngroup.com/articles/first-2-words-a-signal-for-scanning/)만 눈에 들어옵니다. `3월 청구서`와 `4월 청구서`는 바로 구별되지만 `청구서 (3월)`과 `청구서 (4월)`은 그렇지 않습니다.
 
@@ -28,7 +28,7 @@
 
 ## 말투는 하나로, 어조는 상황에 맞게
 
-말투는 누가 말하는지를 드러내며 [늘 같습니다](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). 어조는 어떻게 말하는지를 뜻하며 [상황에 따라 달라집니다](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). 제품의 말투는 [그 제품을 쓰는 사람](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started)을 보고 고르세요. 프로젝트에서 정한 말투가 없으면 차분하고 정확하고 짧게 씁니다.
+제품의 말투는 [일관되게 유지하고](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started) 어조는 [상황에 맞게 조절하세요](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started). 말투는 [제품 사용자](https://developer.apple.com/design/human-interface-guidelines/writing#Getting-started)에 맞춰 정하세요. 정해진 말투가 없으면 차분하고 정확하며 간결하게 쓰세요.
 
 | 상황 | 사람들에게 필요한 것 | 쓰는 방법 | 예 |
 | --- | --- | --- | --- |
@@ -40,19 +40,19 @@
 
 ## 한 번만 말하기
 
-제목 아래가 비어 보인다는 이유로 같은 내용을 말만 바꿔 한 줄 더 적는 일이 많습니다. 그런 문장은 쓸 것이 아니라 [지워야 합니다](https://toss.tech/article/8-writing-principles-of-toss). 경고에도 [더할 내용이 있을 때만](https://developer.apple.com/design/human-interface-guidelines/alerts#Content) 본문을 넣습니다.
+제목 아래가 비어 보여도 [제목을 되풀이하는 문장은 삭제하세요](https://toss.tech/article/8-writing-principles-of-toss). 경고에도 [새 정보가 있을 때만](https://developer.apple.com/design/human-interface-guidelines/alerts#Content) 본문을 넣으세요.
 
-1. 제목 아래 줄을 가려 보세요. 여기서 꼭 알아야 할 내용이 사라지나요? 아니라면 그 줄을 지웁니다.
-2. 그 아래 내용을 보세요. 행 세 개가 보이는데 3건이라고 적은 것처럼, 이미 드러난 내용을 되풀이하나요? 그렇다면 그 줄을 지웁니다.
-3. 그 줄이 없을 때 제목이 모호하다면 제목을 고칩니다.
-4. 이제 남은 것은 화면 어디에도 드러나지 않는 조건, 결과, 시간입니다. 이것을 한 문장으로 씁니다.
+1. 제목 아래 문장을 가려도 필요한 정보가 모두 보이면 삭제하세요.
+2. 행 세 개가 보이는데 3건이라고 쓰는 등 이미 보이는 정보를 반복하면 삭제하세요.
+3. 제목만으로 의미가 모호하면 제목을 고치세요.
+4. 화면의 다른 곳에 없는 조건, 결과, 시간만 한 문장으로 쓰세요.
 
 | 제목 | *아쉬운 예* 아래 줄 | *나은 예* |
 | --- | --- | --- |
 | `예약` | `예약 3건을 한눈에 확인하세요` | 줄을 두지 않습니다. 행 세 개가 이미 보입니다 |
 | `예약 취소` | `여기에서 예약을 취소할 수 있어요.` | `금요일까지 무료로 취소할 수 있습니다.` |
 
-빈자리는 글이 아니라 [레이아웃](layout.md)으로 풀 문제입니다. 화면에 어떤 제목이 필요한지는 [위계](hierarchy.md#제목마다-할-일-주기)에서 설명합니다.
+빈 공간은 [레이아웃](layout.md)을 조정해 해결하세요. 제목이 필요한 경우는 [위계](hierarchy.md#제목마다-할-일-주기)를 참고하세요.
 
 <!-- a row -->
 
@@ -74,7 +74,7 @@
 
 ## 제품 소개하기
 
-첫 화면의 제목과 저장소 설명은 처음 보는 사람에게 이것이 무엇인지 알려 줍니다.
+첫 화면의 제목과 저장소 설명은 처음 보는 사람도 제품의 용도를 알 수 있게 쓰세요.
 
 - **만든 이유가 아니라 [무엇이고 무엇을 하는지](https://www.ycombinator.com/blog/how-to-pitch-your-company/)부터 쓰세요.**
 - **칭찬이 들어갈 자리에 사실을 넣으세요.** 문장을 반대로 바꿔 보세요. 자기 제품을 [그렇게 말할 사람이 없다면](https://www.nngroup.com/articles/tagline-blues-whats-the-site-about/) 원래 문장도 알려 주는 것이 없습니다.
@@ -102,11 +102,11 @@
 - **상태, 묶음, 합계, 버튼에는 화면에서 흔히 쓰는 말을 쓰세요.** 대화하듯 풀어 쓰지 않습니다. `지금 가고 있어요`, `곧 와요`, `다 더하면`, `주소 적기`가 아니라 `이동 중`, `도착 예상`, `합계`, `주소 등록`입니다. 훑어보다가 바로 찾을 수 있는 말이기 때문입니다. [실제로 쓰는 말인지 찾아보세요](#아무도-쓰지-않는-말-바꾸기).
 - 영문 이름은 [첫 단어와 고유 명사만 대문자로 시작합니다](https://www.carbondesignsystem.com/building-blocks/foundations/content). [같은 종류의 요소에는 같은 방식](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)을 씁니다.
 
-**설정에는 켰을 때 작동하는 기능의 이름을 붙이세요.** 이름 뒤에 [`켬`이나 `끔`](https://www.nngroup.com/articles/toggle-switch-guidelines/)을 붙여 읽어 보고, 말이 되지 않으면 이름을 바꿉니다. `읽음 확인 숨기기`가 아니라 `읽음 확인`으로 씁니다. 설명에는 [켜져 있는 동안 일어나는 일](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)을 씁니다.
+**설정 이름은 켜면 작동하는 기능으로 정하세요.** 이름 뒤에 [`켬`이나 `끔`](https://www.nngroup.com/articles/toggle-switch-guidelines/)을 붙여 읽고 의미가 모호하면 고치세요. `읽음 확인 숨기기` 대신 `읽음 확인`을 쓰세요. 설명에는 [켰을 때 일어나는 일](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)을 적으세요.
 
-**글에서 설정을 언급하면 그 설정으로 연결하세요.** 찾아가는 길을 설명하는 것보다 [바로 이동하는 버튼](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)이 낫습니다.
+**언급한 설정으로 바로 연결하세요.** 경로를 설명하기보다 [설정을 여는 버튼](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)을 제공하세요.
 
-**입력란의 이름은 늘 보이게 두세요.** 안내 문구는 [입력을 시작하면 사라집니다](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices). 그래서 입력란 안에는 예시나 형식을 보여 주고 이름은 바깥에 둡니다. 안에 `홈페이지를 입력하세요`만 적지 말고, 바깥에 `홈페이지`, 안에 `example.com`을 적습니다.
+**입력란 이름은 항상 표시하세요.** 안내 문구는 [입력을 시작하면 사라지므로](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices) 입력란 안에는 예시나 형식만 표시하세요. 안에 `홈페이지를 입력하세요`만 쓰는 대신 바깥에 `홈페이지`, 안에 `example.com`을 쓰세요.
 
 ## 버튼
 
@@ -127,7 +127,7 @@
 
 ## 삭제 전에 묻는 말
 
-언제 물어야 하는지는 [컨트롤](controls.md#삭제와-실행-취소)에서 설명합니다.
+확인을 요청할 시점은 [컨트롤](controls.md#삭제와-실행-취소)을 참고하세요.
 
 - **제목:** [무엇에 관한 일인지](https://developer.apple.com/design/human-interface-guidelines/alerts#Content) 구로 씁니다. `전체 내역 삭제`
 - **본문:** [무엇이 얼마나 사라지는지](https://www.nngroup.com/articles/confirmation-dialog/) 쓰고, 되돌릴 수 없으면 그렇다고 알립니다. `지출 내역 128건이 삭제됩니다. 되돌릴 수 없습니다.` 예약처럼 간단히 다시 할 수 있는 일에는 이런 주의가 필요 없습니다. [버튼이 하는 일](https://developer.apple.com/design/human-interface-guidelines/alerts#Content)은 설명하지 않습니다.
@@ -220,7 +220,7 @@
 
 ## 오류
 
-오류 메시지에는 [무슨 일이 일어났고 어떻게 해결하는지](https://design-system.service.gov.uk/components/error-message/) 쓰세요. 메시지를 쓰기 전에 [오류가 나지 않도록 단계를 바꿀 수 있는지](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices)부터 봅니다. 많은 사람이 같은 오류를 만난다면 글이 아니라 단계를 고칩니다.
+오류 메시지에 [발생한 문제와 해결 방법](https://design-system.service.gov.uk/components/error-message/)을 쓰세요. 작성 전에 [절차를 바꿔 오류를 예방할 수 있는지](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices) 확인하세요. 여러 사용자가 같은 오류를 겪는다면 문구보다 절차를 개선하세요.
 
 | 원인 | 쓸 내용 | 예 |
 | --- | --- | --- |
@@ -230,11 +230,11 @@
 | 하려던 일을 하지 못함 | [하지 못한 일과 다음 할 일](https://design-system.service.gov.uk/components/file-upload/) | `사진을 올리지 못했습니다. 다시 시도하세요.` |
 | 원인을 모름 | [아는 사실만](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error#design-concepts) | `페이지를 열지 못했습니다. 다시 시도하세요.` |
 
-- **[어느 입력란인지 밝히세요](https://design-system.service.gov.uk/components/error-message/).** 메시지만 따로 들어도 뜻이 통해야 합니다.
+- **[입력란 이름을 밝히세요](https://design-system.service.gov.uk/components/error-message/).** 메시지만 들어도 어떤 입력란에 문제가 있는지 알 수 있어야 합니다.
 - **[탓하지 마세요](https://design-system.service.gov.uk/components/error-message/).** `잘못된`, `유효하지 않은`, `금지된`, `빠뜨리셨습니다` 같은 말은 피합니다. [`앗`](https://developer.apple.com/design/human-interface-guidelines/writing#Best-practices) 같은 감탄사도 뺍니다.
-- **사과는 드물게 하세요.** 입력란에서 `죄송합니다`는 [문제를 푸는 데 도움이 되지 않습니다](https://design-system.service.gov.uk/components/error-message/). 데이터가 사라지는 것처럼 [피해가 크거나](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error) [서비스 전체가 멈췄을 때](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/) 어울립니다. 그때도 한 번만 사과하고, 이어서 할 수 있는 일을 알려 주세요.
+- **사과는 꼭 필요할 때만 하세요.** 입력란에서 `죄송합니다`는 [문제 해결에 도움이 되지 않습니다](https://design-system.service.gov.uk/components/error-message/). 데이터 손실처럼 [피해가 크거나](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error) [서비스 전체가 중단되면](https://design-system.service.gov.uk/patterns/problem-with-the-service-pages/) 한 번 사과하고 다음에 할 수 있는 일을 안내하세요.
 - **안 되는 것을 먼저 말하고, 되는 것을 이어서 말하세요.** 친절한 말로 한계를 숨기거나 [심각한 정도를 가리지](https://developer.apple.com/design/human-interface-guidelines/alerts#Content) 않습니다. `이 파일은 열 수 없습니다. PDF로 변환하면 열 수 있습니다.`
-- **원인을 추측하지 마세요.** 원인을 모르면 틀릴 수도 있는 이유를 제시하기보다 [모른다고 말하는 편이 낫습니다](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error#design-concepts). 확인된 사실과 직접 확인해 볼 수 있는 것을 쓰세요. `컴퓨터가 응답하지 않습니다. 전원이 켜져 있는지 확인하세요.`
+- **원인을 추측하지 마세요.** 원인을 확인하지 못했다면 [그 사실을 알리세요](https://learn.microsoft.com/en-us/windows/win32/uxguide/mess-error#design-concepts). 확인된 현상과 사용자가 점검할 항목을 적으세요. `컴퓨터가 응답하지 않습니다. 전원이 켜져 있는지 확인하세요.`
 - **[메시지에 오류 코드를 넣지 마세요](https://www.nngroup.com/articles/error-message-guidelines/).** 고객 지원에 필요할 때만 [복사할 수 있는](https://developer.apple.com/design/human-interface-guidelines/labels#Best-practices) 글자로 보여 줍니다.
 
 ## 알림
@@ -276,11 +276,11 @@
 
 ## 국문
 
-이름은 국문에서도 [위의 표](#이름과-설명)처럼 구로 씁니다. 이 절에서는 문장을 다루며, [지어낸 말을 찾는 방법](#아무도-쓰지-않는-말-바꾸기)은 이름에도 적용됩니다.
+이름은 [위 표](#이름과-설명)처럼 구로 쓰세요. 이 절은 문장을 다루지만 [지어낸 말을 찾는 방법](#아무도-쓰지-않는-말-바꾸기)은 이름에도 적용됩니다.
 
 ### 말끝은 한 번만 정하기
 
-국문 문장의 말끝은 브랜드가 보여 주려는 성격에 맞춰 다음 둘 중 하나로 정하세요.
+브랜드의 성격에 맞춰 국문 문장의 말끝을 두 방식 중 하나로 정하세요.
 
 | 방식 | 느낌 | 주의할 점 | 근거 |
 | --- | --- | --- | --- |
@@ -326,7 +326,7 @@
 
 ### 국문으로 소개하기
 
-국문은 꾸미는 말이 모두 앞에 옵니다. 영문을 그대로 옮기면 꾸미는 말이 앞에 쌓여, 마지막 단어에 가서야 무엇인지 알게 됩니다.
+국문에서는 꾸미는 말이 명사 앞에 옵니다. 영문을 직역해 수식어가 길어지면 마지막 단어까지 읽어야 대상을 알 수 있습니다.
 
 | 확인할 것 | *아쉬운 예* | *나은 예* |
 | --- | --- | --- |
@@ -355,12 +355,12 @@
 
 ## 제품이 스스로 하는 일
 
-채팅으로 일을 맡기는 제품에서 아래의 글을 각각 어디에 두는지는 [대화](conversation.md#작업하는-동안)에서 설명합니다.
+채팅으로 작업을 요청하는 제품의 문구 배치는 [대화](conversation.md#작업하는-동안)를 참고하세요.
 
 - [어디에 AI를 쓰는지 알리고](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Transparency), AI를 사람으로 착각하게 하지 마세요.
 - 일하는 동안에는 [무엇을 하고 있는지](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Outputs) 쓰세요. `처리 중`이 아니라 `파일 12개 읽는 중`입니다.
 - 결과 옆에는 [되돌리거나 고치거나 다시 하는 방법](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Outputs)을 두세요.
-- 결과가 얼마나 확실한지는 [읽고 바로 판단할 수 있는 말](https://developer.apple.com/design/human-interface-guidelines/machine-learning#Confidence)로 쓰세요. 백분율은 사람들이 통계를 기대하는 곳에서만 도움이 됩니다.
+- 결과의 확실성은 [바로 판단할 수 있는 말](https://developer.apple.com/design/human-interface-guidelines/machine-learning#Confidence)로 표현하세요. 사용자가 통계를 기대할 때만 백분율을 쓰세요.
 - 판단하는 데 도움이 된다면 [무엇을 바탕으로 제안했는지](https://developer.apple.com/design/human-interface-guidelines/machine-learning#Attribution) 밝히세요.
 - 할 수 없는 일이라면 [다르게 요청하는 방법](https://developer.apple.com/design/human-interface-guidelines/generative-ai#Outputs)을 알려 주세요.
 
@@ -374,7 +374,7 @@
 
 ## 번역
 
-- **문장은 통째로 두세요.** 언어마다 어순이 다르므로 [조각을 이어 붙여 만들지](https://www.w3.org/International/articles/composite-messages/) 않습니다.
+- **문장은 통째로 번역하세요.** 언어마다 어순이 다르므로 [문장 조각을 이어 붙이지](https://www.w3.org/International/articles/composite-messages/) 마세요.
 - **뜻을 옮긴 다음에는 원문을 잊으세요.** [직접 쓴 글처럼](https://aka.ms/korean-styleguide) 다시 쓰고 소리 내어 읽어 봅니다. 관용구와 농담은 [옮기기 어렵습니다](https://developer.apple.com/design/human-interface-guidelines/inclusion#Welcoming-language).
 - **[복수형마다 알맞은 형태](https://cldr.unicode.org/index/cldr-spec/plural-rules)를 따로 쓰세요.** 복수형은 언어에 따라 하나에서 여섯 가지입니다. `1 file(s)`는 어느 언어에도 맞지 않습니다.
 - **날짜, 시간, 금액은 [선택한 지역의 형식](https://developer.apple.com/design/human-interface-guidelines/inclusion#Languages)에 맞추세요.** 지역과 언어는 다를 수 있습니다.
@@ -395,7 +395,7 @@
 1. 제목 아래의 줄을 하나씩 가려 보세요. 사라지는 내용이 있나요?
 2. 제목과 버튼만 읽어 보세요. 이 화면에서 무엇을 하는지 알 수 있나요?
 3. 대화상자마다 버튼만 보고 답할 수 있나요?
-4. 오류마다 무슨 일이 일어났고 다음에 무엇을 해야 하는지 나와 있나요? 아무 잘못도 하지 않은 사람의 마음으로 읽어 보세요.
+4. 각 오류 문구에 문제와 다음 행동이 명확한가요? 사용자에게 잘못이 없는 상황을 가정하고 읽어 보세요.
 5. 빈 목록, 결과가 없는 검색, 불러오기 실패에 서로 다른 말을 쓰나요?
 6. 용어 목록의 말을 하나씩 검색해 보세요. 같은 대상은 어디서나 같은 이름으로, 같은 상태는 같은 말로 쓰나요?
 7. 이름 끝에는 문장 부호가 없고, 문장 끝에는 마침표가 있나요?

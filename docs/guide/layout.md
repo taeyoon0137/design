@@ -1,32 +1,32 @@
 # Layout
 
-Put each fact and control where its place shows what it belongs to and what it can be compared with.
+Arrange information and controls to show which items belong together and which users can compare.
 
-[What stands close](https://www.nngroup.com/articles/gestalt-proximity/) and [looks alike](https://www.nngroup.com/articles/gestalt-similarity/) seems to belong together, and what shares a line [is taken as related](https://developer.apple.com/design/human-interface-guidelines/layout). If the places say something else, people [overlook what they need](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/) or carry a number in their head across the screen. The [plan](planning.md) comes first and names the facts. Then decide in this order: arrangement, groups, distances, lines.
+Users group elements by [proximity](https://www.nngroup.com/articles/gestalt-proximity/), [similarity](https://www.nngroup.com/articles/gestalt-similarity/) and [alignment](https://developer.apple.com/design/human-interface-guidelines/layout). Conflicting cues can make users [overlook information](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/) or memorize numbers across the screen. Identify the facts in the [plan](planning.md), then choose the arrangement, groups, spacing and alignment in that order.
 
-Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications). *The parts* are the finished elements in the [web files](../DESIGN.md#web-files).
+Terms in `code` denote tokens or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications). *Components* are the ready-made elements in the [web files](../DESIGN.md#web-files).
 
 ## Best practices
 
-**Choose the arrangement by what people want to see.** The same holds for [the marks of a chart](https://developer.apple.com/design/human-interface-guidelines/charts). People compare [length and position](https://www.nngroup.com/articles/dashboards-preattentive/) quickly and accurately. A grid of start times shows neither how long something lasts nor how long a gap is.
+**Choose the layout and [chart marks](https://developer.apple.com/design/human-interface-guidelines/charts) for the information users need.** People compare [length and position](https://www.nngroup.com/articles/dashboards-preattentive/) quickly and accurately. A grid of start times conveys neither duration nor the intervals between events.
 
-**Keep what people compare in one view.** If they have to [remember a value](https://www.nngroup.com/articles/data-tables/) while they scroll, switch or open something, the arrangement works against them.
+**Keep comparisons in one view.** Users should be able to compare values without [memorizing them](https://www.nngroup.com/articles/data-tables/) while scrolling, switching views or opening an item.
 
-**Put the most important first.** Place it [near the top and at the leading side](https://developer.apple.com/design/human-interface-guidelines/layout), because people usually read from there. In a right-to-left language, [mirror the layout](https://developer.apple.com/design/human-interface-guidelines/right-to-left).
+**Place key information [near the top on the leading side](https://developer.apple.com/design/human-interface-guidelines/layout).** Users usually start reading there. [Mirror the layout](https://developer.apple.com/design/human-interface-guidelines/right-to-left) for right-to-left languages.
 
-**Group what is related.** [Space, a container or a line](https://developer.apple.com/design/human-interface-guidelines/layout) can show which things belong together and which do not. A distance can only say it if you know the groups, so this chapter decides them first.
+**Group related elements before setting distances.** [Spacing, containers and lines](https://developer.apple.com/design/human-interface-guidelines/layout) distinguish groups only when their boundaries are clear.
 
-**A group is what people see as one.** Neither a box nor its absence is the goal. What counts is whether the picture shows it.
+**Check that each group reads as a unit.** A box alone cannot determine whether users perceive a group.
 
-**Choose a relationship, never a number.** The [five relationships](#group-with-space) lead to a token. Tokens keep a product [consistent](https://atlassian.design/foundations/spacing).
+**Choose a spacing token by relationship.** The [five relationships](#group-with-space) map to tokens for [consistent](https://atlassian.design/foundations/spacing) spacing across the product.
 
-**Use as few signs as show the group clearly.** Often [space alone](https://www.nngroup.com/articles/common-region/) is enough. If the things still do not hold together, add [a container or a line](#when-space-is-not-enough). Avoid [a box inside a box](https://developer.apple.com/design/human-interface-guidelines/boxes).
+**Use the fewest cues needed to distinguish groups.** Start with [spacing alone](https://www.nngroup.com/articles/common-region/). Add [a container or line](#when-space-is-not-enough) if needed. Avoid [nested boxes](https://developer.apple.com/design/human-interface-guidelines/boxes).
 
-**Keep the same functions at every width.** Extra width may [show more at once](https://developer.apple.com/design/human-interface-guidelines/layout), but what people can do stays the same.
+**Keep all functions available at every width.** Wider layouts may [show more at once](https://developer.apple.com/design/human-interface-guidelines/layout).
 
 ## Choose an arrangement
 
-Take the row that fits what people want to do:
+Match the layout to the task.
 
 | People want to | Arrangement |
 | --- | --- |
@@ -41,19 +41,19 @@ Take the row that fits what people want to do:
 | Find one of many by its picture | A [collection](https://developer.apple.com/design/human-interface-guidelines/collections) in a plain row or grid |
 | Open one item after another, such as mail | A [list with the open item beside it](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts), or [in its place](#narrow-and-wide) on a narrow screen |
 | Keep an eye on several things, such as what is overdue and who is free | One [group](#decide-the-groups) for each, [the most important first](https://developer.apple.com/design/human-interface-guidelines/layout). In a wide window [side by side](#narrow-and-wide) |
-| Work on one thing, such as a text or a photo | The thing takes the most space, with what only supports it in [a pane beside it](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) |
+| Work on one thing, such as a text or a photo | The main content takes the most space, with what only supports it in [a pane beside it](https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts) |
 | Talk | [One column by time](conversation.md#give-it-a-rhythm). New messages are added [at the end only](https://www.w3.org/TR/wai-aria-1.2/#log) |
 | Fill something in | One column of [fields](https://developer.apple.com/design/human-interface-guidelines/text-fields), stacked and of the same width |
 | Change a setting | Rows in [groups with a title](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables). An option that belongs to one task stands [on the screen of that task](https://developer.apple.com/design/human-interface-guidelines/settings) |
 | Follow steps | The steps [in the order people need them](https://design-system.service.gov.uk/patterns/step-by-step-navigation/), each with [its state](https://design-system.service.gov.uk/components/task-list/) |
 
-If two rows fit, [Arrangements](arrangements.md#when-two-arrangements-fit) helps to decide.
+If two rows apply, see [Arrangements](arrangements.md#when-two-arrangements-fit).
 
 <!-- figure: layout-same-data | left: seven subscriptions as cards, the price at a different place in each; right: the same seven as rows with the prices in one column at the end; shows that the arrangement decides what can be compared -->
 
 ## Decide the groups
 
-Do this in words, before you choose a distance, and write it into the `Groups` line of the [plan](planning.md#specifications). A group that stands directly on the screen is also called a part.
+Describe the groups in the `Groups` line of the [plan](planning.md#specifications) before setting distances. A top-level group on the screen is also called a part.
 
 1. **Put together what people use together.** Things that belong to [the same flow or action](https://atlassian.design/foundations/spacing) stand close. A control stands [near what it acts on](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/). What says which one it is, such as the address of a website, stands with its name.
 2. **Give each group a name,** also if the screen does not show it. What people see as a group must be [a group in the code](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html) too, so that a screen reader can say it.
@@ -61,7 +61,7 @@ Do this in words, before you choose a distance, and write it into the `Groups` l
 4. **Show one thing once.** If the same thing stands in several groups, people read it again and again to find the difference. Take the form that says most, and drop a group that is empty.
 5. **Finish with the button that ends the task,** as on a [question page](https://design-system.service.gov.uk/patterns/question-pages/). On a phone it can stand in a bar at the bottom, which is [easier to reach](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios). In a wide window it follows the last group, because people overlook a button [far from what it acts on](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/). From step to step, it [keeps its place](onboarding.md#hold-the-frame).
 
-The distances give three levels. These are the values:
+Use three levels of spacing.
 
 | Level | Holds | Between its members |
 | --- | --- | --- |
@@ -69,7 +69,7 @@ The distances give three levels. These are the values:
 | A group | Things used together | `gap-group`. Items of one list `gap-item`, rows by their height |
 | The screen | Groups | `gap-part`, with or without a title |
 
-**Repeat inside, change between.** Equal distances inside a group say that its members [matter the same](https://atlassian.design/foundations/spacing), and a [wider one](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) begins the next group. If all distances on the screen are equal, nothing shows what belongs together.
+**Repeat spacing within groups and increase it between groups.** Equal gaps indicate [equal importance](https://atlassian.design/foundations/spacing). A [wider gap](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) starts the next group. Uniform spacing throughout the screen obscures these boundaries.
 
 ### Let every sign say the same
 
@@ -82,7 +82,7 @@ Distance, likeness and titles have to show the same groups. In [an experiment](h
 
 ### Keep the head short
 
-The head is the title of the screen and at most one remark that people need, such as a date. Then the content begins, because everything above it pushes down what people came for, and [every extra piece of information competes](https://www.nngroup.com/articles/aesthetic-minimalist-design/) with the rest.
+Limit the header to the screen title and at most one necessary detail, such as a date. Start the content immediately below. Extra information pushes content down and [competes for attention](https://www.nngroup.com/articles/aesthetic-minimalist-design/).
 
 1. **No second title and no summary.** Below `Today's deliveries`, a large `4 deliveries` only counts what the rows show.
 2. **A number stands there only if it is the content,** such as what people spent this month. Then it is the head, and the [largest text](hierarchy.md#give-each-rank-its-look).
@@ -98,7 +98,7 @@ The head is the title of the screen and at most one remark that people need, suc
 - **In one list, the same kind of fact has the same place and look.** A value that only one row has gets neither the size nor the `text` color of the name, or it looks like the most important thing on the screen. If every row has the value, a row in another state still ends it on the same line: change its color, and put no tag around it, whose inner space moves the words.
 - **A button for one value,** such as show or copy, stands in the row of that value. In the single column of a phone, the name and the value stand at the leading side and the button at the trailing end. On Apple platforms, the system's [grouped forms](https://developer.apple.com/documentation/swiftui/groupedformstyle) do the same. The [height of the row](#one-owner-for-each-distance) makes the distance to the next one. In a wide window, do not let the row grow so wide that the two drift apart: far from the value, people [overlook the button](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/). Keep [the prominent style](https://developer.apple.com/design/human-interface-guidelines/buttons) for the main action.
 - **Few buttons in the row of a phone.** Keep [few controls in sight](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios), and make the secondary ones easy to find. Whether buttons fit beside the words depends on the room, not on their number. Try the longest name with the largest text. If the words get cut off or squeezed, put the buttons below them, at the trailing end. The part does this by itself for two buttons with words in a narrow row. Check a single button yourself.
-- **A row says enough to recognize the thing.** A name such as `Passkey` is not enough alone. Add what people need to recognize or choose it: a symbol, and the one fact that differs now, such as the date it was created or how far it is. What repeats from row to row goes into the title of the group. If the order or that title already says when, leave out the time. Keep [the text short](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables).
+- **A row says enough to identify the item.** A name such as `Passkey` is not enough alone. Add what people need to recognize or choose it: a symbol, and the one fact that differs now, such as the date it was created or how far it is. What repeats from row to row goes into the title of the group. If the order or that title already says when, leave out the time. Keep [the text short](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables).
 - **A button that adds one more** stands in the group it extends. Among unrelated buttons, people [missed it](https://www.nngroup.com/articles/gestalt-proximity/).
 
 <!-- pending: decision | groups on a detail screen: whether a fill, lines or space shows them, whether a fill has lines inside, and where an expiry date stands. Rules go here, as a section of their own -->
@@ -134,7 +134,7 @@ The head is the title of the screen and at most one remark that people need, suc
 
 The idea behind them is common: [related things stand closer](https://fluent2.microsoft.design/layout), [the same distance](https://carbondesignsystem.com/elements/spacing/overview/) means the same relationship, and [more space](https://atlassian.design/foundations/spacing) means more independence.
 
-With the groups decided, take two neighbors, buttons included. If their place has a [fixed answer](#fixed-answers), use it. Otherwise go down the questions and stop at the first yes. On the web, the element in the last column brings the distance, so you write none. Inside a finished control or a row, keep what it brings.
+For each pair of adjacent elements, including buttons, use the [fixed spacing](#fixed-answers) when specified. Otherwise stop at the first applicable question below. On the web, the element in the last column already supplies the gap. Preserve spacing inside ready-made controls and rows.
 
 | What are the two to each other? | Token | Such as | Put them in |
 | --- | --- | --- | --- |
@@ -144,7 +144,7 @@ With the groups decided, take two neighbors, buttons included. If their place ha
 | They are items of **one list** and could change places or be left out | `gap-item` | Filters, bullets, messages one person sends in a row. Choices stand on [the grid](#put-it-on-a-grid), `gap-column` apart in both directions | `.items`, `.filters` |
 | They are in **one group,** and each says enough alone | `gap-group` | Two fields, filters and the results, two paragraphs, a picture and the text around it | `header`, `.group`, `.fields` |
 
-**Give a new element its place first.** No kind of thing has a distance of its own. A picture in an article stands under the same title as the paragraphs around it, so it gets the distance they have from each other.
+**Position new elements before choosing spacing.** Element type alone does not determine spacing. A picture under the same heading as adjacent paragraphs takes the same gap as those paragraphs.
 
 **A group needs no title,** though one [can help](https://www.nngroup.com/articles/form-design-white-space/). On the web, an untitled group is a `.group` or a `.fields` that stands directly in `main`. The first one stands in the `header`.
 
@@ -161,22 +161,22 @@ Sideways, the same questions apply: a picture, a symbol or a checkbox and its na
 
 ### Fixed answers
 
-Take the answer from here instead of asking the questions.
+Use these fixed values in place of the questions above.
 
-**These follow from the questions and the check above.** They are easy to miss:
+**The questions and spacing check above also cover these easily missed cases.**
 
 - **The title of a working screen** names all of it, so the first content follows after the wider `gap-group`. Both stand in the `header`.
 - **If that content is a group whose members are `gap-group` apart,** such as the fields of a form, it stands in `main`, and the first one still follows after `gap-group`. The next one follows after `gap-part`.
 - **A remark on the title of the screen,** such as a date, follows after `gap-title`. The title is the largest text, so at `gap-detail` the remark would seem to stick to it. The two are one head, and the content follows as it would after the title alone.
 - **Compare the gap between the head and content without a title with the margin at the side.** People see both at once, around the same corner. `gap-group` is close to `inset-edge`. A gap twice as wide tears the head off its content.
 - **A list without a fill right below the head** follows one step further away, after {{space.6}}. Its words look like the remark above, so only distance tells them apart. A control or a panel shows its own edge and needs no more than `gap-group`. A group title there keeps [the distance above any group title](#measure-what-people-see).
-- **Bare rows below a group title,** meaning rows without a fill, start about as far from it as two rows stand from each other: 0.75 to 1.2 times, measured from letters to letters. Nobody sees where such a row begins, so a title that is much closer seems to sit on the first row, and one that is further away leaves the list. Take the step of `space` that fits, and check it again when the rows change. A sentence, a field or a panel stays at `gap-title`. A remark between them stays with the title.
+- **Bare rows below a group title,** meaning rows without a fill, start about as far from it as two rows stand from each other: 0.75 to 1.2 times, measured from letters to letters. The start of the row is unclear, so a title that is much closer seems to sit on the first row, and one that is further away leaves the list. Take the step of `space` that fits, and check it again when the rows change. A sentence, a field or a panel stays at `gap-title`. A remark between them stays with the title.
 - **A remark on any other title,** such as an author, follows after `gap-detail`.
 - **The title of a sheet or a dialog** is treated like that of a part. Above fields or choices with names of their own, it needs `gap-group`, or it reads as the name of the first one. A sentence below bare rows stands as far from the last one as two rows stand from each other.
 - **In an article,** everything in the head stands `gap-title` apart, and the text follows after `gap-part`. A later title follows after `gap-part` too, unless it stands right below another title. A sentence that introduces a list belongs to all of its items, not only to the first. So it stands as far from the first item as the items stand from each other: `gap-item`.
 - **A button of the screen,** such as close, begins nothing. What stands below follows after `gap-group`.
 
-**These have another reason than belonging:**
+**Other factors determine the following gaps.**
 
 - **The ends of the screen** are `gap-part` from the first and last thing, plus [the safe area](https://developer.apple.com/design/human-interface-guidelines/layout). A bar at an end brings its own distance.
 - **The four sides of a sheet or a dialog** are decided together: `inset-edge` on each. If you draw one yourself, no side gets extra space of its own. [Controls](controls.md#sheets-and-menus) says how it meets the edge of the screen.
@@ -188,7 +188,7 @@ If people read several paragraphs in a row, such as an article or [long answers 
 
 ### One owner for each distance
 
-Distances add up. A part that brings its own space and a page that adds a margin make a gap nobody has chosen. So one element owns each distance, and a part [leaves the space around it to its parent](https://carbondesignsystem.com/elements/spacing/overview/).
+Assign each gap to one element. Component spacing and page margins add up, so [let the parent set the space around a component](https://carbondesignsystem.com/elements/spacing/overview/).
 
 - **The closest parent that holds both things owns the distance,** as its `gap`, or as the `spacing` of a stack in SwiftUI.
 - **A part brings no space around itself.** Padding in a box without a fill or an edge counts as such space. What a part adds to enlarge its pressable area, it takes back, so that a tall button does not push a name and its value apart.
@@ -216,9 +216,9 @@ The finished parts bring these signs, so do not add a second one. For other cont
 | Kind | Sign |
 | --- | --- |
 | Rows people read or pick from | [Space alone](#pairs-on-one-line). If they still run together, a 1 px `line` between two rows, from the start of the name to the end |
-| Choices side by side | A `fill` for each, except the days of a calendar |
+| Choices side by side | A `compact-fill` for each, except the days of a calendar |
 | Settings, or a single row that opens something | One `fill` for the group, without lines. In a sheet, rows with lines |
-| Fields to type into | A `fill` for each, with its name above it. See [A field is a surface](controls.md#a-field-is-a-surface) |
+| Fields to type into | A `compact-fill` for each, with its name above it. See [A field is a surface](controls.md#a-field-is-a-surface) |
 | Text to read | Space alone. Only a quotation has a bar at its side |
 
 <!-- pending: decision | the values of a detail screen are not settled by this table. See the mark under Pairs on one line -->
@@ -238,11 +238,11 @@ A sheet is already a container. Do not put its content into [another one](shape-
 
 ## Put it on a grid
 
-The starting line says where things begin at the edge. The grid says where they begin and end inside the width. [Columns, the gutters between them and the margins](https://www.nngroup.com/articles/using-grids-in-interface-designs/) make it up. The margin is `inset-edge`, the gutter is `gap-column`.
+The starting line aligns elements at the outer edge. The grid aligns internal edges using [columns, gutters and margins](https://www.nngroup.com/articles/using-grids-in-interface-designs/). Use `inset-edge` for the margin and `gap-column` for the gutter.
 
 **Use four equal columns.** [Four fit even the smallest screens](https://carbondesignsystem.com/elements/2x-grid/overview/). They can be cut in half and in half again: one thing takes all four columns, two things take two each, four things take one each. Every cut falls on an edge that is already there.
 
-**Why it helps:** people [scan a screen more easily](https://www.nngroup.com/articles/using-grids-in-interface-designs/) when they can predict where the next thing begins. Without a grid, each group divides the width by itself. Two buttons, four times and three choices then have edges a few pixels apart, and the screen looks careless although each group is tidy.
+**A shared grid [makes scanning easier](https://www.nngroup.com/articles/using-grids-in-interface-designs/)** by keeping starting positions predictable. With independent grids, two buttons, four times and three choices may align within each group yet differ by a few pixels across groups.
 
 Decide it in this order:
 
@@ -260,7 +260,7 @@ Decide it in this order:
 - **What floats or stands alone in the middle,** such as a round button above a list or a symbol of an empty screen. It is as wide as its content.
 - **What the system draws,** such as a tab bar or a keyboard.
 
-A grid does not group anything. It aligns what the [distances](#group-with-space) have grouped already. Never draw it, and never stretch a thing only to fill a column.
+Use the grid to align groups defined by [spacing](#group-with-space). Keep grid lines invisible and avoid stretching elements just to fill a column.
 
 On the web, `.choices`, the two buttons of a sheet and a comparison of four stand on the grid by themselves. For anything else, put the things into `.grid` and mark them `.half` or `.quarter`. In SwiftUI, a `LazyVGrid` with four flexible columns does the same, with `gap-column` as the spacing.
 
@@ -270,9 +270,9 @@ On the web, `.choices`, the two buttons of a sheet and a comparison of four stan
 
 ### Each pane has its own grid
 
-A window can hold a sidebar, a list and an open item side by side. The grid belongs to one of these panes and never runs across the window. On Apple platforms, the frameworks [measure by the nearest container](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe%28_:count:span:spacing:alignment:%29), which can be one column of a split view. [Side navigation and panels](https://atlassian.design/foundations/grid) stay out of the grid.
+When a window shows a sidebar, list and open item side by side, apply the grid within each content pane. Apple frameworks [measure the nearest container](https://developer.apple.com/documentation/swiftui/view/containerrelativeframe%28_:count:span:spacing:alignment:%29), such as a split view column. Exclude [side navigation and panels](https://atlassian.design/foundations/grid) from the grid.
 
-**Why:** the pane is the width people see the content in. The same window leaves much less of it once a sidebar opens. If the window decided, four things in a row would be squeezed beside the sidebar. If the pane decides, content of one width always looks the same, with a sidebar, without one, in a narrow window or on a phone.
+**Size the grid to the pane.** Opening a sidebar reduces usable width and can crowd a four-item row. Basing the grid on the pane keeps the layout consistent at the same content width, with or without a sidebar, in narrow windows and on phones.
 
 **Let the width of the pane, without its margins, decide how many columns there are:**
 
@@ -327,11 +327,11 @@ The middle and the quarters stay where they were when four becomes eight or twel
 
 ## Narrow and wide
 
-**Try the narrowest and the widest layout first.** That [makes testing quicker](https://developer.apple.com/design/human-interface-guidelines/layout). Then try the largest text, which needs more room too.
+**Start with the narrowest and widest layouts** to [speed up testing](https://developer.apple.com/design/human-interface-guidelines/layout). Then test the largest text size, which needs more room.
 
-**Change the arrangement by the space there is,** not by [the kind of device](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) or its orientation. A window can be narrow on a large screen.
+**Adapt to available space.** [Device type](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes) and orientation alone cannot determine the layout. Even large screens can contain narrow windows.
 
-**Check the height too.** A phone on its side is wide enough for two panes but [too low for them](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes). If the height runs out, as with the keyboard open, take away in this order: air, explanations that do not change the answer, buttons that can wait. The question, the field and one way to send it stay.
+**Check available height.** A landscape phone may fit two panes horizontally but [lack height](https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes). When space runs out, as with an open keyboard, reduce whitespace first, then remove explanations that do not affect the answer and finally defer optional buttons. Keep the question, input field and one way to submit.
 
 On a narrow screen:
 
@@ -351,13 +351,13 @@ In a wide window, show [more at once with fewer levels](https://developer.apple.
 - **Every row has the same two or three short facts,** such as author and date: give each fact [a column with a heading](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables) instead of a second line. More rows fit, and people can run down one fact. The table still stops at about 40rem, because wider its short words drift apart. On a narrow screen the facts go back below the name.
 - **None of these,** such as a form, a list of names alone or a short comparison: one column that stops growing before a name, its value and its button drift apart. People [overlook a button far from what it acts on](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/). The limit is about 40rem, and rows keep it in a wider page too. Check it with your shortest name and the button of its row. If they no longer read as one line, make the column narrower. Sentences have [a limit of their own](typography.md#line-length-and-wrapping).
 
-Leave the rest empty. Do not widen the distances to fill it, and never add a summary, a chart or a picture for the sides. If one column is all there is, let the window [open the first time](https://developer.apple.com/documentation/swiftui/scene/defaultwindowplacement%28_:%29) about as wide as that column and its margins, and let people make it wider. In a browser the window is theirs.
+Leave unused space empty. Avoid widening gaps or adding summaries, charts or pictures to fill the sides. For a single column, size the [initial window](https://developer.apple.com/documentation/swiftui/scene/defaultwindowplacement%28_:%29) to the column and margins, then allow resizing. In browsers, users control window size.
 
 <!-- figure: layout-widths | left: mail in a wide window, the list beside the open message; right: the same list on a phone with enlarged text, sender and date stacked; shows the same facts at every width -->
 
 ### Pages, windows and stacks
 
-A website, a desktop app and a phone app hold their screens in different ways. [Structure](structure.md#how-the-structures-differ) says what one view holds and what going back does. For the layout, this follows:
+Websites, desktop apps and phone apps organize screens differently. See [Structure](structure.md#how-the-structures-differ) for view contents and Back behavior. Apply these layout rules accordingly.
 
 - **If people have to compare, do not leave it to tabs or to a stack.** Put the things [side by side in one view](https://www.nngroup.com/articles/comparison-tables/). In a stack, people see [only the newest screen](https://developer.apple.com/documentation/swiftui/navigationstack).
 - **When a wide layout gets narrow, its columns become a stack.** A split view on Apple platforms [does this by itself](https://developer.apple.com/documentation/swiftui/navigationsplitview).
@@ -370,13 +370,13 @@ A website, a desktop app and a phone app hold their screens in different ways. [
   - **behind a surface,** with an edge of its own, such as a sheet, a bar with a fill that differs from the screen, or the end of the screen itself
   - **into a soft transition,** in which it gets paler and out of focus until it is gone, as below the bars of iOS and macOS
 
-  A bar with the same color as the screen is the usual cause. It hides what is behind it, but nobody sees the bar. Give it a visible surface, or take its color away and let the content fade under it. The same holds for controls: [no solid or half-solid color beneath them, but a scroll edge effect](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy). In SwiftUI, put the bar in [`safeAreaBar`](https://developer.apple.com/documentation/swiftui/view/safeareabar%28edge:alignment:spacing:content:%29-9hwgb), which brings the effect, and not in `safeAreaInset` with a background. In the web files, `.top` and `.bar` do it. [The bar at the top](#the-bar-at-the-top) has its own steps.
+  A bar with the same color as the screen is the usual cause. It hides what is behind it, but the bar is hard to see. Give it a visible surface, or take its color away and let the content fade under it. The same holds for controls: [no solid or half-solid color beneath them, but a scroll edge effect](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy). In SwiftUI, put the bar in [`safeAreaBar`](https://developer.apple.com/documentation/swiftui/view/safeareabar%28edge:alignment:spacing:content:%29-9hwgb), which brings the effect, and not in `safeAreaInset` with a background. In the web files, `.top` and `.bar` do it. [The bar at the top](#the-bar-at-the-top) has its own steps.
 
-  The fault is there even if nobody sees it yet, because short content does not reach the bar. So look at every edge with the longest content, with the largest text and halfway through a scroll.
+  Short content can hide this issue by ending before the bar. Inspect each edge midway through a scroll with the longest content and largest text.
 
 <!-- figure: layout-no-cut | avoid: a list that ends in the middle of its letters above a button, on a ground of the same color; prefer: the same list going behind the button and fading below it | words end behind something people see, or they fade -->
 
-  **Choose by what stays in place.** Neither way is better everywhere:
+  **Choose the effect according to which elements stay fixed.**
 
   | What stays | How the rest goes | Why |
   | --- | --- | --- |
@@ -460,7 +460,7 @@ Answer from the picture. [Planning](planning.md#check) asks whether every fact i
 - Is the first row about as far from its title as from the next row, and what stands above the title at least 1.4 times as far?
 - Blurred, do you see the groups of your `Groups` line, in its order?
 - Is each name nearest to its own value, and each button near what it acts on?
-- Does each row say enough to recognize the thing without opening it?
+- Does each row say enough to identify the item without opening it?
 - If a color appears in several groups, does it mean the same in each?
 - On a phone, do the buttons of the rows stand at the trailing end? In one list, are most rows empty at the end, and does no row have two things there?
 - In a wide window, do people scroll for a group that would have room beside another?

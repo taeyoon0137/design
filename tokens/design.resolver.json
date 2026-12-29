@@ -7,6 +7,7 @@
     "base": {
       "description": "Values that are the same everywhere.",
       "sources": [
+        { "$ref": "color.components.tokens.json" },
         { "$ref": "layout.tokens.json" },
         { "$ref": "type.tokens.json" },
         { "$ref": "depth.tokens.json" },
@@ -48,7 +49,7 @@
       "default": "blue"
     },
     "contrast": {
-      "description": "When people ask for more contrast, supporting text and the edges of controls take the text color, and the lines between rows get darker.",
+      "description": "Use stronger pairs for words, symbols, fills and edges.",
       "contexts": {
         "normal": [],
         "more": [{ "$ref": "color.contrast.tokens.json" }]

@@ -2,13 +2,13 @@
 
 # Case: Open a text on the same page
 
-A model for a quiet page with one more thing to say: the text comes into focus in the place of the title, and everything around it stands still.
+On a minimal page, additional text comes into focus in place of the title. Surrounding elements stay fixed.
 
-The home page of an app shows its symbol, one line and very little else. **About** opens three paragraphs about the app. No page loads and nothing slides in.
+The app's home page contains little more than its symbol and a single line. **About** reveals three paragraphs about the app without loading a page or sliding in another screen.
 
 ## How the title gives way to the text
 
-The pictures retell the change with a diary app. The times were measured on the page of the case.
+The figures show this transition in a diary app. Timings come from measurements on the original page.
 
 <!-- a row -->
 
@@ -51,7 +51,7 @@ The pictures retell the change with a diary app. The times were measured on the 
 
 ## Why it works
 
-The reasons are our reading of it, not a finding. Where a document says the same, it is linked.
+These interpretations are distinct from research findings. Links identify supporting sources.
 
 <!-- a row -->
 
@@ -71,17 +71,17 @@ The title is gone before the text can be seen. The first words are sharp while t
 
 <!-- end of the row -->
 
-- **One rule holds for the whole page.** What is not there yet, or no longer, is out of focus. The title, the bar, the text and the word on the button all follow it. The richness lies in this one way to come and go, so the page itself can stay quiet.
-- **Nobody has to wait.** The words come many times faster than [people read](https://gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf), so people can begin before the movement is over.
-- **People always know the way back.** Controls stay [in predictable places](https://developer.apple.com/design/human-interface-guidelines/design-principles). Escape and a click beside the text close it, too.
-- **The strong sentences are enough.** Each paragraph begins with one, in `text`. Who reads only these three knows what the app is. The rest is `muted`, still [easy to read](../color.md#contrast).
+- **Use one transition throughout.** The title, bar, text and button label blur as they disappear and sharpen as they appear. This consistent effect adds visual detail without cluttering the page.
+- **Reading can start immediately.** Words appear several times faster than [people read](https://gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf), so reading can begin during the transition.
+- **The return path stays clear.** Controls remain [in predictable places](https://developer.apple.com/design/human-interface-guidelines/design-principles). Escape or a click outside the text also closes it.
+- **The opening sentences summarize the app.** Each paragraph starts with a sentence in `text`. These three sentences explain the app. The rest uses `muted` and remains [legible](../color.md#contrast).
 
 ## What is hard to get right
 
-- **The moment when the text begins.** Too early, and it lies over the title. Too late, and the page is empty for a moment. [Motion](../motion.md#let-a-text-come-into-focus) has the rule and the functions that keep it.
-- **The height of the text.** It stands above the middle by the same share as the title before it. [Aesthetics](../aesthetics.md#optical-correction) says why.
-- **The length of the lines.** Short lines make three paragraphs look like something people can read now. [Typography](../typography.md) has the width.
-- **The text for screen readers.** Words in pieces can be [read badly or not at all](https://adrianroselli.com/2026/02/you-know-what-just-dont-split-words-into-letters.html). When the movement is over, the text has to be one text again.
+- **Time the text reveal.** An early start overlaps the title. A late start leaves a blank page. [Motion](../motion.md#let-a-text-come-into-focus) provides the timing rule and functions.
+- **Match the title’s vertical position.** Keep the text the same proportion above center as the title. See [Aesthetics](../aesthetics.md#optical-correction) for the rationale.
+- **Keep lines short.** Short lines make three paragraphs look manageable at a glance. See [Typography](../typography.md) for the width.
+- **Restore continuous text for screen readers.** Screen readers may [misread or skip](https://adrianroselli.com/2026/02/you-know-what-just-dont-split-words-into-letters.html) fragmented words. Reassemble the text when the transition ends.
 
 ## When something is different
 

@@ -13,7 +13,7 @@ Use one column so people can answer in order. Ask only for what you cannot know.
 | A field outside search or chat | Keep the label and its requirements visible above the field while typing, as in `Password, 12 characters or more`. Use [`caption`](text.md) with [`text` color](color.md). For a single question use its title as the label via `aria-labelledby`. Keep hints visible. Only examples or formats go in placeholders. |
 | A password or code for another service | Say above it where it goes, what it allows and who cannot see it. |
 | An optional field | If most fields are required, add `optional` after each optional field's name. |
-| A field for typing | Give it its own `fill` outside filled groups. Start text at the leading edge. Match field width to the column or expected answer. A pale fill alone cannot identify a field. |
+| A field for typing | Give it its own `compact-fill` outside filled groups. Start text at the leading edge. Match field width to the column or expected answer. A pale fill alone cannot identify a field. |
 | A field without an error | Show focus with the caret. Add a 1 px `control` border only for more contrast. Before claiming WCAG compliance, have a person check whether borderless fields are identifiable. |
 | Entering an answer | Match keyboard, autofill and unit to the answer. Accept spaces, hyphens and different formats. Let the system format numbers. Tab follows the questions. |
 | A photo or file | Show a button labeled **Add file** or **Add photo**. Attach the same file three ways to check the button, drop and paste. |

@@ -458,15 +458,23 @@ const edition = (ko, first) => {
     const bar = length => `<i class="bar-of" style="width:${length}"></i>`
 
     const colors = Object.keys(tokens.light).filter(name => tokens.light[name].$type === 'color')
-    const color = name => row({
-      name, use: about(tokens.light[name]),
-      value: both(set => t('{0} in light, {1} in dark', tint(tokens[`light${set}`][name]), tint(tokens[`dark${set}`][name] ?? tokens[`light${set}`][name])) + (tokens[`light${set}-more`][name] ? t('. With more contrast {0} and {1}', tint(tokens[`light${set}-more`][name]), tint(tokens[`dark${set}-more`][name])) : '')),
-      look: ['light', 'dark'].map(theme => `<i class="cell" data-design-theme="${theme}" style="--hue:var(--design-${name})"></i>`).join(''),
-    })
-    const steps = Object.keys(tokens.light.gray)
-    const ramp = theme => `<i class="ramp" data-design-theme="${theme}">${steps.map(step => `<i style="--hue:var(--design-gray-${step})"></i>`).join('')}</i>`
-    const grays = `<div class="grays">${ramp('light')}${ramp('dark')}<input class="scripted" type="range" min="1" max="${steps.length}" value="6" aria-label="${t('Step of the gray palette')}" data-steps='${JSON.stringify(Object.fromEntries(['', '-neutral'].map(set => [set || 'blue', steps.map(step => [tokens[`light${set}`].gray[step].$value.hex, tokens[`dark${set}`].gray[step].$value.hex])])))}'></div>
-  <div class="list scripted"><div class="row token" id="gray-step"><span class="look" aria-hidden="true"><i class="cell" data-design-theme="light"></i><i class="cell" data-design-theme="dark"></i></span><span><output>gray-6</output><small></small></span>${copyButton('--design-gray-6', t('the name of this step'))}</div></div>
+    const color = (key, component = false) => {
+      const name = component ? `component-${key}` : key
+      const get = theme => component ? tokens[theme].component?.[key] : tokens[theme][key]
+      return row({
+        name, use: component ? get('light').$description : about(get('light')),
+        value: both(set => {
+          const light = get('light' + set), dark = get('dark' + set)
+          const high = get('light' + set + '-more'), night = get('dark' + set + '-more')
+          return t('{0} in light, {1} in dark', tint(light), tint(dark)) + (high || night ? t('. With more contrast {0} and {1}', tint(high ?? light), tint(night ?? dark)) : '')
+        }),
+        look: ['light', 'dark'].map(theme => `<i class="cell" data-design-theme="${theme}" style="--hue:var(--design-${name})"></i>`).join(''),
+      })
+    }
+    const steps = Object.keys(tokens.light.gray).sort()
+    const ramp = steps.map(step => `<i data-level="${step}" style="--hue:var(--design-gray-${step})"></i>`).join('')
+    const grays = `<div class="grays"><i class="ramp">${ramp}</i><input class="scripted" type="range" min="1" max="${steps.length}" value="${steps.indexOf('050') + 1}" aria-label="${t('Step of the gray palette')}"></div>
+  <div class="list scripted"><div class="row token" id="gray-step"><span class="look" aria-hidden="true"><i class="cell"></i></span><span><output>gray-050</output><small></small></span>${copyButton('--design-gray-050', t('the name of this step'))}</div></div>
   <p class="remark">${t('Take a role first.')} <a href="${base_}/color#the-steps">${t('All steps with their values')}</a></p>`
     for (const to of ['/color#the-steps', '/start-here#on-each-platform', '/color#two-palettes-of-gray']) links.push([`${base_}/tokens`, base_ + to])
     for (const step of steps) { found.push([TOKEN, `gray-${step}`, 'tokens', `${base_}/tokens#gray`, '']) }
@@ -477,7 +485,8 @@ const edition = (ko, first) => {
     }
     const shadow = name => row({ name: `shadow-${name}`, use: about(tokens.light.shadow[name]), value: both(set => ['light', 'dark'].map(theme => { const { color, offsetY, blur } = tokens[theme + set].shadow[name].$value; return t(`{0} down, blur {1}, {2} in ${theme}`, size({ $value: offsetY }), size({ $value: blur }), tint({ $value: color })) }).join('. ')), look: `<i class="lifted ${name}" style="box-shadow:var(--design-shadow-${name})"></i>` })
     const html = [
-      section('Color', list(colors.map(color))),
+      section('Color', list(colors.map(name => color(name)))),
+      section('Component colors', list(Object.keys(tokens.light.component).map(name => color(name, true)))),
       section('Gray', grays),
       section('Typography', list([...Object.keys(base.type).map(type),
         row({ name: 'font-family', use: about(base.font.family), value: escape(base.font.family.$value.join(', ')), look: '<b style="font-weight:inherit">Aa</b>' }),

@@ -2,23 +2,23 @@
 
 # Aesthetics
 
-Making a correct screen look considered: restrained, well proportioned and made by one hand.
+Refine a functional screen through restraint, balanced proportions and consistent design.
 
-A screen can answer every question and still look careless. People [judge the care behind it](https://developer.apple.com/design/human-interface-guidelines/design-principles) by what they see. This chapter is about seeing what is wrong, naming it and correcting its cause. The values and their rules belong to the other chapters.
+Users [judge design quality by appearance](https://developer.apple.com/design/human-interface-guidelines/design-principles) even when a screen provides every answer. This chapter explains how to identify visual issues and correct their causes. Refer to the relevant chapters for specifications and rules.
 
 ## Best practices
 
 **Remove before you add.** Every extra unit [competes with those that matter](https://www.nngroup.com/articles/aesthetic-minimalist-design/). Stop before something needed would go: a simple screen [keeps what is important close by](https://developer.apple.com/design/human-interface-guidelines/design-principles).
 
-**Let one thing lead,** but not so much that [the rest is no longer seen](https://www.nngroup.com/articles/principles-visual-design/). [Hierarchy](hierarchy.md#give-each-rank-its-look) says which.
+**Emphasize one element** while keeping [the rest visible](https://www.nngroup.com/articles/principles-visual-design/). Choose it according to [Hierarchy](hierarchy.md#give-each-rank-its-look).
 
-**Make things equal or clearly different.** A [noticeable difference](https://www.nngroup.com/articles/principles-visual-design/) says that two things are not the same.
+**Make differences clear.** Match equivalent elements and use [perceptible differences](https://www.nngroup.com/articles/principles-visual-design/) to distinguish others.
 
-**Repeat every decision.** The same thing looks and works [the same everywhere](https://developer.apple.com/design/human-interface-guidelines/design-principles) in the product.
+**Apply decisions consistently.** The same element should look and behave [the same throughout the product](https://developer.apple.com/design/human-interface-guidelines/design-principles).
 
-**Design with real content.** Try [realistic amounts and lengths](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/), not the ones that fit best.
+**Design with real content.** Test [realistic quantities and lengths](https://www.nngroup.com/articles/closeness-of-actions-and-objects-gui/), including examples that fit poorly.
 
-**Correct by eye last, and by little.** Start from the tokens, then make [minor changes](https://atlassian.design/foundations/spacing) where they do not look right. [Try, compare and discard](https://developer.apple.com/design/human-interface-guidelines/design-principles) what does not work.
+**Make small optical adjustments last.** Start with tokens. Make [minor adjustments](https://atlassian.design/foundations/spacing) only where needed. [Compare alternatives and discard](https://developer.apple.com/design/human-interface-guidelines/design-principles) ineffective changes.
 
 <!-- a row -->
 
@@ -47,9 +47,9 @@ Go through everything visible that is not content:
 3. **Is something needed lost?** Then it stays. Showing [too little](https://www.nngroup.com/articles/aesthetic-minimalist-design/) gets in the way as well.
 4. **Is it needed but too loud?** Then lower it, for example with [a less saturated color](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/), and do not remove it.
 
-**Restraint is not zero.** A color that helps people [tell a kind, a state or what they can press](https://developer.apple.com/design/human-interface-guidelines/color) stays. [Color](color.md#best-practices) says how to tune it.
+**Keep colors that convey information.** Color can [distinguish categories, states and actionable elements](https://developer.apple.com/design/human-interface-guidelines/color). See [Color](color.md#best-practices) for adjustments.
 
-**A graphic has to mean something here.** Words of the screen made very large are no graphic, and an abstract shape without a meaning does not help. [Onboarding](onboarding.md#when-there-is-no-graphic) has examples of what can be one.
+**Choose graphics relevant to the screen.** Enlarged screen text does not function as a graphic. Abstract shapes without meaning add no information. See [Onboarding](onboarding.md#when-there-is-no-graphic) for examples.
 
 **Good:** an account page with rows set apart by space and one group of settings on a single fill. **Bad:** the same page with a box around every section. The titles and the space already show the sections, and the boxes [only add clutter](https://www.nngroup.com/articles/common-region/). **Also bad:** the same page without its current values. It is empty, not restrained, because people have to press to learn what is set.
 
@@ -65,17 +65,17 @@ Go through everything visible that is not content:
 
 ## Rhythm
 
-Things and the space between them [form a rhythm](https://atlassian.design/foundations/spacing) that guides how people scan.
+Elements and spacing [create a rhythm](https://atlassian.design/foundations/spacing) that guides visual scanning.
 
 - **Keep the interval equal among equal things,** as in a list or a table. It says that they are [equally important](https://atlassian.design/foundations/spacing), and people know where to look next.
 - **Break it where the meaning changes.** A different distance [draws attention](https://atlassian.design/foundations/spacing). Where that is, the [groups](layout.md#decide-the-groups) say.
 - **Let a row grow with its text,** as when [people enlarge it](https://developer.apple.com/design/human-interface-guidelines/layout).
 
-To see it, write down the relationship behind each gap from top to bottom, such as *title, item, item, part, title, detail*. [Layout](layout.md#group-with-space) has the five. Every gap comes from one of them, and none is chosen on its own. Two gaps with one name that look different often have [two owners that have added up](layout.md#one-owner-for-each-distance).
+Label each gap from top to bottom with one of the five relationships in [Layout](layout.md#group-with-space), for example *title, item, item, part, title, detail*. Every gap must follow a relationship. If equally labeled gaps differ, [two elements may both contribute spacing](layout.md#one-owner-for-each-distance).
 
 ## Empty space
 
-Empty space [has a purpose](https://www.nngroup.com/articles/aesthetic-minimalist-design/). It does one of three jobs:
+Empty space serves [three purposes](https://www.nngroup.com/articles/aesthetic-minimalist-design/).
 
 | Job | It says | Ask |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ One large number, with its week small above it, and one wide gap give the quiet 
 
 ## One family
 
-A screen looks made by one hand when the same job has [the same look](https://www.nngroup.com/articles/gestalt-similarity/), and a different job has a different one.
+Use [the same appearance](https://www.nngroup.com/articles/gestalt-similarity/) for the same function and distinguish different functions visually.
 
 1. List every different text size, weight, gray, gap, corner, edge, shadow, symbol style and control height you see.
 2. Name the job of each value.
@@ -123,7 +123,7 @@ A screen looks made by one hand when the same job has [the same look](https://ww
 
 ## Optical correction
 
-What measures equal does not always look equal, because things [differ in visual weight](https://atlassian.design/foundations/spacing). These are common cases:
+Equal measurements can look different because elements [vary in visual weight](https://atlassian.design/foundations/spacing). Common cases follow.
 
 | What you see | Why | Correction |
 | --- | --- | --- |
@@ -134,13 +134,13 @@ What measures equal does not always look equal, because things [differ in visual
 | A large title starts further in than the rows | Its first letter carries empty space, and how much depends on the font and the letter | Draw a line up from the first stroke of the text below and move the title out until its own first stroke meets it. Try several first letters and set one shift as a share of the text size. The web files have such a share, set by eye. Check it again with another font |
 | A round group looks narrower than the text above | Round corners seem to end earlier. In an experiment, ovals [looked narrower than rectangles](https://pmc.ncbi.nlm.nih.gov/articles/PMC12497920/) | Try a smaller corner |
 
-Such corrections are [very small](https://developer.apple.com/design/human-interface-guidelines/icons). A gap that looks wider than its token is no case for this table. Usually something [adds to it](layout.md#one-owner-for-each-distance).
+Keep optical corrections [small](https://developer.apple.com/design/human-interface-guidelines/icons). If a gap looks wider than its token, first check for [additional spacing](layout.md#one-owner-for-each-distance) outside the table’s scope.
 
-**Calculate, too.** Small differences, such as between two bars of nearly one height, are [hard to tell by eye](https://deardeer.github.io/pub/VIS21_LSD.pdf). So measure whether edges and gaps that should be equal are.
+**Verify measurements.** Differences between nearly identical bar heights are [hard to judge by eye](https://deardeer.github.io/pub/VIS21_LSD.pdf). Measure edges and gaps intended to match.
 
 ## Finish
 
-Look at the states nobody drew:
+Review states omitted from the mockups.
 
 - **Large text and long names.** Does the row [grow](https://developer.apple.com/design/human-interface-guidelines/layout) instead of cutting them off?
 - **Nothing there yet.** Does the screen say [what to do next](https://developer.apple.com/design/human-interface-guidelines/writing)?
@@ -151,7 +151,7 @@ Look at the states nobody drew:
 
 ## Critique your own work
 
-A critique asks whether a design [meets its goals](https://www.nngroup.com/articles/design-critiques/), not whether someone likes it. Models asked for faults [report them on flawless screens too](https://arxiv.org/abs/2611.10234). Choosing between two pages, they [agreed with experts more often](https://arxiv.org/abs/2510.18560) than when scoring each alone, but from pictures only in about 60% of the pairs. So look in passes, and afterwards [hold the screen beside a finished sample](../DESIGN.md#beside-a-finished-sample). Each pass has one question and ends with something written down.
+Evaluate whether a design [meets its goals](https://www.nngroup.com/articles/design-critiques/), independently of personal preference. AI models prompted to find flaws [reported some even on flawless screens](https://arxiv.org/abs/2611.10234). Pairwise comparisons [matched expert judgments more often](https://arxiv.org/abs/2510.18560) than individual ratings, but image-only comparisons agreed in only about 60% of pairs. Review one question per pass, record each result and [compare the screen with a finished example](../DESIGN.md#beside-a-finished-sample).
 
 1. **Blurred.** [Blur the picture](https://www.nngroup.com/articles/visual-hierarchy-ux-definition/) just until you can no longer read the words, and no further. The radius depends on the size of the picture. *What stands out, and which groups are left?* Compare both with the [plan](planning.md).
 2. **Strong words only.** *Do they [say what is here](https://www.nngroup.com/articles/layer-cake-pattern-scanning/)?*
@@ -161,7 +161,7 @@ A critique asks whether a design [meets its goals](https://www.nngroup.com/artic
 6. **Covered.** *What can go [without a loss](https://www.nngroup.com/articles/aesthetic-minimalist-design/)?*
 7. **In use.** *Does [each press](https://developer.apple.com/design/human-interface-guidelines/buttons) get its answer?* A still picture cannot tell. [Motion](motion.md#check) says how to look.
 
-Then correct the cause and leave what was not wrong as it is. Compare both versions and [discard what does not work](https://developer.apple.com/design/human-interface-guidelines/design-principles). A [choice](../DESIGN.md#level-and-choice) you would have made differently is no fault.
+Correct only the cause of the problem. Compare versions and [discard ineffective changes](https://developer.apple.com/design/human-interface-guidelines/design-principles). A different [design choice](../DESIGN.md#level-and-choice) alone is not a defect.
 
 **Two versions are not two ideas.** [Planning](planning.md#offer-alternatives) says how to find real alternatives.
 

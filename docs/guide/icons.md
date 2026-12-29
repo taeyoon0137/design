@@ -1,30 +1,30 @@
 # Icons
 
-An icon helps people recognize an action, a kind of thing or a state sooner than its word would.
+Icons help users identify actions, categories and states faster than text alone.
 
-A good icon is [simple and familiar](https://developer.apple.com/design/human-interface-guidelines/icons). Most drawings, though, [mean different things to different people](https://www.nngroup.com/articles/icon-usability/), and too many of them [clutter and confuse](https://atlassian.design/foundations/iconography). The chapter goes from the need to the set, the size, the color, the line and the name.
+Choose [simple, familiar](https://developer.apple.com/design/human-interface-guidelines/icons) icons. Users may [interpret the same drawing differently](https://www.nngroup.com/articles/icon-usability/), and too many icons [clutter the interface](https://atlassian.design/foundations/iconography). Decide whether an icon is needed, then choose its set, size, color, alignment and name.
 
-This chapter is about the small drawings inside the interface, called *symbols*. An app icon follows [rules of its own](https://developer.apple.com/design/human-interface-guidelines/app-icons), and a logo [keeps its original form](https://developer.apple.com/design/human-interface-guidelines/right-to-left). Words in `code` are roles from [Color](color.md#specifications).
+This chapter covers interface icons, also called *symbols*. App icons have [separate guidelines](https://developer.apple.com/design/human-interface-guidelines/app-icons). Logos [retain their original form](https://developer.apple.com/design/human-interface-guidelines/right-to-left). Terms in `code` denote [Color](color.md#specifications) roles.
 
 ## Best practices
 
-**Use a symbol where it helps, and leave it out where it does not.** In menus, use symbols [sparingly and with a purpose](https://developer.apple.com/design/human-interface-guidelines/menus): for the most common actions, places and things. Leave out [needless ones](https://atlassian.design/foundations/iconography) everywhere. Sparingly does not mean never: a symbol people know may replace [a common action in words](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx).
+**Use symbols only when they help recognition.** In menus, [reserve them](https://developer.apple.com/design/human-interface-guidelines/menus) for common actions, destinations and items. Omit [unnecessary symbols](https://atlassian.design/foundations/iconography) throughout the interface. A familiar symbol can replace [the label for a common action](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx).
 
-**Let the word be read first.** A symbol draws more attention than the word beside it. Lower its color by several steps until the two are in balance: a gray gets lighter, and a color with a [job](color.md#best-practices) gets softer but stays.
+**Give the label visual priority.** Symbols often draw attention first. Soften the icon color by several steps to balance it with the label. Lighten grays and retain the hue of [meaningful colors](color.md#best-practices) at lower intensity.
 
-**Never use size to show rank.** Size only makes symbols look even beside each other and beside the text. If one is too loud, soften its color.
+**Keep size independent of rank.** Adjust size only to balance symbols with one another and with text. Reduce emphasis through color.
 
-**Use filled symbols first.** It holds for the status marks at the end of a row too. An outline has one job: where two forms of a symbol tell two states apart, as in a tab bar, it is the other state. In a soft color, a filled symbol is the better choice, because a thin line can [look fainter than the color you gave it](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). An outline may also [stand beside text](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), and a fill gives a symbol more emphasis.
+**Prefer filled symbols**, including status indicators at the ends of rows. Use an outline for the alternate state when two variants distinguish states, as in tab bars. Prefer fills in soft colors because thin strokes may [appear fainter than specified](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html). An outline can also [accompany text](https://developer.apple.com/design/human-interface-guidelines/sf-symbols). A fill adds emphasis.
 
-**Let all symbols look like one set.** All symbols of a product share [size, detail, line width and perspective](https://developer.apple.com/design/human-interface-guidelines/icons), also where you mix your own with those of the system. Two sets often differ in these. If a symbol is missing, [a short label can be clearer](https://developer.apple.com/design/human-interface-guidelines/buttons).
+**Use a consistent icon set.** Match [size, detail, stroke width and perspective](https://developer.apple.com/design/human-interface-guidelines/icons) even when combining custom and system symbols. These attributes often differ across sets. If a symbol is missing, [a short label may be clearer](https://developer.apple.com/design/human-interface-guidelines/buttons).
 
-**Choose a drawing for its looks as well as its meaning.** Of the drawings that say the right thing, take one that looks good and is not dense. Too many details can make a small one [confusing or unreadable](https://developer.apple.com/design/human-interface-guidelines/icons).
+**Consider both appearance and meaning.** Choose the clearest, least crowded drawing among accurate alternatives. Excess detail can make small symbols [confusing or unreadable](https://developer.apple.com/design/human-interface-guidelines/icons).
 
-**Never use sparkles,** also not for AI. In a study, 107 people read this symbol [in many different ways](https://www.nngroup.com/articles/ai-sparkles-icon-problem/). Name the result instead: **Summarize**, **Translate to Korean**.
+**Never use sparkles, even for AI features.** In one study, 107 participants [interpreted the symbol differently](https://www.nngroup.com/articles/ai-sparkles-icon-problem/). Name the result with labels such as **Summarize** or **Translate to Korean**.
 
 ## Decide whether you need one
 
-Cover the words and ask people what each symbol does. If they have to think, it is [not a familiar one](https://www.nngroup.com/articles/icon-usability/). Then add the word or use only the word.
+Hide labels and ask users to identify each action. Hesitation suggests an [unfamiliar symbol](https://www.nngroup.com/articles/icon-usability/). Add a label or use text alone.
 
 | Place | Use | Why |
 | --- | --- | --- |
@@ -34,10 +34,10 @@ Cover the words and ask people what each symbol does. If they have to think, it 
 | Several tools side by side, as in a photo editor | A symbol above a short word | [A menu](https://developer.apple.com/design/human-interface-guidelines/menus) can begin with such a row |
 | The main button | A word that starts with a verb, such as **Delete 3 files** | A short label can be [clearer than a symbol](https://developer.apple.com/design/human-interface-guidelines/buttons) |
 | Rows of different kinds: places, folders, areas of an app | A [familiar symbol](https://developer.apple.com/design/human-interface-guidelines/sidebars) before the word | It helps people [find a row faster](https://developer.apple.com/design/human-interface-guidelines/menus) |
-| Rows of one kind: people, messages, songs | None, or the picture of the thing itself | The same symbol in every row [adds nothing](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx) |
-| A state | A word. A symbol may stand beside it | [Plain text](https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators) is enough where nobody has to act at once |
+| Rows of one kind: people, messages, songs | None, or the picture of the item | The same symbol in every row [adds nothing](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx) |
+| A state | A word. A symbol may stand beside it | [Plain text](https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators) is enough when no immediate action is needed |
 
-**In a menu, [all items of a group have a symbol or none has](https://developer.apple.com/design/human-interface-guidelines/menus).** Where none clearly fits, use none. This is about symbols that name the items. A symbol for a state or [a warning](hierarchy.md#emphasize-rarely) stands only where it applies.
+**In a menu group, use identifying symbols for [every item or none](https://developer.apple.com/design/human-interface-guidelines/menus).** Omit them if no clear set fits. State and [warning](hierarchy.md#emphasize-rarely) icons appear only where applicable.
 
 <!-- figure: icons-need | Left: a list of six messages, each with the same envelope before it. Right: the same list without them. Shows that nothing is lost and the names gain the space -->
 
@@ -49,24 +49,24 @@ Cover the words and ask people what each symbol does. If they have to think, it 
 4. **Open the file before you use it.** In [some sets](https://github.com/phosphor-icons/core/tree/main/assets/fill), the filled forms of cross, check, plus and three dots are squares with the mark cut out. Take those marks from the bold form of the set, and things from the filled form.
 5. **Paste the file as it is,** add `class="symbol"` from `controls.css` and ship the license of the set. A [vector file](https://developer.apple.com/design/human-interface-guidelines/icons) stays sharp at every size.
 
-**If a set has only outlines,** or the project uses them everywhere, stay with outlines and lower their color less. Avoid very thin lines, because they can [look fainter than their color](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
+**Keep outlines when the set or project uses them exclusively.** Reduce color intensity less than for filled symbols. Avoid very thin strokes, which can [appear fainter than specified](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html).
 
 ### Companies and agents
 
-**Show an agent by the icon of the company that provides it.**
+**Identify each agent with its provider’s icon.**
 
 - Use the icon the company publishes and [keep its original form](https://developer.apple.com/design/human-interface-guidelines/right-to-left). Do not redraw it, and [never change its colors](https://fluent2.microsoft.design/iconography).
 - Without the file, write the name. A short label [can be clearer than a symbol](https://developer.apple.com/design/human-interface-guidelines/buttons).
 
 ## Balance the size
 
-Every set draws its symbols with its own empty space, so no number fits all of them.
+Internal padding varies by set, so a single size cannot suit every symbol.
 
 1. Start with a square of {{size.symbol}}.
 2. Put your symbols beside real text, at real size. Do all of them look too large or too small? Change `--design-size-symbol` once, because all symbols of a product need [a consistent size](https://developer.apple.com/design/human-interface-guidelines/icons).
-3. Does a single one stand out? Correct only that one. Heavy and light drawings may need [slightly different sizes](https://developer.apple.com/design/human-interface-guidelines/icons) to look the same.
+3. Adjust only symbols that stand out. Heavier and lighter drawings may need [slightly different sizes](https://developer.apple.com/design/human-interface-guidelines/icons) for visual balance.
 
-On Apple platforms, give the symbol the text style of its word. It then takes [the weight of the text](https://developer.apple.com/design/human-interface-guidelines/sf-symbols), lines up with it and [grows with it](https://developer.apple.com/design/human-interface-guidelines/typography). On the web, let symbols that carry meaning grow with the text, too.
+On Apple platforms, apply the label’s text style to its symbol. This matches [text weight](https://developer.apple.com/design/human-interface-guidelines/sf-symbols) and alignment and [scales the symbol with the text](https://developer.apple.com/design/human-interface-guidelines/typography). On the web, scale meaningful symbols with text too.
 
 ## Lower the color
 
@@ -82,7 +82,7 @@ Then take the first row that fits. Apart from the second row, the table says how
 | Is the icon of a company | Its own |
 | Has a color with a [job](color.md#best-practices), such as telling kinds apart | That color, soft enough that the name is read first |
 | Is in something pressed or off, in a row under the pointer, on `action`, or in a button that deletes | The color of its text |
-| Shows a status without a word | `text`, `muted` if nobody has to act on it, or `alert` for an error |
+| Shows a status without a word | `text`, `muted` if no action is required, or `alert` for an error |
 | Is alone in a button | `text`, or `muted` if it should stay back, such as the cross of a sheet |
 | Helps the text of something that stays chosen or open | `muted` |
 | Helps the text beside it, filled | `control` |
@@ -112,7 +112,7 @@ Often [the filled form marks what is selected](https://developer.apple.com/desig
 - **In the web files, the button beside a title** has the drawn edge of its symbol, not its own edge, on the line of the text.
 - **Center it on the text,** [not on the baseline](https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines). SF Symbols [line up with the text](https://developer.apple.com/design/human-interface-guidelines/sf-symbols) by themselves.
 - **Move an uneven drawing to its visual center.** A play triangle or a download arrow can look off when its box is centered. A [very small shift](https://developer.apple.com/design/human-interface-guidelines/icons) is enough.
-- **Turn arrows for back and forward around** in languages that run from right to left. Clocks, checkmarks and logos [stay as they are](https://developer.apple.com/design/human-interface-guidelines/right-to-left).
+- **Mirror Back and Forward arrows** in right-to-left languages. [Preserve the orientation](https://developer.apple.com/design/human-interface-guidelines/right-to-left) of clocks, checkmarks and logos.
 
 <!-- figure: icons-line | Left: four rows whose symbols are as wide as their drawings, so the names start at four places. Right: the same rows with one column. Shows the shared starting line -->
 

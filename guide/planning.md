@@ -2,38 +2,38 @@
 
 # Planning
 
-Decide what people came to do, what they need to know and how they get from one step to the next, before anything has a shape.
+Before designing the screen, define the user's goal, the information required and the sequence of steps.
 
-Without a plan, a screen can look calm and still leave out what people came for.
+Even an uncluttered screen can omit essential information without a plan.
 
-This chapter ends with a plan in words. It names the arrangement, but no size, color or component. [Layout](layout.md#choose-an-arrangement) gives it a shape.
+The written plan specifies the arrangement without prescribing sizes, colors or components. [Layout](layout.md#choose-an-arrangement) defines the visual structure.
 
 ## Best practices
 
-**Plan in words first.** Planning a screen and styling it are two skills, so where people look and what they need to do is thought through on its own. Fill in [the plan](#specifications), its `Layout` line last, before you draw anything.
+**Plan in writing first.** Consider where users look and what they need to do separately from visual styling. Complete [the plan](#specifications) before drawing, filling in `Layout` last.
 
-**Describe the problem, not a solution.** [Write needs without naming a solution](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). "Pick a slot" already contains a grid. "Find a time between two other plans" leaves the layout open and says that the end matters too.
+**Describe the problem.** [Leave the solution open](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). “Pick a slot” assumes a grid. “Find a time between two other plans” makes the end time relevant without specifying a layout.
 
-**Plan beyond your own screens.** The experience begins where people reach for the app, not at its first screen, and the system and the device are part of it. Before the layout, answer the [questions for each device](devices.md#answer-these-before-the-layout).
+**Include the device and system in the plan.** The experience begins when users reach for the app, before its first screen. Answer the [device questions](devices.md#answer-these-before-the-layout) before choosing a layout.
 
-**Keep what people need, and leave out the rest.** Show [only what is necessary](https://developer.apple.com/design/human-interface-guidelines/design-principles). Simple is not the same as minimal. [Every extra unit of information competes](https://www.nngroup.com/articles/ten-usability-heuristics/) with the ones that matter, so extra facts go. Needed ones stay: in a study of 900 real screens, [whether the target was there](https://jyx.jyu.fi/jyx/Record/jyx_123456789_101939) affected search time more than visual complexity did.
+**Keep all essential information.** Show [only what users need](https://developer.apple.com/design/human-interface-guidelines/design-principles). [Additional details compete for attention](https://www.nngroup.com/articles/ten-usability-heuristics/), but removing necessary facts can slow users down. In a study of 900 real screens, [the target’s presence](https://jyx.jyu.fi/jyx/Record/jyx_123456789_101939) affected search time more than visual complexity did.
 
-**Mark what you assumed.** Opinions about what people need are [assumptions until research supports them](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). If an answer comes from neither the request nor the project, write "assumed" beside it.
+**Label assumptions.** Claims about user needs remain [assumptions until supported by research](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs). Mark answers unsupported by the request or project as “assumed.”
 
 ## Find the job
 
 Complete this sentence: *When …, someone wants to …, so that ….* It is the form [I need, so that](https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs) with the situation in front, because a [job to be done](https://www.nngroup.com/articles/personas-jobs-be-done/) also notes why or where people do it. The last part tells you which facts matter.
 
 - **Several jobs?** [Put the most important ones first](https://developer.apple.com/design/human-interface-guidelines/design-principles), and plan [the common case before the rare one](https://www.gov.uk/service-manual/design/form-structure). What is not in sight still has to be [easy to find](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios#Best-practices).
-- **Something critical can happen,** such as a failed payment? [Match how strongly it interrupts to how much it matters](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices). Ordinary status stays beside the thing it describes.
+- **Something critical can happen,** such as a failed payment? [Match how strongly it interrupts to how much it matters](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices). Ordinary status stays beside the item it describes.
 - **Newcomers need something else?** Plan [the empty screen](#plan-the-states) for them. It can [teach what the screen is for and lead to the first step](https://www.nngroup.com/articles/empty-state-interface-design/).
 - **Where are they, and how do they hold the device?** [Viewing distance and input decide](https://developer.apple.com/design/human-interface-guidelines/designing-for-ipados#Best-practices) how large and how dense the content is.
 
 ## Follow the thought
 
-A job says what people want. It does not say what is on their minds when the screen opens, or how they make up their minds on it. Plan that before the facts: lasting designs rest on [how people think, feel and interact with the world](https://developer.apple.com/design/human-interface-guidelines/design-principles).
+A goal alone cannot explain what users expect on arrival or how they decide. Plan for both before selecting content. Lasting designs reflect [how people think, feel and interact with the world](https://developer.apple.com/design/human-interface-guidelines/design-principles).
 
-A screen can show every fact, look calm and still work against people, because its parts follow the data and not the decision. A day and a time are two fields in the data. For someone on the way home they are one question: "Can I get there after work?"
+Even a clear, complete screen can hinder decisions if it mirrors the data structure. Date and time are separate fields, but a commuter asks “Can I get there after work?”
 
 ### The moment they arrive
 
@@ -48,7 +48,7 @@ Answer these four before you list any facts.
 
 ### From the first thought to the decision
 
-Write what people think, in their own words, one line for each thought. A journey map records the same for every stage: [thoughts, questions, motivations and information needs](https://www.nngroup.com/articles/journey-mapping-101/). Then give each thought its answer on the screen.
+Record each thought in the user’s words, one per line. As in a journey map, capture [thoughts, questions, motivations and information needs](https://www.nngroup.com/articles/journey-mapping-101/) at each stage. Plan a response on screen for each thought.
 
 1. **"Am I in the right place?"** The title and the first line answer with the thing they came for. People have to [understand the current state before they can act](https://www.nngroup.com/articles/two-ux-gulfs-evaluation-execution/).
 2. **"Can I just take this?"** For a choice with little at stake, people take [the first option that is good enough](https://www.nngroup.com/articles/satisficing/) and move on. So if one answer suits most of them, choose it for them. Offer [reasonable default values](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices), because they leave less to decide. Show the default as a complete answer, so that one look is enough to say yes.
@@ -57,36 +57,36 @@ Write what people think, in their own words, one line for each thought. A journe
 5. **"What if I get it wrong?"** Answer the doubt before the button: what happens next, what it costs, until when it can be changed. People who know that they [can go back](https://developer.apple.com/design/human-interface-guidelines/design-principles#Agency) decide more freely.
 6. **"What exactly am I agreeing to?"** The button [names the result](writing.md#best-practices), with the values they chose.
 
-Not every screen has all six. A screen that people only read may end at the first.
+A screen may need fewer than six answers. A reading screen may need only the first.
 
-**Choose a default in people's interest.** Defaults work: across [58 data sets](https://www.cambridge.org/core/product/identifier/S2398063X1800043X/type/journal_article), a preselected option was chosen clearly more often. That is a reason for care, because it also works against people. If the most expensive option is the default, [the product loses credibility](https://www.nngroup.com/articles/the-power-of-defaults/).
+**Choose defaults that benefit users.** Across [58 data sets](https://www.cambridge.org/core/product/identifier/S2398063X1800043X/type/journal_article), people chose preselected options markedly more often. This effect can also harm users. Preselecting the most expensive option [undermines trust in the product](https://www.nngroup.com/articles/the-power-of-defaults/).
 
-**Keep choices together that depend on each other.** Steps are a problem when people have to [go back and forth between them](https://www.nngroup.com/articles/progressive-disclosure/). If the day decides which times are free, both stay in sight, and a change of one keeps the other wherever it can.
+**Group interdependent choices.** Separate steps can force users to [move back and forth](https://www.nngroup.com/articles/progressive-disclosure/). If available times depend on the date, show both together. When one changes, preserve the other whenever possible.
 
-**Never exchange what people chose.** If something else makes their choice impossible, show that it is gone and let them choose again. A default may change by itself, because nobody chose it.
+**Never replace a user's choice automatically.** If it becomes unavailable, indicate this and ask for a new choice. Only a default the user has left untouched may change automatically.
 
-**Match the time to the stakes.** What can be undone is decided in one look. What costs a lot or lasts long gets the facts to compare and [a chance to check](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html). Do not slow down the first or hurry the second.
+**Allow time in proportion to the consequences.** Let users make reversible decisions at a glance. For costly or lasting decisions, provide information to compare and [time to review](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html) without rushing.
 
-**Change the screen when the thought does not fit.** If people have to turn your options into their own question, the parts follow the data. Regroup them before you style anything. A better surface, line or color does not repair the wrong question.
+**Group options around the user's question.** If users have to reinterpret the options to answer it, the layout mirrors the data structure. Regroup before styling. Surfaces, lines and colors cannot fix a mismatch in meaning.
 
 ### Weigh presses against information
 
-The thoughts say what is on people's minds, not how much to show at once. That is a trade. What a screen shows costs reading and comparing. What it hides costs a press, and also the doubt about where it is and the effort to remember it. Both count as one cost: [the sum of mental and physical effort](https://www.nngroup.com/articles/interaction-cost-definition/) on the way to a goal.
+Knowing what users consider still leaves a choice about how much to display. Visible options take time to read and compare. Hidden options take effort to locate, open and remember. Assess [mental and physical effort together](https://www.nngroup.com/articles/interaction-cost-definition/) across the task.
 
-So neither number is a goal. To save presses, a screen could show everything, and people would be [overwhelmed by long, cluttered menus](https://www.nngroup.com/articles/flat-vs-deep-hierarchy/). To look calm, it could hide everything, and people would have to open things only to find out. There is no right number of presses either: [no published study supports a limit of three](https://www.nngroup.com/articles/3-click-rule/). Look for the least effort in all.
+Minimize total effort. Showing everything to save presses can create [long, overwhelming menus](https://www.nngroup.com/articles/flat-vs-deep-hierarchy/). Hiding everything for simplicity forces users to open each item to see its contents. There is no universal press count, and [no published study supports a three-press limit](https://www.nngroup.com/articles/3-click-rule/).
 
-Not every press and not every item weighs the same.
+Effort varies by action and item.
 
 | | Light | Heavy |
 | --- | --- | --- |
 | **A press** | People know what they will get, it comes at once, and what they saw before stays | They press only to find out, wait for it, or have to remember what it covered |
 | **An item in sight** | It stands in an order people know, such as days, times or names, so they go straight to theirs | It has to be read and understood before the next one can be compared with it |
 
-1. **Start with what people came to choose or compare.** It stays in sight, because comparing hidden things means [holding them in memory](https://www.nngroup.com/articles/working-memory-external-memory/). A pop-up button fits when people [do not need all options all the time](https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons#Best-practices).
-2. **If that is too much for one look, divide it where people divide it.** Take the question that rules out the most. Show all its answers, and the next level only for the one they chose. That is one light press instead of a long search.
-3. **Lighten what stays before you hide it.** Leave out what cannot be chosen. Put the rest in a known order, group it, and choose a default.
-4. **Hide what few people need on this visit.** [Rarely used options wait on a second level](https://www.nngroup.com/articles/progressive-disclosure/), behind a name that says what is there.
-5. **Walk the likely visits and write down both sides:** what people press, and what they have to read. Take the usual visit, one with another wish, and one in which the first wish turns out to be impossible. If a change saves a press but adds more to read than the press was worth, take it back. The same holds the other way round.
+1. **Keep options visible for selection or comparison.** Hidden options [require users to remember them](https://www.nngroup.com/articles/working-memory-external-memory/). Use a pop-up button when users [need not see all options continuously](https://developer.apple.com/design/human-interface-guidelines/pop-up-buttons#Best-practices).
+2. **If the options are hard to scan, group them as users would.** Ask the question that eliminates the most options first. Show all answers, then reveal only the next options for the chosen answer. One simple action can replace a long search.
+3. **Simplify before hiding options.** Remove unavailable choices, sort the rest in a familiar order, group them and choose a default.
+4. **Defer options rarely needed for this task.** Put [infrequently used options on a second level](https://www.nngroup.com/articles/progressive-disclosure/) under a descriptive label.
+5. **Record actions and reading effort in likely scenarios.** Check the usual task, a different goal and an unavailable first choice. Reverse any change that saves a press at greater reading cost or reduces reading at greater interaction cost.
 
 The balance moves, because the weight of each effort [depends on the people](https://www.nngroup.com/articles/interaction-cost-definition/). A small screen, a hurry or a first visit asks for less at a time. A large window and people who do the same work every day can take more at once, and feel every extra press.
 
@@ -109,7 +109,7 @@ The thoughts are a plan and not a finding. [Watch people do it](https://www.gov.
 
 ## Turn questions into facts
 
-List the questions people ask before they act, each with the fact that answers it. Then sort. Put [the most important things first and disclose the rest step by step](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy).
+Pair each question users ask before acting with the fact that answers it. Sort the pairs by importance. [Show the most important information first and reveal the rest progressively](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy).
 
 | The fact is | Place |
 | --- | --- |
@@ -141,7 +141,7 @@ Every row has its date and its amount, and the title has the total. One number s
 
 ## Put the answers in order
 
-**The first answer** belongs to the question most visits are about. Place it [near the top and the leading side](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy), because people read in that order. Look at it in [the smallest and the largest layout](https://developer.apple.com/design/human-interface-guidelines/layout#Adaptability). Then name the second and the third.
+**The first answer** addresses the most common reason for visiting. Follow the reading order by placing it [near the top and leading edge](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy). Check [the smallest and largest layouts](https://developer.apple.com/design/human-interface-guidelines/layout#Adaptability), then identify the next two answers.
 
 - **If the content is the answer,** as with a photo or a document, it takes the room, and [bars can step back](https://developer.apple.com/design/human-interface-guidelines/going-full-screen#Best-practices) while people look at it.
 - **If people come back, take them to where they stopped,** [including the scroll position](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices).
@@ -176,11 +176,11 @@ The switch comes before the prices, so the planned path only runs down to the bu
 
 ## Plan each action
 
-Write one line for everything people can press: *what tells them before → what happens → where they see that it worked → the way back, and where they see that this worked.*
+For each control, write one line. *Clue before activation → result → where to confirm success → how to reverse the action and verify the reversal.*
 
 **Before.** Name [the sign](controls.md#best-practices) that says that it can be pressed or filled in. In [a study of mobile screens](https://arxiv.org/abs/1902.11247), people took 39% of what could not be pressed for something that could.
 
-**Where it worked.** Show the outcome [near the thing it is about](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices). People assume that an action succeeds, so confirm success only when it is significant, and always say when something failed. **Change what depended on the old value, too,** such as a state, a total or a forecast, because people decide by [the current state](https://www.nngroup.com/articles/visibility-system-status/). If nobody knows the new one yet, [say that](writing.md#numbers-times-and-states).
+**Where it worked.** Show the outcome [near the affected item](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices). People assume that an action succeeds, so confirm success only when it is significant, and always say when something failed. **Change what depended on the old value, too,** such as a state, a total or a forecast, because people decide by [the current state](https://www.nngroup.com/articles/visibility-system-status/). If the new value is unknown, [say that](writing.md#numbers-times-and-states).
 
 **When it takes effect.**
 
@@ -198,7 +198,7 @@ Do not mix saving at once and saving with a button [in the same form](https://pr
 
 ## Plan the states
 
-For each state that can happen, the plan says what happened, what is still there and what people can do now. An error message does the same: [what has happened, how to fix it, and every entry kept](https://design-system.service.gov.uk/components/error-message/).
+For each possible state, record what happened, what remains available and what users can do next. For errors, [explain the problem and remedy while preserving all input](https://design-system.service.gov.uk/components/error-message/).
 
 | State | Decide |
 | --- | --- |
@@ -263,7 +263,7 @@ People see one screen at a time. Each new one lies on the screen it came from, a
 
 ### Two devices in one job
 
-If a job needs two devices, such as a phone that is connected to a computer, plan both screens in one table, with a row for each moment: what each shows, and who does what. Otherwise each screen is right alone, and between them nobody knows where to look. [Onboarding](onboarding.md#when-two-devices-take-part) has the questions for each row, and [the scan case](cases/scan.md) is a full example. If a step depends on another person, plan [the message to that person](onboarding.md#when-someone-else-has-to-help), too.
+Plan both screens in one table for tasks such as connecting a phone to a computer. In each row, record what each device shows and who acts at that moment. Users may otherwise lose track of which screen to check. See [Onboarding](onboarding.md#when-two-devices-take-part) for questions per row and [the scan case](cases/scan.md) for a complete example. If someone else must act, plan [their message](onboarding.md#when-someone-else-has-to-help) too.
 
 ### Choose the top level
 
@@ -290,13 +290,13 @@ A split view suits [a wide window, not a narrow one](https://developer.apple.com
 
 If a sheet would need a second sheet, make the step a screen: [only one shows at a time](https://developer.apple.com/design/human-interface-guidelines/sheets#Best-practices). Interrupt people with a sheet only [if it has a clear benefit](https://developer.apple.com/design/human-interface-guidelines/modality#Best-practices).
 
-**Ask one thing at a time in a long form.** [Start with one thing per page](https://www.gov.uk/service-manual/design/form-structure). What people compare [stays in one place](https://www.nngroup.com/articles/comparison-tables/), so that nobody has to remember a value.
+**Ask one thing at a time in a long form.** [Start with one thing per page](https://www.gov.uk/service-manual/design/form-structure). What people compare [stays in one place](https://www.nngroup.com/articles/comparison-tables/), so readers can compare values without memorizing them.
 
 **Ask late, and only once.** Never ask for [what the system can provide](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices) or, within one process, what people [already told you](https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html). Ask for access [when a feature needs it](https://developer.apple.com/design/human-interface-guidelines/privacy#Requesting-permission), and put off an account [as long as possible](https://developer.apple.com/design/human-interface-guidelines/managing-accounts#Best-practices).
 
-**Say where people stand at the end.** After deleting a thing, return [to its list](https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions). After an order or a request, show [what happens next, a reference and a contact](https://design-system.service.gov.uk/patterns/confirmation-pages/).
+**Say where people stand at the end.** After deleting an item, return [to its list](https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions). After an order or a request, show [what happens next, a reference and a contact](https://design-system.service.gov.uk/patterns/confirmation-pages/).
 
-**Let people arrive and leave anywhere.** A notification or a link [opens the thing itself](devices.md#best-practices), and [Structure](structure.md#how-the-structures-differ) says where Back leads from there.
+**Let people arrive and leave anywhere.** A notification or a link [opens the item directly](devices.md#best-practices), and [Structure](structure.md#how-the-structures-differ) says where Back leads from there.
 
 **Keep one name.** What people press and the title of what opens [use the same words](writing.md#best-practices).
 
@@ -324,7 +324,7 @@ Three questions lead to a place on the screen. When people last used it is not i
 
 ## Offer alternatives
 
-Alternatives are for a choice that is still open. They help because they [explore different directions](https://www.nngroup.com/articles/parallel-and-iterative-design/).
+When a decision is still open, compare alternatives to [explore different directions](https://www.nngroup.com/articles/parallel-and-iterative-design/).
 
 1. **Give each an idea of its own.** Two with the same arrangement that differ only in the picture are one alternative.
 2. **Do not count a variation as new.** A variation of an earlier alternative is not another one.
@@ -380,7 +380,7 @@ The Mac leads. The phone shows a code and the three steps to enter it there.
 
 ## Test the plan
 
-1. Walk each job step by step. At every step, answer the four questions of a [cognitive walkthrough](https://www.nngroup.com/articles/cognitive-walkthroughs/): Will people try to do this? Will they notice that they can? Will they connect it with what they want? Will they see that it moved them on?
+1. Follow each task step by step. At each step, ask four [cognitive walkthrough](https://www.nngroup.com/articles/cognitive-walkthroughs/) questions. Will users try this action? Will they notice it is available? Can they connect it to their goal? Can they see their progress?
 2. Point to the place of each needed fact.
 3. Repeat this for [the smallest and the largest layout](https://developer.apple.com/design/human-interface-guidelines/layout#Adaptability), the longest language and the largest text. A narrow layout [loses no information and no function](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html).
 
@@ -392,7 +392,7 @@ A walkthrough [involves no users](https://www.nngroup.com/articles/cognitive-wal
 
 ## Specifications
 
-A plan has this form. It begins with the request, because the outcomes someone asked for are [the checklist at the end](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories):
+Use the following format. Start with the request so its intended outcomes serve as the [final checklist](https://www.gov.uk/service-manual/agile-delivery/writing-user-stories).
 
 ```text
 Request:    each sentence, word for word → its place → what people press → what they see then

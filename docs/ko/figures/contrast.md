@@ -7,7 +7,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/contrast-prefer-dark.png">
-  <img src="../figures/contrast-prefer.png" width="420" alt="권장. 같은 메시지입니다. 보낸 사람 이름에는 text 색을, 미리보기와 시간에는 15단계를 썼습니다. 미리보기와 시간은 여전히 뒤로 물러나 있지만 모두 읽을 수 있습니다.">
+  <img src="../figures/contrast-prefer.png" width="420" alt="권장. 같은 메시지입니다. 보낸 사람 이름에는 text 색을, 미리보기와 시간에는 pale를 썼습니다. 미리보기와 시간은 여전히 뒤로 물러나 있지만 모두 읽을 수 있습니다.">
 </picture>
 
-보낸 사람은 text 색, 미리보기는 15단계입니다. 미리보기가 차분하면서도 잘 읽힙니다.
+보낸 사람은 text 색, 미리보기는 pale입니다. 미리보기가 차분하면서도 잘 읽힙니다.

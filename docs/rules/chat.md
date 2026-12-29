@@ -5,13 +5,13 @@ Save drafts per chat on failure and exit. Blur the picture. Can you count turns 
 
 | What | Rule |
 | --- | --- |
-| My messages | Fit a trailing [`fill`](../tokens.yaml) bubble to the words, up to three of four columns. Align words to its leading edge. Use `sm` corners, `inset-field` side padding and {{space.4}} vertically. Omit tails and extra colors. |
+| My messages | Fit a trailing [`component-message-bubble`](../tokens.yaml) to the words, up to three of four columns. Align words to its leading edge. Use `sm` corners, `inset-field` side padding and {{space.4}} vertically. Omit tails and extra colors. |
 | One other speaker | Start bare replies at the leading edge. Omit names and pictures. Honor project corners and two-sided bubbles for short chats. For AI see [assistant](assistant.md). |
 | Several others write | When speakers change, put the name in strong `caption` above and any photo beside it. Respect [platform text minimums](text.md) for initials. If faces crowd, show the last speaker or a group symbol. |
 | Both sides | Name the speaker on every message for speech. Use `text` color with `body` on both sides. For long answers use `read`. Center one column up to {{measure}} (`measure`). Align bubbles and field to its edges. Let wide tables and code scroll within their own bounds. |
 | Spacing messages | Use `gap-part` before the next question, `gap-group` between question and answer, paragraphs or people, `gap-item` within one speaker's run. |
 | Work above an answer or actions below | Leave `gap-detail` between each and the answer. For answers over two lines use `gap-title` on reading screens or `gap-group` elsewhere. |
-| Message times | Show each time if people wait for someone or refer back. Otherwise center a [step 15](color.md) `caption` (`.when`) on new days or meaningful pauses (try 1 h). Give exact times on hover and by menu. If needed, put “Read” under only my last message the recipient read. |
+| Message times | Show each time if people wait for someone or refer back. Otherwise center a [`pale`](color.md) `caption` (`.when`) on new days or meaningful pauses (try 1 h). Give exact times on hover and by menu. If needed, put “Read” under only my last message the recipient read. |
 | A request from a person | Keep it inline and allow typing. Blur buttons away before showing the result. Keep the request card’s height if it ends the chat. Otherwise collapse it in one move. |
 | Where people type | Use `label` on a `floating` bottom field. Name the recipient in the title, for speech and in a `muted` hint like `Message Jun`. Focus the field on Mac. Fade messages under the title and field. Leave scrolling room for the field, card and keyboard. |
 | Adding files | Put extras behind a leading plus. Show names, states and Remove in `.added` above text. Let typing continue on failure. Put voice input beside Send only if often used. |

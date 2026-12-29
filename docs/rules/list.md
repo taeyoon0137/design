@@ -5,8 +5,8 @@ People scan for names or differences. Keep each kind of fact in the same place a
 
 | What | Rule |
 | --- | --- |
-| A completed row | Set all row text, including the name, in regular weight and gray step 15 (`.done`). Use `muted` on `chosen` in either theme or on gray in dark sheets. |
-| An item's name | Use `text` and let it wrap. If needed add one distinguishing remark below the name in step 15 with the same background exceptions as completed rows. Deciding facts stay `text`. |
+| A completed row | Set all row text, including the name, in regular weight and `pale` (`.done`). Use `muted` on `chosen` in either theme or on gray in dark sheets. |
+| An item's name | Use `text` and let it wrap. If needed add one distinguishing remark below the name in `pale` with the same background exceptions as completed rows. Deciding facts stay `text`. |
 | Prices or other values people compare | Let names wrap. Keep each value and unit on one line in `text`. Align their ends for scanning. If a button needs that space, align values below names. |
 | A value people don't compare | Put it below the name. Make details unique to one row smaller and paler than its name. Deciding facts stay `text`. |
 | An expected delay | Keep forecasts gray (`.tag`), even with minutes. |
@@ -14,7 +14,7 @@ People scan for names or differences. Keep each kind of fact in the same place a
 | A row in an unusual state | Combine state and value, such as `45 min late`. With a button at the end put the state and value below the name. For comparisons color the value in place without a tag. Otherwise center one tag vertically at the row end only while the state lasts. |
 | A folded group | Show the most urgent state from its rows. |
 | What every row shares | Say it once in the group title or, for one group, the screen title. Skip times clear from order or title. |
-| A group title above rows | Hide it for one group or if rows show the kind. If people seek the group first, use [`heading`](text.md) in `muted`. If they seek a name first, use medium `caption` in step 15 (`main.minor`). |
+| A group title above rows | Hide it for one group or if rows show the kind. If people seek the group first, use [`heading`](text.md) in `muted`. If they seek a name first, use medium `caption` in `pale` (`main.minor`). |
 | Rows to read or pick from | Separate rows with space alone. If rows still blend, draw a 1 px `line` divider from the name’s start to the row’s trailing edge. Keep native styling. |
 | Rows that open | For one row use `fill` (`.panel`), or lines in a sheet. If every row in a longer list opens, omit arrows and lines. If only some open, give those arrows. Keep platform conventions ([settings](settings.md)). |
 | A button in every row | Use small gray buttons (`.small`). Use no dark button anywhere. On phones put buttons last. Put the value below the name, or right after it for a short quantity. Test the longest name. If cramped, move buttons below the text at the trailing edge. At the very end repeat with enlarged text. Put rare actions in a [menu](menu.md). |

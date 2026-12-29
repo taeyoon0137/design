@@ -27,7 +27,7 @@ try {
     await send('Page.setDocumentContent', { frameId: frameTree.frame.id, html: `<!doctype html><html lang="${lang}"><meta charset="utf-8"><style>${read('../dist/tokens.css')}
       body { box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; width: 1200px; height: 630px; margin: 0; padding: 88px; background: var(--design-canvas); color: var(--design-text); font-family: var(--design-font-family); font-weight: var(--design-font-weight-strong); -webkit-font-smoothing: antialiased }
       p, h1 { margin: 0; text-box: trim-both cap alphabetic }
-      p { font-size: 34px } i { color: var(--design-gray-9); font-style: normal; font-feature-settings: "case" }
+      p { font-size: 34px } i { color: var(--design-control); font-style: normal; font-feature-settings: "case" }
       h1 { max-width: 980px; font-size: 72px; font-weight: inherit; line-height: 1.24; text-wrap: balance; word-break: keep-all }
     </style><p>taeyoon0137<i>/</i>design</p><h1>${title}</h1>` })
     await wait(300)

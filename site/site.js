@@ -506,21 +506,33 @@
 
       /* ---------- Tokens ---------- */
 
-      const slider = $('[data-steps]')
+      const slider = $('.grays input')
       if (slider) {
-        const all = JSON.parse(slider.dataset.steps), row = $('#gray-step'), set = () => root.dataset.designGray ?? 'blue'
-        const step = () => {
-          const n = +slider.value, [light, dark] = all[set() === 'neutral' ? '-neutral' : 'blue'][n - 1]
+        const row = $('#gray-step'), levels = $$('.grays [data-level]')
+        const step = (keep = false) => {
+          const style = getComputedStyle(root)
+          const visible = levels.filter(item => {
+            item.hidden = !style.getPropertyValue(`--design-gray-${item.dataset.level}`).trim()
+            return !item.hidden
+          })
+          slider.max = visible.length
+          if (keep === true) {
+            const n = Number(levels.find(item => item.classList.contains('on')).dataset.level)
+            const distance = item => Math.abs(Number(item.dataset.level) - n)
+            const nearest = visible.reduce((a, b) => distance(a) <= distance(b) ? a : b)
+            slider.value = visible.indexOf(nearest) + 1
+          }
+          const selected = visible[slider.value - 1], n = selected.dataset.level, key = `--design-gray-${n}`
           $('output', row).textContent = `gray-${n}`
-          for (const ramp of $$('.grays .ramp')) [...ramp.children].forEach((one, at) => one.classList.toggle('on', at === n - 1))
-          $('small', row).textContent = t('{0} in light, {1} in dark', light, dark)
-          for (const cell of $$('.cell', row)) cell.style.setProperty('--hue', `var(--design-gray-${n})`)
-          const button = $('[data-copy]', row); button.dataset.copy = `--design-gray-${n}`
+          for (const item of levels) item.classList.toggle('on', item === selected)
+          $('small', row).textContent = style.getPropertyValue(key).trim()
+          $('.cell', row).style.setProperty('--hue', `var(${key})`)
+          $('[data-copy]', row).dataset.copy = key
           slider.setAttribute('aria-valuetext', t('Step {0}', n))
         }
         slider.addEventListener('input', step)
-        for (const ramp of $$('.grays .ramp')) ramp.addEventListener('click', event => { slider.value = [...ramp.children].indexOf(event.target.closest('.ramp > i')) + 1; step() })
-        $('#grays').addEventListener('change', event => blend(() => { if (event.target.value === 'neutral') root.dataset.designGray = 'neutral'; else delete root.dataset.designGray; step() }))
+        for (const item of levels) item.addEventListener('click', () => { slider.value = levels.filter(el => !el.hidden).indexOf(item) + 1; step() })
+        $('#grays').addEventListener('change', event => blend(() => { if (event.target.value === 'neutral') root.dataset.designGray = 'neutral'; else delete root.dataset.designGray; step(true) }))
         step()
       }
     }

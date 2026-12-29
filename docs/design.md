@@ -1,30 +1,30 @@
 # Design
 
-For apps and sites in personal projects and open-source libraries. Answer the first question, follow the operating system and keep the screen as quiet as possible.
+Design apps and websites for personal projects and open-source libraries. Prioritize the user’s main question, follow platform conventions and minimize visual clutter.
 
 <!-- about:
-This guide says how the screens of personal projects and open-source libraries are planned, arranged, written and moved. A rule that follows a source links to it, and a rule without a link was decided here.
+This guide covers interface planning, layout, writing and motion for personal projects and open-source libraries. Links identify external sources. Unlinked rules are design decisions specific to this guide.
 
-It begins with what people want to know and ends with a screen that is checked in a picture. It explains why a value is what it is, so the next screen can find its own.
+Start with the user’s question and finish by inspecting a screenshot. Each value includes a rationale to help you apply it to other screens.
 
-It is written for people and for coding agents. People read the chapters, with reasons, sources and pictures. Agents read the same rules on cards, one for each thing on a screen. Both use the same tokens and check with the same steps.
+Chapters explain the rules with sources and illustrations. Component cards give coding agents the same rules. Both use the same tokens and review process.
 -->
 
 **For screen work, read the matching [cards](#which-card-to-open).** Start with [questions](#questions), [reviews](#reviews) or [resuming](#returning-to-work) as needed. Lists and docs alone need no screen work. Planning alone needs no build or capture.
 
 ## Work in this order
 
-1. **Before reading code, describe the usual visit in 2–3 sentences.** Where are people? What just happened? What are their hands doing? Give the first question, leading answer and next press. Mark additions “assumed” and gaps “unknown”. Use **user-perspective** for unclear needs.
+1. **Describe the most common visit in 2–3 sentences before reading code.** Include the setting, preceding event, use of hands, initial question, primary answer and next action. Label assumptions “assumed” and gaps “unknown”. Use **user-perspective** if the need is unclear.
 
-2. **Trace the way in and back.** Find the names, layouts and parts in use. Before editing, reuse matching [whole screens](#check-and-report) or capture missing states.
+2. **Trace entry and return paths.** Identify existing names, layouts and components. Before editing, reuse matching [full-screen captures](#check-and-report) and capture only missing states.
 
-3. **Plan paths with plan and its matches.** Before controls, trace each request, place, press, result, failure and return. Plan a test per outcome. Would another visit change the first answer? Compare open layouts with **better**. Choose before UI edits or handoff. Name a visible failure.
+3. **Plan each path using plan and related cards.** Before choosing controls, map each request to its location, action, result, failure and return. Specify a test per outcome. Check whether another goal changes the first answer. Compare open layouts with **better**. Choose before implementation or delegation and define a visible failure.
 
 4. **Build one path at a time with the requested content.** Check the full relevant section at each decision. Use a value only where its reason holds. Record why the rule or its closest exception applies. Link each rule to its part, test or picture.
 
 5. **[Check the whole screen](#check-and-report) after each visible change.** Refresh changed web states. Group related app edits in one build. Try the paths and show pictures side by side. Plans and passing checks cannot prove quality.
 
-6. **Adapt for accessibility last, once everything else is perfect.** Layout changes can undo this work. In earlier steps defer only rules specific to assistive technology or accessibility settings such as large text. Log each with its source. Open **accessibility**, reread and apply every deferred rule. Repeat every path and picture comparison with enlarged text. Verify the usual view is unchanged.
+6. **Complete accessibility adaptations after the rest of the screen meets all criteria.** Layout changes can invalidate this work. Defer only rules specific to assistive technology or accessibility settings such as large text. Record each source. Open **accessibility**, reread and apply all deferred rules. Repeat every path and comparison with enlarged text. Verify the default view is unchanged.
 
 Keep the plan and links to the request, files and pictures in the work log. After each path and before stopping, record the goal, decision, reason, exception, evidence and open cases. Give the next test with its starting state, action and expected result.
 
@@ -110,10 +110,10 @@ Read matches in full with a tool, one at a time. Reuse current text in view. Che
 
 ## Rules for every screen
 
-- Let the visit decide the layout. Never copy a finished screen. All facts in good order are useless if people came for something else.
-- Make the first answer stand out by its place and the room around it. Keep the text at reading size. Align the content along a few edges. Leave the largest open space on one side. Never fill a page with a picture, large letters or gray.
+- Base the layout on the purpose of the visit. Never copy a finished screen. Even well-ordered information can miss the user’s goal.
+- Use placement and space to emphasize the primary answer. Keep text at reading size. Align content to a few shared edges and concentrate open space on one side. Never add images, oversized text or gray fills just to occupy space.
 - Show what people need to choose or compare. If space runs out, show all answers to the question that rules out the most options. Then show only the options that fit the chosen answer.
-- Keep each row or block to what people need now. Leave further details where they open the item. If the screen feels crowded, remove what nobody would miss. Never add a line, box or heading to solve crowding.
+- Limit each row or block to what the current task requires. Show details when the item opens. Reduce crowding by removing redundant content. Never add dividers, boxes or headings to solve crowding.
 - If groups still merge with the spacing on **page**, widen the gap between them. Check again by eye.
 - Keep a name closest to its own value. In a phone row with a button, put name and value at the start and the button at the end.
 - Make controls look different from what people only read. A [tag](guide/controls.md#a-tag-is-not-a-button) describes a state with an adjective. It never acts as a button.
@@ -162,10 +162,10 @@ See `preview/`.
 
 ## Tokens
 
-Comments at the start of this file explain each token. Choose by its job.
+Choose [component colors](guide/color.md#component-colors) by purpose. Each component references a semantic role that selects a palette step for the theme and contrast setting.
 
 - One token px equals 1 CSS px on the web, 1 pt on Apple platforms and 1 dp on Android.
-- Use `cursor` for a mouse or trackpad, `reading` for a reading screen. Other values stay the same.
+- Use `cursor` for a mouse or trackpad. Recommended web body text is 14px on desktop and 16px on mobile. Use `reading` for reading screens. Other values stay the same.
 - On `surface`, on a fill and on `floating` in dark mode, use the color of the same name in `on-surface` if it exists.
 
 ### On each platform
@@ -199,18 +199,18 @@ Inspect each finding, including every **Look**. Compare like with like in the pi
 
 ### Look at it
 
-You tend to see what you meant to build. Look in this order.
+Review the visible result in this order to reduce confirmation bias.
 
-1. **Compare whole screens before and after.** Put each state beside its earlier picture. What catches your eye first? Does the answer from step 1 stand out even when you blur the picture? Read only the strong words. Which side is heavier? Where is a hole? Which two edges bound the largest empty area? What purpose does it serve? Which states look identical? What would nobody miss?
-2. **Open each new picture at full size, one at a time.** Reuse it across passes. Equal numbers do not look equal. Correct by eye. Write the reason beside each changed value.
-3. **Follow the visit in the pictures from the first glance to the last press.** Where do people hesitate or miss a fact? At each width rebuild Request, Data and Failures from pictures and presses alone. Check each sentence, value, function and failure message. What did nobody ask for?
+1. **Compare full screens before and after.** Place each state beside its previous capture. Identify what attracts attention first and whether the answer from step 1 still stands out under blur. Read only emphasized words. Check visual balance, unexplained gaps, the two edges and purpose of the largest gap, indistinguishable states and redundant elements.
+2. **Inspect new captures individually at full size.** Reuse each capture across passes. Equal measurements can look different. Adjust by eye and record the reason beside each changed value.
+3. **Trace the task from first glance to final action.** Identify likely hesitation or missed information. At each width reconstruct Request, Data and Failures using only captures and interactions. Verify every sentence, value, function and error message. Identify unrequested additions.
 
 Rethink the plan if the answer is buried, a request is missing or the task changes but the order stays the same. Restart a failed layout with the same idea and facts. For a weak picture, follow **better** before dropping the idea.
 
 ### Try each path
 
-- Test each full path by keyboard and touch where supported, with long names. After each action, what changed and what stayed? Can you return?
-- Press twice quickly. Trigger each failure. Try undo. When a choice becomes unavailable, test both a choice someone made and a default nobody touched.
+- Test each path end to end with long names. Use both keyboard and touch where supported. Check which elements change after each action, which persist and whether users can return.
+- Test rapid double presses, every failure and undo. When an option becomes unavailable, test both an explicit selection and an untouched default.
 - Recheck each affected part with its card. Retest first visits, reloads, next steps and returns.
 
 ### Beside a finished sample

@@ -21,8 +21,8 @@ Show the same facts in one view so nobody has to remember values.
 | --- | --- |
 | The deciding fact | Put the deciding value below each name in [`heading`](text.md), the largest type among facts. For prices show the total with extras. Put a small remark like `Within budget` below. |
 | Other facts people compare | Omit irrelevant facts. Put the rest in order of importance. Let people choose items and facts and hide identical facts. |
-| The name of a fact | Put it at the start of its row. For up to four things on a phone put it above the values in `caption`, step 15, so the columns fit. |
-| Facts compared side by side | Leave [`gap-group`](../tokens.yaml) between columns. Draw a thin gray step 4 line across the table between fact rows. Use `line` at higher contrast. |
+| The name of a fact | Put it at the start of its row. For up to four things on a phone put it above the values in `caption`, `pale`, so the columns fit. |
+| Facts compared side by side | Leave [`gap-group`](../tokens.yaml) between columns. Draw a thin `guide` line across the table between fact rows. Use `line` at higher contrast. |
 | A missing value | Say so in place in `muted` (`td.unknown`), as in `No date yet`. |
 | A value that rules an option out | Use `td.out` and say why. |
 | A predicted or actual delay or failure | Mark the value in place with words, never a tag. Use `alert` for actual delay or failure and gray for forecasts. |

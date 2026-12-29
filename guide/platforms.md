@@ -2,18 +2,18 @@
 
 # Tokens on each platform
 
-What the tokens mean, and how to use them on the web, in SwiftUI, in Compose and everywhere else.
+Apply design tokens on the web, in SwiftUI, in Compose and on other platforms.
 
-[DESIGN.md](../DESIGN.md#tokens) begins with the tokens most screens need. This page has the rest, and how each platform takes them.
+[DESIGN.md](../DESIGN.md#tokens) lists common tokens. The tables below cover additional values and platform mappings.
 
 ## Read the tokens
 
-Choose by what a thing does, never by the value. For colors, the comments at the start of DESIGN.md say it. For the others, the chapters do: [text](typography.md#specifications), [distances and sizes](layout.md#specifications), [corners](shape-and-depth.md#specifications).
+Select tokens by purpose. See [color roles](color.md#choose-a-gray), [component colors](color.md#component-colors), [typography](typography.md#specifications), [spacing and sizes](layout.md#specifications) and [corners](shape-and-depth.md#specifications).
 
 - **Units.** 1 px is 1 CSS px, 1 pt on Apple platforms and 1 dp on Android. A line height is a multiple of the text size. The text sizes are for the web and for what has no system styles, see [below](#use-them).
 - **Groups.** `light` and `dark` are faintly blue, `light-neutral` and `dark-neutral` neutral. [Take one pair for the whole product](color.md#two-palettes-of-gray). `cursor` is for a mouse or trackpad, `reading` for [a screen people read](layout.md#working-or-reading), `-more` for people who ask for more contrast. What a group leaves out stays as it is.
 - **See-through colors.** `rgb(8 30 53 / 4.5%)` is red 8, green 30, blue 53 of 255 in sRGB and an opacity of 0.045. On `surface`, on a fill and on `floating` in dark, take the one in `on-surface` if there is one. So a part you build has to be told what it lies on.
-- **`gray`** has the steps of the palette. Take one only where no role fits, such as [step 15](color.md#choose-a-gray) for a third gray people read. With more contrast, take `text` instead.
+- **`gray`** holds fixed steps. Prefer [roles](color.md#choose-a-gray) for text. The `component` group gives resolved colors in tokens.json. The `components` section in tokens.yaml gives the references.
 
 | Token | Value | Use for |
 | --- | --- | --- |
@@ -26,8 +26,8 @@ Choose by what a thing does, never by the value. For colors, the comments at the
 | `blur-behind` | 6 px | The screen behind a sheet or dialog |
 | `blur-top` | 5 px | What goes on behind the bar at the top. Letters still look like letters |
 | `blur-under` | 12 px | What disappears under a bar at the bottom or behind a column that stays |
-| `shadow-floating` | 12 px down, blur 56 px, `rgb(21 30 47 / 12%)`, neutral `rgb(30 30 30 / 12%)`, dark `rgb(0 0 0 / 40%)` | Sheets, dialogs, menus and offers to undo |
-| `shadow-grip` | 1 px down, blur 3 px, `rgb(24 30 46 / 10%)`, neutral `rgb(30 30 30 / 10%)`, dark `rgb(0 0 0 / 10%)` | The grip of a switch, a slider or .segmented |
+| `shadow-floating` | 12 px down, blur 56 px, `rgb(22 30 50 / 12%)`, neutral `rgb(30 30 30 / 12%)`, dark `rgb(0 0 0 / 40%)` | Sheets, dialogs, menus and offers to undo |
+| `shadow-grip` | 1 px down, blur 3 px, `rgb(20 30 51 / 10%)`, neutral `rgb(30 30 30 / 10%)`, dark `rgb(0 0 0 / 10%)` | The grip of a switch, a slider or .segmented |
 | `measure` | 36 em | How wide sentences get at most, in em, so it grows with the size of the text. About 50 Korean letters. |
 | `font-family` | `-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard JP", Pretendard, sans-serif` | The system font of Apple platforms. Pretendard only stands in for it where Apple's fonts are missing. In an app for Apple platforms, name no font |
 | `font-weight-strong` | 600 | Every title below the title of a screen, the current choice and the next action |
@@ -38,62 +38,114 @@ Set for the whole product, or not at all. The error color is the same in both se
 
 | Role | `light-neutral` | `dark-neutral` |
 | --- | --- | --- |
-| `canvas` | `#ffffff` | `#000000` |
-| `surface` | `#f5f5f5` | `#1c1c1c` |
-| `floating` | `#ffffff` | `#1c1c1c` |
-| `fill` | `rgb(30 30 30 / 4.5%)` | `rgb(231 231 231 / 11%)` |
-| `hover` | `rgb(30 30 30 / 4.5%)` | `rgb(231 231 231 / 11%)` |
-| `chosen` | `rgb(30 30 30 / 8%)` | `rgb(231 231 231 / 17%)` |
+| `canvas` | `#ffffff` | `#070707` |
+| `surface` | `#fafafa` | `#101010` |
+| `floating` | `#ffffff` | `#101010` |
+| `fill` | `#f2f2f2` | `#181818` |
+| `hover` | `rgb(16 16 16 / 4%)` | `rgb(255 255 255 / 4%)` |
+| `chosen` | `#e7e7e7` | `#212121` |
 | `shade` | `rgb(30 30 30 / 8%)` | `rgb(0 0 0 / 28%)` |
 | `shade-sharp` | `rgb(30 30 30 / 32.5%)` | `rgb(0 0 0 / 60%)` |
-| `text` | `#1e1e1e` | `#e7e7e7` |
-| `muted` | `#4d4d4d` | `#aaaaaa` |
+| `text` | `#383838` | `#f2f2f2` |
+| `muted` | `#565656` | `#9a9a9a` |
 | `disabled` | `rgb(30 30 30 / 38%)` | `rgb(231 231 231 / 38%)` |
-| `line` | `#d6d6d6` | `#3e3e3e` |
-| `control` | `#828282` | `#8a8a8a` |
-| `track` | `rgb(130 130 130 / 55%)` | `rgb(124 124 124 / 55%)` |
-| `grip` | `#ffffff` | `#646464` |
-| `focus` | `#1e1e1e` | `#e7e7e7` |
-| `action` | `#1e1e1e` | `#e7e7e7` |
-| `on-action` | `#ffffff` | `#000000` |
+| `line` | `#e7e7e7` | `#2c2c2c` |
+| `control` | `#777777` | `#888888` |
+| `track` | `#777777` | `#888888` |
+| `grip` | `#ffffff` | `#383838` |
+| `focus` | `#383838` | `#f2f2f2` |
+| `action` | `#181818` | `#e7e7e7` |
+| `on-action` | `#ffffff` | `#101010` |
 | `alert` | `#d70015` | `#ff6961` |
+| `compact-fill` | `#f2f2f2` | `#181818` |
+| `title` | `#000000` | `#ffffff` |
+| `pale` | `#666666` | `#888888` |
+| `symbol` | `#777777` | `#888888` |
+| `filled` | `#888888` | `#777777` |
+| `strong-fill` | `#dadada` | `#2c2c2c` |
+| `outline` | `#dadada` | `#464646` |
+| `guide` | `#f2f2f2` | `#181818` |
+| `material` | `rgb(255 255 255 / 82%)` | `rgb(16 16 16 / 92.5%)` |
+| `match` | `#dadada` | `#383838` |
+| `current-match` | `#ababab` | `#565656` |
+| `meter-base` | `#777777` | `#777777` |
+| `meter-ink` | `#181818` | `#e7e7e7` |
+| `active-track` | `#181818` | `#888888` |
+| `menu` | `#ffffff` | `#101010` |
+| `destructive` | `#383838` | `#f2f2f2` |
+| `pressed` | `rgb(16 16 16 / 10%)` | `rgb(255 255 255 / 20%)` |
+| `selection` | `rgb(16 16 16 / 14%)` | `rgb(242 242 242 / 24%)` |
 
 ### More contrast
 
-What changes when people ask for more contrast. Everything else stays as it is.
+Use the following overrides for increased contrast. All other values remain unchanged.
 
 | Role | `light-more` | `dark-more` | `light-neutral-more` | `dark-neutral-more` |
 | --- | --- | --- | --- | --- |
-| `muted` | `#1d1e1f` | `#e6e7e9` | `#1e1e1e` | `#e7e7e7` |
-| `line` | `#7d8086` | `#7c8088` | `#808080` | `#808080` |
-| `control` | `#1d1e1f` | `#e6e7e9` | `#1e1e1e` | `#e7e7e7` |
-| `track` | `#7d8086` | `#7c8088` | `#808080` | `#808080` |
-| `track` on `surface` | the same | `#7c8088` | the same | the same |
+| `surface` | `#ffffff` | `#000000` | `#ffffff` | `#000000` |
+| `fill` | `#e6e7ea` | `#2b2c30` | `#e7e7e7` | `#2c2c2c` |
+| `hover` | `rgb(0 0 0 / 4%)` | the same | `rgb(0 0 0 / 4%)` | the same |
+| `chosen` | `#d9dade` | `#37383c` | `#dadada` | `#383838` |
+| `shade` | `rgb(18 30 68 / 8%)` | the same | the same | the same |
+| `shade-sharp` | `rgb(27 30 45 / 32.5%)` | the same | the same | the same |
+| `text` | `#000000` | `#ffffff` | `#000000` | `#ffffff` |
+| `muted` | `#37383c` | `#cbccd1` | `#383838` | `#cccccc` |
+| `line` | `#75777c` | `#86888e` | `#777777` | `#888888` |
+| `focus` | `#000000` | `#ffffff` | `#000000` | `#ffffff` |
+| `action` | `#000000` | `#ffffff` | `#000000` | `#ffffff` |
+| `alert` | `#000000` | `#ffffff` | `#000000` | `#ffffff` |
+| `compact-fill` | `#e6e7ea` | `#2b2c30` | `#e7e7e7` | `#2c2c2c` |
+| `pale` | `#37383c` | `#cbccd1` | `#383838` | `#cccccc` |
+| `symbol` | `#54565b` | `#bbbcc1` | `#565656` | `#bcbcbc` |
+| `filled` | `#54565b` | `#bbbcc1` | `#565656` | `#bcbcbc` |
+| `strong-fill` | `#cbccd1` | `#45464a` | `#cccccc` | `#464646` |
+| `outline` | `#75777c` | `#86888e` | `#777777` | `#888888` |
+| `guide` | `#75777c` | `#86888e` | `#777777` | `#888888` |
+| `material` | `rgb(255 255 255 / 82%)` | `rgb(0 0 0 / 92.5%)` | the same | `rgb(0 0 0 / 92.5%)` |
+| `match` | `#cbccd1` | `#45464a` | `#cccccc` | `#464646` |
+| `current-match` | `#989aa0` | `#64666b` | `#9a9a9a` | `#666666` |
+| `meter-ink` | `#000000` | `#ffffff` | `#000000` | `#ffffff` |
+| `active-track` | `#000000` | `#75777c` | `#000000` | `#777777` |
+| `destructive` | `#000000` | `#ffffff` | `#000000` | `#ffffff` |
+| `pressed` | `rgb(0 0 0 / 10%)` | the same | `rgb(0 0 0 / 10%)` | the same |
+| `selection` | `rgb(0 0 0 / 20%)` | `rgb(255 255 255 / 30%)` | `rgb(0 0 0 / 20%)` | `rgb(255 255 255 / 30%)` |
+| `canvas` | the same | `#000000` | the same | `#000000` |
+| `floating` | the same | `#000000` | the same | `#000000` |
+| `disabled` | the same | `rgb(226 231 244 / 38%)` | the same | the same |
+| `grip` | the same | `#45464a` | the same | `#464646` |
+| `on-action` | the same | `#000000` | the same | `#000000` |
+| `meter-base` | the same | `#86888e` | the same | `#888888` |
+| `menu` | the same | `#000000` | the same | `#000000` |
 
 ### The steps
 
-| Step | Light | Dark | Neutral, light | Neutral, dark | Everyday |
-| --- | --- | --- | --- | --- | --- |
-| 1 | `#fafbfc` | `#0f1012` | `#fbfbfb` | `#101010` |  |
-| 2 | `#f4f5f6` | `#151619` | `#f5f5f5` | `#161616` | light |
-| 3 | `#eeeff1` | `#1a1c1f` | `#efefef` | `#1c1c1c` | dark |
-| 4 | `#e7e8ea` | `#202226` | `#e8e8e8` | `#222222` | light |
-| 5 | `#dee0e3` | `#26282c` | `#e0e0e0` | `#282828` |  |
-| 6 | `#d4d6d9` | `#2d2f34` | `#d6d6d6` | `#2f2f2f` | light and dark |
-| 7 | `#caccd0` | `#33363b` | `#cccccc` | `#363636` |  |
-| 8 | `#bfc1c5` | `#3b3e44` | `#c1c1c1` | `#3e3e3e` | dark |
-| 9 | `#b2b5ba` | `#43464c` | `#b5b5b5` | `#464646` |  |
-| 10 | `#a6a9ae` | `#4c4f56` | `#a9a9a9` | `#4f4f4f` |  |
-| 11 | `#999ca2` | `#555960` | `#9c9c9c` | `#595959` |  |
-| 12 | `#8c8f95` | `#60646c` | `#8f8f8f` | `#646464` |  |
-| 13 | `#7f8288` | `#6b6f77` | `#828282` | `#6f6f6f` | light |
-| 14 | `#71747a` | `#787c84` | `#747474` | `#7c7c7c` | dark |
-| 15 | `#64676d` | `#868a92` | `#676767` | `#8a8a8a` |  |
-| 16 | `#575a5f` | `#9599a1` | `#5a5a5a` | `#999999` |  |
-| 17 | `#4b4d52` | `#a7aab1` | `#4d4d4d` | `#aaaaaa` | light and dark |
-| 18 | `#3d3f43` | `#b9bcc2` | `#3f3f3f` | `#bcbcbc` |  |
-| 19 | `#2e3033` | `#cfd1d5` | `#303030` | `#d1d1d1` |  |
-| 20 | `#1d1e1f` | `#e6e7e9` | `#1e1e1e` | `#e7e7e7` | light and dark |
+| Step | Cool gray | Neutral gray |
+| --- | --- | --- |
+| 000 | `#ffffff` | `#ffffff` |
+| 002 | `#fdfdfe` | — |
+| 005 | `#fafafc` | `#fafafa` |
+| 007 | `#f7f7f9` | — |
+| 010 | `#f1f2f5` | `#f2f2f2` |
+| 015 | `#e6e7ea` | `#e7e7e7` |
+| 020 | `#d9dade` | `#dadada` |
+| 025 | `#cbccd1` | `#cccccc` |
+| 030 | `#bbbcc1` | `#bcbcbc` |
+| 035 | `#aaabb0` | `#ababab` |
+| 040 | `#989aa0` | `#9a9a9a` |
+| 045 | `#86888e` | `#888888` |
+| 050 | `#75777c` | `#777777` |
+| 055 | `#64666b` | `#666666` |
+| 060 | `#54565b` | `#565656` |
+| 065 | `#45464a` | `#464646` |
+| 070 | `#37383c` | `#383838` |
+| 075 | `#2b2c30` | `#2c2c2c` |
+| 080 | `#202124` | `#212121` |
+| 085 | `#17181a` | `#181818` |
+| 086 | `#161719` | — |
+| 090 | `#101011` | `#101010` |
+| 092 | `#0c0c0d` | — |
+| 095 | `#070708` | `#070707` |
+| 100 | `#000000` | `#000000` |
 
 ### Springs, dimmers and blurs
 

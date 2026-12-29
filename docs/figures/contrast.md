@@ -7,7 +7,7 @@ The previews and times have the color disabled, which is not made for reading. T
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../figures/contrast-prefer-dark.png">
-  <img src="../figures/contrast-prefer.png" width="420" alt="Prefer. The same messages. The senders have the color text, and the previews and times are in step 15. They still step back, and all of them can be read.">
+  <img src="../figures/contrast-prefer.png" width="420" alt="Prefer. The same messages. The senders have the color text, and the previews and times are in pale. They still step back, and all of them can be read.">
 </picture>
 
-The senders have the color text, the previews step 15. The previews stay quiet and can still be read.
+The senders have the color text, the previews pale. The previews stay quiet and can still be read.

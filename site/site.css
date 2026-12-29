@@ -5,7 +5,7 @@ html:not(.scripting) .scripted { display: none !important }
 .skip { position: absolute; z-index: 9; inset-block-start: var(--design-space-2); inset-inline-start: var(--design-space-2); padding: var(--design-space-3) var(--design-space-4); border-radius: var(--design-radius-sm); background: var(--design-action); color: var(--design-on-action); font: var(--design-type-label); translate: 0 -200% }
 .skip:focus { translate: none }
 #reading { outline: 0 }
-#reading a:not(.list a, .panel a, .icon, .here, .main) { text-decoration-color: var(--design-gray-9); border-radius: calc(var(--design-radius-xs) / 2); transition: text-decoration-color var(--design-motion-fade), background-color var(--design-motion-fade), color var(--design-motion-fade) }
+#reading a:not(.list a, .panel a, .icon, .here, .main) { text-decoration-color: var(--design-control); border-radius: calc(var(--design-radius-xs) / 2); transition: text-decoration-color var(--design-motion-fade), background-color var(--design-motion-fade), color var(--design-motion-fade) }
 #reading a:not(.list a, .panel a, .icon, .here, .main, .grow):active { background-color: var(--design-chosen); box-shadow: 0 0 0 3px var(--design-chosen); color: var(--design-text); transition-duration: 0s }
 @media (hover: hover) { #reading a:not(.list a, .panel a, .icon, .here, .main):hover { text-decoration-color: currentColor } }
 @media (prefers-contrast: more) { #reading a:not(.list a, .panel a, .icon, .here, .main) { text-decoration-color: currentColor } }
@@ -29,7 +29,7 @@ html:not(.scripting) .scripted { display: none !important }
 @container (width < 17rem) { .site .name .owner { display: none } }
 .site a[aria-expanded="true"] { font-weight: inherit }
 /* The slash of the font hangs below the line of the figures. `case` is the font's own form for capitals and figures. */
-.name i { color: light-dark(var(--design-gray-9), var(--design-gray-13)); font-style: normal; font-feature-settings: "case" }
+.name i { color: var(--design-control); font-style: normal; font-feature-settings: "case" }
 @media (hover: hover) {
   .site a:hover, .site a:hover .swap > * { color: var(--design-text); text-decoration-line: underline }
 }
@@ -102,14 +102,14 @@ body:has(> .book) { --text-column: 38.25rem; --frame: calc(var(--text-column) + 
   }
   body:has(> .book) > .site {
     --beside: calc(var(--edge) + 15.5rem + var(--design-space-8) / 2); /* the list passes under the fade of its own search field */
-    @supports (animation-timeline: scroll()) { &::before, &::after { opacity: 0; animation: appear-under linear both; animation-timeline: scroll(root); animation-range: 0 16px } }
+    @supports (animation-timeline: scroll()) { &::before, &::after { animation: appear-under linear both; animation-timeline: scroll(root); animation-range: 0 16px } }
   }
   /* The list begins at the top of the window and passes behind the bar as the text does. Its fade ends before the first row. */
   .chapters .head { position: sticky; z-index: 2; top: 0; margin-inline: calc(-1 * var(--over)); padding: calc(var(--bar) + var(--design-space-4)) var(--over) var(--design-space-1); --soft: 20px; --softer: 12px }
-  .chapters .find input { background: linear-gradient(var(--design-fill) 0 0) var(--under) } /* what passes under the field must not show through it */
+  .chapters .find input { background: var(--design-component-field-background) } /* what passes under the field must not show through it */
   .split.book { grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: var(--design-space-8) }
   /* Its view-transition-name makes the list a picture of its own, and a blur sees no further than that. The color of the page behind the names makes that picture whole. On an empty ground the blurred letters would be half clear and the sharp ones would show through them. */
-  .split.book > .chapters { background: var(--under); display: flex; row-gap: 0; padding-block: 0; top: 0; height: calc(100dvh - var(--foot, 0px)); margin-block: calc(-1 * (var(--ends) + env(safe-area-inset-top) + var(--bar))) -100dvh; scrollbar-width: none; overscroll-behavior: contain; overflow-anchor: none; scroll-padding-block: calc(var(--bar) + var(--design-space-4) + var(--design-size-control) + var(--design-space-1) + var(--design-space-5)) var(--design-gap-part) } /* a chosen row rests where the first row does, clear of the fade under the field */
+  .split.book > .chapters { --under: var(--design-component-sidebar-background); --selected: var(--design-component-sidebar-selection); background: var(--under); display: flex; row-gap: 0; padding-block: 0; top: 0; height: calc(100dvh - var(--foot, 0px)); margin-block: calc(-1 * (var(--ends) + env(safe-area-inset-top) + var(--bar))) -100dvh; scrollbar-width: none; overscroll-behavior: contain; overflow-anchor: none; scroll-padding-block: calc(var(--bar) + var(--design-space-4) + var(--design-size-control) + var(--design-space-1) + var(--design-space-5)) var(--design-gap-part) } /* a chosen row rests where the first row does, clear of the fade under the field */
   /* Above the footer the names go out of focus before they are gone, as at .bar in controls.css. The room below the last name belongs to the names, because a sticky layer stops at the padding of what scrolls. At the end of the list the layers lie in that room. */
   .chapters > :is(.names, .results) { padding-block-end: var(--design-gap-part) }
   .chapters::before, .chapters::after { --tall: min(var(--foot, 0px), var(--design-gap-part)); content: ""; position: sticky; z-index: 1; bottom: 0; order: 1; flex: none; height: var(--tall); margin: calc(-1 * var(--tall)) calc(-1 * var(--over)) 0; pointer-events: none }
@@ -178,7 +178,7 @@ body:has(> .book) { --text-column: 38.25rem; --frame: calc(var(--text-column) + 
 .read > header > p { color: var(--design-muted) !important }
 .read > :is(p, ul, ol):not(.list) { max-width: var(--text-column) }
 /* Plain words are one step lighter than the words that carry a style, so bold words, code and links stand out a little. */
-.read > :where(p, ul, ol, blockquote):where(:not(.list)) { color: var(--design-gray-19) }
+.read > :where(p, ul, ol, blockquote):where(:not(.list)) { color: var(--design-text) }
 .read > :where(p, ul, ol, blockquote):where(:not(.list)) :is(strong, b, em, i, code, a, mark) { color: var(--design-text) }
 @media (prefers-contrast: more) { .read > :where(p, ul, ol, blockquote):where(:not(.list)) { color: var(--design-text) } }
 .read li > :is(ul, ol) { margin-block-start: var(--design-space-4) !important }
@@ -300,8 +300,8 @@ li.rule::after, li > .rule::after { inset-inline-start: calc(-1 * var(--design-s
   .says strong { color: var(--design-text); font-weight: var(--design-font-weight-strong) }
   /* The examples. .box is as large as the screen. What a picture has around its screen, --above it and 40 on the other sides, is cut away, and the players have no ground at all. */
   .which { display: flex; align-items: center; gap: var(--design-space-2); margin: 0 0 var(--design-space-4); color: var(--design-muted); font: var(--design-type-caption) }
-  .which svg { flex: none; width: 14px; height: 14px; fill: light-dark(#d70015, #ff6961) } .which.good svg { fill: light-dark(#248a3d, #30db5b) }
-  .which path { fill: none; stroke: light-dark(#fff, #18191c); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+  .which svg { flex: none; width: 14px; height: 14px; fill: var(--design-alert) } .which.good svg { fill: light-dark(#248a3d, #30db5b) }
+  .which path { fill: none; stroke: var(--design-floating); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
   .which b { font-weight: var(--design-font-weight-strong) }
   .shots.steps > [data-sequence] { --whole: 380; --above: 40; --lift: var(--above) }
   .plays .steps > [data-sequence] { --above: 72; --lift: 72 }
@@ -458,6 +458,7 @@ a > code.one, .words td code.one { display: inline } /* in a cell a bracket afte
 .token:target::before, .player:target::before { background-color: var(--design-fill) !important }
 .cell { flex: 1; height: 2.75rem; background: linear-gradient(var(--hue) 0 0) var(--design-canvas); box-shadow: inset 0 0 0 1px var(--design-chosen) }
 .cell:first-child { border-radius: var(--design-radius-xs) 0 0 var(--design-radius-xs) } .cell:last-child { border-radius: 0 var(--design-radius-xs) var(--design-radius-xs) 0 }
+.cell:only-child { border-radius: var(--design-radius-xs) }
 .bar-of { display: block; height: 16px; border-radius: calc(var(--design-radius-xs) / 2); background: var(--design-control) }
 .corner { display: block; width: 5.5rem; height: 2.75rem; border: solid var(--design-control); border-width: 1.5px 0 0 1.5px }
 .look > b { font: var(--design-type-heading) }
@@ -467,7 +468,7 @@ a > code.one, .words td code.one { display: inline } /* in a cell a bracket afte
 .grays { max-width: var(--text-column) }
 .ramp { display: flex; height: 3.5rem; background: none }
 .ramp > i { flex: 1; background: var(--hue) }
-.grays > .ramp:first-child { border-radius: var(--design-radius-sm) var(--design-radius-sm) 0 0; overflow: clip } .grays > .ramp:nth-child(2) { border-radius: 0 0 var(--design-radius-sm) var(--design-radius-sm); overflow: clip }
+.grays > .ramp { border-radius: var(--design-radius-sm); overflow: clip }
 .grays > input { margin-block-start: var(--design-space-3) }
 
 @container (width < 26rem) { .read .list > .token:has(> .look) { grid-template-columns: 4rem minmax(0, 1fr); column-gap: var(--design-space-4) } .corner, .lifted { width: 4rem } }
@@ -594,7 +595,7 @@ a > code.one, .words td code.one { display: inline } /* in a cell a bracket afte
 .fields .f-phone .f-line { left: calc(36 * var(--u)); top: calc(10 * var(--u)) }
 .fields .f-close { left: calc(315 * var(--u)); width: calc(44 * var(--u)) }
 .fields .f-close > .f-icon { left: calc(13 * var(--u)); top: calc(13 * var(--u)) }
-.fields .f-keys { position: absolute; inset: calc(359 * var(--u)) 0 0; display: grid; place-items: center; border-top: 1px solid var(--design-line); background: var(--design-gray-4); color: var(--design-muted); font-size: calc(14 * var(--u)) }
+.fields .f-keys { position: absolute; inset: calc(359 * var(--u)) 0 0; display: grid; place-items: center; border-top: 1px solid var(--design-line); background: var(--design-guide); color: var(--design-muted); font-size: calc(14 * var(--u)) }
 
 /* The quick search over its window. The panel has a fixed upper edge, and only its height changes. */
 .fields .f-window { height: calc(390 * var(--u)); font-size: calc(14 * var(--u)) }
@@ -648,8 +649,8 @@ a > code.one, .words td code.one { display: inline } /* in a cell a bracket afte
 .device .d-head > svg { width: 14px; height: 14px; margin-inline-end: 4px }
 .device .d-head > b { font-weight: 600 }
 .device .d-head.good > svg { color: light-dark(#1a7f37, #3fb950) }
-.device .d-head.bad > svg { color: light-dark(#d70015, #ff6961) }
-.device .d-head path { fill: none; stroke: light-dark(#fff, #18191c); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
+.device .d-head.bad > svg { color: var(--design-alert) }
+.device .d-head path { fill: none; stroke: var(--design-floating); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round }
 
 .device .d-card { inset: 72px auto auto 40px; width: 380px; height: 176px; overflow: clip; border-radius: 20px; background: light-dark(#fdfdfd, #000) }
 .device .d-row { left: 15px; width: 350px; padding: 19px 0 17px; border-block: 1px solid light-dark(#e6e6e7, #2a2a2c) }

@@ -2,23 +2,23 @@
 
 # Search
 
-How people begin a search, what stands there before they type, how results appear, and what helps when there are none.
+This chapter covers search placement, the initial view, results and empty states.
 
-People search because they know something about a thing but not where it is. So a search is good when they recognize the right thing after a few letters, and when the screen never claims something that is not true, such as **No results** while it still looks.
+People often remember details but forget where to find an item. Help them recognize it after a few keystrokes. Report the search state accurately. Never show **No results** while a search is running.
 
-The rules come from the documents they link to. Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
+Links cite the sources for these rules. Terms in `code` are tokens or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
 
 ## Work it out in this order
 
-1. **Write down five real searches,** with the words people would type: a name they know, half a name, a word from inside the content, a spelling mistake, and something that is not there.
-2. **Say what is searched.** Everything, or only what is on this screen? The answer decides the [place](#choose-the-place) and the words in the field.
-3. **Name what tells two results apart,** such as the date of two notes with the same title. That, and nothing else, joins the name in the row.
-4. **Decide what comes first,** for each of the five searches.
-5. **Go through [the moments](#the-moments-of-a-search)** and give each one its picture.
+1. **Record five realistic queries.** Use the exact words people would type for a known name, half a name, a content word, a misspelling and a missing item.
+2. **Define the scope.** Searching the entire app or just the current screen determines the field’s [position](#choose-the-place) and placeholder.
+3. **Identify the distinguishing detail**, such as the date for notes with identical titles. Show only the name and this detail in each row.
+4. **Predict the first result** for each query.
+5. **Design each [search state](#the-moments-of-a-search).**
 
 ## Choose the place
 
-Give people [one clearly identified place](https://developer.apple.com/design/human-interface-guidelines/searching#Best-practices) to find anything in the app. A second search only makes sense for a clearly distinct part, right beside what it filters.
+Provide [one clearly marked search](https://developer.apple.com/design/human-interface-guidelines/searching#Best-practices) for the entire app. Add a second search only for a distinct section, directly beside the content it filters.
 
 | People | On a phone | On a Mac and a wide iPad |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Give people [one clearly identified place](https://developer.apple.com/design/hu
 
 ## The moments of a search
 
-**Nothing on the screen may say more than the app knows.** This settles most of the table.
+**Show only confirmed search states.**
 
 | Moment | What stands there |
 | --- | --- |
@@ -47,10 +47,10 @@ Give people [one clearly identified place](https://developer.apple.com/design/hu
 | People go to a result and come back | The same words, the same results, [the same place in the list](devices.md#best-practices) |
 | The search is cleared or left | The list, where it was before |
 
-- **Between two letters, keep what is still true.** After `lem` comes `lemo`. Take out the rows that no longer match and leave the others in place until the new answer is there. The list then gets shorter instead of blinking. If a slower source answers later for the same words, its results come below those people already see, or in a group of their own. Sort everything anew only when the words change.
-- **An old answer never replaces a newer one.** Answers can arrive in another order than the questions. Stop the old search when the words change, and check before you show an answer that it belongs to the words in the field.
+- **Keep matching rows in place as the query changes.** When `lem` becomes `lemo`, remove only rows that no longer match. Leave the rest until new results arrive to avoid flicker. Append late results for the same query or group them separately. Reorder the full list only when the query changes.
+- **Discard outdated results.** Responses can arrive out of order. Cancel the previous search when the query changes and verify each response against the current query before displaying it.
 - **If a search is costly, ask less often.** [Update the results less often, or wait for Return](https://developer.apple.com/documentation/swiftui/performing-a-search-operation#Conduct-the-search). The letters themselves appear at once in any case.
-- **Results do not travel.** The rows change in place, without a movement of your own. People type quickly, and a movement for each letter would run [in something they do often](https://developer.apple.com/design/human-interface-guidelines/motion).
+- **Update rows in place.** Avoid custom movement on every keystroke. Repeated animation disrupts [frequent tasks](https://developer.apple.com/design/human-interface-guidelines/motion) such as rapid typing.
 - **Recent searches can be seen by others.** Offer [a way to clear them](https://developer.apple.com/design/human-interface-guidelines/searching#Best-practices), and leave them out where the subject is private.
 
 <!-- a row -->
@@ -87,26 +87,26 @@ Give people [one clearly identified place](https://developer.apple.com/design/hu
 
 ## Order the results
 
-[The most relevant comes first](https://developer.apple.com/design/human-interface-guidelines/search-fields#Best-practices), so that nobody has to scroll. What is relevant follows from how sure you can be that people meant it. Start with this order and correct it with your five searches:
+[Show the most relevant result first](https://developer.apple.com/design/human-interface-guidelines/search-fields#Best-practices) so people can find it without scrolling. Rank matches by likely intent. Start with this order and refine it using the five queries.
 
-1. The name begins with the words.
-2. A later word of the name begins with them.
-3. They stand somewhere else in the name.
-4. They stand in the content.
+1. The name starts with the query.
+2. A later word in the name starts with the query.
+3. The query appears elsewhere in the name.
+4. The query appears in the content.
 
-Within one step, what people used last comes first.
+Within each rank, show recently used items first.
 
-- **Be generous about how people write.** They are [poor at changing a search that failed](https://www.nngroup.com/articles/search-visible-and-simple/), so the first one has to work. Capitals and accents make no difference. In Korean, spaces make none either, because some words [may be written with or without one](writing.md#spaces-and-particles).
-- **Group results only if they are of different kinds,** such as people and files. [Categories help](https://developer.apple.com/design/human-interface-guidelines/search-fields#Best-practices) people pass over what they do not need. The titles are [quiet](hierarchy.md#choose-the-title-of-a-group). A single group has none. The order above then holds inside each group, and the group with the best match comes first.
-- **Search everything first, narrow it down afterward.** [Begin with the broader scope](https://developer.apple.com/design/human-interface-guidelines/search-fields#Scope-bars-and-tokens). People [overlook and forget a limit](https://www.nngroup.com/articles/scoped-search/) they did not set themselves, and then believe that the thing does not exist. If a limit is on, say so at the results and offer everything [with one press](https://www.nngroup.com/articles/scoped-search/).
+- **Allow spelling variations.** People [struggle to revise an unsuccessful query](https://www.nngroup.com/articles/search-visible-and-simple/). Help the first search succeed by ignoring case and accents. Ignore spaces in Korean because some expressions [allow either spelling](writing.md#spaces-and-particles).
+- **Group only distinct result types**, such as people and files. [Categories help](https://developer.apple.com/design/human-interface-guidelines/search-fields#Best-practices) people skip irrelevant results. Use [quiet headings](hierarchy.md#choose-the-title-of-a-group) and omit the heading for a single group. Rank each group internally as above and put the group with the best match first.
+- **[Search broadly](https://developer.apple.com/design/human-interface-guidelines/search-fields#Scope-bars-and-tokens) before narrowing results.** People can [overlook or forget a filter](https://www.nngroup.com/articles/scoped-search/) they didn’t set and assume an item is missing. Show active filters with the results and offer a full search [in one press](https://www.nngroup.com/articles/scoped-search/).
 
 ## Show why a result is there
 
-A row answers one question: *Is this the one I mean?*
+Each row should help people *recognize the intended result*.
 
-- **The found words stay `text`, the rest of the line is `muted`.** [Controls](controls.md#choosing) has the rule. All of the line keeps one size and one weight, so the letters do not shift while people type. Only when people [ask for more contrast](accessibility.md) is the match strong as well, because `muted` then turns into `text`. Before the first letter nothing is found yet, so names are `text`.
+- **Use `text` for matches and `muted` for the rest of the line.** See [Controls](controls.md#choosing). Keep size and weight uniform to prevent shifts as people type. Add weight only when people [increase contrast](accessibility.md), supplementing the color difference between `muted` and `text`. Before typing starts, use `text` for every name.
 - **If the match is not in the name, show the line that has it,** beginning shortly before the match, so that it is never cut off. The name above it is then `text`, because it says what people would open.
-- **If the match is in the name, one line is enough.** A second line only holds [what tells results apart](#work-it-out-in-this-order).
+- **Use one line for a name match.** Reserve a second line for [distinguishing details](#work-it-out-in-this-order).
 - **Suggestions are the opposite.** A suggestion that only completes what people typed says something new in the letters they have *not* typed, so [those stand out](https://www.nngroup.com/articles/site-search-suggestions/). Suggest only what [has good results](https://www.nngroup.com/articles/site-search-suggestions/).
 - **Show no count while people type.** It changes with each letter, and a short list shows it anyway. If the results fill several pages, a count helps people decide whether to narrow the search. A screen reader [announces it](#keyboard-and-screen-reader) in any case.
 
@@ -114,7 +114,7 @@ A row answers one question: *Is this the one I mean?*
 
 ## When nothing matches
 
-1. **Say it where the results would stand,** in the middle of what people look at. A small line beside the field [is overlooked](https://www.nngroup.com/articles/search-no-results-serp/).
+1. **Center the message in the results area.** People look there and [often miss](https://www.nngroup.com/articles/search-no-results-serp/) small text beside the field.
 2. **Repeat the words,** so a spelling mistake shows: `No recipe with "lemongras"`. The field [keeps them](https://www.nngroup.com/articles/search-no-results-serp/), too.
 3. **Offer one way on that fits the cause.** Is a limit on? **Search all recipes**. Is there something very similar? Show it below its own title. Can people add what is missing? **Add "lemongrass"**. If none fits, offer **Clear search**. The words stay in the field, so people can also correct them there.
 4. **Make no fun of what happened.** Even a brand with humor has to be careful here, because people [may think the joke is about them](https://www.nngroup.com/articles/search-no-results-serp/).
@@ -123,7 +123,7 @@ A row answers one question: *Is this the one I mean?*
 
 ## Phone and Mac
 
-[Choose the place](#choose-the-place) decides where the field stands. The words, the order and the moments are the same. The arrangement is not, because a phone shows the results *instead of* the content and a Mac shows them *beside* it.
+Follow [Choose the place](#choose-the-place) for field placement. Keep wording, order and states consistent. On a phone, results *replace* the content. On a Mac, results appear *beside* it.
 
 | | Phone | Mac |
 | --- | --- | --- |
@@ -162,7 +162,7 @@ The words, the order and the found letters are the same as on the phone. Only th
 
 ## Keyboard and screen reader
 
-- **Decide what Return does.** If results appear as people type and a keyboard is attached, it opens the first one, unless people have chosen another. Show which one that is with the fill `chosen`. If the search waits for Return, it starts the search and opens nothing. On the keyboard of a phone's screen, it only puts the keyboard away, and no row is marked.
+- **Define Return for each search mode.** For live results with a hardware keyboard, Return opens the selected result or the first by default. Mark it with `chosen`. For searches submitted with Return, start the search without opening a result. On a phone’s onscreen keyboard, dismiss the keyboard without marking a row.
 - **Where results stand in a panel, or in a list on a Mac, arrow keys walk through them and typing goes on in the field.** On the web, results that open in a panel below the field are a [combobox](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/): focus stays in the field, and `aria-activedescendant` names the row. Results in the main content are ordinary links, and people reach them with Tab.
 - **Escape goes back one step.** First it [closes what the search has opened](https://www.w3.org/WAI/ARIA/apg/patterns/combobox/) and keeps the words. Pressed again, it can clear them, and the list is as it was before.
 - **Return can also finish a letter.** In Korean, Japanese and Chinese, people compose letters and confirm them. On the web, do nothing while [`isComposing`](https://developer.mozilla.org/en-US/docs/Web/API/KeyboardEvent/isComposing) is true [or `keyCode` is 229](https://developer.mozilla.org/en-US/docs/Web/API/Element/keydown_event). The key that ends the composition can arrive with `isComposing` already false.

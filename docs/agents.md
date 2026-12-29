@@ -1,6 +1,6 @@
 # Agents
 
-Install both skills from your project folder. Check for existing copies before unpacking. Keep the two folders at the same revision.
+Check for an existing installation before unpacking. Install both skills from the project directory and keep their versions in sync.
 
 ## Add the skill
 
@@ -31,7 +31,7 @@ codex mcp add design -- python3 -I "$PWD/design.pyz" mcp
 claude mcp add --scope user --transport stdio design -- python3 -I "$PWD/design.pyz" mcp
 ```
 
-The same four tools work offline at the command line. Use a word in English or Korean to find a task. Open each applicable card in full. The cards are in English. Chapters include the reasons, exceptions and links to the original sources in both editions. Use `read_reference index` for paths, `read_reference skill` for the order of work and `read_reference review` before a visual check.
+All four CLI tools work offline. Search for tasks in English or Korean and read each relevant English card in full. Both language editions of the chapters include rationale, exceptions and sources. Use `read_reference index` for paths, `read_reference skill` for the workflow and `read_reference review` before visual review.
 
 ```sh
 python3 -I design.pyz find_rules search

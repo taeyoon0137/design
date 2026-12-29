@@ -1,10 +1,10 @@
 # Structure
 
-Plan what a page, a window or a screen holds, and what Back and Close do in it.
+Define the content of each page, window or screen and how Back and Close behave.
 
-A web page, a desktop app and a mobile app hold their screens in different ways. The same word, such as "back" or "close", can mean something else in each.
+Web, desktop and mobile apps organize screens differently. The same command, such as Back or Close, can have different effects.
 
-The rules here come from the documents they link to. How people open a device, hold it, are interrupted and come back is in [Devices](devices.md). It also has the watch, Apple Vision Pro, Apple TV and the car, which this chapter does not compare.
+Each rule links to its source. [Devices](devices.md) covers how people open and hold devices, handle interruptions and resume work. It also covers watches, Apple Vision Pro, Apple TV and cars, which this comparison excludes.
 
 ## How the structures differ
 
@@ -19,22 +19,22 @@ The rules here come from the documents they link to. How people open a device, h
 | **Leaving** | Closing the tab [ends what belonged to it](https://developer.mozilla.org/en-US/docs/Web/API/Window/sessionStorage) | Closing a window, closing a document and quitting are [separate](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar) [commands](https://developer.apple.com/design/human-interface-guidelines/keyboards) | The app goes to the background, and the system [may end it](https://developer.apple.com/documentation/uikit/preserving-your-app-s-ui-across-launches#Overview) | Back [drops the state of that screen](https://developer.android.com/guide/components/activities/tasks-and-back-stack). At the start screen, from Android 12, it sends the app to the background instead. Home keeps the whole stack |
 | **Returning** | A page may come back [as it was](https://web.dev/articles/bfcache), but typed text is [up to the browser](https://html.spec.whatwg.org/multipage/browsing-the-web.html) | Windows that were open when the app quit [come back](https://support.apple.com/guide/mac-help/quit-apps-mchl834d18c2/mac) unless people turn that off. The app restores [their state and place](https://developer.apple.com/design/human-interface-guidelines/launching#Best-practices) | The screens can be restored [in the same order](https://developer.apple.com/documentation/uikit/uinavigationcontroller) | The stack [is intact](https://developer.android.com/guide/components/activities/tasks-and-back-stack), unless people stay away for a long time. Then the system clears all but the first screen |
 
-An iPad has [windows that people resize](https://developer.apple.com/design/human-interface-guidelines/windows#iPadOS), and in a narrow one columns [collapse into one stack](https://developer.apple.com/documentation/swiftui/navigationsplitview).
+On iPad, [windows are resizable](https://developer.apple.com/design/human-interface-guidelines/windows#iPadOS). In narrow windows, columns [collapse into one stack](https://developer.apple.com/documentation/swiftui/navigationsplitview).
 
 <!-- figure: structure-back-and-close | three drawings of the same three pages, side by side: a browser with two tabs, each with its own line of back and forward; a desktop with two windows of one app beside each other; a phone with three screens lying on each other and the Back button; shows what "back" and "close" act on in each -->
 
 ## Best practices
 
-**Lay out for the space, not for the device.** In iOS and iPadOS, [size classes](https://developer.apple.com/design/human-interface-guidelines/layout#Size-classes) decide, not the type of device or its orientation. What the app can do stays the same. How much of it is visible may change.
+**Adapt layout to available space.** On iOS and iPadOS, use [size classes](https://developer.apple.com/design/human-interface-guidelines/layout#Size-classes) instead of device type or orientation. Adjust how much content is visible while keeping all features available.
 
-**Let a new size rearrange the page, never start it again.** What people were writing, the cursor, the scroll position and an open search are the same before and after they resize, turn or unfold. So change the arrangement inside one structure instead of swapping the structure. Whether an app begins with tabs or a sidebar may follow the kind of device, which [stays the same while the window changes](https://developer.apple.com/design/human-interface-guidelines/layout#Size-classes). How many panes it shows follows the space. If you do switch from tabs to a sidebar in a wider window, carry all of this over.
+**Preserve state when the layout changes.** On resize, rotation or unfolding, keep drafts, cursor position, scroll position and active searches. Rearrange content within the existing structure. Device type [stays constant as windows resize](https://developer.apple.com/design/human-interface-guidelines/layout#Size-classes), so it can determine whether the app starts with tabs or a sidebar. Available space determines the number of panes. Preserve the same state if tabs become a sidebar in a wider window.
 
 ### On the web
 
-- **Let people open things in tabs, but do not do it for them.** They [collect items in tabs and compare them later](https://www.nngroup.com/articles/multi-tab-page-parking). New tabs that open by themselves add clutter and [cut off the back button](https://www.nngroup.com/articles/new-browser-windows-and-tabs). When people compare or need several sources at once, a new tab helps. The task decides, not the kind of link.
-- **Make tabs of one site easy to tell apart.** With many tabs open, only a few letters of a title show, so [the word that differs comes first](https://www.nngroup.com/articles/multi-tab-page-parking), and the favicon is easy to recognize.
-- **Keep work in progress with its tab.** Otherwise two purchases in two windows [can mix](https://html.spec.whatwg.org/multipage/webstorage.html). Signing out is the opposite: it [applies to every open tab](https://web.dev/articles/sign-out-best-practices) of the site.
-- **Put a view that looks new into the history.** If only the content changes, people still [see a new page](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API) and expect Back to undo the step. An address for each state [keeps bookmarks and history working](https://html.spec.whatwg.org/multipage/nav-history-apis.html).
+- **Let users decide when to open a new tab.** Tabs help users [collect items for later comparison](https://www.nngroup.com/articles/multi-tab-page-parking) or consult several sources at once. Opening tabs automatically adds clutter and [breaks Back navigation](https://www.nngroup.com/articles/new-browser-windows-and-tabs). Base the choice on the task rather than the link type.
+- **Distinguish tabs from the same site.** Only a few title characters may be visible. [Put the distinguishing word first](https://www.nngroup.com/articles/multi-tab-page-parking) and use a recognizable favicon.
+- **Keep work in progress separate by tab.** Otherwise purchases in different windows [can interfere with each other](https://html.spec.whatwg.org/multipage/webstorage.html). Signing out [applies to all open tabs](https://web.dev/articles/sign-out-best-practices) for the site.
+- **Add distinct views to browser history.** Users may perceive a content update as [a new page](https://developer.mozilla.org/en-US/docs/Web/API/History_API/Working_with_the_History_API) and expect Back to restore the previous view. Give each state a URL to [support bookmarks and history](https://html.spec.whatwg.org/multipage/nav-history-apis.html).
 - **Say where people are on every page.** They may arrive [without passing the first page](https://www.nngroup.com/articles/mobile-native-apps), or look at a tab again [when they have forgotten much of it](https://www.nngroup.com/articles/multi-tab-page-parking).
 - **Save when the page is hidden.** That is often [the last moment you can count on](https://developer.chrome.com/docs/web-platform/page-lifecycle-api).
 - **Check a page that comes back.** What was restored [may be out of date](https://web.dev/articles/bfcache), such as a cart or whether someone is signed in.
@@ -49,16 +49,16 @@ An iPad has [windows that people resize](https://developer.apple.com/design/huma
 - **Give each window a useful title.** People [tell windows apart](https://developer.apple.com/design/human-interface-guidelines/toolbars) by it.
 - **Decide what happens when something is opened again.** In SwiftUI, a window group that opens a value [brings the window forward that already shows it](https://developer.apple.com/documentation/swiftui/windowgroup).
 - **Use the width.** A large display shows [more content in fewer levels and with fewer modal views](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos).
-- **Let the first window do everything.** Keep the app [fully usable in a single view](https://learn.microsoft.com/en-us/windows/apps/design/layout/show-multiple-views). More windows are a convenience.
-- **Put every command into the menu bar.** It holds [all commands](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos), also [each one in the toolbar](https://developer.apple.com/design/human-interface-guidelines/toolbars). A command that cannot be used now is [disabled, not hidden](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar).
+- **Support every task in one window.** The app must be [fully usable in a single view](https://learn.microsoft.com/en-us/windows/apps/design/layout/show-multiple-views). Additional windows are optional.
+- **Include [all commands](https://developer.apple.com/design/human-interface-guidelines/designing-for-macos) in the menu bar.** Include [every toolbar command](https://developer.apple.com/design/human-interface-guidelines/toolbars). [Disable unavailable commands](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar) and keep them visible.
 - **Keep the four commands apart.** Command-W closes the window, Command-M minimizes it, Command-H hides the app and Command-Q [quits it](https://developer.apple.com/design/human-interface-guidelines/keyboards). In a window with tabs, **Close Tab** [takes the place of **Close**](https://developer.apple.com/design/human-interface-guidelines/the-menu-bar).
 - **A sheet blocks one window.** People can still [use the others](https://developer.apple.com/design/human-interface-guidelines/sheets).
 
 ### In a mobile app
 
-- **Go deeper with a push, and cover the screen for a task of its own.** The two [say different things](https://developer.apple.com/videos/play/wwdc2022/10001/): one step further into the content, or a job to finish or cancel.
+- **Use a push for deeper navigation and a modal view for a separate task.** The transitions [communicate different purposes](https://developer.apple.com/videos/play/wwdc2022/10001/). A push opens the next level of content. A modal task ends with completion or cancellation.
 - **Keep the way back visible on iPhone.** People expect [a Back button in the top toolbar](https://developer.apple.com/design/human-interface-guidelines/gestures#Custom-gestures), even if they can also swipe.
-- **Do not carry that button over to Android.** Every device has [its own way back](https://developer.android.com/guide/navigation/navigation-custom-back).
+- **Omit the app’s Back button on Android.** Every Android device provides [its own Back control](https://developer.android.com/guide/navigation/navigation-custom-back).
 - **Show where Back leads.** On Android, while people swipe, the system can [preview the destination](https://developer.android.com/design/ui/mobile/guides/patterns/predictive-back), and they can still change their mind.
 - **Keep each area as people left it.** An iOS tab bar [preserves where people are in each section](https://developer.apple.com/design/human-interface-guidelines/tab-bars). If it is hidden, they [can forget which section they are in](https://developer.apple.com/design/human-interface-guidelines/tab-bars#Best-practices), except under a modal view.
 - **Be careful with screens inside a modal view.** People [can lose the way back](https://developer.apple.com/design/human-interface-guidelines/modality#Best-practices). If they are needed, there is one path through them.
@@ -66,7 +66,7 @@ An iPad has [windows that people resize](https://developer.apple.com/design/huma
 
 ## Example: one app in three structures
 
-An app for collecting recipes. It is an example made for this guide. Each cell applies the rule it links to.
+This example uses a fictional recipe collection app. Each cell links to the rule it applies.
 
 | People want to | On the web | On a Mac | On iPhone |
 | --- | --- | --- | --- |

@@ -2,36 +2,36 @@
 
 # Controls
 
-A control tells people what they can do, answers when they do it and leaves a way back.
+Controls show available actions, confirm input and let people reverse a decision.
 
-If a control does not react, people [wonder whether it took their input](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). Words in `code` are tokens, or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
+Without feedback, people [cannot tell whether a control registered their input](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). Terms in `code` are tokens or roles from [Color](color.md#specifications) and [Typography](typography.md#specifications).
 
 ## Best practices
 
-**Use a finished control before you draw one.** [Familiar components](https://developer.apple.com/design/human-interface-guidelines/branding#Best-practices) make people feel at home at once, and a [native element](https://www.w3.org/TR/using-aria/#rule1) already has its meaning, its state and its keys. A control you build yourself [needs a pressed state](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices), too. [Answer the press](motion.md#answer-the-press) has the signs and a style for SwiftUI. If the project's shared component lacks a variant you need, add it there and not as a copy on your screen.
+**Reuse existing controls first.** People recognize [familiar components](https://developer.apple.com/design/human-interface-guidelines/branding#Best-practices) immediately. [Native controls](https://www.w3.org/TR/using-aria/#rule1) include semantics, state and keyboard behavior. Custom controls also [need a pressed state](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). See [Answer the press](motion.md#answer-the-press) for feedback and a SwiftUI style. Add missing variants to the shared component to avoid local copies.
 
-**Let what can be pressed look pressable.** People should not have to [guess or experiment](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) to find out what a control does. [Hunting for it takes effort](https://www.nngroup.com/articles/clickable-elements/). A verb, a familiar symbol, a fill or an edge can be the sign. What is only to read [does not look like a button](https://www.nngroup.com/articles/clickable-elements/), and a [tag](#a-tag-is-not-a-button) differs from one by more than its color.
+**Make interactive elements recognizable.** People should know what a control does [without guessing or experimenting](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions). [Searching for controls takes effort](https://www.nngroup.com/articles/clickable-elements/). Signal actions with a verb, familiar icon, fill or border. [Keep read-only content distinct from buttons](https://www.nngroup.com/articles/clickable-elements/) and distinguish [tags](#a-tag-is-not-a-button) from buttons by more than color.
 
-**Show the action people came for.** The main actions of a screen are [easy to discover](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices), not hidden in a menu. If a press on a value copies it, [show that it can be pressed](https://www.nngroup.com/articles/clickable-elements/). What a [context menu](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices) offers is in the main interface as well.
+**Keep primary actions visible.** Make them [easy to find](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices) outside menus. If pressing a value copies it, [indicate that it’s interactive](https://www.nngroup.com/articles/clickable-elements/). Include [context menu](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices) actions in the main interface too.
 
-**Answer at once, where people touched.** An answer within [a tenth of a second](https://www.nngroup.com/articles/response-times-3-important-limits/) feels immediate. Show the outcome [near the thing it is about](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices).
+**Respond immediately at the point of contact.** Feedback within [a tenth of a second](https://www.nngroup.com/articles/response-times-3-important-limits/) feels immediate. Show the result [near the affected item](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices).
 
-**Make one next step stand out.** The [dark button](color.md#the-dark-button) is [the one people most likely press](https://developer.apple.com/design/human-interface-guidelines/buttons#Style). A bar has [only one](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions).
+**Emphasize one next step.** Reserve the [dark button](color.md#the-dark-button) for [the most likely action](https://developer.apple.com/design/human-interface-guidelines/buttons#Style). Use [only one per bar](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions).
 
-**Make mistakes cheap before you warn about them.** People [confirm routine questions without reading](https://www.nngroup.com/articles/confirmation-dialog/). [Undo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo#Best-practices) lets them go on and come back.
+**Prioritize recovery over warnings.** People [often confirm routine prompts without reading](https://www.nngroup.com/articles/confirmation-dialog/). [Undo](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo#Best-practices) lets them continue and reverse a mistake later.
 
-**Ask for as little as possible.** Take [what the system knows](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices), and for the rest you need, fill in [a default](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices) people can see and change, or offer choices instead of typing.
+**Minimize manual input.** Reuse [information the system has](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices). For remaining required fields, offer [visible, editable defaults](https://developer.apple.com/design/human-interface-guidelines/entering-data#Best-practices) or a choice of values.
 
 ## Buttons
 
-Decide in this order:
+Make these decisions in order.
 
-1. **Words or a symbol?** A symbol for [familiar actions, a few words when they are clearer](https://developer.apple.com/design/human-interface-guidelines/buttons#Content). [Icons](icons.md#decide-whether-you-need-one) says which are familiar.
-2. **How strong?** The [prominent style](https://developer.apple.com/design/human-interface-guidelines/buttons#Style) for the next step, a less prominent one for the others. In the web files, that is a gray fill. On a phone, [limit the controls in sight](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios#Best-practices) and put rare ones into a menu, but [never the main one](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices).
-3. **How large?** Buttons that form one set have the same size. [Style shows the preferred one, not size](https://developer.apple.com/design/human-interface-guidelines/buttons#Style). They also share one [shape](shape-and-depth.md#rounded-square-or-fully-round).
-4. **Where?** [With what it acts on](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy), and with [enough space around it](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). [Layout](layout.md#pairs-on-one-line) has the place in a row, on a phone and in a wide window. In an alert with two in a row, the likely one stands [on the trailing side, in a stack at the top](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons). Filled buttons beside or below each other have one height, whatever their colors.
+1. **Choose a label or icon.** [Use icons for familiar actions and short labels when clearer](https://developer.apple.com/design/human-interface-guidelines/buttons#Content). See [Icons](icons.md#decide-whether-you-need-one) for familiar symbols.
+2. **Set the emphasis.** Use the [prominent style](https://developer.apple.com/design/human-interface-guidelines/buttons#Style) for the next step. Give other actions a quieter style, such as the gray fill in the web files. On phones, [limit visible controls](https://developer.apple.com/design/human-interface-guidelines/designing-for-ios#Best-practices) by moving rare actions into a menu. [Keep the primary action visible](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices).
+3. **Match button sizes within a group.** [Use style to indicate the preferred action](https://developer.apple.com/design/human-interface-guidelines/buttons#Style). Keep the [shape](shape-and-depth.md#rounded-square-or-fully-round) consistent too.
+4. **Position the buttons.** Place each [near its target](https://developer.apple.com/design/human-interface-guidelines/layout#Visual-hierarchy) with [adequate spacing](https://developer.apple.com/design/human-interface-guidelines/buttons#Best-practices). See [Layout](layout.md#pairs-on-one-line) for rows, phones and wide windows. In a two-button alert, put the likely action [at the trailing end of a row or at the top of a stack](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons). Match the height of adjacent filled buttons in either arrangement, regardless of color.
 
-**Ask for an approval in a stack.** A card that asks people to approve something, such as a permission, has exactly three answers, one below the other: **Always allow**, **Allow once** and **Deny**. At most one is filled, and it stands at the top, as [in an alert](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons), never between two gray ones. If **Allow once** is the filled one, it moves above **Always allow**. Where the card is wide, the three share one line and one width, and the filled one stands at the trailing end. The card gets lower, and more of what people were reading stays in sight. If the question can wait, a Close symbol at the top means [*later*](conversation.md#ask-for-an-approval) and is not a fourth answer. A reply is typed as normal text. The exception is what can happen only once, such as connecting [a device that waits for it](cases/scan.md). There is nothing to allow always, so it has two answers, the yes and the no. This answer is for approvals only. For any other question, decide the order and the emphasis with the steps above, and with [Deleting and undoing](#deleting-and-undoing) if something can be lost.
+**Stack approval options vertically.** For approvals such as permissions, offer exactly three responses in order. Use **Always allow**, **Allow once** and **Deny**. Fill at most one button. As [in an alert](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons), place it first, never between two gray buttons. If filled, **Allow once** precedes **Always allow**. On wide cards, put three equal-width buttons in one row with the filled button at the trailing end. This keeps more content visible. If the decision can wait, a Close icon at the top means [*later*](conversation.md#ask-for-an-approval) without adding a fourth response. Accept typed replies as ordinary text. One-time actions such as connecting [a waiting device](cases/scan.md) have no persistent permission, so offer only yes and no. For other questions, follow the ordering and emphasis rules above. If data could be lost, see [Deleting and undoing](#deleting-and-undoing).
 
 **Choose the filled answer by weighing what the product wants against what people want.** The system fills [the answer people are most likely to choose](https://developer.apple.com/design/human-interface-guidelines/buttons#Role). Which one that is differs from product to product and from request to request, so ask each time. Ask these questions:
 
@@ -45,7 +45,7 @@ If the three point to the same answer, fill it. If only the product gains from a
 
 ### When the button cannot work yet
 
-Take the first row that fits.
+Apply the first matching row.
 
 | Situation | The control |
 | --- | --- |
@@ -79,7 +79,7 @@ The button is just as off, but it says what is missing: a recipient.
 
 ## Choosing
 
-Take the first row that fits.
+Apply the first matching row.
 
 | People | Control |
 | --- | --- |
@@ -108,7 +108,7 @@ Take the first row that fits.
 
 ## Fields
 
-1. **Name it above,** [where the name stays while people type](https://design-system.service.gov.uk/components/text-input/).
+1. **Place the label above the field** [so it remains visible while typing](https://design-system.service.gov.uk/components/text-input/).
 2. **Put the rule there too:** `Password, 12 characters or more`. A placeholder [disappears with the first letter](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices). So a hint that people still need while they type stays beside the field, and [the placeholder is left out](https://design-system.service.gov.uk/components/text-input/). A placeholder that is only an example still needs a name for the field.
 3. **Mark the exception.** If most fields are required, write `optional` [after the others](https://www.carbondesignsystem.com/building-blocks/core/patterns/forms).
 4. **Bring the right [keyboard](https://developer.apple.com/design/human-interface-guidelines/virtual-keyboards#Best-practices), [autofill and unit](https://design-system.service.gov.uk/components/text-input/).** The width [hints at the length of the answer](https://developer.apple.com/design/human-interface-guidelines/text-fields#Best-practices).
@@ -139,7 +139,7 @@ Only the file name has a fill. That says it can be changed before anyone tries.
 
 ### A field is a surface
 
-**An empty field is a place, so show the place.** A soft `fill` does that with one calm shape. With a line around each, people see a row of frames before they see the questions.
+**An empty field is a place, so show the place.** A soft `compact-fill` does that with one calm shape. With a line around each, people see a row of frames before they see the questions.
 
 Without the line, other signs have to say that people can type here. Go through them in this order:
 
@@ -152,7 +152,7 @@ Without the line, other signs have to say that people can type here. Go through 
 
 ## States
 
-Each state has [its own sign](#specifications).
+Give each state [a distinct indicator](#specifications).
 
 - **Make on and off [obviously different](https://developer.apple.com/design/human-interface-guidelines/toggles#Best-practices),** with more than a color.
 - **If two states look alike in gray, add a word or a shape.** Color is [never the only sign](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html), but where it has a job, [it stays](color.md#best-practices).
@@ -172,7 +172,7 @@ A tag has a fill, so that people find a state while they look down a list. A thi
 
 ## Sheets and menus
 
-[Planning](planning.md#connect-the-steps) decides whether a step gets a sheet, a menu or a screen of its own.
+Use [Planning](planning.md#connect-the-steps) to choose a sheet, menu or separate screen for each step.
 
 **The head of a sheet:**
 
@@ -193,16 +193,16 @@ Where the system draws the sheet, **Done** stands [on the trailing side](https:/
 
 ## Deleting and undoing
 
-Take the first row that fits.
+Apply the first matching row.
 
 | The action | What to do |
 | --- | --- |
 | Can be undone, such as deleting a message | [Do it at once](https://developer.apple.com/design/human-interface-guidelines/alerts#Best-practices) and offer undo |
 | Is uncommon and deletes something for good | [Ask](https://developer.apple.com/design/human-interface-guidelines/alerts#Best-practices). The dialog says [what goes and how much of it](https://www.nngroup.com/articles/confirmation-dialog/) |
-| Deletes much, or something [very hard to make again](https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions) | Ask, and let people type the name of the thing |
+| Deletes much, or something [very hard to make again](https://www.carbondesignsystem.com/building-blocks/core/patterns/common-actions) | Ask, and let people type the item name |
 | Pays, signs or changes data for good | Let people [check and correct it first](https://www.w3.org/WAI/WCAG22/Understanding/error-prevention-legal-financial-data.html). The button [says what will happen](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons): **Pay $42.00** |
 
-- **A deleting button is never the main one.** People [press the main button without reading](https://developer.apple.com/design/human-interface-guidelines/buttons#Role). In a menu it stands [last](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices), and its words are [red](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices). In a question that people asked for themselves, such as after **Empty Trash**, [it is not marked](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons).
+- **A deleting button is never the main one.** People [press the main button without reading](https://developer.apple.com/design/human-interface-guidelines/buttons#Role). In a menu it stands [last](https://developer.apple.com/design/human-interface-guidelines/context-menus#Best-practices). Use `destructive` for its label. In system menus keep the native [red](https://developer.apple.com/design/human-interface-guidelines/pull-down-buttons#Best-practices). In a question that people asked for themselves, such as after **Empty Trash**, [it is not marked](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons).
 - **Every question has a way out called [Cancel](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons),** except where [the action is itself a cancellation](writing.md#buttons), and [Escape does the same](https://developer.apple.com/design/human-interface-guidelines/alerts#Buttons).
 - **Keep deleted things for a while** where people can [get them back](https://www.w3.org/WAI/WCAG22/Techniques/general/G99), such as in a trash.
 - **Undo [shows its result](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo#Best-practices).** If the place is out of sight, scroll to it. Let people [undo more than one step](https://developer.apple.com/design/human-interface-guidelines/undo-and-redo#Best-practices).
@@ -210,19 +210,19 @@ Take the first row that fits.
 
 ## Feedback
 
-[Match how strongly you speak to how much it matters](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices).
+[Match the prominence of feedback to its importance](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices).
 
-| What happened | Where it shows |
+| Event | Feedback |
 | --- | --- |
-| The result is in sight | In the thing itself. [Add no message](https://primer.style/product/ui-patterns/notification-messaging/) |
-| The result cannot be seen, such as a copied value | [Near the thing](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices), such as in the button that copied it |
-| The result is in another place, or can be undone | A notice that names it. With an action in it, it [stays until people close it](https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications). For something people came to do, such as canceling an order, it is [not the only way](https://m1.material.io/components/snackbars-toasts.html): the order itself offers it too |
-| It was undone or canceled | In the thing itself, in words. People need to know [whether it worked](https://www.nngroup.com/articles/visibility-system-status/) |
-| It takes a while | [In the button](https://developer.apple.com/design/human-interface-guidelines/buttons#iOS-iPadOS) that started it, with a word such as **Checking out…** |
+| The result is visible | Show the change directly. [Omit the message](https://primer.style/product/ui-patterns/notification-messaging/) |
+| The result cannot be seen, such as a copied value | [Near the affected item](https://developer.apple.com/design/human-interface-guidelines/feedback#Best-practices), such as in the button that copied it |
+| The result appears elsewhere or can be undone | Name the result in a notice. If it includes an action, [keep it visible until dismissed](https://www.carbondesignsystem.com/building-blocks/core/patterns/notifications). For primary tasks such as canceling an order, [also provide the action](https://m1.material.io/components/snackbars-toasts.html) on the order itself |
+| It was undone or canceled | In text on the item itself. People need to know [whether it worked](https://www.nngroup.com/articles/visibility-system-status/) |
+| A task takes time | Show a status such as **Checking out…** [in the initiating button](https://developer.apple.com/design/human-interface-guidelines/buttons#iOS-iPadOS) |
 | It takes long | [A bar that shows how far it is](https://developer.apple.com/design/human-interface-guidelines/progress-indicators#Best-practices), always in the same place, with a way to stop. If its steps are on the screen, their own marks are enough, with a count such as `1 of 4`. |
 | An entry is wrong | [Next to its field](https://www.nngroup.com/articles/error-message-guidelines/) |
-| The action failed | [Near the button or the thing](https://primer.style/product/ui-patterns/notification-messaging/), and it stays while it is true. Never in a notice that [disappears by itself](https://www.w3.org/WAI/ARIA/apg/patterns/alert/). A choice that turned out to be taken is off and no longer chosen, and the button says what to choose |
-| The answer comes from somebody else, such as a request to book | What people did, and that the answer is open: `Requested. The company will reply.` Not **Booked**, before it is |
+| The action failed | [Near the button or the affected item](https://primer.style/product/ui-patterns/notification-messaging/), and it stays while it is true. Never in a notice that [disappears by itself](https://www.w3.org/WAI/ARIA/apg/patterns/alert/). A choice that turned out to be taken is off and no longer chosen, and the button says what to choose |
+| A response is pending, as with a booking request | State the action and pending status, as in `Requested. The company will reply.` Reserve **Booked** for confirmed bookings |
 | It is critical, and people must act now | [An alert](https://developer.apple.com/design/human-interface-guidelines/alerts#Best-practices). Never for information alone |
 
 **A notice you draw yourself** looks the same in an app and on the web: one line with what happened, **Undo** and Close, on [`floating`](shape-and-depth.md#layers) with the corner of [other cards](shape-and-depth.md#specifications). It stands above the bar at the bottom, with `inset-edge` at the sides. While it is there, the list gets as much more room at its end, so that the last row can be scrolled clear of it.
@@ -230,9 +230,9 @@ Take the first row that fits.
 **After each action, make the whole screen true again.** People act on [what the screen tells them](https://www.nngroup.com/articles/visibility-system-status/), so an old value beside a new one misleads them. Follow it through the screen:
 
 - **Values that came from the old state** are calculated again, or say that they are not known yet. Another driver has another time of arrival.
-- **Counts and summaries** change with the things they count. "Ready to go" only stands where nothing is open.
+- **Update counts and summaries with the underlying items.** Use “Ready to go” only when no tasks remain.
 - **An error goes when its cause goes.** If people choose another time after "This time is taken", the message leaves and the button works again. They do not have to close the sheet first.
-- **An offer to undo names the last action.** A newer action replaces it.
+- **Name the latest action in Undo.** Replace it after each new action.
 
 <!-- a row -->
 
@@ -271,28 +271,28 @@ These values are what the web files draw. Take them also for a control you draw 
 
 | State | Sign |
 | --- | --- |
-| Hover | A row or a button without a fill: `hover`. A button with a fill: `chosen`. None on a chosen item or an `action` fill |
-| Pressed | `chosen` fill while it lasts, in an app [a dimmer](motion.md#where-to-get-it) instead, and it [shrinks](motion.md#answer-the-press). A deletion keeps `fill`, so its red stays readable |
+| Hover | Use `hover` over the row or the button fill. None on a chosen item or an `action` fill |
+| Pressed | `pressed` while it lasts, in an app [a dimmer](motion.md#where-to-get-it) instead, and it [shrinks](motion.md#answer-the-press). A deletion keeps `fill` so a warning stays readable |
 | Focus | 2 px outline in `focus`, 3 px outside, or inside if a neighbor is close. In a field, the caret |
-| Field | A `fill` without an edge, empty or not. Its name is `text`, an example in it `muted`. Typing: the caret, in `text`. Wrong: a 2 px edge in `alert`, with the reason below. See [A field is a surface](#a-field-is-a-surface) |
+| Field | A `compact-fill` without an edge, empty or not. Its name is `text`, an example in it `muted`. Typing: the caret, in `text`. Wrong: a 2 px edge in `alert`, with the reason below. See [A field is a surface](#a-field-is-a-surface) |
 | Chosen | A filter: filled with `action`, and strong text. Other things side by side: a 1.5 px ring in `text` and strong text. In `.segmented`: a raised grip and strong text. A day: the same ring as a circle. In a row where only one can be chosen: a checkmark at its end. Where several can: a checkbox at its start. Also [`aria-pressed`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-pressed) or `aria-selected` |
 | Open, its content is on the screen | `chosen` fill [that stays](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables#Best-practices), and [`aria-current`](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-current) |
 | Current step | `aria-current="step"` |
 | Steps of a running job | Marks of one size: a filled circle with a checkmark, a ring with an arc that turns, a dashed circle. Only the step in progress is `text`. |
-| On | A switch or checkbox in `action`. A button with only a symbol: `chosen` fill, and the symbol goes from `muted` to `text` |
+| On | A switch in `active-track`, a checkbox in `action`. A button with only a symbol: `chosen` fill, and the symbol goes from `muted` to `text` |
 | The person's own entry | A word, such as **Mine**, in strong text. On a time axis `action`, with words in `on-action` |
 | Taken by someone else | In a grid of choices, `muted` text without a fill. On a time axis, a `fill` |
 | Free, on a time axis | `muted` words and a plus on the lines of the hours, without a box |
 | Overdue, likely late, failed | A [tag](#a-tag-is-not-a-button) with a fill, beside the row. What has already gone wrong has it in `alert` |
 | Off | `disabled` text, no `action` fill, the `disabled` attribute |
-| Done, or over on a time axis | All words of the row or entry in step 15, regular |
+| Done, or over on a time axis | All words of the row or entry in `pale`, regular |
 
 [Layout](layout.md#specifications) has the height of each control and the area that can be pressed.
 
 ## Check
 
-- From the picture alone, can you sort each element into press, read or type, and does the code agree?
-- Cover the rest of the screen. Can you see how to do the thing people open it for most often?
+- Can you identify interactive, read-only and input elements from the screenshot alone? Does the code match?
+- Cover the rest of the screen. Can you see how to complete the most common task?
 - Is at most one button dark, and is it the most likely next step?
 - Does a button that waits for data say what is missing?
 - In gray, can you name the state of every option?

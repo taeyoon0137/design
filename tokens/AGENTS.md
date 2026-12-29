@@ -7,8 +7,8 @@
 
 ## Grays
 
-- The two palettes are gray.blue.tokens.json and gray.neutral.tokens.json, with 20 steps for each theme. A solid gray in the other files points to a step, such as `{gray.light.6}`, never to a value. Take one of the everyday steps, and another only where these miss a contrast.
+- Use the fixed steps from 000 to 100 in increments of five. Only the cool palette adds 002, 007, 086 and 092 for adjacent surfaces. Use the formula in docs/guide/color.md. Choose an existing pair instead of adding steps to hit a threshold. A theme role points to a step such as `{gray.060}`. Use `level` for steps that differ between families. A component points to a role such as `{color.text}`.
 - If you change a step, keep the green of both palettes the same, and draw the whole row again to see whether the distances still look even.
-- Write a see-through gray without a hue: scripts/build.py gives it the hue that the palette has at the lightness people see. White and black get no hue.
-- A see-through gray gets a form for each ground, such as `--design-fill-on-surface`. Where more contrast makes it solid, the build gives every form that solid color.
+- Write literal translucent grays without a hue. The build gives them the hue that the palette has at the lightness people see. White and black get no hue.
+- Give a palette alias an `opacity` from 0 to 1 in the extension to keep its RGB on every ground. A literal translucent gray gets a form for each ground, such as `--design-disabled-on-surface`. Where more contrast makes it solid, the build gives every form that solid color.
 - In src/controls.css, a picture that needs a gray writes `{control}` for the token.

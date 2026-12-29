@@ -41,6 +41,8 @@ Back retraces a step. Close lets people leave a question unanswered. Show where 
 | Navigation repeated across pages | Keep one bar with the same links, order, look and place. Only the current link is dark. Put local lists below it. Let keyboard users skip the bar. |
 | A pane scrolling beside the page | Set `overflow: hidden auto; overscroll-behavior: auto contain` so sideways swipes still go Back. |
 
+On Mac check [sidebar tint, opacity and divider drag](../guide/desktop.md#the-sidebar).
+
 Put the **web sidebar** before `main.read`.
 
 ```html

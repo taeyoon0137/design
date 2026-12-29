@@ -1,6 +1,6 @@
 # 검사 기준의 근거
 
-[`check.mjs`](../../src/check.mjs)는 ‘제대로 보이는가?’라는 물음을 숫자로 바꿉니다. [확인하고 보고하기](../../DESIGN.ko.md#확인하고-보고하기)의 **측정** 단계에서 사용합니다. 이 문서에서는 숫자마다 실험에서 나왔는지, 요구 사항인지, 계산했는지, 눈으로 보고 정했는지 밝힙니다. 실험에서 나온 숫자에는 그 실험으로도 알 수 없는 것을 함께 적었습니다. 기준값을 바꾸기 전에 이 문서를 읽고, 새 기준값을 넣을 때는 출처도 함께 적으세요.
+[확인하고 보고하기](../../DESIGN.ko.md#확인하고-보고하기)의 **측정** 단계에서는 [`check.mjs`](../../src/check.mjs)를 씁니다. 이 문서는 요구 사항, 계산값, 육안 판단과 실험 결과를 구분하고 실험의 한계도 설명합니다. 기준값을 바꾸기 전에 근거를 검토하고 새 기준값에는 출처를 명시하세요.
 
 [각 장](../../guide/ko)에는 문서를 따르는 규칙마다 그 문서를 링크했습니다. 링크가 없는 규칙은 여기에서 정했습니다. 이 문서에는 [화면 설계](#화면-설계)의 근거가 된 실험이 답하지 못한 것과, 이 지침의 [선택](#선택)을 두고 지금까지 알려진 것을 덧붙였습니다.
 
@@ -55,7 +55,7 @@
 
 | 기준값 | 근거 | 아직 모르는 것 |
 | --- | --- | --- |
-| 글자의 대비는 4.5:1이고, 24 px부터는 3:1입니다. 아이콘, 꼭 필요한 가장자리, 초점 테두리의 대비는 3:1입니다 | WCAG 2.2의 [글자](https://www.w3.org/TR/WCAG22/#contrast-minimum) 기준과 [그 밖의 요소](https://www.w3.org/TR/WCAG22/#non-text-contrast) 기준 | 이 지침이 알아낸 것이 아니라 요구 사항입니다. WCAG는 18.66 px 이상의 볼드 글자에도 3:1을 허용하지만, 이 지침은 그 예외를 쓰지 않습니다 |
+| 글자의 대비는 4.5:1이고, 24 px부터는 3:1입니다. 아이콘, 꼭 필요한 가장자리, 초점 테두리의 대비는 3:1입니다 | WCAG 2.2의 [글자](https://www.w3.org/TR/WCAG22/#contrast-minimum) 기준과 [그 밖의 요소](https://www.w3.org/TR/WCAG22/#non-text-contrast) 기준 | 자체 검사는 소수점 둘째 자리에서 반올림해 한 자리로 비교합니다. WCAG는 반올림 전 값을 씁니다. WCAG는 18.66 px 이상의 볼드 글자에도 3:1을 허용하지만, 이 지침은 그 예외를 쓰지 않습니다 |
 | 누를 수 있는 영역은 웹에서 24 × 24 CSS px, iOS와 iPadOS에서 44 × 44 pt, macOS에서 28 × 28 pt 이상입니다 | [WCAG 2.2](https://www.w3.org/TR/WCAG22/#target-size-minimum), Apple의 [버튼](https://developer.apple.com/design/human-interface-guidelines/buttons) 권고와 [macOS 기본값](https://developer.apple.com/design/human-interface-guidelines/accessibility) | 첫 번째는 요구 사항이며, 문장 속 링크 같은 예외가 있습니다. 나머지는 권고입니다. 스크립트는 첫 번째만 측정합니다 |
 | 누르면 나타나는 요소가 제자리에 남아 있는 다른 버튼을 덮지 않고, 오류가 나타나도 버튼은 8 px 넘게 움직이지 않습니다 | [가려진 것은 누를 수 없고](https://primer.style/accessibility/toasts/), [레이아웃이 갑자기 밀리면](https://web.dev/articles/cls) 엉뚱한 것을 누르게 됩니다 | 8 px는 눈으로 보고 정한 값입니다 |
 | 누르면 나타나는 요소는 화면에 보이고, 누른 동작과 관계없는 행이나 시트의 제목은 1 px 넘게 움직이지 않습니다 | 결과가 보이지 않으면 [피드백이 없는 것](https://developer.apple.com/design/human-interface-guidelines/feedback)과 같고, [레이아웃이 갑자기 밀리면](https://web.dev/articles/cls) 엉뚱한 것을 누르게 됩니다 | 1 px는 눈으로 보고 정한 값입니다. 스크립트는 390 px와 1280 px 두 너비에서, 맨 위에서 필요한 만큼만 스크롤해 눌러 봅니다. 다른 너비, 다크 모드, 확대한 글자, 포인터를 올린 상태에서만 생기는 문제는 찾지 못합니다 |
@@ -116,10 +116,10 @@
 
 취향과 성격에 관한 결정입니다. 더 낫다고 밝힌 실험이 있어서가 아니라 이 지침의 소유자가 골랐기 때문에 따릅니다. 프로젝트는 자체 디자인 문서에서 다르게 정할 수 있습니다. 각 선택을 뒷받침하거나 반대하는 근거로 알려진 것은 다음과 같습니다.
 
-- 회색은 20단계 팔레트 두 가지이고, 한 제품은 하나만 씁니다. 단계는 흰색이나 검은색 바탕에 놓인 회색 면의 [밝기를 사람이 어떻게 느끼는지 나타낸 공개된 곡선](https://pubmed.ncbi.nlm.nih.gov/1455722/)을 따르고, 상수는 나중에 그 실험을 되풀이한 연구에서 가져왔습니다. 실제 화면에서 단계가 고르게 보이는지 사람에게 실험한 적은 없습니다. 평소에 쓰는 여섯 단계는 잘 알려진 디자인 시스템이 회색을 어디에 쓰는지 보고 골랐습니다. 푸른 기의 세기와 가운데에서 가장 강해지는 정도는 눈으로 보고 정했습니다. 옅은 푸른색은 흰색으로 보이기 쉽고, 지나치면 [흰색이 덜 희게 보입니다](https://res.cloudinary.com/soraa/image/upload/v1449447694/resources/tech_papers/whiteness-for-sources-of-arbitrary-cct.pdf). 어느 정도가 알맞은지 밝힌 연구는 없습니다.
+- 쿨그레이와 중성 회색 가운데 하나를 고르세요. [팔레트 계산식](../../guide/ko/color.md#팔레트-계산식)은 [CIELAB 명도](https://cie.co.at/eilvterm/17-23-076)를 기준으로 합니다. [Whittle의 실험](https://pubmed.ncbi.nlm.nih.gov/1455722/)은 배경에 따라 밝기 차이를 지각하는 정도가 달라짐을 보였습니다. 실제 화면에서 간격이 고르게 보이는지 사용자 실험으로 확인하지는 않았습니다. 옅은 푸른색은 흰색으로 보이기 쉽고, 지나치면 [흰색이 덜 희게 보입니다](https://res.cloudinary.com/soraa/image/upload/v1449447694/resources/tech_papers/whiteness-for-sources-of-arbitrary-cct.pdf). 인용한 연구로는 이 팔레트에 적합한 보정량을 정할 수 없습니다.
 - 서체는 Apple 플랫폼의 시스템 서체입니다. Pretendard는 이 서체가 없는 곳에서만 대신 씁니다. 어떤 순서로 쓰고 어느 브라우저에서 확인했는지는 [서체](../../guide/ko/typography.md#서체)에 있습니다.
 - 제목은 세미볼드나 볼드입니다. 일곱 가지 제목을 비교했을 때 사람들은 가장 굵은 것을 가장 알아보기 쉬운 것으로 골랐습니다. [Timpany 2025](https://doi.org/10.1075/idj.25001.tim), 초록만 확인. 하지만 iOS의 큰 제목은 기본이 레귤러이고, 위에서 말한 제목 단계 연구에서는 크기가 단계를 가장 잘 알려 주었습니다. 제목만으로는 위계가 생기지 않으므로 순서와 자리가 먼저이고, 크기와 굵기는 그다음입니다. 그래도 위에서 말한 찾기 실험에서는 큰 대상을 더 빨리 찾았습니다. 과제 없이 휴대폰 화면을 볼 때는 크기의 [영향이 뚜렷하지 않았습니다](https://arxiv.org/abs/2101.09176).
-- 색은 절제해서 쓰지만 아예 없애지는 않습니다. 종류나 상태, 누를 수 있는 것을 알려 주는 색은 작은 면적이나 부드러운 톤으로 남깁니다.
+- 색은 절제해서 쓰되 종류, 상태, 조작 가능 여부를 알리는 색은 면적을 줄이거나 옅게 조절해 유지합니다.
 - 아이콘은 면이 있으면 채우고, 옆의 글자보다 몇 단계 옅게 합니다. 아이콘의 크기는 서로 고르게 보이도록 맞추며, 위계를 나타내는 데 쓰지 않습니다. 아이콘과 옆의 글자를 비교한 연구는 없고, 채운 아이콘과 선으로 그린 아이콘을 다룬 연구는 결과가 엇갈립니다. 아이콘이 [제목](https://github.com/primer/react/blob/main/packages/react/src/ActionList/ActionList.module.css)보다 [옅은](https://android.googlesource.com/platform/frameworks/support/+/androidx-main/compose/material3/material3/src/commonMain/kotlin/androidx/compose/material3/tokens/ListTokens.kt) 공개 사례가 있습니다. 반대로 [글자와 같은 색에 4.5:1의 대비](https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines)를 주라거나 [글자 옆에는 선으로 그린 아이콘](https://developer.apple.com/design/human-interface-guidelines/sf-symbols)을 쓰라는 권고도 있습니다. 모두 채우면 채움으로 ‘선택됨’을 나타낼 수 없습니다. 색에 역할이 있는 아이콘은 그 색을 부드럽게 해서 유지합니다. 선택한 행의 아이콘도 글자보다 옅게 둡니다. 여기에서 한계는 꼭 필요한 아이콘에 WCAG가 요구하는 3:1입니다.
 - 반짝이 아이콘은 쓰지 않고, 회사와 에이전트에는 각자의 아이콘을 씁니다.
 - 그림자는 가장자리가 선처럼 보이지 않도록 넓고 옅게 씁니다. 흐린 정도는 요소가 얼마나 높이 떠 보이는지에 [거의 영향을 주지 않습니다](https://pmc.ncbi.nlm.nih.gov/articles/PMC8631054/). 작은 요소에서는 넓은 그림자가 거의 보이지 않으며, [더 또렷한 두 번째 그림자](https://fluent2.microsoft.design/elevation)를 더하면 가장자리가 분명해집니다.

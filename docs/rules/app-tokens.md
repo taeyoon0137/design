@@ -1,4 +1,4 @@
-<!-- chapters: platforms, color, typography, layout, motion -->
+<!-- chapters: platforms, color, typography, layout, motion, desktop -->
 # Tokens in SwiftUI and Compose
 
 Keep system controls, text styles and transitions so settings work. Apply tokens to what you draw or can tint.
@@ -7,9 +7,10 @@ Keep system controls, text styles and transitions so settings work. Apply tokens
 | --- | --- |
 | Starting an app | Use [`tokens.yaml`](../tokens.yaml) beside SKILL.md. Choose tokens by role. One token px means 1 Apple pt or 1 Android dp. |
 | Custom grays | Use one project palette across light, dark and high contrast. Without one use the blue-gray scale. Never mix in system grays. |
-| Higher contrast | Use the `text` color in place of `muted`, `control` and step 15. Set `line` and `track` to `#7d8086` in light, `#7c8088` in dark or `#808080` for neutral grays. |
-| Done or short remark | Use `muted` on `chosen` in either theme or on gray in dark sheets. Otherwise use step 15, `#64676d` in light and `#868a92` in dark. For neutral grays use `#676767` in light and `#8a8a8a` in dark. Steps lie outside `tokens.yaml`. |
-| Translucent colors on `surface`, a fill or dark `floating` | Use the `on-surface` variant of the color if present, such as `on-surface.fill`. Check contrast. |
+| Higher contrast | Resolve each role with the stronger pair. Check words, symbols, fills and boundaries in both themes. |
+| Done or short remark | Use `pale` on plain backgrounds and `muted` on a selection or gray in a dark sheet. |
+| [Sidebar](../guide/desktop.md#the-sidebar) | Align the workspace, actions, grouped list and account. Use `component-sidebar-tint` over Mac material at 82% light or 92.5% dark. Use opaque `surface` with Reduce Transparency. Check that split dragging still works and only overflowing ends fade. |
+| Translucent colors on `surface`, a fill or dark `floating` | Use the `on-surface` variant of the color if present, such as `on-surface.disabled`. Check contrast. |
 | Custom stacks | Use `gap-` between children and `inset-` for inner margins. Apply `cursor` for mouse or trackpad and `reading` for continuous reading. |
 | Native lists, forms and bars | Keep system spacing, lines and titles. Align a plain list’s title with the names even if their inset differs from `inset-edge`. |
 | Apple text | Use system text styles without a font name. Keep at least 11 pt on iOS or 10 pt on Mac, even for code. Use `.monospacedDigit()` for changing or compared digits. |
@@ -31,7 +32,7 @@ Set all Material colors below. Disable dynamic colors to avoid wallpaper hues. K
 | Page `canvas` | Use system background. Give iPhone lists `.listStyle(.plain)` except in Settings. | `background`, `surface` |
 | Names `text` | `.primary` | `onSurface` |
 | Supporting words `muted` | `muted` | `onSurfaceVariant` |
-| Sidebar `surface`, field `fill` | `surface`, `fill` | Supply both via `CompositionLocal` |
+| Sidebar `surface`, field `compact-fill` | `surface`, `compact-fill` | Supply both via `CompositionLocal` |
 | Divider `line` | `line` | `outlineVariant` |
 | Checkbox edge `control` | `control` | `outline` |
 | Menu `floating` | Keep native menus and sheets. | `surfaceContainer` variants |

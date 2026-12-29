@@ -45,9 +45,11 @@
 [data-design-theme="light"] { color-scheme: light }
 [data-design-theme="dark"] { color-scheme: dark }
 
-/* What is see-through adds its gray to what it lies on, so tokens.css has a form of it for each ground. These are the grounds here: what floats, and what lies on a fill. */
-dialog, [popover], .notice, .float, .write.chat { --design-fill: var(--design-fill-on-floating); --design-hover: var(--design-hover-on-floating); --design-chosen: var(--design-chosen-on-floating); --design-disabled: var(--design-disabled-on-floating); --design-track: var(--design-track-on-floating) }
-:is(.panel, .segmented) > *, :is(.list, .panel) > [aria-current="true"] > *, :is(.filters, .choices, .items, .bar) > button > * { --design-fill: var(--design-fill-on-surface); --design-hover: var(--design-hover-on-surface); --design-chosen: var(--design-chosen-on-surface); --design-disabled: var(--design-disabled-on-surface); --design-track: var(--design-track-on-surface) }
+::selection { background-color: var(--design-selection) }
+
+/* Disabled text takes its hue from the ground. */
+dialog, [popover], .notice, .float, .write.chat { --design-disabled: var(--design-disabled-on-floating) }
+:is(.panel, .segmented) > *, :is(.list, .panel) > [aria-current="true"] > *, :is(.filters, .choices, .items, .bar) > button > * { --design-disabled: var(--design-disabled-on-surface) }
 
 /* ---------- Page and text ---------- */
 
@@ -77,12 +79,12 @@ p { margin: 0; text-wrap: pretty }
 /* At the same size a monospaced font looks larger, so it gets a little less. Inside another one it has that already. */
 :where(code, kbd, samp, pre) { font-family: ui-monospace, monospace; font-size: .9em }
 :where(code, kbd, samp, pre) :where(code, kbd, samp) { font-size: 1em }
-/* Three grays rank the text. text: what people look for or decide by. muted: what they read once, or read next. --quiet, step 15: what only adds to the line above it. */
-:root { --quiet: var(--design-gray-15) }
-@media (prefers-contrast: more) { :root { --quiet: var(--design-text) } }
+/* Three grays rank the text. text: what people look for or decide by. muted: what they read once, or read next. --quiet: what only adds to the line above it. */
+:root, [data-design-theme] { --quiet: var(--design-pale) }
+
 /* --hair is the line that comes back many times and only guides the eye, at each hour of an axis and between the facts of a comparison. It is paler than --design-line, or the lines would be seen before what stands on them. */
-:root { --hair: var(--design-gray-4) }
-@media (prefers-contrast: more) { :root { --hair: var(--design-line) } }
+:root, [data-design-theme] { --hair: var(--design-guide) }
+
 /* What stands on one line has one size. What matters less there is gray or lighter, never smaller. So a small inside a line of text only turns gray, and it is smaller only on a line of its own. What has a fill, .tag, is a mark beside the line and not a part of its text. */
 small { color: var(--quiet); font: var(--design-type-caption); text-wrap: balance } /* no single word falls into the last line */
 :where(p, li, .row, th, td, button, a, label, span, b, dt, dd, figcaption) > small { font: inherit; font-weight: var(--design-font-weight-regular) }
@@ -92,7 +94,7 @@ a { color: inherit; text-decoration-color: var(--design-control); text-underline
 :where(h1, h2, h3, p, blockquote, figcaption, .read li, .items > li, .days small, .empty > span, button, a.main, a.quiet, .segmented > label, .figure > *, .notice > span), :where(:is(.list, .panel) :where(.row, :is(.list, .panel) > :is(button, a, label, li:not(:has(> .row)), div:not(.empty, .choices, .segmented, .fields)))) > :where(span) { text-box: trim-both cap alphabetic }
 /* Large letters carry more empty space on their left, so they move out by it and look level with the text below. */
 h1, .figure > b, .amount { margin-inline-start: -.02em }
-h1 { margin-block: 0; font: var(--design-type-title); text-wrap: balance }
+h1 { color: var(--design-component-page-title); margin-block: 0; font: var(--design-type-title); text-wrap: balance }
 h2, h3 { margin: 0; color: var(--design-text); font: var(--design-type-label); font-weight: var(--design-font-weight-strong) }
 /* The title of a group. Ask what people look for first:
      the group, such as plants by room or a month    h2 as it is: large and strong, but gray, so the names in the rows stay the darkest text
@@ -110,7 +112,7 @@ main:where(:not(.read)):where(:has(section > h2 ~ :is(.list, .panel)), :has(sect
 :is(h2, h3) > button:not(.icon)::before { inset-block: min(0px, (var(--tall) - var(--control)) / 2) } /* and pressed as high as any other */
 /* A title that can be pressed has no fill, so it shows one under the pointer and while it is pressed. */
 @media (hover: hover) { :is(h1, h2, h3) > button:not(.icon, :disabled):hover { background-color: var(--design-hover) } }
-:is(h1, h2, h3) > button:not(.icon, :disabled):active { background-color: var(--design-chosen) }
+:is(h1, h2, h3) > button:not(.icon, :disabled):active { background-color: var(--design-pressed) }
 
 /* ---------- Distances ---------- */
 
@@ -230,7 +232,7 @@ blockquote::before { content: ""; position: absolute; inset-block: calc((1cap - 
   & > :first-child > button { --tall: calc(1cap + 32px); --press: var(--design-scale-press-wide); gap: 6px; margin: -16px; font: inherit; padding-inline: 16px; background: none; color: inherit }
 }
 @media (hover: hover) { .figure > :first-child > button:not(:disabled):hover { background-color: var(--design-hover) } }
-.figure > :first-child > button:not(:disabled):active { background-color: var(--design-chosen) }
+.figure > :first-child > button:not(:disabled):active { background-color: var(--design-pressed) }
 
 /* ---------- Symbols ---------- */
 
@@ -240,7 +242,7 @@ svg.symbol:not([fill="none"]) { fill: currentColor }
 :where(button, a.quiet):where(:not(.main, .delete, :disabled, :active)) > .symbol:is(:has(+ span), span + *) { color: var(--design-control) } /* the word is read first. A stroke looks fainter than an area, so it stays one step darker */
 :where(button, a.quiet):where(:not(.main, .delete, :disabled, :active)) > .symbol[fill="none"]:is(:has(+ span), span + *) { color: var(--design-muted) }
 /* A person: <img class="person" alt=""> or, without a photo, <span class="person" aria-hidden="true"> with one or two letters. A company or a thing is no person and keeps a rounded square. */
-.person { flex: none; display: inline-grid; place-items: center; width: var(--small); height: var(--small); overflow: clip; border-radius: var(--design-radius-full); background-color: var(--design-chosen); color: var(--design-text); object-fit: cover; font: var(--design-type-caption); font-weight: var(--design-font-weight-strong); vertical-align: middle }
+.person { flex: none; display: inline-grid; place-items: center; width: var(--small); height: var(--small); overflow: clip; border-radius: var(--design-radius-full); background-color: var(--design-component-avatar-background); color: var(--design-text); object-fit: cover; font: var(--design-type-caption); font-weight: var(--design-font-weight-strong); vertical-align: middle }
 /* How many are waiting or new: <span class="count">3</span> after the words it counts. Only a number, in the size of those words. Say the rest in the words or in the name of the button. In a title it has no fill. */
 .count { flex: none; display: inline-grid; place-items: center; min-width: 1.5em; height: 1.5em; padding-inline: .4em; border-radius: var(--design-radius-full); background-color: var(--design-chosen); color: var(--design-text); font-weight: var(--design-font-weight-strong); line-height: 1; font-variant-numeric: tabular-nums; vertical-align: middle }
 :is(h1, h2, h3) > .count { display: inline; padding: 0; vertical-align: baseline; background: none; color: var(--quiet); font: inherit; font-weight: var(--design-font-weight-regular) }
@@ -264,7 +266,7 @@ svg.symbol:not([fill="none"]) { fill: currentColor }
 /* ---------- Buttons ---------- */
 
 :where(button, a.main, a.quiet, a.icon) {
-  appearance: none; position: relative; display: inline-block; vertical-align: middle; margin: 0; padding: calc((var(--tall) - 1cap) / 2) 20px; border: 0; border-radius: var(--design-radius-sm); /* fully round are only .filters, .float, .bar > .new, .send, a chosen day, .count and .person */ background-color: var(--design-fill);
+  appearance: none; position: relative; display: inline-block; vertical-align: middle; margin: 0; padding: calc((var(--tall) - 1cap) / 2) 20px; border: 0; border-radius: var(--design-radius-sm); /* fully round are only .filters, .float, .bar > .new, .send, a chosen day, .count and .person */ background-color: var(--design-component-button-background);
   color: inherit; font: var(--design-type-label); text-align: center; text-decoration: none; text-wrap: balance; touch-action: manipulation;
   scale: var(--s); transition: --s var(--design-motion-press), background-color var(--design-motion-fade), color var(--design-motion-fade);
 }
@@ -280,27 +282,28 @@ svg.symbol:not([fill="none"]) { fill: currentColor }
 /* .small for a button beside the words of a row. It is drawn lower than it can be pressed, and its corner is smaller, so it never looks like a filter. */
 :where(.small, .filters > button, .notice > button) { --tall: var(--small); padding-inline: 14px; border-radius: var(--design-radius-xs) }
 :where(.small, .filters > button, .notice > button)::before { inset-block: calc((var(--small) - var(--control)) / 2) }
-.main { --tall: var(--main); padding-inline: 28px; background-color: var(--design-action); color: var(--design-on-action); font-weight: var(--design-font-weight-strong) }
+.main { --tall: var(--main); padding-inline: 28px; background-color: var(--design-component-button-primary); color: var(--design-component-button-label); font-weight: var(--design-font-weight-strong) }
 /* A filled button beside or below the main one is as high as it. One that is lower looks like a mistake, not like a lesser choice. */
 :is(button:has(+ .main), .main + button):not(.icon, .quiet, .card, [aria-pressed], .main) { --tall: var(--main) }
 /* .quiet is the button that leaves or cancels. It has the fill of any other button, because without one it would look like a word. Only as a row it has none. */
 :is(.list, .panel) > .quiet { background-color: transparent }
 .icon { width: var(--tall); padding: 0; background-color: transparent }
-.send { width: var(--tall); padding: 0; border-radius: var(--design-radius-full); background-color: var(--design-action); color: var(--design-on-action) }
-.delete { color: var(--design-alert) }
+.send { width: var(--tall); padding: 0; border-radius: var(--design-radius-full); background-color: var(--design-component-composer-action); color: var(--design-component-composer-icon) }
+.delete { color: var(--design-component-button-delete) }
+.delete.alert { --design-component-button-delete: var(--design-alert) }
 :where(button):disabled { color: var(--design-disabled) }
 :where(button:not(.icon)):disabled { background-color: var(--design-fill); color: var(--design-disabled-on-surface) }
 :where(button:has(> .swap.on)):disabled { color: inherit } /* done, and still easy to read */
 .icon[aria-pressed="false"] > .symbol { color: var(--design-muted) }
 .icon[aria-pressed="true"]:not(:has(> .swap)) { background-color: var(--design-chosen) } /* on and off differ even when the symbol is the same */
 @media (hover: hover) {
-  :where(button:not(:disabled, .main, .send, [aria-pressed="true"]), a.quiet, a.icon):hover { background-color: var(--design-chosen) } /* the fill and the hover fill on top of it. What is chosen and the dark button stay as they are */
+  :where(button:not(:disabled, .main, .send, [aria-pressed="true"]), a.quiet, a.icon):hover { background-color: color-mix(in srgb, var(--design-component-button-background) 96%, var(--design-text)) } /* the fill and the hover fill on top of it. What is chosen and the dark button stay as they are */
   :where(.icon):where(:not(:disabled, [aria-pressed="true"])):hover { background-color: var(--design-hover) } /* a button that is on keeps the stronger fill for itself */
-  :where(.delete:not(:disabled)):hover { background-color: var(--design-fill) } /* the red would be too weak on a darker one */
+  :where(.delete:not(:disabled)):hover { background-color: var(--design-fill) }
 }
-:where(button:not(:disabled), a.main, a.quiet, a.icon):active { --s: var(--sized, var(--press)); background-color: var(--design-chosen); transition: --s var(--design-motion-press) }
+:where(button:not(:disabled), a.main, a.quiet, a.icon):active { --s: var(--sized, var(--press)); background-color: light-dark(color-mix(in srgb, var(--design-component-button-background) 90%, var(--design-text)), color-mix(in srgb, var(--design-component-button-background) 80%, var(--design-text))); transition: --s var(--design-motion-press) }
 :where(.delete:not(:disabled)):active { background-color: var(--design-fill) }
-:where(:is(.main, .send):not(:disabled)):active { background-color: color-mix(in srgb, var(--design-action) 80%, var(--design-canvas)) }
+:where(:is(.main, .send):not(:disabled)):active { background-color: light-dark(color-mix(in srgb, var(--design-action) 80%, var(--under)), color-mix(in srgb, var(--design-action) 90%, var(--under))) }
 
 /* aria-busy="true" on the button that started the work. Progress takes the place of the label and the size stays. */
 button[aria-busy="true"] { color: transparent; pointer-events: none }
@@ -313,7 +316,7 @@ button[aria-busy="true"]::after { content: ""; position: absolute; inset: 0; wid
 
 /* A field is a soft fill without an edge. Its name above it and the text or example in it say what it is, the caret says where people type. With more contrast it gets an edge, see the end of this file. */
 input, select, textarea {
-  appearance: none; width: 100%; min-height: var(--tall); margin: 0; padding: 0 var(--reach); border: 0; border-radius: var(--design-radius-sm); background-color: var(--design-fill);
+  appearance: none; width: 100%; min-height: var(--tall); margin: 0; padding: 0 var(--reach); border: 0; border-radius: var(--design-radius-sm); background-color: var(--design-component-field-background);
   color: inherit; font: var(--design-type-label); caret-color: currentColor; transition: box-shadow var(--design-motion-fade), color var(--design-motion-fade);
 }
 :is(input, select, textarea)[aria-invalid="true"]:not([type="checkbox"], [type="radio"], [type="range"]) { box-shadow: inset 0 0 0 2px var(--design-alert) }
@@ -333,13 +336,14 @@ input[type="number"] { appearance: textfield }
 ::-webkit-datetime-edit-hour-field:focus, ::-webkit-datetime-edit-minute-field:focus, ::-webkit-datetime-edit-ampm-field:focus { border-radius: 4px; background: var(--design-text); color: var(--design-canvas) }
 
 .search { position: relative; display: block }
-.search > .symbol { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: calc(var(--reach) - var(--design-space-2)); margin-block: auto; color: var(--design-muted); pointer-events: none } /* a stroke, so one step is enough. The glass is smaller than its box, so this leaves as much on its left as above it and before the words */
+.search > .symbol { position: absolute; z-index: 1; inset-block: 0; inset-inline-start: calc(var(--reach) - var(--design-space-2)); margin-block: auto; color: var(--design-component-search-icon); pointer-events: none } /* a stroke, so one step is enough. The glass is smaller than its box, so this leaves as much on its left as above it and before the words */
 .search:has(> input:disabled) > .symbol { color: var(--design-disabled-on-surface) }
 .search > input { padding-inline-start: calc(var(--reach) + var(--design-size-symbol)) }
+.search > input:not(:disabled) { color: var(--design-component-search-text) }
 
 /* A text that is sent: .write with a textarea rows="1" and, beside it, button.send with an arrow and an aria-label. The field grows with the text, and the button stays at its last line. */
 .write { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 8px }
-.write > :is(input, textarea) { min-height: var(--tall); max-height: 40dvh; background: linear-gradient(var(--design-fill) 0 0) var(--under) } /* what passes under the bar must not show through it */
+.write > :is(input, textarea) { min-height: var(--tall); max-height: 40dvh; background: linear-gradient(var(--design-component-field-background) 0 0) var(--under) } /* what passes under the bar must not show through it */
 .write > textarea { padding-block: calc((var(--tall) - 1lh) / 2) }
 
 /* An amount being typed. The number and its unit are one text in the size of a title. */
@@ -369,7 +373,7 @@ input[role="switch"] {
   --knob: 24px;
   place-content: center start; width: calc(2 * var(--knob)); height: calc(var(--knob) + 4px); padding: 2px; border: 0; border-radius: 14px; background-color: var(--design-track); box-shadow: inset 0 0 0 1px var(--design-control); /* the edge is what shows a switch that is off */
   &::before { width: var(--knob); height: var(--knob); border-radius: 12px; background: #fff; box-shadow: var(--design-shadow-grip); mask: none; scale: 1; transition: translate var(--design-motion-move), width var(--design-motion-move), background-color var(--design-motion-fade) }
-  &:checked { box-shadow: none }
+  &:checked { background-color: var(--design-component-switch-on); box-shadow: none }
   &:disabled:not(:checked) { background-color: var(--design-chosen); box-shadow: inset 0 0 0 1px var(--design-track) }
   &:disabled:not(:checked)::before { background: var(--design-grip) }
   &:checked::before { translate: calc(var(--knob) - 4px); background: var(--design-on-action) }
@@ -381,10 +385,10 @@ input[role="switch"] {
 }
 input[type="range"] { height: 44px; padding: 0; box-shadow: none; background: linear-gradient(var(--design-control) 0 0) center / 100% 4px no-repeat }
 ::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: var(--design-shadow-grip), 0 0 0 .5px var(--design-chosen) }
-progress { appearance: none; display: block; width: 100%; height: 4px; overflow: clip; border: 0; border-radius: 2px; background: var(--design-chosen) }
+progress { appearance: none; display: block; width: 100%; height: 4px; overflow: clip; border: 0; border-radius: 2px; background: var(--design-component-meter-track) }
 ::-webkit-progress-bar { background: none }
-::-webkit-progress-value { border-radius: 2px; background: var(--design-action); transition: inline-size var(--design-motion-enter) }
-::-moz-progress-bar { border-radius: 2px; background: var(--design-action) }
+::-webkit-progress-value { border-radius: 2px; background: var(--design-component-meter-value); transition: inline-size var(--design-motion-enter) }
+::-moz-progress-bar { border-radius: 2px; background: var(--design-component-meter-value) }
 
 /* ---------- Rows ---------- */
 
@@ -408,7 +412,7 @@ section:has(> :is(h2, h3) + .list :is(.row, li) > .small):not(:has(> .list span 
 :where(main) .list:has(+ :is(button, a.main, a.quiet)) { margin-block-end: 0 }
 :where(main) :is(.list, .panel) + :is(button, a.main, a.quiet) { margin-block-start: calc(var(--design-gap-group) - var(--apart)) }
 /* The corner is as large as the space beside the text, so the curve is over where the text starts. */
-.panel { --side: var(--edge); transition: border-radius var(--design-motion-move); --round: calc(var(--design-radius-md) - 4px); overflow: clip; border-radius: var(--design-radius-md); background-color: var(--design-fill) }
+.panel { --side: var(--edge); transition: border-radius var(--design-motion-move); --round: calc(var(--design-radius-md) - 4px); overflow: clip; border-radius: var(--design-radius-md); background-color: var(--design-component-settings-card) }
 /* The height is a grid track, so a row can close to nothing and open again in every browser. */
 /* An li around a .row is only its place in the list. */
 :is(.list, .panel) > :where(li:has(> .row)) { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); transition: grid-template-rows var(--design-motion-move), opacity var(--design-motion-fade), filter var(--design-motion-fade), --rule var(--design-motion-fade) }
@@ -437,8 +441,8 @@ section:has(> :is(h2, h3) + .list :is(.row, li) > .small):not(:has(> .list span 
 .panel:not(:has(> :nth-child(2 of :not(.error)))) {
   border-radius: var(--design-radius-sm); background-image: linear-gradient(var(--lit) 0 0); transition: --lit var(--design-motion-fade), scale var(--design-motion-press), border-radius var(--design-motion-move); /* as low as a button, so it has the corner of one */
   & > *::before { content: none }
-  @media (hover: hover) { &:is(:has(> :is(button:not(:disabled), a):hover), :has(> label:hover):not(:has(> label :is(:disabled, [aria-invalid="true"])))) { --lit: var(--design-hover-on-surface) } }
-  &:has(> :is(button:not(:disabled), a):active) { --lit: var(--design-chosen-on-surface); scale: var(--design-scale-press-wide); transition: scale var(--design-motion-press) }
+  @media (hover: hover) { &:is(:has(> :is(button:not(:disabled), a):hover), :has(> label:hover):not(:has(> label :is(:disabled, [aria-invalid="true"])))) { --lit: var(--design-hover) } }
+  &:has(> :is(button:not(:disabled), a):active) { --lit: var(--design-pressed); scale: var(--design-scale-press-wide); transition: scale var(--design-motion-press) }
   &:has(> :focus-visible) { outline: 2px solid var(--design-focus); outline-offset: 3px }
 }
 small.beside { margin-inline-start: .1em; white-space: nowrap; font-variant-numeric: tabular-nums }
@@ -481,7 +485,7 @@ small.beside { margin-inline-start: .1em; white-space: nowrap; font-variant-nume
   min-height: var(--line); margin: calc(-1 * var(--pad)) 0; padding: var(--pad) 12px; border-radius: var(--round); background-color: transparent; color: inherit; font: inherit; text-align: start; text-decoration: none; text-wrap: wrap; scale: none;
   &::before { content: ""; position: absolute; inset: 0; z-index: -1; scale: none; translate: none; border-radius: inherit; transition: background-color var(--design-motion-fade), scale var(--design-motion-press) }
   @media (hover: hover) { &::before { transition: scale var(--design-motion-press) } &:not(:disabled):hover::before { background-color: var(--design-hover) } }
-  &:not(:disabled, label):active::before { background-color: var(--design-chosen); scale: var(--sized, var(--design-scale-press-wide)); transition: scale var(--design-motion-press) } /* the fill answers at once */
+  &:not(:disabled, label):active::before { background-color: var(--design-pressed); scale: var(--sized, var(--design-scale-press-wide)); transition: scale var(--design-motion-press) } /* the fill answers at once */
   &:focus-visible { outline-offset: -2px }
   &:first-child { margin-inline-start: calc(-1 * var(--side)); padding-inline-start: var(--side) }
   &:not(:first-child) { margin-inline-start: -12px }
@@ -490,7 +494,7 @@ small.beside { margin-inline-start: .1em; white-space: nowrap; font-variant-nume
   & > :is(.symbol, .person, input, select) { margin-block: calc(-1 * var(--pad)) }
   &:has(> select) { grid-template-columns: fit-content(60%) minmax(0, 1fr) }
   &:disabled, &:disabled small { color: var(--design-disabled) }
-  &.delete:not(:disabled) { color: var(--design-alert) }
+  &.delete:not(:disabled) { color: var(--design-component-button-delete) }
   & > span { min-width: 0 }
   & > span:not(.tag) { text-box: trim-both cap alphabetic }
   & > span > small:not(.beside) { display: block; margin-top: 4px; font: var(--design-type-caption) }
@@ -530,12 +534,12 @@ small.beside { margin-inline-start: .1em; white-space: nowrap; font-variant-nume
 :is(.list > button, .panel > button, :is(.list, .panel) :is(.row, li) > button:not(.small):has(> span))[aria-pressed="true"]::after { background: currentColor; mask-size: .875rem .75rem, 0rem 0rem }
 :is(.list > button, .panel > button, :is(.list, .panel) :is(.row, li) > button:not(.small):has(> span))[aria-pressed="false"]:disabled::after { background: var(--design-track) }
 @media (hover: hover) { :is(.list, .panel) > :where(button:not(:disabled, [aria-pressed="true"]), a, label:not(:has(:disabled))):hover::before { background-color: var(--design-hover) } }
-:is(.list, .panel) > :where(button, a)[aria-current="true"]::before { background-color: var(--design-chosen) }
+:is(.list, .panel) > :where(button, a)[aria-current="true"]::before { background-color: var(--selected, var(--design-chosen)) }
 :is(.list, .panel) .row[aria-current] > :nth-child(1 of span:not(.person)) { font-weight: var(--design-font-weight-strong) } /* where a list of steps has got to */
-:is(.list, .panel) > :where(button:not(:disabled), a):active::before { background-color: var(--design-chosen); scale: var(--sized, var(--design-scale-press-wide)); transition: scale var(--design-motion-press) }
+:is(.list, .panel) > :where(button:not(:disabled), a):active::before { background-color: var(--design-pressed); scale: var(--sized, var(--design-scale-press-wide)); transition: scale var(--design-motion-press) }
 :is(.list, .panel) > :where(button:disabled, label:has(:disabled)) { background-color: transparent; color: var(--design-disabled) }
 :is(.list, .panel) > button:disabled small { color: inherit }
-:is(.list, .panel) > .delete:not(:disabled) > :nth-child(1 of span:not(.person)) { color: var(--design-alert) }
+:is(.list, .panel) > .delete:not(:disabled) > :nth-child(1 of span:not(.person)) { color: var(--design-component-button-delete) }
 :is(.list, .panel) > .delete:not(:disabled):active::before { background-color: var(--design-fill) }
 
 /* A setting with a few values: a select takes the rest of its row. What people type stands in .fields. */
@@ -643,7 +647,7 @@ main:has(.days) { overflow-x: clip } /* the empty side of the last cell reaches 
 .days > button:disabled > small { color: inherit }
 .days > button > span { position: relative; display: grid; place-items: center; width: min(max(var(--small), 2em), 100%); overflow-wrap: normal; white-space: nowrap; /* the circle grows with the number as far as its cell */ aspect-ratio: 1; border-radius: var(--design-radius-full); scale: var(--s); transition: background-color var(--design-motion-fade) }
 @media (hover: hover) { .days > button:not(:disabled, [aria-pressed="true"]):hover > span { background-color: var(--design-hover) } }
-.days > button:not(:disabled, [aria-pressed="true"]):active > span { background-color: var(--design-chosen); transition: none }
+.days > button:not(:disabled, [aria-pressed="true"]):active > span { background-color: var(--design-pressed); transition: none }
 
 /* What a list shows, in one line above it: .filters with a button for each and aria-pressed on all, one or more of them "true". It passes the edge of a phone and wraps in a wide window. Fully round, because it changes what is in sight and does nothing else. */
 .filters { --give: calc((var(--control) - var(--small)) / 2); display: flex; gap: var(--design-gap-item); margin: calc(-1 * var(--give)) calc(-1 * var(--edge)); padding: var(--give) var(--edge); overflow-x: auto; scroll-padding-inline: var(--edge); scrollbar-width: none }
@@ -658,10 +662,10 @@ main:has(.days) { overflow-x: clip } /* the empty side of the last cell reaches 
 :is(.list, .panel) .row > :where(:has(+ .segmented)) { flex: 9999 0 auto; max-width: 100% }
 :is(.list, .panel) .row > .segmented { --corner: var(--design-radius-xs); flex: 1 0 auto; max-width: 100%; margin-block: 0 }
 .segmented { --corner: var(--design-radius-sm); display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); padding: 2px; border-radius: var(--corner); background: var(--design-fill) }
-.segmented::after { border-radius: calc(var(--corner) - 2px); background: var(--design-grip); box-shadow: var(--design-shadow-grip) }
+.segmented::after { border-radius: calc(var(--corner) - 2px); background: var(--design-component-segment-selected); box-shadow: var(--design-shadow-grip) }
 .segmented > label { position: relative; display: block; padding: calc((var(--high, var(--control)) - 4px - 1cap) / 2) 14px; border-radius: calc(var(--corner) - 2px); font: var(--design-type-label); text-align: center; scale: var(--s); transition: --s var(--design-motion-press), background-color var(--design-motion-fade) }
 .segmented > label:active { --s: var(--sized, var(--press)) }
-.segmented > label:not(:has(:checked, :disabled)):active { background-color: var(--design-chosen); transition: --s var(--design-motion-press) } /* the fill answers at once. The chosen one has its grip */
+.segmented > label:not(:has(:checked, :disabled)):active { background-color: var(--design-pressed); transition: --s var(--design-motion-press) } /* the fill answers at once. The chosen one has its grip */
 .segmented > label:has(:checked) { font-weight: var(--design-font-weight-strong) }
 .segmented > label:has(:disabled) { color: var(--design-disabled) }
 .segmented > label > input { position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0 }
@@ -720,10 +724,10 @@ p:has(+ :is(.axis, .scroll, .compare)) { margin-block-end: calc(var(--design-gap
 }
 .lane > div > .entry, .lane > div > .entry > * { background: linear-gradient(var(--tone, var(--design-fill)) 0 0) var(--under) } /* solid, so the lines of the hours do not show through the words */
 @media (hover: hover) { .lane > div > button.entry:hover { --tone: var(--design-chosen) } }
-.lane > div > button.entry:active { --tone: var(--design-chosen-on-surface) }
+.lane > div > button.entry:active { --tone: var(--design-pressed) }
 /* The person's own entry is what they look for, so it alone has a strong fill. Over, it is a step darker than the entries of others. */
 .lane > div > .entry.mine, .lane > div > .entry.mine > * { background: var(--design-action); color: var(--design-on-action) }
-.lane > div > .entry.mine > :nth-child(n + 2) { color: var(--design-gray-9) }
+.lane > div > .entry.mine > :nth-child(n + 2) { color: var(--design-on-action) }
 @media (hover: hover) { .lane > div > button.entry.mine:hover, .lane > div > button.entry.mine:hover > * { background: color-mix(in srgb, var(--design-action) 90%, var(--design-canvas)) } }
 .lane > div > button.entry.mine:active, .lane > div > button.entry.mine:active > * { background: color-mix(in srgb, var(--design-action) 80%, var(--design-canvas)) }
 .choices > .mine > small { font-weight: var(--design-font-weight-strong) }
@@ -732,7 +736,7 @@ p:has(+ :is(.axis, .scroll, .compare)) { margin-block-end: calc(var(--design-gap
 .lane > div > .gap > :first-child { max-width: calc(100% - 1rem); margin-inline-start: 1rem }
 .lane > div > .gap::after { content: ""; position: absolute; inset-block-start: calc(var(--step) + (1lh - .625rem) / 2); inset-inline-start: var(--design-space-3); width: .625rem; height: .625rem; background: linear-gradient(currentColor 0 0) center / 100% 1.5px no-repeat, linear-gradient(currentColor 0 0) center / 1.5px 100% no-repeat }
 @media (hover: hover) { .lane > div > .gap:hover, .lane > div > .gap:hover > * { background: linear-gradient(var(--design-hover) 0 0) var(--under); color: var(--design-text) } }
-.lane > div > .gap:active, .lane > div > .gap:active > * { background: linear-gradient(var(--design-chosen) 0 0) var(--under); color: var(--design-text) }
+.lane > div > .gap:active, .lane > div > .gap:active > * { background: linear-gradient(var(--design-pressed) 0 0) var(--under); color: var(--design-text) }
 .lane > div > .entry.past, .lane > div > .entry.past > * { color: var(--quiet) }
 .lane > div > .entry.mine.past, .lane > div > .entry.mine.past > * { background: linear-gradient(var(--design-chosen) 0 0) var(--under); color: var(--design-muted) }
 .lane > div > .gap.past { display: none }
@@ -830,7 +834,7 @@ main:has(> .top) :not(.scroll) > .compare { clip-path: inset(0 -100vmax -100vmax
 /* What stays in a table or beside an axis is a pane, and the rest goes on behind it. A blur lets that be seen but not read. A ground in the color of the page, whole at the outer side and thinner at the inner one, keeps it away from the words of the pane and fainter than they are. A very pale line says where the pane ends: the blur already tells the two apart, so a stronger one would only add a stroke. At rest nothing is behind the pane, so its side shows none of this. */
 .compare > thead > tr > *::before, .axis > .hours::before, .scroll > .compare:has(> tbody > tr > th + td) > * > tr > :first-child::after { content: ""; position: absolute; z-index: -1; inset: 0; -webkit-backdrop-filter: blur(var(--pane-blur)); backdrop-filter: blur(var(--pane-blur)); pointer-events: none; --pane-blur: calc(var(--design-blur-under) / 3); --through: color-mix(in srgb, var(--under) 60%, transparent); --to: right; --at-end: 100% }
 .compare > thead > tr > :not([aria-current="true"])::before { background: linear-gradient(var(--under) calc(100% - 12px), var(--through)); box-shadow: inset 0 -1px var(--head-line, var(--hair)), var(--head-ground, 0 0 transparent) }
-.axis > .hours::before, .scroll > .compare:has(> tbody > tr > th + td) > * > tr > :first-child::after { background: linear-gradient(var(--pane-line, var(--design-gray-3)) 0 0) no-repeat var(--at-end) 0 / 1px 100%, linear-gradient(to var(--to), var(--under) var(--whole, 30%), var(--through)) }
+.axis > .hours::before, .scroll > .compare:has(> tbody > tr > th + td) > * > tr > :first-child::after { background: linear-gradient(var(--pane-line, var(--design-guide)) 0 0) no-repeat var(--at-end) 0 / 1px 100%, linear-gradient(to var(--to), var(--under) var(--whole, 30%), var(--through)) }
 :is(.axis > .hours):dir(rtl)::before, .scroll > .compare > * > tr > :first-child:dir(rtl)::after { --to: left; --at-end: 0 }
 .axis > .hours::before { inset-block: -.375rem -.75rem }
 .scroll > .compare:has(> tbody > tr > th + td) > * > tr > :first-child { background: none }
@@ -868,8 +872,8 @@ main > .top, .split > :last-child > .top { margin-block: calc(-1 * var(--ends)) 
 main:has(.compare) > .top::before { inset-block-end: -12px } /* the names of the table stand right below */
 .bar::before { inset: 0; mask: linear-gradient(transparent, #000 var(--design-gap-group)) }
 .bar::after { inset: 0; background: var(--under); mask: linear-gradient(transparent, #000 var(--design-gap-group)) } /* the ground is whole where the button starts, so no text shows beside it or below it */
-@supports (animation-timeline: scroll()) { .top::before, .top::after { opacity: 0; animation: appear-under linear both; animation-timeline: scroll(); animation-range: 0 16px } }
-@keyframes appear-under { to { opacity: 1 } }
+@supports (animation-timeline: scroll()) { .top::before, .top::after { animation: appear-under linear both; animation-timeline: scroll(); animation-range: 0 16px } }
+@keyframes appear-under { from { opacity: 0 } to { opacity: 1 } }
 .top > :is(b, h1, h2) { grid-column: 2; margin: 0; padding-block: 8px; text-align: center; overflow: hidden; color: var(--design-text); font: var(--design-type-label); font-weight: var(--design-font-weight-strong); text-box: trim-both cap alphabetic; text-overflow: ellipsis; white-space: nowrap }
 /* The drawn symbol, not its button, stands on the line where text starts. */
 .top > :is(button, a):first-child { justify-self: start }
@@ -889,7 +893,7 @@ main:has(.compare) > .top::before { inset-block-end: -12px } /* the names of the
 
 /* The places of an app, such as its conversations, beside the open one: nav.side with an id, before main. It holds a .top with a title for the narrow window, then a .list or a section with a title and a .list for each group. The .top of main starts with an a.icon that leads to the id, and a button.icon with aria-controls for the wide window. side() in moves.js does the rest.
    In a narrow window it is a screen of its own. It comes over the open one and does not replace it, so what was written there and how far people had read stay as they are. */
-.side { --beside: min(17rem, 32vw); --under: var(--design-canvas); --between: calc(var(--design-space-8) + var(--design-space-1)); /* 1.4 times its rows or more */ position: fixed; z-index: 3; inset: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; row-gap: var(--between); padding: 0 var(--edge) calc(var(--edge) + env(safe-area-inset-bottom)); background: var(--under); transition: translate var(--design-motion-move) }
+.side { --beside: min(17rem, 32vw); --under: var(--design-component-sidebar-background); --selected: var(--design-component-sidebar-selection); --between: calc(var(--design-space-8) + var(--design-space-1)); /* 1.4 times its rows or more */ position: fixed; z-index: 3; inset: 0; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; row-gap: var(--between); padding: 0 var(--edge) calc(var(--edge) + env(safe-area-inset-bottom)); background: var(--under); transition: translate var(--design-motion-move) }
 .side > * { flex: none; margin-block: 0 }
 .side > .top { margin-block-end: calc(var(--design-gap-group) - var(--between)); padding-block-start: env(safe-area-inset-top) }
 .side > section:has(> .list) { --between: var(--design-space-6) }
@@ -900,7 +904,7 @@ main:has(.compare) > .top::before { inset-block-end: -12px } /* the names of the
   body:has(> .side) > main > .top > [aria-controls] { display: none }
 }
 @media (width >= 56rem) and (height >= 30rem) {
-  .side { --under: var(--design-surface); --between: calc(var(--design-space-7) + var(--design-space-2)); inset-inline-end: auto; width: var(--beside); padding-block-start: calc(var(--design-gap-group) + env(safe-area-inset-top)) }
+  .side { --between: calc(var(--design-space-7) + var(--design-space-2)); inset-inline-end: auto; width: var(--beside); padding-block-start: calc(var(--design-gap-group) + env(safe-area-inset-top)) }
   .side > section:has(> .list) { --between: var(--design-space-5) } /* its rows are lower here */
   .side > .top, body:has(> .side) > main > .top > a.icon:first-child { display: none }
   body:has(> .side) > main > .top > [aria-controls] { grid-column: 1; justify-self: start }
@@ -945,7 +949,7 @@ main:has(.compare) > .top::before { inset-block-end: -12px } /* the names of the
 /* A button that floats over what scrolls, such as Show map: button.float beside main or in .bar, one on a screen. With only a symbol it is also .icon. With .main it is dark, for what people do on this screen again and again, such as adding to a list they fill. A button in the .bar that finishes a screen stands on the bar and stays a rounded square. */
 .float { position: fixed; z-index: 2; inset-block-end: max(var(--edge), env(safe-area-inset-bottom)); /* right above what the system keeps free, so it covers as little of the list as it can */ inset-inline-end: max(var(--edge), 50% - var(--page, 40rem) / 2); border-radius: var(--design-radius-full); background: linear-gradient(var(--lit) 0 0) var(--design-floating); box-shadow: var(--lifted); font-weight: var(--design-font-weight-strong); transition: --s var(--design-motion-press), --lit var(--design-motion-fade), translate var(--design-motion-move) }
 @media (hover: hover) { .float:hover { --lit: var(--design-hover); background-color: var(--design-floating) } }
-.float:active { --lit: var(--design-chosen); background-color: var(--design-floating); transition: --s var(--design-motion-press), translate var(--design-motion-move) }
+.float:active { --lit: var(--design-pressed); background-color: var(--design-floating); transition: --s var(--design-motion-press), translate var(--design-motion-move) }
 .bar > .float { position: absolute; inset-block-end: 100%; inset-inline-end: var(--edge) }
 .float.main { background: var(--design-action); box-shadow: none } /* so dark a fill keeps its edge without a shadow, which would lie around it like dirt */
 .float.main.icon > .symbol { width: min(1.75rem, 28px); height: min(1.75rem, 28px) } /* alone in a circle this large, which does not grow with the text */
@@ -1063,6 +1067,7 @@ dialog h2[tabindex="-1"] { outline: 0 } /* it has the focus when the sheet opens
 
 /* A menu grows out of its button and covers it, so it stays where people look and leaves no half-hidden line between the two. */
 [popover] {
+  --under: var(--design-component-menu-background); background-color: var(--under);
   position-anchor: auto; inset: auto; inset-block-start: anchor(start); inset-inline-start: max(8px, anchor(start)); position-try-fallbacks: flip-inline, flip-block, flip-block flip-inline; min-width: 12rem; margin: 0; padding: 8px; border-radius: calc(var(--design-radius-sm) + 8px);
   opacity: 0; scale: .8; filter: blur(var(--design-blur-change)); transform-origin: 0 0; transition: opacity var(--out), scale var(--out), filter var(--out), overlay var(--out) allow-discrete, display var(--out) allow-discrete;
 }
@@ -1072,7 +1077,7 @@ dialog h2[tabindex="-1"] { outline: 0 } /* it has the focus when the sheet opens
 [popover] > :is(button, a) { --tall: var(--control); display: block; width: 100%; padding-inline: 14px; border-radius: var(--design-radius-sm); background: none; text-align: start }
 [popover] > a { display: flex; align-items: center; min-height: var(--design-size-control); color: inherit; font: var(--design-type-label); text-decoration: none }
 @media (hover: hover) { [popover] > :is(a, button:not(:disabled)):hover { background-color: var(--design-hover) } }
-[popover] > :is(a, button:not(:disabled)):active { --s: var(--sized, var(--design-scale-press-wide)); background-color: var(--design-chosen) }
+[popover] > :is(a, button:not(:disabled)):active { --s: var(--sized, var(--design-scale-press-wide)); background-color: var(--design-pressed) }
 [popover] > button:disabled, :is(h1, h2, h3) > button:disabled, .figure > :first-child > button:disabled { color: var(--design-disabled) } /* on no fill */
 [popover] > .delete:not(:disabled):active { background-color: var(--design-fill) }
 /* The chosen one of several has a checkmark, and the others leave room for it. */
@@ -1094,7 +1099,7 @@ body:has(> .bar > .write.chat) { --page: var(--design-measure); overflow-anchor:
 
 /* What the person wrote: .said with a p for each message, and before them a .panel.files with what they sent along. What became of it, a p.remark or a .detail with .failed, stands below. The answer is bare text after it. */
 .said { display: flex; flex-direction: column; align-items: flex-end; gap: var(--design-space-2) }
-.said > p:not(.remark) { color: inherit; font: inherit; max-width: calc(75% - var(--design-gap-column) / 4); /* three of four columns */ padding: var(--design-space-4) var(--design-inset-field); border-radius: var(--design-radius-sm); background-color: var(--design-fill); white-space: pre-line; text-wrap: pretty }
+.said > p:not(.remark) { color: var(--design-component-message-text); font: inherit; max-width: calc(75% - var(--design-gap-column) / 4); /* three of four columns */ padding: var(--design-space-4) var(--design-inset-field); border-radius: var(--design-radius-sm); background-color: var(--design-component-message-bubble); white-space: pre-line; text-wrap: pretty }
 .said > .detail { align-items: flex-end; margin-block-start: var(--design-space-1); text-align: end }
 .said > .detail > * { align-self: flex-end }
 .said > .remark { margin-block-start: var(--design-space-2) }
@@ -1162,15 +1167,16 @@ main:has(> .start:not([hidden])) { display: flex; flex-direction: column }
 
 /* The field of a conversation: form.write.chat with a button.icon that adds, a textarea rows="1" and button.send. All stand on one floating ground, and only its height changes.
    .send.stop holds a filled square. It takes the place of .send while an answer comes, or stands before it when something is written: hidden on the one that is off. */
-.write.chat { --under: var(--design-floating); --round: calc(var(--control) / 2 + var(--design-space-1)); grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0; padding: var(--design-space-1); border-radius: var(--round); background: var(--design-floating); box-shadow: var(--lifted) }
+.write.chat { --under: var(--design-component-floating-control); --round: calc(var(--control) / 2 + var(--design-space-1)); grid-template-columns: auto minmax(0, 1fr) auto auto; gap: 0; padding: var(--design-space-1); border-radius: var(--round); background: var(--design-component-floating-control); box-shadow: var(--lifted) }
 .write.chat > * { grid-row: 2 }
 .write.chat > .icon { border-radius: var(--design-radius-full); color: var(--design-muted) }
-.write.chat > textarea { mask: linear-gradient(transparent, #000 max(0px, (var(--tall) - 1lh) / 2) calc(100% - max(0px, (var(--tall) - 1lh) / 2)), transparent); /* only a line that scrolls gets there */ grid-column: 2; padding-inline: var(--design-space-1) var(--design-space-2); border-radius: 0; background: none; scrollbar-width: none }
+.write.chat > textarea { color: var(--design-component-composer-text); mask: linear-gradient(transparent, #000 max(0px, (var(--tall) - 1lh) / 2) calc(100% - max(0px, (var(--tall) - 1lh) / 2)), transparent); /* only a line that scrolls gets there */ grid-column: 2; padding-inline: var(--design-space-1) var(--design-space-2); border-radius: 0; background: none; scrollbar-width: none }
+.write.chat > textarea::placeholder { color: var(--design-component-composer-prompt) }
 .write.chat > textarea:first-child { padding-inline-start: var(--design-space-3) }
 .write.chat > .send { --tall: var(--small); --rim: calc((var(--control) - var(--small)) / 2); grid-column: 4; margin: var(--rim) }
 .write.chat > .send::before { inset: calc(-1 * var(--rim)) }
 .write.chat > .send:disabled { color: var(--design-disabled) }
-.write.chat > .stop:has(+ .send:not([hidden])) { grid-column: 3; margin-inline-end: calc(var(--rim) + var(--design-space-3)); /* a slip must not reach it */ background-color: var(--design-fill); color: var(--design-text); &:active { background-color: var(--design-chosen) } } /* one dark button at a time, and that is the one that sends */
+.write.chat > .stop:has(+ .send:not([hidden])) { grid-column: 3; margin-inline-end: calc(var(--rim) + var(--design-space-3)); /* a slip must not reach it */ background-color: var(--design-fill); color: var(--design-text); &:active { background-color: var(--design-pressed) } } /* one dark button at a time, and that is the one that sends */
 /* What is added stands above the text: .added with a div for each file, which holds a symbol, a span with the name and a small for its state, and a button.icon that takes it out. */
 .write.chat > .added { grid-area: 1 / 1 / 2 / -1; padding-block-start: var(--design-space-1) }
 .added > div { display: grid; grid-template-columns: var(--control) minmax(0, 1fr) auto; align-items: center; min-height: var(--design-size-row); font: var(--design-type-label) }
@@ -1252,7 +1258,7 @@ main:has(> .start:not([hidden])) { display: flex; flex-direction: column }
 @supports not (anchor-name: --chosen) {
   :where(.choices, .days, .segmented)::after { display: none !important }
   :is(.choices > [aria-pressed="true"], .days > [aria-pressed="true"] > span) { box-shadow: inset 0 0 0 1.5px var(--design-text) }
-  .segmented > label:has(:checked) { background: var(--design-grip) }
+  .segmented > label:has(:checked) { background: var(--design-component-segment-selected) }
   .compare::after { display: none !important }
 }
 }
@@ -1264,7 +1270,7 @@ main:has(> .start:not([hidden])) { display: flex; flex-direction: column }
   :is(button:not(.icon, .main), .panel, input, select, textarea, .amount:has(> input), .segmented, .notice, dialog, [popover]):not(:is(.list, .panel, [popover], .days) > *, :is(.row, :is(.list, .panel) li) > :is(button, a):has(> span), .choices > :disabled, .filters > [aria-pressed="true"], .float, :is(.list, .panel) label > *, .amount > *, .write.chat > textarea, .figure button, .entry, :is(h1, h2, h3) > button, [aria-invalid="true"]) { box-shadow: inset 0 0 0 1px var(--design-control) }
   :is(.choices, .days)::after, .filters > [aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--design-text) }
   :is(.float:not(.main), .write.chat) { box-shadow: var(--lifted), inset 0 0 0 1px var(--design-control) }
-  .said > p:not(.remark) { box-shadow: inset 0 0 0 1px var(--design-control) }
+  .said > p:not(.remark) { box-shadow: inset 0 0 0 1px var(--design-component-message-border) }
   :is(input, textarea):focus { outline-color: var(--design-focus); outline-offset: -2px }
   [aria-invalid="true"]:focus { outline-color: var(--design-alert) }
   .amount > input:focus { outline: 0 }

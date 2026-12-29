@@ -1,30 +1,30 @@
 # 아이콘
 
-아이콘은 동작, 종류, 상태를 글자보다 빨리 알아보게 해 줍니다.
+아이콘은 동작, 종류, 상태를 글만 있을 때보다 빠르게 구별하도록 돕습니다.
 
-좋은 아이콘은 [단순하고 익숙합니다](https://developer.apple.com/design/human-interface-guidelines/icons). 하지만 그림은 대부분 [보는 사람마다 다른 뜻으로 읽히고](https://www.nngroup.com/articles/icon-usability/), 너무 많으면 [화면이 어수선하고 헷갈립니다](https://atlassian.design/foundations/iconography). 이 장은 아이콘이 필요한지부터 시작해 세트, 크기, 색, 정렬, 이름의 순서로 설명합니다.
+[단순하고 익숙한](https://developer.apple.com/design/human-interface-guidelines/icons) 아이콘을 고르세요. 같은 그림도 [사람마다 다르게 해석할 수 있고](https://www.nngroup.com/articles/icon-usability/), 아이콘이 많으면 [화면이 복잡해집니다](https://atlassian.design/foundations/iconography). 아이콘이 필요한지 판단한 뒤 세트, 크기, 색, 정렬, 이름을 정하세요.
 
-이 장에서 아이콘은 인터페이스 안에 쓰는 작은 그림을 말합니다. 앱 아이콘에는 [따로 정한 규칙](https://developer.apple.com/design/human-interface-guidelines/app-icons)이 있고, 로고는 [원래 형태를 유지합니다](https://developer.apple.com/design/human-interface-guidelines/right-to-left). `코드`로 표시한 말은 [색](color.md#specifications)에서 정한 역할입니다.
+이 장에서는 인터페이스 안의 작은 그림을 아이콘이라고 합니다. 앱 아이콘에는 [별도 규칙](https://developer.apple.com/design/human-interface-guidelines/app-icons)을 적용하고 로고는 [원래 형태를 유지합니다](https://developer.apple.com/design/human-interface-guidelines/right-to-left). `코드`는 [색](color.md#specifications)의 역할입니다.
 
 ## 모범 사례
 
-**아이콘은 도움이 되는 곳에만 쓰고, 그렇지 않으면 빼세요.** 메뉴에서는 가장 자주 쓰는 동작, 장소, 사물에만 [목적에 맞게 절제해서 쓰세요](https://developer.apple.com/design/human-interface-guidelines/menus). [불필요한 아이콘](https://atlassian.design/foundations/iconography)은 어디에서든 빼세요. 절제해서 쓰라는 말은 쓰지 말라는 뜻이 아닙니다. 누구나 아는 아이콘은 [흔한 동작의 글자](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx)를 대신할 수 있습니다.
+**알아보는 데 도움이 될 때만 아이콘을 쓰세요.** 메뉴에서는 자주 쓰는 동작, 이동할 곳, 항목에만 [선별해 사용하세요](https://developer.apple.com/design/human-interface-guidelines/menus). 화면 전체에서 [불필요한 아이콘](https://atlassian.design/foundations/iconography)을 빼세요. 익숙한 아이콘은 [자주 쓰는 동작의 레이블](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx)을 대신할 수 있습니다.
 
-**글자가 먼저 읽히게 하세요.** 아이콘은 옆에 있는 글자보다 눈에 더 띕니다. 둘이 균형을 이룰 때까지 아이콘의 색을 몇 단계 낮추세요. 회색은 더 옅게 하고, [하는 일이 있는 색](color.md#best-practices)은 부드럽게 하되 남겨 두세요.
+**레이블이 먼저 보이게 하세요.** 아이콘이 글보다 눈에 띄기 쉬우므로 색을 몇 단계 낮춰 균형을 맞추세요. 회색은 옅게 하고 [의미가 있는 색](color.md#best-practices)은 색조를 유지하면서 강도만 낮추세요.
 
-**크기로 위계를 나타내지 마세요.** 크기는 아이콘끼리, 그리고 아이콘과 글자가 고르게 보이도록 맞출 때만 조절합니다. 너무 눈에 띄는 아이콘은 색을 부드럽게 하세요.
+**크기로 위계를 나타내지 마세요.** 아이콘끼리, 또는 아이콘과 글의 균형을 맞출 때만 크기를 조정하세요. 강조를 줄일 때는 색을 조정하세요.
 
-**채운 아이콘을 먼저 쓰세요.** 행 끝의 상태 표시에도 적용됩니다. 외곽선 아이콘이 맡는 일은 하나입니다. 탭 바처럼 한 아이콘의 두 가지 모양으로 두 상태를 구별할 때, 채운 모양과 반대되는 상태를 나타냅니다. 얇은 선은 [지정한 색보다 옅어 보일 수 있으므로](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) 부드러운 색에는 채운 아이콘이 더 알맞습니다. 외곽선 아이콘은 [글자 옆에](https://developer.apple.com/design/human-interface-guidelines/sf-symbols) 두어도 되고, 아이콘을 채우면 더 강조됩니다.
+**행 끝의 상태 표시에도 채운 아이콘을 우선하세요.** 탭 바처럼 한 아이콘의 두 형태로 상태를 구분할 때는 다른 상태에 윤곽선을 쓰세요. 옅은 색은 가는 선이 [지정한 색보다 흐려 보일 수 있으므로](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) 채운 형태를 권장합니다. 윤곽선은 [글 옆에](https://developer.apple.com/design/human-interface-guidelines/sf-symbols) 쓸 수도 있습니다. 채운 형태가 더 강조됩니다.
 
-**모든 아이콘이 한 세트처럼 보이게 하세요.** 한 제품의 아이콘은 [크기, 세밀함, 선 두께, 시점](https://developer.apple.com/design/human-interface-guidelines/icons)이 모두 같아야 합니다. 직접 만든 아이콘과 시스템의 아이콘을 섞어 쓸 때도 마찬가지입니다. 세트가 다르면 이런 점이 다를 때가 많습니다. 맞는 아이콘이 없으면 [짧은 레이블이 더 분명할 수 있습니다](https://developer.apple.com/design/human-interface-guidelines/buttons).
+**아이콘 세트의 일관성을 유지하세요.** 직접 만든 아이콘과 시스템 아이콘을 섞을 때도 [크기, 세부 묘사, 선 굵기, 원근감](https://developer.apple.com/design/human-interface-guidelines/icons)을 맞추세요. 세트마다 이 특성이 다릅니다. 필요한 아이콘이 없다면 [짧은 레이블이 더 명확할 수 있습니다](https://developer.apple.com/design/human-interface-guidelines/buttons).
 
-**뜻과 함께 생김새도 보세요.** 뜻이 맞는 그림 가운데 보기 좋고 빽빽하지 않은 것을 고르세요. 작은 아이콘이 너무 세밀하면 [헷갈리거나 알아볼 수 없습니다](https://developer.apple.com/design/human-interface-guidelines/icons).
+**모양과 의미를 함께 고려하세요.** 뜻이 맞는 후보 중 형태가 뚜렷하고 간결한 아이콘을 고르세요. 작은 아이콘에 묘사가 많으면 [혼동하거나 알아보기 어렵습니다](https://developer.apple.com/design/human-interface-guidelines/icons).
 
-**반짝이 아이콘은 절대로 쓰지 마세요.** AI 기능에도 쓰지 마세요. 한 연구에서 107명은 이 아이콘의 뜻을 [제각각 다르게 읽었습니다](https://www.nngroup.com/articles/ai-sparkles-icon-problem/). 대신 **요약하기**, **한국어로 번역하기**처럼 결과를 글자로 쓰세요.
+**AI 기능을 포함해 반짝이 아이콘은 쓰지 마세요.** 한 연구에서 참여자 107명이 이 아이콘을 [다양하게 해석했습니다](https://www.nngroup.com/articles/ai-sparkles-icon-problem/). **요약하기**, **한국어로 번역하기**처럼 결과를 글로 표시하세요.
 
 ## 아이콘이 필요한지 정하기
 
-글자를 가리고 사람들에게 아이콘이 무엇을 하는지 물어보세요. 생각해야 답할 수 있다면 [익숙한 아이콘이 아닙니다](https://www.nngroup.com/articles/icon-usability/). 그때는 글자를 함께 쓰거나 글자만 쓰세요.
+레이블을 가리고 사용자에게 아이콘의 동작을 물어보세요. 바로 답하지 못하면 [익숙하지 않은 아이콘](https://www.nngroup.com/articles/icon-usability/)이므로 글을 덧붙이거나 글만 쓰세요.
 
 | 자리 | 쓰는 것 | 이유 |
 | --- | --- | --- |
@@ -37,7 +37,7 @@
 | 사람, 메시지, 노래처럼 종류가 같은 행 | 없음, 또는 해당 항목의 실제 사진이나 그림 | 행마다 같은 아이콘은 [알려 주는 것이 없습니다](https://github.com/Shopify/polaris/blob/main/polaris.shopify.com/content/design/icons/using-icons.mdx) |
 | 상태 | 글자. 옆에 아이콘을 두어도 됨 | 바로 조치하지 않아도 되는 상태라면 [글자만으로](https://www.carbondesignsystem.com/building-blocks/core/patterns/status-indicators) 충분합니다 |
 
-**메뉴에서는 [한 묶음의 항목에 아이콘을 모두 넣거나 모두 빼세요](https://developer.apple.com/design/human-interface-guidelines/menus).** 분명하게 맞는 아이콘이 없는 항목이 있으면 아무 항목에도 넣지 마세요. 이는 항목의 이름을 나타내는 아이콘에 관한 규칙입니다. 상태나 [경고](hierarchy.md#emphasize-rarely)를 나타내는 아이콘은 해당하는 항목에만 두세요.
+**메뉴 묶음에서 항목을 구분하는 아이콘은 [모든 항목에 쓰거나 모두 생략하세요](https://developer.apple.com/design/human-interface-guidelines/menus).** 의미가 분명한 세트를 구성할 수 없다면 생략하세요. 상태나 [경고](hierarchy.md#emphasize-rarely)를 나타내는 아이콘은 해당 항목에만 표시하세요.
 
 <!-- figure: icons-need -->
 
@@ -49,24 +49,24 @@
 4. **쓰기 전에 파일을 열어 보세요.** [일부 세트](https://github.com/phosphor-icons/core/tree/main/assets/fill)에서는 닫기, 체크, 더하기, 점 세 개의 채운 모양이 부호를 파낸 사각형입니다. 이런 부호는 세트의 볼드 모양에서, 사물은 채운 모양에서 가져오세요.
 5. **파일을 그대로 붙여 넣고** `controls.css`에 있는 `class="symbol"`을 더한 뒤 세트의 라이선스를 함께 배포하세요. [벡터 파일](https://developer.apple.com/design/human-interface-guidelines/icons)은 어떤 크기에서도 선명합니다.
 
-**세트에 외곽선 아이콘만 있거나** 프로젝트 전체에서 외곽선을 쓰고 있다면 외곽선을 유지하고 색을 덜 낮추세요. 아주 얇은 선은 [지정한 색보다 옅어 보일 수 있으므로](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) 피하세요.
+**세트나 프로젝트 전체가 윤곽선만 쓰면 그대로 유지하세요.** 채운 아이콘보다 색을 덜 낮추세요. 매우 가는 선은 [지정한 색보다 흐려 보일 수 있으므로](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) 피하세요.
 
 ### 회사와 에이전트
 
-**에이전트는 제공하는 회사의 아이콘으로 나타내세요.**
+**에이전트는 제공 업체의 아이콘으로 표시하세요.**
 
 - 회사가 공개한 아이콘을 쓰고 [원래 형태를 유지하세요](https://developer.apple.com/design/human-interface-guidelines/right-to-left). 다시 그리지 말고, [색도 절대로 바꾸지 마세요](https://fluent2.microsoft.design/iconography).
 - 파일이 없으면 이름을 글자로 쓰세요. 짧은 레이블이 [아이콘보다 분명할 수 있습니다](https://developer.apple.com/design/human-interface-guidelines/buttons).
 
 ## 크기의 균형 맞추기
 
-아이콘 둘레의 빈 공간은 세트마다 다르므로 모든 세트에 맞는 숫자는 없습니다.
+세트마다 아이콘 내부 여백이 달라 같은 크기를 일괄 적용하기 어렵습니다.
 
 1. {{size.symbol}} 정사각형에서 시작하세요.
 2. 아이콘을 실제 글자 옆에 실제 크기로 놓아 보세요. 모두 너무 크거나 작아 보이나요? 한 제품의 아이콘은 [크기가 일정해야 하므로](https://developer.apple.com/design/human-interface-guidelines/icons) `--design-size-symbol`을 한 번만 바꾸세요.
-3. 하나만 튀어 보이나요? 그 아이콘만 고치세요. 무거운 그림과 가벼운 그림은 [크기가 조금 달라야](https://developer.apple.com/design/human-interface-guidelines/icons) 같아 보일 때도 있습니다.
+3. 유독 눈에 띄는 아이콘만 조정하세요. 시각적 무게가 다른 그림은 [크기를 조금씩 달리해야](https://developer.apple.com/design/human-interface-guidelines/icons) 균형이 맞을 수 있습니다.
 
-Apple 플랫폼에서는 아이콘에 옆 글자와 같은 텍스트 스타일을 지정하세요. 그러면 [글자의 굵기](https://developer.apple.com/design/human-interface-guidelines/sf-symbols)를 따르고, 글자와 줄이 맞으며, [글자와 함께 커집니다](https://developer.apple.com/design/human-interface-guidelines/typography). 웹에서도 의미가 있는 아이콘은 글자와 함께 커지게 하세요.
+Apple 플랫폼에서는 아이콘에 레이블의 텍스트 스타일을 적용하세요. [글자 굵기](https://developer.apple.com/design/human-interface-guidelines/sf-symbols)와 정렬이 일치하고 [글자와 함께 확대됩니다](https://developer.apple.com/design/human-interface-guidelines/typography). 웹에서도 의미를 전달하는 아이콘은 글자와 함께 확대하세요.
 
 ## 색 낮추기
 
@@ -112,7 +112,7 @@ Apple 플랫폼에서는 아이콘에 옆 글자와 같은 텍스트 스타일�
 - **웹 파일에서 제목 옆의 버튼은** 버튼의 가장자리가 아니라 아이콘 그림의 가장자리를 글자의 시작선에 맞춥니다.
 - **글자의 가운데에 맞추고,** [기준선에는 맞추지 마세요](https://www.carbondesignsystem.com/building-blocks/foundations/icons/guidelines). SF Symbols는 [글자에 자동으로 맞춰집니다](https://developer.apple.com/design/human-interface-guidelines/sf-symbols).
 - **치우친 그림은 눈으로 보기에 가운데인 자리로 옮기세요.** 재생 삼각형이나 다운로드 화살표는 상자를 가운데에 두어도 어긋나 보일 수 있습니다. [아주 조금만 옮기면](https://developer.apple.com/design/human-interface-guidelines/icons) 됩니다.
-- **오른쪽에서 왼쪽으로 쓰는 언어에서는** 뒤로와 앞으로 화살표의 좌우를 뒤집으세요. 시계, 체크 표시, 로고는 [그대로 두세요](https://developer.apple.com/design/human-interface-guidelines/right-to-left).
+- **오른쪽부터 읽는 언어에서는 뒤로 가기와 앞으로 가기 화살표를 뒤집으세요.** 시계, 체크 표시, 로고는 [원래 방향을 유지하세요](https://developer.apple.com/design/human-interface-guidelines/right-to-left).
 
 <!-- figure: icons-line -->
 
