@@ -410,7 +410,7 @@
 
 ### 상단 바
 
-상단 바에는 돌아가는 버튼, 제목, 동작 한두 개를 둡니다. Apple 플랫폼에서는 시스템의 바를 쓰고 [배경을 따로 넣지 마세요](https://developer.apple.com/design/human-interface-guidelines/toolbars#Best-practices). [가장자리의 모양](https://developer.apple.com/documentation/swiftui/scrolledgeeffectstyle)은 시스템이 정합니다. 나머지는 웹에서처럼 바를 직접 그릴 때 따르는 내용입니다.
+상단 바에는 돌아가는 버튼, 제목, 동작 한두 개를 둡니다. Apple 플랫폼에서는 시스템의 바를 쓰고 [배경을 따로 넣지 마세요](https://developer.apple.com/design/human-interface-guidelines/toolbars#Best-practices). [가장자리의 모양](https://developer.apple.com/documentation/swiftui/scrolledgeeffectstyle)은 시스템이 정합니다. Mac에서 [비활성 창의 툴바 아래에 선이 생기면](desktop.md#a-line-under-the-title-bar) 그 창만 조정하세요. 아래 내용은 웹 헤더처럼 바를 직접 그릴 때 적용합니다.
 
 1. **바에는 바탕이 없습니다.** 글자와 아이콘만 있습니다. 뒤에 띠도, 선도, 그림자도 두지 않습니다.
 2. **지나가는 내용은 바 뒤로 이어집니다.** 화면 가장자리까지 이어지고, 제목과 버튼 사이로 보입니다. 바에 닿기 전에 사라지면 남은 빈 곳이 또 띠처럼 보입니다.

@@ -414,7 +414,7 @@ Stop halfway through a sideways scroll with a light picture on a dark page. Try 
 
 ### The bar at the top
 
-It holds the way back, the title and one or two actions. On Apple platforms, take the bar of the system and leave out [a background of your own](https://developer.apple.com/design/human-interface-guidelines/toolbars#Best-practices). The system decides [how the edge looks](https://developer.apple.com/documentation/swiftui/scrolledgeeffectstyle). The rest is for a bar you draw yourself, such as on the web.
+It holds the way back, the title and one or two actions. On Apple platforms, take the bar of the system and leave out [a background of your own](https://developer.apple.com/design/human-interface-guidelines/toolbars#Best-practices). The system decides [how the edge looks](https://developer.apple.com/documentation/swiftui/scrolledgeeffectstyle). If a [line appears under an inactive Mac toolbar](desktop.md#a-line-under-the-title-bar), adjust only that window. The steps below apply to custom bars, including web headers.
 
 1. **The bar has no ground.** Only its words and symbols stand there. No strip, no line and no shadow lies behind them.
 2. **What passes goes on behind it,** up to the edge of the screen, and people see it between the title and the buttons. If it is gone before it reaches the bar, the empty area left over looks like a strip, too.

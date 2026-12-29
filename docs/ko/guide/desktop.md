@@ -48,8 +48,18 @@ Mac에서는 [몇 분에서 몇 시간씩](https://developer.apple.com/design/hu
 - **자리는 셋입니다.** [시작 쪽 가장자리](https://developer.apple.com/design/human-interface-guidelines/toolbars#Item-groupings)에는 뒤로 가는 버튼과 사이드바 버튼, 그다음에 제목을 둡니다. 가운데에는 자주 쓰는 도구를 둡니다. 끝 쪽에는 너비와 상관없이 늘 보여야 하는 검색, 인스펙터, 주요 동작을 둡니다.
 - **열린 것으로 [가장 자주 하는 동작](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) 몇 가지만 고르세요.** 나머지는 메뉴 막대에 있으면 충분합니다. 일반적으로 [세 묶음](https://developer.apple.com/design/human-interface-guidelines/toolbars#Item-groupings)을 넘기면 툴바가 어수선해 보입니다. 다 들어가지 않으면 [시스템이 메뉴로 옮기며](https://developer.apple.com/design/human-interface-guidelines/toolbars#Best-practices), 무엇을 마지막까지 남길지는 [`visibilityPriority`](https://developer.apple.com/documentation/swiftui/toolbarcontent/visibilitypriority%28_:%29)로 정합니다.
 - **아이콘은 [테두리 없이](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions) 쓰고,** 모두 [툴팁](icons.md#give-it-a-name)을 답니다. **편집**처럼 아이콘으로 뜻이 잘 전해지지 않는 동작은 [글자](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions)로 씁니다.
-- **배경이나 선을 직접 넣지 마세요.** **완료** 같은 주요 동작 하나만 시스템의 [눈에 띄는 스타일](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions)로 채웁니다. 툴바 아래로 스크롤되는 내용은 [흐려집니다](shape-and-depth.md#blur). 영역이 여럿이면 이 효과의 [높이를 같게](https://developer.apple.com/design/human-interface-guidelines/scroll-views) 해서 영역이 나란히 맞게 합니다. 시스템 툴바에서는 저절로 됩니다. 이유와 바를 직접 그릴 때의 방법은 [레이아웃](layout.md#scroll)에 있습니다.
+- **배경이나 선을 직접 넣지 마세요.** **완료** 같은 주요 동작 하나만 시스템의 [눈에 띄는 스타일](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions)로 채웁니다. 툴바 아래로 스크롤되는 내용은 [흐려집니다](shape-and-depth.md#blur). 영역이 여럿이면 이 효과의 [높이를 같게](https://developer.apple.com/design/human-interface-guidelines/scroll-views) 해서 영역이 나란히 맞게 합니다. 보통은 시스템 툴바가 처리합니다. 이유와 바를 직접 그릴 때의 방법은 [레이아웃](layout.md#scroll)에 있습니다.
 - **창 틀에 끌 수 있는 영역을 남기세요.** 툴바를 숨길 때는 그 자리에 [`WindowDragGesture`](https://developer.apple.com/documentation/swiftui/windowdraggesture)를 추가해 창을 옮길 수 있게 하세요.
+
+### 제목 표시줄 아래에 선이 생길 때
+
+macOS 26 이상에서 영역을 맨 위로 스크롤한 뒤 다른 앱으로 전환해 보세요. 툴바 아래에 가는 선이 생기면 구분선만 숨겨도 선이 남을 수 있습니다. 배경만 숨기면 스크롤할 때 본문이 창 제목과 겹칠 수 있습니다.
+
+1. **툴바는 그대로 두세요.** 문제가 생긴 창에서 `.toolbarBackground(.hidden, for: .windowToolbar)`로 툴바의 [배경](https://developer.apple.com/documentation/swiftui/toolbarplacement/windowtoolbar)만 숨기세요. 환영 화면처럼 스크롤하지 않는 화면은 여기까지만 적용합니다.
+2. **스크롤하는 영역마다 따로 측정하세요.** 상단의 스크롤 가장자리 효과를 그라디언트로 대체합니다. 안전 영역의 위쪽 여백을 포인트 단위로 잰 값이 `h`입니다. [`onScrollGeometryChange`](https://developer.apple.com/documentation/swiftui/view/onscrollgeometrychange(for:of:action:))에서 `d = min(24, max(0, contentOffset.y + contentInsets.top))`로 거리를 구하세요. 둘 중 하나라도 0 이하면 아무것도 그리지 않습니다. 맨 위에서 아래로 당겨도 첫 행이 선명하게 보입니다.
+3. **영역의 배경색으로 본문을 서서히 가리세요.** 내용이 시작되는 지점보다 `h`포인트 위에서 시작하세요. 툴바 뒤는 불투명하게 채우고 그 아래 `d`포인트에 걸쳐 불투명도를 일정하게 낮춰 완전히 투명하게 만드세요. ‘투명도 줄이기’를 켰을 때는 그라디언트 중간에 불투명도 80% 지점을 추가합니다. 이 레이어는 포인터 입력을 가로채지 않게 하고 접근성 트리에서 제외하세요.
+
+하단 효과는 그대로 두세요. 이전 버전의 macOS와 iPhone, iPad에서는 시스템 효과를 유지하세요.
 
 ## 목록과 열린 항목 나란히 두기
 
@@ -175,7 +185,7 @@ SwiftUI에서는 [`CommandMenu`](https://developer.apple.com/documentation/swift
 5. 마우스를 치워 두세요. 장소, 항목, 동작을 고르고, 설정을 열고, 빠른 검색을 쓴 다음 입력하던 곳으로 돌아올 수 있나요?
 6. 적어 둔 동작을 하나씩 살펴보세요. 모두 메뉴 막대에 있고, 아이콘만 있는 컨트롤에는 모두 툴팁이 있나요?
 7. 창을 최대한 작게, 그다음에는 디스플레이만큼 크게 해 보세요. 잘리는 것이 있나요? 글 한 줄이 전체 너비에 걸치나요?
-8. 영역마다 절반쯤 스크롤해 보세요. 툴바 아래에서 모든 것이 [흐려지거나 가장자리 뒤로 들어가나요](layout.md#scroll)?
+8. 영역마다 절반쯤 스크롤해 보세요. 툴바 아래에서 모든 것이 [흐려지거나 가장자리 뒤로 들어가나요](layout.md#scroll)? 제목은 또렷하게 읽히나요? 밝은 모드와 어두운 모드에서 맨 위로 돌아가 다른 앱으로 전환해 보세요. 첫 행이 선명하고 그 위에 선이 없나요? 창을 끌거나 툴바 버튼을 누를 수 있나요?
 9. 시스템 설정에서 사이드바 크기와 강조 색상을 바꿔 보세요. 앱도 따라 바뀌나요?
 10. 저장된 상태를 지우고 가장 작은 디스플레이에서 앱을 열어 보세요. 첫 창이 잘리지 않고, 크게 빈 곳도 없나요?
 11. 창의 아래쪽이 화면 밖으로 나가도록 옮겨 보세요. 중요한 것이 가려지나요?
