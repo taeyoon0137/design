@@ -151,7 +151,8 @@
   "# Desktop": "15d388e103",
   "## Work it out in this order": "78d51ddd0a",
   "## The sidebar": "e1e0e1dc12",
-  "## The title and the toolbar": "b85dcd672f",
+  "## The title and the toolbar": "22e169b7bd",
+  "### A line under the title bar": "fd120e914b",
   "## A list beside what is open": "6d0ce75245",
   "### The accent color": "b00f177ea5",
   "## The pointer": "b5ec831ac6",
@@ -160,7 +161,7 @@
   "## A quick search over the window": "18d76a11a9",
   "## The first size of a window": "e8c22c303e",
   "## Platform considerations": "eabf503007",
-  "## Check": "94ee809eaa",
+  "## Check": "aef413c20a",
   "## Related": "2ca15fbaad"
  },
  "docs/guide/devices.md": {
@@ -238,7 +239,7 @@
   "### Pages, windows and stacks": "06109f2270",
   "## Scroll": "7de884d138",
   "### Fade and blur at the sides": "a981818359",
-  "### The bar at the top": "9bd376f2ac",
+  "### The bar at the top": "0e562d3b41",
   "## Platform considerations": "b570964e39",
   "## Specifications": "e87fc5d119",
   "## Check": "0b866c8148",

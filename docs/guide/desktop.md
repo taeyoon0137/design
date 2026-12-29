@@ -48,8 +48,18 @@ The toolbar is part of the window frame. It holds window controls, the title and
 - **Three places:** what leads back and the button of the sidebar [at the leading edge](https://developer.apple.com/design/human-interface-guidelines/toolbars#Item-groupings), then the title. Common tools in the center. At the trailing end, what has to stay in sight at any width: search, the inspector, the main action.
 - **Take the few actions [people use most often](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions)** with what is open. For each other one, the menu bar is enough. In general, stay within [three groups](https://developer.apple.com/design/human-interface-guidelines/toolbars#Item-groupings), or the toolbar looks cluttered. If something does not fit, [the system puts it into a menu](https://developer.apple.com/design/human-interface-guidelines/toolbars#Best-practices). [`visibilityPriority`](https://developer.apple.com/documentation/swiftui/toolbarcontent/visibilitypriority%28_:%29) says what goes last.
 - **Symbols [without a border](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions),** each with [a tooltip](icons.md#give-it-a-name). An action no symbol says well, such as **Edit**, is [a word](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions).
-- **No background and no line of your own.** Only the one main action, such as **Done**, is filled, with the system's [prominent style](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions). What scrolls below [goes out of focus](shape-and-depth.md#blur). In several panes, that effect has [the same height](https://developer.apple.com/design/human-interface-guidelines/scroll-views), so the panes line up. The system does this for its toolbar. [Layout](layout.md#scroll) has the reason, and the way for a bar you draw yourself.
+- **No background and no line of your own.** Only the one main action, such as **Done**, is filled, with the system's [prominent style](https://developer.apple.com/design/human-interface-guidelines/toolbars#Actions). What scrolls below [goes out of focus](shape-and-depth.md#blur). In several panes, that effect has [the same height](https://developer.apple.com/design/human-interface-guidelines/scroll-views), so the panes line up. The system normally handles this. [Layout](layout.md#scroll) has the reason, and the way for a bar you draw yourself.
 - **Keep a draggable area in the frame.** If you hide the toolbar, add a [`WindowDragGesture`](https://developer.apple.com/documentation/swiftui/windowdraggesture) there so users can still move the window.
+
+### A line under the title bar
+
+On macOS 26 or later, switch to another app with the pane scrolled to the top. If a thin line appears under the toolbar, hiding the separator alone may leave it visible. Hiding the background alone can let text scroll through the title.
+
+1. **Keep the toolbar.** In the affected window, hide only its [background](https://developer.apple.com/documentation/swiftui/toolbarplacement/windowtoolbar) with `.toolbarBackground(.hidden, for: .windowToolbar)`. For a screen that never scrolls, such as a welcome screen, stop here.
+2. **Measure each scrolling pane separately.** Replace its top scroll edge effect with a fade. Let `h` be the top safe area inset in points. In [`onScrollGeometryChange`](https://developer.apple.com/documentation/swiftui/view/onscrollgeometrychange(for:of:action:)), compute `d = min(24, max(0, contentOffset.y + contentInsets.top))`. Draw nothing if either value is zero or less. This keeps the first row clear at the top, even when pulled down.
+3. **Fade to the pane’s background color.** Start `h` points above the pane’s content area. Keep the color opaque behind the toolbar, then fade linearly to transparent over the next `d` points. With Reduce Transparency, add a stop at 80% opacity halfway through the fade. Keep this layer out of hit testing and the accessibility tree.
+
+Keep the bottom edge unchanged. On earlier systems, iPhone and iPad, keep the system effect.
 
 ## A list beside what is open
 
@@ -175,7 +185,7 @@ The system [restores the user’s window size](https://developer.apple.com/docum
 5. Put the mouse away. Choose a place, an item and an action, open settings, use the quick search and come back to where you were typing.
 6. Go through your list of actions. Is each in the menu bar, and does each control that is only a symbol have a tooltip?
 7. Make the window as small as it goes, then as large as the display. Is something cut off? Does a line of text run across the whole width?
-8. Scroll each pane halfway. Does everything [go out of focus or behind an edge](layout.md#scroll) below the toolbar?
+8. Scroll each pane halfway. Does everything [go out of focus or behind an edge](layout.md#scroll) below the toolbar? Does the title stay readable? Return to the top and switch apps in light and dark mode. Is the first row clear with no line above it? Can you still drag the window and click the toolbar buttons?
 9. Change the sidebar size and the accent color in System Settings. Does the app follow?
 10. Delete the saved state and open the app on the smallest display. Is the first window whole, and without a large empty area?
 11. Move the window until its lower edge is off the screen. Is anything important gone?

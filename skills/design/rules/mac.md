@@ -7,23 +7,24 @@ Show more to save steps. Keep the system frame. Test keys and pointer separately
 | Situation | Rule |
 | --- | --- |
 | Several levels | In `NavigationSplitView` give the longest task most room. Add panes only for revisited levels. |
-| A sidebar | Open the sidebar initially. List only destinations. Give level three its own list pane. Allow hiding via `SidebarCommands`. Use `Label` in a sidebar `List` for system size and accent. |
+| Sidebar | Start open. List only destinations. Give level three a list pane. Allow hiding via `SidebarCommands`. Use `Label` in a sidebar `List` for system size and accent. |
 | Sidebar rows | Align icons and names separately. Indent children to the name column. Align iconless groups with icons. Use short quiet group titles. Mark the open place even after search. |
-| Many places or long names | Let people sort and remove places and widen the sidebar. Keep distinctive words. Show full names on hover. |
+| Long lists or names | Allow sorting, removal and sidebar widening. Keep distinctive words. Reveal full names on hover. |
 | Pane widths | Fit the longest usual name and row end with `navigationSplitViewColumnWidth(min:ideal:max:)`. Keep thin dividers and system gaps below titles. Widen the item pane. Cap text at 36em. Match row, bar and image margins or leave clearly more trailing space. |
-| Opening a list | If opening changes data, select nothing. Otherwise open the last item, the first on first use or the next after deletion. If none opens, say what to choose. |
-| List | One click or arrow key marks the row and updates the adjacent pane at once, title first if slow. Double-click for the main action. |
-| Several chosen rows | Show the count and only actions that work for all. |
-| Details of an item | Keep the trailing `inspector` closed until requested unless every item needs it. |
-| Custom selected row | Read `backgroundProminence`. If the list has focus, use light text throughout on the accent. If another pane has focus, fill with [`chosen`](color.md) and change only `pale` text to `muted`. Inactive windows gray the selection and dim the sidebar. |
-| App accent | For Multicolor use `action` as `AccentColor` or the nearest legible gray. Test buttons, selections and sidebar icons in both themes. Honor user accents. Keep meaningful sidebar colors. |
-| App preferences | Restore the last [Settings](settings.md) pane. For one pane use the app name plus Settings as title and no toolbar. Disable minimize and zoom. Fit the longest name, control and margins in one width. |
-| Window title | Name the open item once. If content repeats it, hide only the toolbar title. Keep it for speech and menus. |
-| Frequent actions | Aim for up to three system toolbar groups. Lead with Back, sidebar and title. Center tools. End with search, inspector and main action. Make only that action prominent. Give borderless icons tooltips. Add no toolbar fill or line. Rank overflow with `visibilityPriority`. For hidden toolbars add `WindowDragGesture`. |
-| A command | Include every action in the [menu bar](menu.md). Dim unavailable items. In context menus omit them. Cut, Copy and Paste may stay dim. |
-| A custom menu | Use `CommandMenu` between View and Window. Name it for content, like Recipe. |
-| Shortcuts | Keep Command-N (New), Command-F (Find), Option-Command-F (search), Command-comma (Settings). Return confirms the likely safe choice. Escape cancels. Add shortcuts only for frequent actions. Use Command, then Shift, rarely Option, never Control. |
-| Hovering over a row | Apply `hover` instantly across the row without gaps, growth or fading. Offer actions like Rename on hover, on selection and in context menus. Never shift or shorten names. |
+| Opening a list | Select nothing if opening changes data. Otherwise open the last item, first on first use, next after deletion. If none opens, say what to choose. |
+| List | Click or arrow key selects and updates the next pane at once, title first if slow. Double-click for main action. |
+| Selected rows | Show count and shared actions only. |
+| Details | Hide the trailing `inspector` until requested unless always needed. |
+| Custom selected row | Read `backgroundProminence`. In focused lists use light text on accent. When focus moves to another pane use [`chosen`](color.md), changing only `pale` text to `muted`. In inactive windows gray the selection and dim the sidebar. |
+| App accent | For Multicolor set `AccentColor` to `action` or the nearest legible gray. Test buttons, selections and sidebar icons in both themes. Honor user accents. Keep meaningful sidebar colors. |
+| Preferences | Restore the last [Settings](settings.md) pane. Title single panes “App Name Settings” and omit the toolbar. Disable minimize and zoom. Fit the longest name, control and margins. |
+| Window title | Name the open item once. Keep duplicate toolbar titles only for speech and menus. |
+| System toolbar | Aim for up to three groups. Lead with Back, sidebar and title. Center tools. End with search, inspector and main action. Make only that action prominent. Give borderless icons tooltips. No fill or line. Rank overflow via `visibilityPriority`. If hidden, add `WindowDragGesture`. |
+| [Inactive toolbar line](https://github.com/taeyoon0137/design/blob/main/guide/desktop.md#a-line-under-the-title-bar) on macOS 26+ | Hide only the background. Grow each pane’s fade with scroll (0–24 pt). Keep titles clear. |
+| Commands | Put all actions in the [menu bar](menu.md). Dim unavailable ones. Omit them in context menus. Cut, Copy and Paste may stay dim. |
+| Custom menu | Use `CommandMenu` between View and Window. Name it for content, like Recipe. |
+| Shortcuts | Keep Command-N (New), Command-F (Find), Option-Command-F (search), Command-comma (Settings). Return confirms the likely safe choice. Escape cancels. Add only for frequent actions. Use Command, then Shift, rarely Option, never Control. |
+| Row hover | Apply `hover` instantly across the row without gaps, growth or fading. Offer actions like Rename on hover, on selection and in context menus. Never shift or shorten names. |
 | Still pointer | Delay opening on hover by 0.3 to 0.5 s. Keep the arrow over buttons. |
 | Small controls | Make targets at least 28 by 28 pt. For touch enlarge only targets. Tapping near hidden controls reveals them without changing selection. |
 | The bottom edge | It may be offscreen. Keep important things away except the chat field or its replacement. |
