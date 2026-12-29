@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.0.1
+
+- Document how to remove the line under an inactive Mac toolbar while keeping scrolled text clear of the title. Apply the fix only to affected windows on macOS 26 or later.
+
 ## v2.0.0
 
 - Use the new 000–100 palettes and component colors. Migrate numbered grays by purpose, for example to `--design-pale` for short notes or `--design-component-message-bubble` for a message. Replace ground-specific hover, pressed and selection variables with `--design-hover`, `--design-pressed` and `--design-selection`. The revised English and Korean guide explains the formula, maps steps to roles by theme and contrast, and documents sidebar materials and web body sizes.
