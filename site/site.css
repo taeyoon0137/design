@@ -207,6 +207,7 @@ html:has(> body > .book) { scroll-padding-block-start: max(6rem, max(var(--desig
 body:has(> .home) { display: flex; flex-direction: column; min-height: 100dvh }
 body > .home { width: 100%; flex: 1 0 auto }
 .foot { width: 100%; max-width: var(--frame, 100%); margin-inline: auto; padding: 0 var(--edge) max(var(--design-space-5), env(safe-area-inset-bottom)) }
+.home:has(> .layers) + .foot { padding-bottom: max(var(--design-space-3), env(safe-area-inset-bottom)) }
 /* On a phone the bar keeps the two that people need most, and the button at its end has the others. */
 @container (width >= 38rem) { .site .others { display: none } }
 @container (width < 38rem) { .site .wide { display: none } .site nav { align-items: center; gap: 0; margin-inline-end: -14px } } /* the dots end where the text below ends */
